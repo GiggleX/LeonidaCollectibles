@@ -1,0 +1,170 @@
+"""Reads Luau files as the compiler would (syntax, names) without running them.
+usage: python -I tests/luaucheck.py <file.luau>...   Prints the global names used and the most locals in one function (Luau allows 200, and does not count constants)."""
+import re, sys
+from pathlib import Path
+TOK = re.compile(r'''\s+|--\[(=*)\[.*?\]\1\]|--[^\n]*|(?P<num>0[xX][0-9a-fA-F_]+|0b[01_]+|\d[\d_]*\.?\d*(?:e[+-]?\d+)?|\.\d+)|(?P<name>[A-Za-z_]\w*)|(?P<str>"(?:[^"\\\n]|\\.|\\\n)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`|\[\[.*?\]\])|(?P<op>\.\.\.|\.\.=|\.\.|//=|//|->|::|[-+*/%^]=|==|~=|<=|>=|[-+*/%^#<>=(){}\[\];:,.?|&@])''', re.S)
+KW = set('and break do else elseif end false for function if in local nil not or repeat return then true until while'.split())
+PRI = {'or': (1, 1), 'and': (2, 2), **{o: (3, 3) for o in ('<', '>', '<=', '>=', '~=', '==')}, '..': (5, 4), '+': (6, 6), '-': (6, 6), '*': (7, 7), '/': (7, 7), '//': (7, 7), '%': (7, 7), '^': (10, 9)}
+class P:
+    def __init__(s, path):
+        src = path.read_text(encoding='utf-8'); s.name = path.name; s.t = []; i = 0; line = 1
+        while i < len(src):
+            m = TOK.match(src, i)
+            if not m: raise SyntaxError(f'{s.name}:{line}: {src[i:i+20]!r}')
+            k = m.lastgroup if m.lastgroup in ('num', 'name', 'str', 'op') else None
+            if k: s.t.append(('op' if k == 'name' and m[0] in KW else k, m[0], line))
+            line += m[0].count('\n'); i = m.end()
+        s.t.append(('eof', '<end>', line)); s.i = 0; s.scopes = [{}]; s.fn = [0]; s.globals = {}; s.most = 0
+    def fail(s, w): raise SyntaxError(f'{s.name}:{s.t[s.i][2]}: {w}, at {s.t[s.i][1]!r}')
+    def op(s, *o): return s.t[s.i][0] == 'op' and s.t[s.i][1] in o
+    def word(s, w): return s.t[s.i][:2] == ('name', w)
+    def take(s, *o):
+        if s.op(*o): s.i += 1; return s.t[s.i - 1][1]
+    def need(s, o): return s.take(o) or s.fail('expected ' + o)
+    def ident(s):
+        if s.t[s.i][0] != 'name': s.fail('expected a name')
+        s.i += 1; return s.t[s.i - 1][1]
+    def declare(s, n): s.scopes[-1][n] = 1; s.fn[-1] += 1; s.most = max(s.most, s.fn[-1])
+    def use(s, n):
+        if not any(n in x for x in s.scopes): s.globals.setdefault(n, s.t[s.i - 1][2])
+    # types: only skipped
+    def type(s):
+        s.take('|', '&'); s.type1()
+        while s.take('|', '&'): s.type1()
+    def type1(s):
+        if s.take('('):
+            while not s.take(')'):
+                if s.t[s.i][0] == 'name' and s.t[s.i + 1][1] == ':': s.i += 2
+                s.take('...'); s.type(); s.take(',')
+            if s.take('->'): s.ret()
+        elif s.take('{'):
+            while not s.take('}'):
+                if s.take('['): s.type(); s.need(']'); s.need(':')
+                elif s.t[s.i][0] == 'name' and s.t[s.i + 1][1] == ':': s.i += 2
+                s.type(); s.take(',', ';')
+        elif s.t[s.i][0] == 'str' or s.op('nil', 'true', 'false'): s.i += 1
+        else:
+            s.ident()
+            if s.t[s.i - 1][1] == 'typeof' and s.take('('): s.expr(); s.need(')')
+            while s.take('.'): s.ident()
+            if s.take('<'):
+                while not s.take('>'): s.type(); s.take(',')
+        while s.take('?'): pass
+    def ret(s): s.take('...'); s.type()
+    def body(s, *ends, names=()):
+        s.scopes.append({}); had = s.fn[-1]
+        for n in names: s.declare(n)
+        s.block(*ends); s.scopes.pop(); s.fn[-1] = had
+    def block(s, *ends):
+        while not s.op(*ends) and s.t[s.i][0] != 'eof':
+            last = s.op('return', 'break') or s.word('continue') and s.t[s.i + 1][1] in ('end', 'else', 'elseif', 'until', ';')
+            s.stat(); s.take(';')
+            if last and not s.op(*ends) and s.t[s.i][0] != 'eof': s.fail('code after return')
+    def func(s, first=()):
+        s.need('('); ps = list(first)
+        while not s.take(')'):
+            if s.take('...'): 
+                if s.take(':'): s.type()
+            else:
+                ps.append(s.ident())
+                if s.take(':'): s.type()
+            s.take(',') or s.op(')') or s.fail('expected , or )')
+        if s.take(':'): s.ret()
+        s.fn.append(0); s.body('end', names=ps); s.fn.pop(); s.need('end')
+    def names(s):
+        out = []
+        while True:
+            out.append(s.ident())
+            if s.take(':'): s.type()
+            if not s.take(','): return out
+    def stat(s):
+        if s.take('local'):
+            if s.take('function'): s.declare(s.ident()); return s.func()
+            ns = s.names()
+            if s.take('='): s.exprs()
+            for n in ns: s.declare(n)
+        elif s.take('if'):
+            s.expr(); s.need('then'); s.body('elseif', 'else', 'end')
+            while s.take('elseif'): s.expr(); s.need('then'); s.body('elseif', 'else', 'end')
+            if s.take('else'): s.body('end')
+            s.need('end')
+        elif s.take('for'):
+            ns = s.names(); s.take('=', 'in') or s.fail('expected = or in'); s.exprs(); s.need('do'); s.body('end', names=ns); s.need('end')
+        elif s.take('while'): s.expr(); s.need('do'); s.body('end'); s.need('end')
+        elif s.take('repeat'): s.scopes.append({}); had = s.fn[-1]; s.block('until'); s.need('until'); s.expr(); s.scopes.pop(); s.fn[-1] = had
+        elif s.take('do'): s.body('end'); s.need('end')
+        elif s.take('return'):
+            if not s.op('end', 'else', 'elseif', 'until', ';') and s.t[s.i][0] != 'eof': s.exprs()
+        elif s.take('break'): pass
+        elif s.word('continue') and s.t[s.i + 1][1] in ('end', 'else', 'elseif', 'until', ';'): s.i += 1
+        elif s.take('function'):
+            s.use(s.ident()); me = ()
+            while s.take('.'): s.ident()
+            if s.take(':'): s.ident(); me = ('self',)
+            s.func(me)
+        elif (s.word('type') or s.word('export')) and s.t[s.i + 1][0] == 'name':
+            if s.word('export'): s.i += 1
+            s.i += 1; s.ident()
+            if s.take('<'):
+                while not s.take('>'): s.i += 1
+            s.need('='); s.type()
+        else:
+            k = s.suffixed()
+            if s.op('=', ','):
+                if k == 'call': s.fail('cannot assign')
+                while s.take(','): s.suffixed()
+                s.need('='); s.exprs()
+            elif s.take('+=', '-=', '*=', '/=', '//=', '%=', '^=', '..='): s.expr()
+            elif k != 'call': s.fail('not a statement')
+    def exprs(s):
+        s.expr()
+        while s.take(','): s.expr()
+    def expr(s, low=0):
+        if s.take('not', '-', '#'): s.expr(8)
+        else: s.simple()
+        while s.take('::'): s.type()
+        while s.t[s.i][0] == 'op' and s.t[s.i][1] in PRI and PRI[s.t[s.i][1]][0] > low: o = s.t[s.i][1]; s.i += 1; s.expr(PRI[o][1])
+    def simple(s):
+        if s.t[s.i][0] in ('num', 'str'): s.i += 1
+        elif s.take('nil', 'true', 'false', '...'): pass
+        elif s.take('function'): s.func()
+        elif s.take('if'):
+            s.expr(); s.need('then'); s.expr()
+            while s.take('elseif'): s.expr(); s.need('then'); s.expr()
+            s.need('else'); s.expr()
+        elif s.op('{'): s.table()
+        else: s.suffixed()
+    def table(s):
+        s.need('{')
+        while not s.take('}'):
+            if s.t[s.i][0] == 'name' and s.t[s.i + 1][:2] == ('op', '='): s.i += 2; s.expr()
+            elif s.take('['): s.expr(); s.need(']'); s.need('='); s.expr()
+            else: s.expr()
+            s.take(',', ';') or s.op('}') or s.fail('expected , or }')
+    def suffixed(s):
+        k = 'name'
+        if s.take('('): s.expr(); s.need(')'); k = 'paren'
+        else: s.use(s.ident())
+        while True:
+            if s.take('.'): s.ident(); k = 'index'
+            elif s.take('['): s.expr(); s.need(']'); k = 'index'
+            elif s.op(':') : s.i += 1; s.ident(); s.args(); k = 'call'
+            elif s.op('(', '{') or s.t[s.i][0] == 'str': s.args(); k = 'call'
+            else: return k
+    def args(s):
+        if s.op('{'): return s.table()
+        if s.t[s.i][0] == 'str': s.i += 1; return
+        s.need('(')
+        if not s.take(')'): s.exprs(); s.need(')')
+# os: only the PS5 version has it, and completionist_box asks for it safely
+KNOWN = set('assert buffer error getmetatable setmetatable ipairs pairs next math pcall rawget rawset rawequal require select string table tonumber tostring type typeof utf8 vise bit32 coroutine task os print xpcall unpack vector gcinfo'.split())
+def check(path):
+    p = P(path); p.block()
+    if p.t[p.i][0] != 'eof': p.fail('unexpected')
+    return {n: l for n, l in p.globals.items() if n not in KNOWN}, p.most
+if __name__ == '__main__':
+    bad = 0
+    for f in map(Path, sys.argv[1:]):
+        try: g, m = check(f); print(f'{f.name}: ok, at most {m} locals', ('UNKNOWN NAMES ' + str(g)) if g else ''); bad += bool(g)
+        except SyntaxError as e: print('SYNTAX', e); bad += 1
+    sys.exit(bad > 0)

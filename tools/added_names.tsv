@@ -1,0 +1,112 @@
+# kind, spot, the game's codes (- : its set in standout_sets.tsv), name
+keys	k-99f63944	0x5cec17e	
+keys	m-mobility	0xa9cd7aa5	
+keys	m-svolito	0x2a54c47d	
+keys	m-bus2	0xd7855a4d 0xac0ebe9c	
+drop	k-58aa0cbe	-	
+drop	k-7d619dc5	-	
+drop	k-5f3a5be2	-	
+standout	s-ahol-blista	-	Ahol Blista
+standout	s-andrew-nodes-thrax	-	Andrew Node's Thrax
+standout	s-applesauce-bobcat	-	Applesauce Bobcat
+standout	s-audacity-sanchez	-	AudaCity Sanchez
+standout	s-audacity-sandking	-	AudaCity Sandking
+standout	s-axanthic-transgressor	-	Axanthic Transgressor
+standout	s-beach-candy-bobcat	-	Beach Candy Bobcat
+standout	s-beast-chino	-	Beast Chino
+standout	s-blood-moon-bandito	-	Blood Moon Bandito
+standout	s-bloodbath-phoenix	-	Bloodbath Phoenix
+standout	s-bloodless-jugular	-	Bloodless Jugular
+standout	s-born-free-deviant	-	Born Free Deviant
+standout	s-bourbon-windsor	-	Bourbon Windsor
+standout	s-brets-rebel	-	Bret's Rebel
+standout	s-bugstars-burrito	-	Bugstars Burrito
+standout	s-busted-cheater-rebel	-	Busted Cheater Rebel
+standout	s-caliente-picador	-	Caliente Picador
+standout	s-cereza-manana	-	Cereza Manana
+standout	s-charred-toros	-	Charred Toros
+standout	s-cheetah-1010	-	Cheetah 1010
+standout	s-cherry-bomb-chino	-	Cherry Bomb Chino
+standout	s-circles-of-hell-youga	-	Circles of Hell Youga
+standout	s-class-act-comet	-	Class Act Comet
+standout	s-copperheads-gauntlet	-	Copperheads Gauntlet
+standout	s-cuban-hermes	-	Cuban Hermes
+standout	s-cultivator-sandking	-	Cultivator Sandking
+standout	s-dwnplys-schutzen	-	DWNPLY's Schutzen
+standout	s-devils-rope-gauntlet	-	Devil's Rope Gauntlet
+standout	s-dragon-gate-furia	-	Dragon Gate Furia
+standout	s-elven-queen-youga	-	Elven Queen Youga
+standout	s-emancipator-stallion	-	Emancipator Stallion
+standout	s-endurance-mamba-gt	-	Endurance Mamba GT
+standout	s-final-chapter-avarus	-	Final Chapter Avarus
+standout	s-firebug-dominator	-	Firebug Dominator
+standout	s-flower-powered-rancher	-	Flower Powered Rancher
+standout	s-gentrifier-comet	-	Gentrifier Comet
+standout	s-ghosts-exposed-parkland	-	Ghosts Exposed Parkland
+standout	s-gold-rope-infernus	-	Gold Rope Infernus
+standout	s-gradys-slamvan	-	Grady's Slamvan
+standout	s-gunrunner-kamacho	-	Gunrunner Kamacho
+standout	s-highwayman-sanchez	-	Highwayman Sanchez
+standout	s-holdout-sungrazer	-	Holdout Sungrazer
+standout	s-interdimensional-youga	-	Interdimensional Youga
+standout	s-kds-sfb-1000	-	KD's SFB 1000
+standout	s-love-buggy-outlaw	-	Love Buggy Outlaw
+standout	s-magma-cliffhanger	-	Magma Cliffhanger
+standout	s-malibu-zombie-bobber	-	Malibu Zombie Bobber
+standout	s-marthas-vamos	-	Martha's Vamos
+standout	s-memorial-sanchez	-	Memorial Sanchez
+standout	s-midnight-sun-avarus	-	Midnight Sun Avarus
+standout	s-midsummer-erode	-	Midsummer Erode
+standout	s-monarch-avarus	-	Monarch Avarus
+standout	s-moses-sultan	-	Moses' Sultan
+standout	s-mountain-yosemite	-	Mountain Yosemite
+standout	s-myways-manchez	-	MyWays Manchez
+standout	s-nancys-crawler	-	Nancy's Crawler
+standout	s-obsidian-sovereign	-	Obsidian Sovereign
+standout	s-pink-gin-tulip	-	Pink Gin Tulip
+standout	s-pixel-elegy	-	Pixel Elegy
+standout	s-preziosa-cheetah	-	Preziosa Cheetah
+standout	s-purple-drank-emerus	-	Purple Drank Emerus
+standout	s-rauls-coquette-classic	-	Raul's Coquette Classic
+standout	s-red-hot-hustler	-	Red Hot Hustler
+standout	s-revival-kit-car	-	Revival Kit Car
+standout	s-sals-chino	-	Sal's Chino
+standout	s-searing-zombie-bobber	-	Searing Zombie Bobber
+standout	s-sludge-wraith-injection	-	Sludge Wraith Injection
+standout	s-smokescreen-carbon-rs	-	Smokescreen Carbon RS
+standout	s-smuggler-caracara	-	Smuggler Caracara
+standout	s-spiderweb-coquette	-	Spiderweb Coquette
+standout	s-splattered-vitello	-	Splattered Vitello
+standout	s-teniente-manana	-	Teniente Manana
+standout	s-tropic-dawn-youga	-	Tropic Dawn Youga
+standout	s-tropical-manchez	-	Tropical Manchez
+standout	s-truth-justice-caracara	-	Truth & Justice Caracara
+standout	s-truther-burrito	-	Truther Burrito
+standout	s-tsunami-zorrusso	-	Tsunami Zorrusso
+standout	s-vanessas-growler	-	Vanessa's Growler
+standout	s-verdant-buccaneer	-	Verdant Buccaneer
+standout	s-yagos-elegy	-	Yago's Elegy
+vehicle	m-transgressor	0x59b35f0c	'67 Transgressor
+vehicle	m-216cstreamer	0x8316534f	Streamer 216-C
+vehicle	m-furrowtc2350	0x375e35b9	Furrow TC 2350
+vehicle	m-swamp	0x12516aec	Swamp Blaster
+vehicle	m-rentalbus	0xbe819c63	Rental Bus
+vehicle	m-0x865b7f60	0x865b7f60	Unnamed utility vehicle
+animal	a-tuna_atlanticbluefin	0xc4e9b61a	Atlantic Bluefin Tuna
+animal	a-sailfish_atlantic	0x6949e56c	Atlantic Sailfish
+animal	a-cat_blotchedtabby	0x27d25e3a	Blotched Tabby
+animal	a-cat_mainecoon	0x6540c48f	Bullworth Longhair
+animal	a-cat_chocolatelonghair	0x8e62cb7b	Chocolate Longhair
+animal	a-dodo	0xc491966e	Dodo
+animal	a-frankenfish_standard	0x6db22e99	Frankenfish
+animal	a-cat_gingerlonghair	0x4e4be138	Ginger Longhair
+animal	a-group_cat	0xc8b62bda	House Cat
+animal	a-crab_secrearo	0x9fa41c79	Karkinos
+animal	a-duck_rare_colorful	0xe8227060	Mosaic Mottled Duck
+animal	a-swordfish_northatlantic	0xfed1b338	North Atlantic Swordfish
+animal	a-jellyfish_manowar	0x940b96f3	Portuguese Man O' War
+animal	a-cat_ragdoll	0xb78afa00	Ragdoll
+animal	a-whale_sperm	0x9b2f2869	Sperm Whale
+animal	a-iguana_green_rare_red	0xcb57b1a2	Super Red Iguana
+animal	a-cat_feral	0xd44d8182	Tabby
+animal	a-alligator_twoheaded	0x857c0438	Two-Headed Gator

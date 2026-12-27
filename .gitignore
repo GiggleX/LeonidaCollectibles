@@ -1,0 +1,15 @@
+# Pictures the installer takes out of the game: never in this repository.
+scripts/completionist_game/*.jpg
+
+# Ticks and settings of a player
+.data/
+*.log
+*.zip
+
+# What the build makes
+dist/
+__pycache__/
+
+# Codes of one player only
+completionist_own.luau
+tools/store_data/
