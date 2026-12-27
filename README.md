@@ -114,7 +114,7 @@ The mod works fully with keyboard and controller. If you also want one of these,
 - **Mouse in the F3 menu:** point, click and scroll. The camera stays still while the menu is open.
 - **Update notice:** a message in the game when a new version is out.
 
-**Install:** install the mod first. Then download **Optional-Mouse-Addon** from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest), close the game, unzip it and run its `install.bat`. It needs VISE **1.1.0** or newer and stays off on any game version other than 1.0.2.1. Its `uninstall.bat` takes it out again.
+**Install:** install the mod first. Then download **Optional-Mouse-Addon** from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest), close the game, unzip it and run its `install.bat`. It needs VISE **1.1.0** or newer. Its `uninstall.bat` takes it out again.
 
 **Does it go online?** Only to ask GitHub for the number of the newest version, when the game starts and every 30 minutes. It sends no data about you, though GitHub sees your IP address, as with any website. It downloads and installs nothing. A switch in the mod's settings turns this off, and then it doesn't go online at all.
 
