@@ -59,7 +59,7 @@ A single-player mod for the PC version, built on [CompletionistVI](https://githu
 4. Unzip it anywhere and double-click `install.bat`.
 5. Start the game and press **F3**, or **R3 + D-pad down** on a controller.
 
-The installer looks for your mod loader and your game, and asks for the folder if it can't find one. It takes about half a minute. If VISE is missing, it says so and changes nothing.
+The installer looks for your mod loader and your game, and asks for the folder if it can't find one. It takes about half a minute. If VISE is missing, it says so and changes nothing. It has only been tried on one PC so far, so please [report it](#report-a-problem) if it doesn't work on yours.
 
 **Where do the pictures come from?** The mod's zip contains no pictures from the game. The installer takes them out of your own copy, and only reads the game's files. Please don't share a folder that has these pictures in it.
 
@@ -164,6 +164,7 @@ The game's **Challenges** only show as a total. The game keeps no list of them t
 
 - **They can lag behind the game.** In an earlier version, compared with the game's own counts, hoops, WAiNK locations, underwater finds, fish, weapons, payday loan jobs and race challenges agreed. Gang operations, vehicles, animals and especially standout vehicles had some missing. The last three lists were extended after that check and have not been counted again.
 - **Flamingos and those 78 standout vehicles are the least tested.** If one is missing or the wrong one is ticked, correct it by hand and please report it.
+- **Standout vehicles can be missing ticks even beyond those 78.** In one playthrough the game counted 155 and the mod ticked 133, so some with a code of their own may also show as not found. Which ones isn't known yet. Tick them by hand.
 - **Icons go away with a slight delay.** After you pick something up, it takes a moment before its icon disappears. If an icon stays for good, please report it.
 - **The number on a page can differ from the ticks in its list.** Where the game keeps a count, the page shows the game's number.
 
