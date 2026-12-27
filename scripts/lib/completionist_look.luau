@@ -36,6 +36,8 @@ function look.use(id: string)
     for k, v in pairs(THEMES[id] or THEMES.vice) do
         C[k] = v
     end
+    local light = C.panel[1] > 128
+    C.green, C.gold = if light then { 29, 122, 62, 1 } else { 95, 211, 138, 1 }, if light then { 143, 92, 0, 1 } else { 255, 206, 84, 1 }
     C.fold = { C.track[1], C.track[2], C.track[3], 0.045 } -- behind the rows of an open list
 end
 look.use("vice")
@@ -44,6 +46,7 @@ local cells: { [string]: number } = {}
 for i, name in ipairs(ART.names) do
     cells[name] = i - 1
 end
+cells.vault = cells.safe -- the same picture
 
 local function picture(): any
     return Draw.picture("lib/completionist_art.png", "completionist_art")

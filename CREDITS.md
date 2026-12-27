@@ -9,14 +9,16 @@ This is not Save Garage, not an official version of it, and not made, checked or
 | Part | By | Licence |
 |---|---|---|
 | The mod this one is built on: CompletionistVI 1.6.0 (https://github.com/bigFloofster/CompletionistVI) | bigFloofster | MIT |
-| Codes of the items, robberies, races, vehicles and animals; names of the clothes | Save Garage, NotHGM | GPL-3.0 with additional terms |
+| Codes of the items, robberies, races, vehicles and animals; how the game marks what was taken at a gang operation, bank or store; names of the clothes, watches and optional tasks | Save Garage, NotHGM | GPL-3.0 with additional terms |
 | Reading the map's camera; the names the game uses for race challenges, shooting ranges and drone races | Leonida-Map-Tracker (https://github.com/dimouch-design/Leonida-Map-Tracker), LeonidaInteractiveMap contributors | MIT |
-| Clues and many places, shortened, safe codes masked | Open GTA 6 Map (https://github.com/fbritoferreira/gta6), fbritoferreira | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
+| Clues, many places, the sets of the standout vehicles, which banks have a vault, and the names of the playlists, shortened, safe codes masked | Open GTA 6 Map (https://github.com/fbritoferreira/gta6), fbritoferreira | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | Places of the doubloons, as in Save Garage's map | GTAVIMap (https://jeanropke.github.io/GTAVIMap/), jeanropke | its data may be reused, subject to the rights of the game's owners |
-| Which animal has which picture; the order of the story | VISE (https://github.com/letilav0/VISE), letilav0 | MIT |
+| Which animal has which picture; the order of the story; how teleport waits for the place to load | VISE (https://github.com/letilav0/VISE), letilav0 | MIT |
 | The missables page started from "GTA 6 all missables guide" (https://www.reddit.com/r/grandtheftauto/comments/1ytprkb/gta_6_all_missables_guide/), written anew and added to. That guide credits its upgrade route to Gatabud on YouTube | the author of that post | list of facts, no text taken over |
 | Reading the game's picture file | bcpack-rs (https://github.com/Ahmet-Dedeler/bcpack-rs), Ahmet Dedeler; silicon-rans, Microsoft | MIT |
 
+What gang operations need was put together from several players' guides: facts only, no text taken over. What they disagree about is marked as not certain.
+
 The places of the hoops and the sets of the standout vehicles were read from the game's own files. Which of the game's pictures belongs to which entry was first worked out by comparing them with the gallery of LootGoblin Tracker by Matotoru (https://github.com/Matotoru); none of its pictures, texts or places are in here.
 
-No picture of the game is in this package. `install.bat` takes them out of your own copy of the game, for you to look at in it; they are (c) Rockstar Games. Please don't share a folder with the pictures in it. This mod is not made or endorsed by Rockstar Games or Take-Two Interactive.
+No picture and no description of a vehicle from the game is in this package. `install.bat` takes them out of your own copy of the game, for you to look at in it; they are (c) Rockstar Games. Please don't share a folder with the pictures or the `completionist_about_` files in it. This mod is not made or endorsed by Rockstar Games or Take-Two Interactive.

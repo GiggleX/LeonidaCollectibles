@@ -6,6 +6,7 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T, LuaError
 src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8')
 code = src[src.index('    local MENU_KEYS'):]; code = code[:code.index('\nend\n')]
+code = re.sub(r'    parts\.buttons\.use\(.*\)\n', '', code)
 for a, b in ((': { [string]: string }', ''), (': { [string]: boolean }', ''), ('(dt: number)', '(dt)'), ('since += dt', 'since = since + dt')): code = code.replace(a, b)
 KEY = dict(tab_left='Q', tab_right='E', left='LEFT', right='RIGHT', back='BACK', accept='RETURN')
 def world(patched=True):
@@ -18,7 +19,7 @@ def world(patched=True):
             (held.add if on else held.discard)(a)
     I = T(state=state, poll=poll)
     def pcall(f, *a): return [True, f(*a)]
-    if patched: Lua(dict(Input=I, vise=T(input=T(is_down=lambda k: k in keys)), pcall=pcall, pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), table=T(clone=lambda t: T(**t.d)))).run(code, 'keys')
+    if patched: Lua(dict(Input=I, vise=T(input=T(is_down=lambda k: k in keys)), parts=T(use_keys=lambda: None, buttons=T(use=lambda w: None, poll=lambda f, dt: f(dt))), pcall=pcall, pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), table=T(clone=lambda t: T(**t.d)))).run(code, 'keys')
     def tap(key, button, late, long):   # the button comes late ticks after the key and stays as long
         got = []
         for i in range(40):

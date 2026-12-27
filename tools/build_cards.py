@@ -89,13 +89,13 @@ for lid, spots in lists.items():
         if pic and have is not None and pic not in have: pic = None
         n += bool(r); p += bool(pic); t += bool(clue)
         if (pic or clue) and s['id'] not in seen:
-            seen.add(s['id']); cards.append(f'[{lua(s["id"])}] = {lua(("+" if pic else "-") + clue)},')
+            seen.add(s['id']); cards.append(f'{s["id"]} {lua(("+" if pic else "-") + clue)[1:-1]}\\n')
     ds = sorted(s['d'] for s in spots if 'd' in s)
     print(f'{lid:10} {len(spots):4} spots {n:4} matched {p:4} pictures {t:4} texts' + (f'  median {ds[len(ds)//2]:.1f} m' if ds else ''))
 half = (len(cards) + 1) // 2
 for k, part in enumerate((cards[:half], cards[half:]), 1):
     f = OUT / f'completionist_cards{k}.luau'
-    f.write_text('-- Made by tools/build_cards.py. [spot] = "+" with a picture or "-" without, then the text.\n-- Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0, shortened in places.\nreturn {\n' + '\n'.join(part) + '\n} :: { [string]: string }\n', encoding='utf-8', newline='\n')
+    f.write_text('-- Made by tools/build_cards.py. One text, a line for each spot: its id, "+" with a picture or "-" without, then the clue. Small ones take twice the memory.\n-- Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0, shortened in places.\nreturn { text = "\\n' + ''.join(part) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
     print(f.name, f.stat().st_size, 'bytes')
 dedupe = {}
 for a, b in pics: dedupe.setdefault(b, a)

@@ -5,7 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
 src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8')
-code = src[src.index('function parts.take_off'):src.index('function parts.after_marks')].replace('(spot: Spot)', '(spot)').replace('local s: any', 'local s').replace('n += 1', 'n = n + 1')
+code = src[src.index('function parts.take_off'):src.index('-- Found since the last look')].replace('(spot: Spot)', '(spot)').replace('local s: any', 'local s').replace('n += 1', 'n = n + 1')
 def remove(t, i): v = t.get(i); n = t.n(); [t.set(j, t.get(j + 1)) for j in range(int(i), n + 1)]; return v
 def run(which, view=1, nxt=None):
     a, b, c = (T(id=i) for i in 'abc'); spots = [a, b, a, c]; gone, off = [], []
@@ -21,3 +21,12 @@ assert run('b') == ([12], ['a', 'a', 'c'], [11, 13, 14], [0, 20, 30], [])
 assert run('abc')[1:] == ([], [], [], ['list-x'])
 assert run('b', view=3)[2] == [11, 12, 13, 14] and run('b', nxt=2)[2] == [11, 12, 13, 14]
 print('ok   take_off')
+code = src[src.index('function parts.clear_found'):src.index('parts.near.use({')].replace('n += cat.found', 'n = n + cat.found').replace('local gone: { any }, seen: { [string]: boolean } = {}, {}', 'local gone, seen = {}, {}').replace(' :: any)', ')')
+def clear(before, now, ready=True, more=None, ids='bc', far=dict(a=1.0, b=9.0, c=5.0, d=7.0, e=6.0)):
+    off = []; sp = {i: T(id=i) for i in 'abcde'}; import math
+    g = dict(cats=T([T(found=now)]), found=T(**{i: True for i in ids}), shades=T([T(view=1, spots=T([sp[i] for i in 'abde'])), T(view=1, next=3, spots=T([sp['c']])), T(view=3, spots=T([sp['c']]))]), parts=T(found_before=before, clear_more=more, load=T(done=ready), take_off=lambda s: off.append(s.get('id'))),
+        ipairs=lambda t: iter([[i, t.get(i)] for i in range(1, t.n() + 1)]), distance=lambda s, e=None: far[s.get('id')], math=T(min=min, huge=1e308), table=T(remove=remove, insert=lambda t, v: t.set(t.n() + 1, v)))
+    Lua(g).run(code + chr(10) + 'parts.clear_found()', 'clear'); assert g['parts'].get('found_before') == now; return off, g['parts'].get('clear_more')
+assert clear(4, 5) == (['b'], False) and clear(5, 5)[0] == clear(None, 5)[0] == clear(5, 4)[0] == clear(4, 5, False)[0] == []
+assert clear(1, 90, ids='abde') == (['a', 'e', 'd'], True) and clear(90, 90, more=True, ids='b') == (['b'], False)   # the closest first, the rest with the next look
+print('ok   clear_found')

@@ -3,7 +3,7 @@
 -- what was last seen of the other one is kept for each save. In plain Lua, for tests/test_clothes.py.
 
 local DATA = require("completionist_stores")
-local NAMES = require("completionist_stores_names")
+local TEXTS = require("completionist_texts") -- the names of the pieces
 
 local clothes = { page = { name = "Clothing", lines = {} }, cats = {}, lists = {}, spots = {}, ready = false, now = nil }
 
@@ -14,9 +14,16 @@ local STORES = { { "clothes", "Clothing Stores", "Clothing Store" }, { "shoes", 
 local HINTS = { clothes = "A store leaves the map once Lucia and Jason own everything it sells.", shoes = "A store leaves the map once Lucia and Jason own everything it sells.",
     guns = "They sell caps, shirts, neck gaiters, bandanas and body armor too.", stalls = "Gas stations, gyms and stands: sunglasses, and often a shirt or two of their own." }
 
+-- The kinds of clothing: a short name and the icon for the cards on the map.
+local KINDS = { ["Tops"] = { "Tops", "clothes" }, ["Jackets"] = { "Jackets", "jacket" }, ["Pants, Shorts and Skirts"] = { "Pants", "pants" },
+    ["Dresses and One-Pieces"] = { "Dresses", "dress" }, ["Swimwear and Underwear"] = { "Swimwear", "swim" }, ["Shoes"] = { "Shoes", "shoes" },
+    ["Hats and Helmets"] = { "Hats", "hat" }, ["Masks and Bandanas"] = { "Masks", "mask" }, ["Glasses"] = { "Glasses", "stalls" },
+    ["Jewelry and Watches"] = { "Jewelry", "watch" } }
+local OTHER = { "Other", "hanger" }
+
 local host = nil -- log, found, keep, get, slot, distance
 local groups, first = DATA.groups, {} -- first: the number before the first piece of each group
-local number, names, group_of_piece = {}, {}, {} -- piece by its hash; its name
+local group_of_piece = {} -- the number of its group. Codes and names stay the texts they came as: 4,700 small ones are 0.6 MB
 local pieces = 0
 local own = { L = nil, J = nil } -- who -> { piece = true }, nil: never seen
 local rules = {} -- by number: who, how many, how many owned, the first ones missing
@@ -26,6 +33,25 @@ local queue, dirty = {}, false
 for g, group in ipairs(groups) do
     first[g] = pieces
     pieces = pieces + group[4]
+end
+
+-- The number of the piece with this code of the game, or nil.
+local function number(hash)
+    local code = string.format("%08x", hash)
+    for g, text in ipairs(DATA.hashes) do
+        local at = string.find(text, code, 1, true)
+        while at ~= nil do
+            if at % 8 == 1 then
+                return first[g] + (at + 7) / 8
+            end
+            at = string.find(text, code, at + 1, true)
+        end
+    end
+    return nil
+end
+local function name_of(i)
+    local g = group_of_piece[i]
+    return g ~= nil and TEXTS.get("piece", i - first[g], g) or nil
 end
 
 -- Two letters a piece, 91 letters without the backslash.
@@ -143,13 +169,23 @@ end
 
 -- Sold by a store's list, but the game does not offer them: they do not keep a store on the map. The game is asked each
 -- time, so they count as soon as it does.
-local hidden = {}
+local hidden, not_offered = {}, nil -- not_offered: code, number, code, number, ... looked up once
 local function look_for_hidden()
     hidden = {}
-    for hash in string.gmatch(DATA.hidden, "%x%x%x%x%x%x%x%x") do
-        local h = tonumber(hash, 16)
-        if number[h] ~= nil and not host.offered(h) then
-            hidden[number[h]] = true
+    if not_offered == nil then
+        not_offered = {}
+        for hash in string.gmatch(DATA.hidden, "%x%x%x%x%x%x%x%x") do
+            local h = tonumber(hash, 16)
+            local i = number(h)
+            if i ~= nil then
+                not_offered[#not_offered + 1] = h
+                not_offered[#not_offered + 1] = i
+            end
+        end
+    end
+    for n = 1, #not_offered, 2 do
+        if not host.offered(not_offered[n]) then
+            hidden[not_offered[n + 1]] = true
         end
     end
 end
@@ -170,14 +206,18 @@ end
 local function count_rule(r)
     local who = string.sub(DATA.rules[r], 1, 1)
     local all = each(r)
-    local rule = { who = who, all = #all, have = 0, miss = {} }
+    local rule = { who = who, all = #all, have = 0, miss = {}, by = {} } -- by: how many are missing, by group
     for _, i in ipairs(all) do
         if own[who] ~= nil and own[who][i] then
             rule.have = rule.have + 1
         elseif hidden[i] then
             rule.all = rule.all - 1
-        elseif #rule.miss < 3 then
-            table.insert(rule.miss, names[i])
+        else
+            local g = group_of_piece[i]
+            rule.by[g] = (rule.by[g] or 0) + 1
+            if #rule.miss < 5 then
+                table.insert(rule.miss, { name_of(i), g })
+            end
         end
     end
     rules[r] = rule
@@ -189,13 +229,43 @@ function clothes.count(spot, who)
     for _, r in ipairs(spot[who]) do
         local rule = rules[r]
         have, all = have + rule.have, all + rule.all
-        for _, name in ipairs(rule.miss) do
+        for _, one in ipairs(rule.miss) do
             if #miss < 3 then
-                table.insert(miss, name)
+                table.insert(miss, one[1])
             end
         end
     end
     return have, all, miss
+end
+
+-- For the card on the map: what one of the two has of a store, and what is missing by kind, the most first.
+-- known: this character was seen. gap: the store's list could not be read. names: all that is missing, if it is 5 or fewer.
+function clothes.info(spot, who)
+    local have, all = clothes.count(spot, who)
+    local info = { name = CALLED[who], have = have, all = all, known = own[who] ~= nil, gap = spot.gap == who, kinds = {}, names = {} }
+    local by = {}
+    for _, r in ipairs(spot[who]) do
+        for g, n in pairs(rules[r].by) do
+            by[g] = (by[g] or 0) + n
+        end
+        for _, one in ipairs(rules[r].miss) do
+            table.insert(info.names, { name = one[1], icon = (KINDS[groups[one[2]][2]] or OTHER)[2] })
+        end
+    end
+    if all - have > 5 then
+        info.names = {}
+    end
+    for g, n in pairs(by) do
+        local kind = KINDS[groups[g][2]] or OTHER
+        table.insert(info.kinds, { name = kind[1], icon = kind[2], n = n, g = g })
+    end
+    table.sort(info.kinds, function(a, b)
+        if a.n ~= b.n then
+            return a.n > b.n
+        end
+        return a.g < b.g
+    end)
+    return info
 end
 
 local function look_at(spot)
@@ -274,6 +344,17 @@ function clothes.fill()
     end
 end
 
+-- What one character owns of all that stores sell: how many, of how many, and if it is known. For the counts of the menu.
+function clothes.sum(who)
+    local n, of = 0, 0
+    for g, list in ipairs(clothes.lists) do
+        if groups[g][1] == who and groups[g][2] ~= "Not Sold in Stores" then
+            n, of = n + list.found, of + list.total
+        end
+    end
+    return n, of, own[who] ~= nil and clothes.ready == true
+end
+
 -- Another save: what is on the way belongs to the last one.
 local scan = nil
 function clothes.reset()
@@ -317,10 +398,10 @@ local function read_some()
             clothes.age = 0
             return
         end
-        local i = number[hash]
+        local i = number(hash)
         if i == nil then
             scan.other = scan.other + 1
-        elseif group_of_piece[i] == "L" then
+        elseif groups[group_of_piece[i]][1] == "L" then
             scan.L[i], scan.l = true, scan.l + 1
         else
             scan.J[i], scan.j = true, scan.j + 1
@@ -364,16 +445,9 @@ function clothes.tick(dt, calm)
     end
     if loaded < #groups then -- a group a tick: the start of the mod has enough to do
         loaded = loaded + 1
-        local n, at = first[loaded], first[loaded]
-        for hash in string.gmatch(DATA.hashes[loaded], "%x%x%x%x%x%x%x%x") do
-            n = n + 1
-            number[tonumber(hash, 16)], group_of_piece[n] = n, groups[loaded][1]
+        for i = first[loaded] + 1, first[loaded] + groups[loaded][4] do
+            group_of_piece[i] = loaded
         end
-        for name in string.gmatch(NAMES[loaded], "[^\n]+") do
-            at = at + 1
-            names[at] = name
-        end
-        DATA.hashes[loaded], NAMES[loaded] = "", ""
         return
     end
     if not calm then
@@ -442,7 +516,7 @@ function clothes.rows(cat, view, list)
         local got = own[who] ~= nil and own[who][i] == true
         if view == 3 or got == (view == 2) then
             local o = sold[i]
-            local s = { id = "x-piece" .. i, name = names[i] or "...", cat = cat, x = 0, y = 0, z = 0, dist = 0, garment = true, icon = got and "check" or cat.icon, state = got and "closed" or "open" }
+            local s = { id = "x-piece" .. i, name = name_of(i) or "...", cat = cat, x = 0, y = 0, z = 0, dist = 0, garment = true, icon = got and "check" or cat.icon, state = got and "closed" or "open" }
             if o == nil then
                 s.nowhere, s.tag, s.note = true, "", "No store sells it. It may come from a mission, a gift or loot."
             else

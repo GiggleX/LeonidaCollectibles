@@ -1,6 +1,7 @@
-# Installs Leonida Collectibles, or takes it out again with -Uninstall. Started by install.bat and uninstall.bat.
+# Installs Leonida Collectibles, takes it out again with -Uninstall, or gets the newest release with -Update.
+# Started by install.bat, uninstall.bat and update.bat. Only -Update goes online.
 # It reads the pictures from the player's own copy of the game and never writes there.
-param([string]$Target, [string]$Game, [switch]$Uninstall, [switch]$Quiet)
+param([string]$Target, [string]$Game, [switch]$Uninstall, [switch]$Update, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $from = Join-Path (Split-Path -Parent $here) 'scripts'
@@ -59,7 +60,7 @@ $to = Join-Path $Target 'scripts'
 $list = Join-Path $to 'lib\completionist_files.txt'   # what this script put there, for uninstalling
 $old = @(); if (Test-Path -LiteralPath $list) { $old = @(Get-Content -LiteralPath $list -Encoding UTF8) }
 # Only names this mod uses count, whatever the list says.
-$old = @($old | Where-Object { $_ -match '^(completionist\.luau|lib\\completionist_\w+\.(luau|png)|completionist_game\\\w+\.(jpg|png))$' })
+$old = @($old | Where-Object { $_ -match '^(completionist(_map)?\.luau|lib\\completionist_\w+\.(luau|png)|completionist_game\\\w+\.(jpg|png))$' })
 function Remove-Empty($d) { if ((Test-Path -LiteralPath $d) -and -not (Get-ChildItem -LiteralPath $d -Force)) { Remove-Item -LiteralPath $d } }
 
 if ($Uninstall) {
@@ -69,6 +70,57 @@ if ($Uninstall) {
     Remove-Empty (Join-Path $to 'completionist_game')
     Say "`nThe mod is gone. Your ticks and settings are still in scripts\.data\completionist.json, in case you come back." Green
     exit 0
+}
+
+# ---- the newest release ----
+# Asks the releases of the mod's own page, checks what it gets, and lets the new install.ps1 do the rest.
+if ($Update) {
+    $page = 'https://github.com/GiggleX/LeonidaCollectibles/releases'
+    $ask = 'https://api.github.com/repos/GiggleX/LeonidaCollectibles/releases/latest'
+    $main = Join-Path $to 'completionist.luau'
+    function Get-Version($text) { if ($text -match 'name = "Leonida Collectibles", fixed = true, icon = "book", value = "(\d+\.\d+\.\d+)"') { [version]$Matches[1] } else { [version]'1.0.0' } }   # 1.0.0 did not say
+    if (-not $old -or -not (Test-Path -LiteralPath $main)) { Stop-Here 'This mod was not installed there by install.bat. Please use install.bat once.' }
+    $have = Get-Version (Get-Content -LiteralPath $main -Raw -Encoding UTF8)
+    Say "Installed:   $have"
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $ProgressPreference = 'SilentlyContinue'   # or the download takes many times as long
+    try { $r = Invoke-RestMethod -Uri $ask -UserAgent 'LeonidaCollectibles-update' -TimeoutSec 30 } catch { Stop-Here "GitHub could not be asked for the newest version: $($_.Exception.Message)`nNothing was changed. You can look yourself: $page" }
+    if ("$($r.tag_name)" -notmatch '^v?(\d+\.\d+\.\d+)$') { Stop-Here "The newest release has no version number this script knows.`nNothing was changed. You can look yourself: $page" }
+    $newest = [version]$Matches[1]
+    Say "Newest:      $newest"
+    if ($newest -le $have) { Say "`nThere is nothing to do: you have the newest version." Green; exit 0 }
+    $a = @($r.assets | Where-Object { $_.name -match '^LeonidaCollectibles(-\d+\.\d+\.\d+)?\.zip$' }) | Select-Object -First 1
+    if (-not $a -or -not "$($a.browser_download_url)".StartsWith("$page/download/") -or "$($a.digest)" -notmatch '^sha256:([0-9a-f]{64})$') { Stop-Here "The release has no file this script can check.`nNothing was changed. You can get it yourself: $page" }
+    $sum = $Matches[1]
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) ('collectibles-' + [Guid]::NewGuid().ToString('N'))
+    $null = New-Item -ItemType Directory -Path $tmp
+    $done = 1
+    try {
+        $zip = Join-Path $tmp 'new.zip'
+        Say "`nGetting $($a.name) ($([math]::Round($a.size / 1KB)) KB) ..."
+        try { Invoke-WebRequest -Uri $a.browser_download_url -OutFile $zip -UserAgent 'LeonidaCollectibles-update' -TimeoutSec 300 -UseBasicParsing } catch { Stop-Here "The download did not work: $($_.Exception.Message)`nNothing was changed." }
+        if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $sum) { Stop-Here "The download is not what GitHub says it should be.`nNothing was changed. Please try again later." }
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $z = [IO.Compression.ZipFile]::OpenRead($zip)
+        try { $odd = @($z.Entries | Where-Object { $_.FullName -notlike 'LeonidaCollectibles/*' -or $_.FullName -match '\.\.|:|\\' }) } finally { $z.Dispose() }
+        if ($odd) { Stop-Here "The download does not look like this mod.`nNothing was changed." }
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip, $tmp)
+        $new = Join-Path $tmp 'LeonidaCollectibles'
+        $script = Join-Path $new 'installer\install.ps1'; $main = Join-Path $new 'scripts\completionist.luau'
+        if (-not (Test-Path -LiteralPath $script) -or -not (Test-Path -LiteralPath $main) -or (Get-Version (Get-Content -LiteralPath $main -Raw -Encoding UTF8)) -ne $newest) { Stop-Here "The download is not version $newest of this mod.`nNothing was changed." }
+        Assert-Closed   # the download took a while
+        Say "Installing version $newest ...`n"
+        $more = @('-Target', $Target); if ($Game) { $more += '-Game', $Game }; if ($Quiet) { $more += '-Quiet' }
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $script @more
+        $done = $LASTEXITCODE
+        if ($done -eq 0) {   # this folder too, so that its uninstall.bat and update.bat fit
+            $own = Split-Path -Parent $here
+            if ((Test-Path -LiteralPath (Join-Path $own 'install.bat')) -and (Test-Path -LiteralPath (Join-Path $own 'scripts\completionist.luau'))) {
+                try { Get-ChildItem -LiteralPath $new | Copy-Item -Destination $own -Recurse -Force } catch { Say "The files in $own could not be renewed: $($_.Exception.Message)" }
+            }
+        }
+    } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+    exit $done
 }
 
 # ---- the game ----
@@ -111,6 +163,15 @@ try {
     if ($bad -eq $rows.Count) { Stop-Here "None of the pictures could be read. Your version of the game may be a different one (this was made for 1.0.2.1).`nNothing was changed." }
     Copy-Item -LiteralPath (Join-Path $from 'completionist_game\row.png') -Destination $tmp
 
+    # The descriptions of the vehicles, in the menu's languages. Without them the menu just leaves them out.
+    $words = Join-Path $tmp 'texts'; $null = New-Item -ItemType Directory -Path $words
+    try {
+        Add-Type -Path (Join-Path $here 'texts.cs')
+        $null = [GameTexts]::Save((Join-Path $Game 'data.rpf'), [string[]]@(Get-Content -LiteralPath (Join-Path $here 'texts.txt') | Where-Object { $_ }), $words)
+    } catch { Say "  The descriptions of the vehicles could not be read: $($_.Exception.GetBaseException().Message)" }
+    $about = @(Get-ChildItem -LiteralPath $words -File)
+    if (-not $about) { Say '  Without the descriptions of the vehicles: they were not found in your game.' }
+
     # ---- the files ----
     Assert-Closed   # taking the pictures out took a while
     $main = Join-Path $to 'completionist.luau'
@@ -127,12 +188,13 @@ try {
     $new = @()
     foreach ($f in Get-ChildItem -LiteralPath $tmp -File) { $new += 'completionist_game\' + $f.Name; Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to 'completionist_game') -Force }
     foreach ($f in Get-ChildItem -LiteralPath (Join-Path $from 'lib') -File) { $new += 'lib\' + $f.Name; Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to 'lib') -Force }
-    Copy-Item -LiteralPath (Join-Path $from 'completionist.luau') -Destination $to -Force   # last: it is the one that starts the rest
-    $new += 'completionist.luau'
+    foreach ($f in $about) { $new += 'lib\' + $f.Name; Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to 'lib') -Force }
+    foreach ($f in 'completionist_map.luau', 'completionist.luau') { Copy-Item -LiteralPath (Join-Path $from $f) -Destination $to -Force; $new += $f }   # last: these start the rest
     foreach ($f in $old) { $x = Join-Path $to $f; if ($new -notcontains $f -and (Test-Path -LiteralPath $x)) { Remove-Item -LiteralPath $x } }
     [IO.File]::WriteAllLines($list, [string[]]$new)
     Say "`nDone: $($rows.Count - $bad) of $($rows.Count) pictures and $($new.Count - $rows.Count + $bad) files of the mod." Green
     Say 'Your ticks and settings were left as they are. Start the game; F3 opens the menu.'
+    if (-not (Test-Path -LiteralPath (Join-Path $Target 'plugins\leonida_collectibles_addon.asi'))) { Say 'The optional mouse add-on is not installed: everything works without it, with keyboard and controller.' }
 } finally {
     if ($reader) { $reader.Dispose() }
     Remove-Item -LiteralPath $tmp -Recurse -Force

@@ -17,6 +17,7 @@
 --   done     the code of a mission the game records: done there, ticked here
 --   task     the code of a side job the game marks as done: done there, ticked here
 --   all      { code, code }: a job in several parts, ticked once every one of these missions is done
+--   plain    the name while story and tasks are hidden, where the usual one is a mission's
 --   eaten    { code, "charjason" }: ticked once this character has had one
 -- Neither before nor during: one chance, but no closing point.
 --
@@ -44,7 +45,7 @@ local LIST = {
     { "x-mint", 1, "Clothing", "Mint 3 Hole Ski Mask", "Ayoka Jewelers, while the robbers in bikinis are there: in a glass cabinet." },
     { "x-drug", 1, "Stat", "Experimental Drug", "Health. Radar base at Mill Station. There is a single dose, so choose who takes it.", who = "Jason" },
     { "x-mushroom", 1, "Stat", "Magic Mushroom", "Stamina. Orange container at Lake Tallaloko; walk the maze to its end.", who = "Jason" },
-    { "x-flush", 1, "Stat", "The Final Flush", "Stamina. Scan a No Flushers poster and go into the chamber. It may work once with each of them.", who = "Jason", done = 0xd4f31cf4 },
+    { "x-flush", 1, "Stat", "The Final Flush", "Stamina. Scan a No Flushers poster and go into the chamber. It may work once with each of them.", who = "Jason", done = 0xd4f31cf4, plain = "Stamina Upgrade" },
     { "x-hellspawn", 1, "Weapon", "Hellspawn Comshot 12", "Circles of Hell garage, north Port Gellhorn, alone at night. By the throne; take it before you go.", item = "k-ec552a26" },
     { "x-brainwasher", 1, "Weapon", "Brainwasher 1922", "Beside the TV at the end of Project Rumba.", item = "k-5a297b68" },
     { "x-lccap", 1, "Clothing", "LC Cycles Cap", "Collect Chemicals for Kyle: pay the whole $5,000." },

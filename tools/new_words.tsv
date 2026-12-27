@@ -1,0 +1,317 @@
+# English	German	Spanish	Portuguese (BR)	Romanian
+Browse	Blättern	Navegar	Navegar	Navighează
+Off the map	Von der Karte	Quitar del mapa	Tirar do mapa	Scoate de pe hartă
+List on map	Liste auf Karte	Lista en el mapa	Lista no mapa	Lista pe hartă
+Tour	Tour	Ruta	Tour	Tur
+Back to lists	Zu den Listen	A las listas	Voltar às listas	Înapoi la liste
+Remove route	Route löschen	Quitar ruta	Remover rota	Șterge ruta
+Set route	Route setzen	Marcar ruta	Marcar rota	Setează ruta
+Hide	Ausblenden	Ocultar	Ocultar	Ascunde
+Press again to reveal	Zum Aufdecken erneut drücken	Pulsa otra vez para revelar	Pressione de novo para revelar	Apasă din nou pentru a dezvălui
+Reveal this one	Diese aufdecken	Revelar esta	Revelar esta	Dezvăluie asta
+Mark as not done	Als offen markieren	Marcar como pendiente	Marcar como pendente	Marchează ca nefăcut
+Mark as done	Als erledigt markieren	Marcar como hecha	Marcar como feita	Marchează ca făcut
+Mark as not found	Als nicht gefunden markieren	Marcar como no encontrado	Marcar como não encontrado	Marchează ca negăsit
+Mark as found	Als gefunden markieren	Marcar como encontrado	Marcar como encontrado	Marchează ca găsit
+Next place	Nächster Ort	Siguiente lugar	Próximo local	Locul următor
+Hide the code	Code verbergen	Ocultar código	Ocultar código	Ascunde codul
+Show the code	Code zeigen	Mostrar código	Mostrar código	Arată codul
+Press again to teleport	Zum Teleportieren erneut drücken	Pulsa otra vez para teletransportarte	Pressione de novo para teleportar	Apasă din nou pentru teleportare
+Teleport	Teleportieren	Teletransporte	Teleporte	Teleportare
+Move	Verschieben	Mover	Mover	Mută
+Reset	Zurücksetzen	Restablecer	Redefinir	Resetează
+Route removed	Route gelöscht	Ruta quitada	Rota removida	Ruta a fost ștearsă
+Route set to %s	Route gesetzt: %s	Ruta marcada: %s	Rota marcada: %s	Rută setată: %s
+Chapter %d	Kapitel %d	Capítulo %d	Capítulo %d	Capitolul %d
+Any Chapter	Jedes Kapitel	Cualquier capítulo	Qualquer capítulo	Orice capitol
+hidden	verborgen	oculta	oculta	ascunsă
+%d places, closest %s	%d Orte, nächster %s	%d lugares, el más cercano a %s	%d locais, o mais perto a %s	%d locuri, cel mai apropiat la %s
+place %d of %d	Ort %d von %d	lugar %d de %d	local %d de %d	locul %d din %d
+It is somewhere in a circle of %d m.	Es ist irgendwo in einem Kreis von %d m.	Está en algún punto de un círculo de %d m.	Está em algum ponto de um círculo de %d m.	Este undeva într-un cerc de %d m.
+The game ticks this one itself.	Das Spiel hakt das selbst ab.	El juego lo marca solo.	O jogo marca este sozinho.	Jocul îl bifează singur.
+Cancel	Abbrechen	Cancelar	Cancelar	Anulează
+To do	Offen	Pendientes	Pendentes	De făcut
+The game only keeps a count here.	Das Spiel führt hier nur eine Zahl.	Aquí el juego solo lleva la cuenta.	Aqui o jogo só guarda a contagem.	Aici jocul ține doar numărul.
+Base Model Stats	Werte des Basismodells	Datos del modelo base	Dados do modelo base	Datele modelului de bază
+Off-road	Offroad	Todoterreno	Off-road	Off-road
+Street	Straße	Calle	Rua	Stradă
+Tick as found?	Als gefunden abhaken?	¿Marcar como encontrado?	Marcar como encontrado?	Bifezi ca găsit?
+Remove this tick?	Diesen Haken entfernen?	¿Quitar esta marca?	Remover esta marca?	Ștergi această bifă?
+Tick	Abhaken	Marcar	Marcar	Bifează
+Speed	Geschwindigkeit	Velocidad	Velocidade	Viteză
+Acceleration	Beschleunigung	Aceleración	Aceleração	Accelerație
+Asphalt Handling	Handling auf Asphalt	Manejo en asfalto	Controle no asfalto	Manevrare pe asfalt
+Off-Road Handling	Handling im Gelände	Manejo todoterreno	Controle off-road	Manevrare off-road
+Strength	Stabilität	Resistencia	Resistência	Rezistență
+The game does not say if a mission is running, so this stays off.	Das Spiel sagt nicht, ob eine Mission läuft, daher bleibt das aus.	El juego no dice si hay una misión en curso, así que esto queda desactivado.	O jogo não diz se há uma missão em andamento, então isto fica desligado.	Jocul nu spune dacă rulează o misiune, așa că rămâne oprit.
+Not during a mission.	Nicht während einer Mission.	No durante una misión.	Não durante uma missão.	Nu în timpul unei misiuni.
+Not right now.	Gerade nicht.	Ahora no.	Agora não.	Nu acum.
+Menu Layout	Menü-Aufbau	Diseño del menú	Layout do menu	Aspectul meniului
+Wide	Breit	Ancho	Largo	Lat
+Lists, entries and details side by side.	Listen, Einträge und Details nebeneinander.	Listas, entradas y detalles uno al lado del otro.	Listas, itens e detalhes lado a lado.	Liste, elemente și detalii alăturate.
+Narrow	Schmal	Estrecho	Estreito	Îngust
+The small menu at the left side.	Das kleine Menü an der linken Seite.	El menú pequeño a la izquierda.	O menu pequeno à esquerda.	Meniul mic din stânga.
+Sort Lists	Listen sortieren	Ordenar listas	Ordenar listas	Sortează listele
+The order of the entries in a list. By group: sets and decks, where a list has them.	Die Reihenfolge der Einträge einer Liste. Nach Gruppe: Sets und Decks, wo eine Liste sie hat.	El orden de las entradas de una lista. Por grupo: conjuntos y mazos, si la lista los tiene.	A ordem dos itens de uma lista. Por grupo: conjuntos e baralhos, quando a lista tem.	Ordinea elementelor dintr-o listă. Pe grupe: seturi și pachete, unde există.
+Group	Gruppe	Grupo	Grupo	Grupă
+No teleport anywhere in this menu.	Kein Teleport in diesem Menü.	Sin teletransporte en este menú.	Sem teleporte neste menu.	Fără teleportare în acest meniu.
+A key in the lists takes you to the picked entry at once. Not during missions.	Eine Taste in den Listen bringt dich sofort zum gewählten Eintrag. Nicht während Missionen.	Una tecla en las listas te lleva al instante a la entrada elegida. No durante misiones.	Uma tecla nas listas leva você na hora ao item escolhido. Não durante missões.	O tastă din liste te duce imediat la elementul ales. Nu în timpul misiunilor.
+Mission Spoilers	Missions-Spoiler	Spoilers de misiones	Spoilers de missões	Spoilere misiuni
+Hidden	Verborgen	Ocultos	Ocultos	Ascunse
+Shown	Sichtbar	Visibles	Visíveis	Afișate
+Missions you have not done yet show no name and no description. You can still show them one at a time.	Noch offene Missionen zeigen weder Name noch Beschreibung. Du kannst sie trotzdem einzeln aufdecken.	Las misiones pendientes no muestran nombre ni descripción. Aun así puedes revelarlas una a una.	Missões ainda não feitas não mostram nome nem descrição. Você ainda pode revelar uma por vez.	Misiunile nefăcute nu arată numele sau descrierea. Le poți dezvălui totuși una câte una.
+Every mission shows its name and description. This gives away parts of the story.	Jede Mission zeigt Name und Beschreibung. Das verrät Teile der Story.	Cada misión muestra su nombre y descripción. Esto revela partes de la historia.	Cada missão mostra nome e descrição. Isso revela partes da história.	Fiecare misiune arată numele și descrierea. Asta dezvăluie părți din poveste.
+The place did not load, so you stay where you are.	Der Ort wurde nicht geladen, also bleibst du, wo du bist.	El lugar no cargó, así que te quedas donde estás.	O local não carregou, então você fica onde está.	Locul nu s-a încărcat, așa că rămâi unde ești.
+Story Missions	Story-Missionen	Misiones de la historia	Missões da história	Misiuni din poveste
+Story mission %d	Story-Mission %d	Misión de la historia %d	Missão da história %d	Misiunea %d din poveste
+Optional task %d	Optionale Aufgabe %d	Tarea opcional %d	Tarefa opcional %d	Sarcina opțională %d
+Press again to reveal the name and description.	Erneut drücken, um Name und Beschreibung aufzudecken.	Pulsa otra vez para revelar el nombre y la descripción.	Pressione de novo para revelar o nome e a descrição.	Apasă din nou pentru a dezvălui numele și descrierea.
+Not done yet, so its name and description are hidden.	Noch offen, daher sind Name und Beschreibung verborgen.	Aún pendiente, por eso el nombre y la descripción están ocultos.	Ainda não feita, por isso o nome e a descrição estão ocultos.	Încă nefăcută, deci numele și descrierea sunt ascunse.
+More without a name yet: they only show in the count	Weitere noch ohne Namen: Sie zählen nur in der Zahl	Hay más sin nombre todavía: solo salen en el total	Há mais sem nome ainda: só aparecem na contagem	Mai sunt altele fără nume: apar doar la număr
+Completionist	Komplettist	Completista	Complecionista	Completist
+Scan all 4 posters of this playlist.	Scanne alle 4 Poster dieser Playlist.	Escanea los 4 pósteres de esta lista.	Escaneie os 4 pôsteres desta playlist.	Scanează toate cele 4 postere ale acestui playlist.
+Scan any 1 of the 3 posters in The Vault nightclub.	Scanne eines der 3 Poster im Nachtclub The Vault.	Escanea 1 de los 3 pósteres del club The Vault.	Escaneie 1 dos 3 pôsteres da boate The Vault.	Scanează oricare din cele 3 postere din clubul The Vault.
+Opens in chapter 3.	Öffnet in Kapitel 3.	Se abre en el capítulo 3.	Abre no capítulo 3.	Se deschide în capitolul 3.
+Side tasks from friends and strangers. The game wants any 100; the list has the ones with a name.	Nebenaufgaben von Freunden und Fremden. Das Spiel will 100 beliebige; die Liste hat die mit Namen.	Tareas de amigos y desconocidos. El juego pide 100 cualesquiera; la lista tiene las que tienen nombre.	Tarefas de amigos e desconhecidos. O jogo pede 100 quaisquer; a lista tem as que têm nome.	Sarcini de la prieteni și străini. Jocul cere oricare 100; lista le are pe cele cu nume.
+The Sniper of La Perle: scan all 4 posters. The Vault Radio: scan any 1 of the 3 posters in The Vault nightclub.	The Sniper of La Perle: alle 4 Poster scannen. The Vault Radio: eines der 3 Poster im Nachtclub The Vault scannen.	The Sniper of La Perle: escanea los 4 pósteres. The Vault Radio: escanea 1 de los 3 pósteres del club The Vault.	The Sniper of La Perle: escaneie os 4 pôsteres. The Vault Radio: escaneie 1 dos 3 pôsteres da boate The Vault.	The Sniper of La Perle: scanează toate cele 4 postere. The Vault Radio: scanează oricare din cele 3 postere din clubul The Vault.
+Every piece a store sells, each colour on its own.	Jedes Teil, das ein Laden verkauft, jede Farbe einzeln.	Cada prenda que vende una tienda, cada color por separado.	Cada peça que uma loja vende, cada cor à parte.	Fiecare articol vândut de un magazin, fiecare culoare separat.
+One you missed stays open, so this can stay below 100%.	Was du verpasst hast, bleibt offen; das hier kann also unter 100 % bleiben.	Lo que te perdiste queda pendiente, así que esto puede no llegar al 100%.	O que você perdeu fica pendente, então isto pode ficar abaixo de 100%.	Ce ai ratat rămâne deschis, deci poate rămâne sub 100%.
+All trophies.	Alle Trophäen.	Todos los trofeos.	Todos os troféus.	Toate trofeele.
+Open set	Set öffnen	Abrir colección	Abrir conjunto	Deschide setul
+Close set	Set schließen	Cerrar colección	Fechar conjunto	Închide setul
+Card set, %d of %d found	Kartenset, %d von %d gefunden	Colección, %d de %d encontrados	Conjunto, %d de %d encontradas	Set de cartonașe, %d din %d găsite
+%d missing	%d fehlen	Faltan %d	Faltam %d	Lipsesc %d
+The closest: %s, %s	Die nächste: %s, %s	El más cercano: %s, %s	A mais próxima: %s, %s	Cel mai apropiat: %s, %s
+100% needs any 15 of the 18 sets.	Für 100 % zählen 15 beliebige der 18 Sets.	El 100% pide 15 de las 18 colecciones, las que quieras.	O 100% pede quaisquer 15 dos 18 conjuntos.	Pentru 100% trebuie oricare 15 din cele 18 seturi.
+(hidden mission)	(verborgene Mission)	(misión oculta)	(missão oculta)	(misiune ascunsă)
+Jobs	Coups	Golpes	Golpes	Lovituri
+Nothing about the story's missions and the optional tasks is shown, not even how many there are.	Von den Story-Missionen und optionalen Aufgaben wird nichts gezeigt, nicht einmal, wie viele es sind.	No se muestra nada de las misiones de la historia ni de las tareas opcionales, ni siquiera cuántas hay.	Nada das missões da história e das tarefas opcionais aparece, nem quantas são.	Nu se arată nimic despre misiunile poveștii și sarcinile opționale, nici măcar câte sunt.
+The story's missions and the optional tasks have their own lists and count on the pages.	Story-Missionen und optionale Aufgaben haben eigene Listen und zählen auf den Seiten mit.	Las misiones de la historia y las tareas opcionales tienen sus listas y cuentan en las páginas.	As missões da história e as tarefas opcionais têm listas próprias e contam nas páginas.	Misiunile poveștii și sarcinile opționale au liste proprii și se numără pe pagini.
+Ready: %d icons are on the map.	Bereit: %d Symbole sind auf der Karte.	Listo: hay %d iconos en el mapa.	Pronto: %d ícones estão no mapa.	Gata: %d pictograme sunt pe hartă.
+By set	Nach Sets	Por colección	Por conjunto	Pe seturi
+All cards	Alle Karten	Todos	Todas as cartas	Toate
+Hidden to avoid spoilers.	Verborgen, um nichts zu verraten.	Oculto para evitar spoilers.	Oculto para evitar spoilers.	Ascuns ca să nu dezvăluie nimic.
+Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings.	Story & Aufgaben sind verborgen, um nichts zu verraten. Einschalten kannst du sie in den Einstellungen.	Historia y tareas está oculto para evitar spoilers. Puedes activarlo en los ajustes.	História e tarefas está oculto para evitar spoilers. Você pode ativar nas configurações.	Povestea și sarcinile sunt ascunse ca să nu dezvăluie nimic. Le poți porni din setări.
+Missions are hidden and not tracked, to avoid spoilers. To track them, open the menu (%s) and turn on Story & Tasks in Settings.	Missionen sind verborgen und werden nicht verfolgt, um nichts zu verraten. Um sie zu verfolgen, öffne das Menü (%s) und schalte in den Einstellungen Story & Aufgaben ein.	Las misiones están ocultas y no se siguen, para evitar spoilers. Para seguirlas, abre el menú (%s) y activa Historia y tareas en los ajustes.	As missões estão ocultas e não são acompanhadas, para evitar spoilers. Para acompanhá-las, abra o menu (%s) e ative História e tarefas nas configurações.	Misiunile sunt ascunse și nu sunt urmărite, ca să nu dezvăluie nimic. Ca să le urmărești, deschide meniul (%s) și pornește Poveste și sarcini din setări.
+Opens later in the story.	Öffnet später in der Story.	Se abre más adelante en la historia.	Abre mais adiante na história.	Se deschide mai târziu în poveste.
+Story trophy	Story-Trophäe	Trofeo de la historia	Troféu da história	Trofeu din poveste
+Comes with the story.	Kommt mit der Story.	Llega con la historia.	Vem com a história.	Vine odată cu povestea.
+Finish the missions of 8 different strangers. Not every stranger counts, and some of them run out.	Schließe die Missionen von 8 verschiedenen Fremden ab. Nicht jeder zählt, und manche laufen ab.	Completa las misiones de 8 desconocidos distintos. No todos cuentan, y algunas caducan.	Conclua as missões de 8 estranhos diferentes. Nem todos contam, e algumas expiram.	Termină misiunile a 8 străini diferiți. Nu toți contează, iar unele expiră.
+Needed for 100%	Nötig für 100 %	Necesario para el 100 %	Necessário para 100%	Necesar pentru 100%
+Completionist only	Nur Komplettist	Solo Completista	Só Complecionista	Doar Completist
+Stunts by kind	Stunts nach Art	Acrobacias por tipo	Manobras por tipo	Cascadorii după tip
+Choose	Wählen	Elegir	Escolher	Alege
+Close without a change	Ohne Änderung schließen	Cerrar sin cambios	Fechar sem mudar	Închide fără schimbări
+Categories and sorting	Kategorien und Sortierung	Categorías y orden	Categorias e ordem	Categorii și sortare
+%s of %s sets	%s von %s Sets	%s de %s sets	%s de %s conjuntos	%s din %s seturi
+%s of %s cards	%s von %s Karten	%s de %s cartas	%s de %s cartas	%s din %s cărți
+%s of %s doubloons	%s von %s Dublonen	%s de %s doblones	%s de %s dobrões	%s din %s dubloni
+%s of %s	%s von %s	%s de %s	%s de %s	%s din %s
+For 100%%: %s	Für 100 %%: %s	Para el 100 %%: %s	Para 100%%: %s	Pentru 100%%: %s
+Part of the 300 stunts for 100%	Teil der 300 Stunts für 100 %	Parte de las 300 acrobacias para el 100 %	Parte das 300 manobras para 100%	Parte din cele 300 de cascadorii pentru 100%
+Not needed for 100%	Nicht nötig für 100 %	No hace falta para el 100 %	Não é preciso para 100%	Nu e necesar pentru 100%
+As the game counts it.	So, wie das Spiel zählt.	Como lo cuenta el juego.	Como o jogo conta.	Așa cum numără jocul.
+Without missions while they are hidden.	Ohne Missionen, solange sie versteckt sind.	Sin misiones mientras estén ocultas.	Sem missões enquanto estiverem ocultas.	Fără misiuni cât timp sunt ascunse.
+Everything this mod can track.	Alles, was dieser Mod verfolgen kann.	Todo lo que este mod puede seguir.	Tudo o que este mod consegue acompanhar.	Tot ce poate urmări acest mod.
+All tabs	Alle Tabs	Todas las pestañas	Todas as abas	Toate filele
+Almost done for 100%	Fast fertig für 100 %	Casi listo para el 100 %	Quase pronto para 100%	Aproape gata pentru 100%
+Almost done for Completionist	Fast fertig für Komplettist	Casi listo para Completista	Quase pronto para Complecionista	Aproape gata pentru Completist
+Category	Kategorie	Categoría	Categoria	Categorie
+Sort by	Sortieren nach	Ordenar por	Ordenar por	Sortează după
+All vehicles	Alle Fahrzeuge	Todos los vehículos	Todos os veículos	Toate vehiculele
+Off-road number	Gelände-Wert	Valor todoterreno	Valor off-road	Valoare off-road
+Street number	Straßen-Wert	Valor de calle	Valor de rua	Valoare stradă
+No stats	Keine Werte	Sin datos	Sem dados	Fără date
+Coupes	Coupés	Cupés	Cupês	Coupé-uri
+Muscle Cars	Muscle-Cars	Muscle cars	Muscle cars	Muscle cars
+Off-Road Vehicles	Geländewagen	Todoterrenos	Off-road	Off-road
+Pickups	Pick-ups	Camionetas	Picapes	Camionete
+Sedans	Limousinen	Sedanes	Sedãs	Sedanuri
+Sports Cars	Sportwagen	Deportivos	Esportivos	Sport
+Supercars	Supersportwagen	Supercoches	Supercarros	Supercaruri
+SUVs	SUVs	SUV	SUVs	SUV-uri
+Vans	Vans	Furgonetas	Vans	Dube
+Bikes	Zweiräder	Motos y bicis	Motos e bicicletas	Motociclete și biciclete
+Watercraft	Wasserfahrzeuge	Embarcaciones	Embarcações	Ambarcațiuni
+Aircraft	Luftfahrzeuge	Aeronaves	Aeronaves	Aeronave
+Trucks	Lkw	Camiones	Caminhões	Camioane
+Utility Vehicles	Nutzfahrzeuge	Utilitarios	Utilitários	Utilitare
+Emergency Vehicles	Einsatzfahrzeuge	Emergencias	Emergência	Urgență
+Military Vehicles	Militärfahrzeuge	Militares	Militares	Militare
+Industrial Vehicles	Industrie	Industriales	Industriais	Industriale
+Transport Vehicles	Transport	Transporte	Transporte	Transport
+Other	Andere	Otros	Outros	Altele
+Tick these yourself.	Hake diese selbst ab.	Márcalos tú.	Marque estes por conta própria.	Bifează-le singur.
+Read magazines, books and comics. The books have a list of their own.	Lies Zeitschriften, Bücher und Comics. Die Bücher haben eine eigene Liste.	Lee revistas, libros y cómics. Los libros tienen su propia lista.	Leia revistas, livros e quadrinhos. Os livros têm a própria lista.	Citește reviste, cărți și benzi desenate. Cărțile au lista lor.
+What you found in this session and in the ones before.	Was du in dieser und in früheren Sitzungen gefunden hast.	Lo que encontraste en esta sesión y en las anteriores.	O que você achou nesta sessão e nas anteriores.	Ce ai găsit în sesiunea asta și în cele de dinainte.
+What shows on the game's map, and its keys.	Was auf der Karte des Spiels erscheint, und die Tasten dafür.	Lo que sale en el mapa del juego y sus teclas.	O que aparece no mapa do jogo e suas teclas.	Ce apare pe harta jocului și tastele ei.
+The colour of each list's icons on the map.	Die Farbe der Symbole jeder Liste auf der Karte.	El color de los iconos de cada lista en el mapa.	A cor dos ícones de cada lista no mapa.	Culoarea pictogramelor fiecărei liste pe hartă.
+Icon Colours	Symbolfarben	Colores de los iconos	Cores dos ícones	Culorile pictogramelor
+Completionist: %s	Komplettist: %s	Completista: %s	Complecionista: %s	Completist: %s
+How this list is counted	So wird diese Liste gezählt	Cómo se cuenta esta lista	Como esta lista é contada	Cum se numără lista asta
+The game says	Das Spiel sagt	El juego dice	O jogo diz	Jocul spune
+Ticked in the mod	In der Mod abgehakt	Marcados en el mod	Marcados no mod	Bifate în mod
+Why	Warum	Por qué	Por quê	De ce
+What you can do	Was du tun kannst	Qué puedes hacer	O que você pode fazer	Ce poți face
+Both counts match	Beide Zahlen stimmen überein	Ambos números coinciden	Os dois números batem	Ambele numere se potrivesc
+1 tick is missing	1 Haken fehlt	Falta 1 marca	Falta 1 marca	Lipsește o bifă
+%d ticks are missing	%d Haken fehlen	Faltan %d marcas	Faltam %d marcas	Lipsesc %d bife
+1 tick too many	1 Haken zu viel	1 marca de más	1 marca a mais	O bifă în plus
+%d ticks too many	%d Haken zu viel	%d marcas de más	%d marcas a mais	%d bife în plus
+You tick this list yourself	Diese Liste hakst du selbst ab	Esta lista la marcas tú	Você mesmo marca esta lista	Lista asta o bifezi tu
+These tick themselves	Diese haken sich selbst ab	Estos se marcan solos	Estes se marcam sozinhos	Acestea se bifează singure
+Only a total	Nur eine Summe	Solo un total	Só um total	Doar un total
+Two different counts	Zwei verschiedene Zählungen	Dos cuentas distintas	Duas contagens diferentes	Două numărători diferite
+No count	Keine Zahl	Sin número	Sem número	Fără număr
+No list	Keine Liste	Sin lista	Sem lista	Fără listă
+Not read yet	Noch nicht gelesen	Aún sin leer	Ainda não lido	Încă necitit
+The cause isn't known yet.	Die Ursache ist noch nicht bekannt.	La causa aún no se conoce.	A causa ainda não é conhecida.	Cauza nu se știe încă.
+The game only gives a total here, not which ones. When it goes up, the mod ticks the closest one, so those from before the mod can be missing.	Das Spiel nennt hier nur eine Summe, nicht welche. Steigt sie, hakt die Mod das nächstgelegene ab. Was du vor der Mod gefunden hast, kann deshalb fehlen.	El juego solo da un total, no cuáles. Cuando sube, el mod marca el más cercano, así que pueden faltar los de antes del mod.	O jogo só dá um total, não quais. Quando ele sobe, o mod marca o mais próximo, então podem faltar os de antes do mod.	Jocul dă doar un total, nu și care. Când crește, modul îl bifează pe cel mai apropiat, deci pot lipsi cele dinainte de mod.
+The game only gives a total here, not which ones, so this list doesn't tick itself.	Das Spiel nennt hier nur eine Summe, nicht welche. Deshalb hakt sich diese Liste nicht selbst ab.	El juego solo da un total, no cuáles, así que esta lista no se marca sola.	O jogo só dá um total, não quais, então esta lista não se marca sozinha.	Jocul dă doar un total, nu și care, deci lista asta nu se bifează singură.
+The game says for each one whether you have it.	Das Spiel sagt bei jedem einzeln, ob du es hast.	El juego dice de cada uno si lo tienes.	O jogo diz de cada um se você já tem.	Jocul spune pentru fiecare dacă îl ai.
+The game keeps no total here, but it says for each one whether you have it.	Das Spiel führt hier keine Summe, sagt aber bei jedem einzeln, ob du es hast.	El juego no lleva un total, pero dice de cada uno si lo tienes.	O jogo não guarda um total, mas diz de cada um se você já tem.	Jocul nu ține un total, dar spune pentru fiecare dacă îl ai.
+The mod can't read these from the game.	Die Mod kann diese nicht aus dem Spiel lesen.	El mod no puede leer estos del juego.	O mod não consegue ler estes do jogo.	Modul nu le poate citi din joc.
+A robbery only counts for the game when everything was taken. It gives the total, but not the places, so the mod can't tick them.	Ein Überfall zählt für das Spiel erst, wenn alles mitgenommen wurde. Es nennt die Summe, aber nicht die Orte, deshalb kann die Mod sie nicht abhaken.	Un robo solo cuenta para el juego si te lo llevas todo. Da el total, pero no los lugares, así que el mod no puede marcarlos.	Um roubo só conta para o jogo se você levar tudo. Ele dá o total, mas não os locais, então o mod não consegue marcá-los.	Un jaf contează pentru joc doar dacă ai luat tot. Dă totalul, dar nu și locurile, deci modul nu le poate bifa.
+Tick the ones you have by hand: %s on an entry.	Hake die, die du hast, von Hand ab: %s auf einem Eintrag.	Marca a mano los que tienes: %s en una entrada.	Marque à mão os que você tem: %s em um item.	Bifează manual ce ai: %s pe o intrare.
+Look through Found and remove what you don't have.	Sieh unter Gefunden nach und entferne, was du nicht hast.	Revisa Encontrados y quita lo que no tienes.	Confira em Encontrados e tire o que você não tem.	Uită-te la Găsite și scoate ce nu ai.
+%d of the ticks were made by hand. One of them may be wrong.	%d der Haken wurden von Hand gesetzt. Einer davon könnte falsch sein.	%d de las marcas se pusieron a mano. Alguna puede estar mal.	%d das marcas foram feitas à mão. Alguma pode estar errada.	%d dintre bife au fost puse manual. Una poate fi greșită.
+The mod also ticks the variants you carry. The game's number leaves some of them out.	Die Mod hakt auch die Varianten ab, die du bei dir trägst. In der Zahl des Spiels fehlen manche davon.	El mod también marca las variantes que llevas encima. El número del juego omite algunas.	O mod também marca as variantes que você carrega. O número do jogo deixa algumas de fora.	Modul bifează și variantele pe care le porți. Numărul jocului omite unele dintre ele.
+The game also counts places that are not among the 39 for 100%%: %d of yours.	Das Spiel zählt auch Orte, die nicht zu den 39 für 100%% gehören: %d von deinen.	El juego también cuenta lugares que no están entre los 39 del 100%%: %d de los tuyos.	O jogo também conta locais que não estão entre os 39 dos 100%%: %d dos seus.	Jocul numără și locuri care nu sunt printre cele 39 pentru 100%%: %d dintre ale tale.
+The game also counts the kinds of fish you caught: %d. They have a list of their own.	Das Spiel zählt auch die Fischarten mit, die du gefangen hast: %d. Sie haben eine eigene Liste.	El juego también cuenta las especies de peces que has pescado: %d. Tienen su propia lista.	O jogo também conta as espécies de peixe que você pescou: %d. Elas têm uma lista própria.	Jocul numără și speciile de pești prinse: %d. Ele au lista lor.
+The mod can't tell %d of the standouts apart for certain yet.	Die Mod kann %d der besonderen Fahrzeuge noch nicht sicher unterscheiden.	El mod aún no distingue con certeza %d de los vehículos destacados.	O mod ainda não diferencia com certeza %d dos veículos de destaque.	Modul nu poate deosebi încă sigur %d dintre vehiculele deosebite.
+The game only keeps the amount you have earned.	Das Spiel merkt sich nur den verdienten Betrag.	El juego solo guarda la cantidad que has ganado.	O jogo só guarda o valor que você ganhou.	Jocul reține doar suma câștigată.
+The game counts the opponents you beat. This list shows the tables.	Das Spiel zählt die besiegten Gegner. Diese Liste zeigt die Tische.	El juego cuenta los rivales vencidos. Esta lista muestra las mesas.	O jogo conta os adversários vencidos. Esta lista mostra as mesas.	Jocul numără adversarii învinși. Lista asta arată mesele.
+The game counts the games. This list shows the machines.	Das Spiel zählt die Spiele. Diese Liste zeigt die Automaten.	El juego cuenta los juegos. Esta lista muestra las máquinas.	O jogo conta os jogos. Esta lista mostra as máquinas.	Jocul numără jocurile. Lista asta arată aparatele.
+The game counts full decks. The animals on them tick themselves.	Das Spiel zählt volle Decks. Die Tiere darauf haken sich selbst ab.	El juego cuenta mazos completos. Sus animales se marcan solos.	O jogo conta baralhos completos. Os animais deles se marcam sozinhos.	Jocul numără pachetele complete. Animalele din ele se bifează singure.
+The game counts complete sets. The cards tick themselves, one by one.	Das Spiel zählt vollständige Sets. Die Karten haken sich einzeln selbst ab.	El juego cuenta colecciones completas. Las cartas se marcan solas, una a una.	O jogo conta conjuntos completos. As cartas se marcam sozinhas, uma a uma.	Jocul numără seturile complete. Cărțile se bifează singure, una câte una.
+The game counts every task. This list only has the ones with a name.	Das Spiel zählt jede Aufgabe. Diese Liste hat nur die mit einem Namen.	El juego cuenta todas las tareas. Esta lista solo tiene las que tienen nombre.	O jogo conta todas as tarefas. Esta lista só tem as que têm nome.	Jocul numără toate sarcinile. Lista asta le are doar pe cele cu nume.
+The game counts styles. This list shows the magazines that teach them, and those tick themselves.	Das Spiel zählt Styles. Diese Liste zeigt die Magazine, die sie beibringen, und die haken sich selbst ab.	El juego cuenta estilos. Esta lista muestra las revistas que los enseñan, y esas se marcan solas.	O jogo conta estilos. Esta lista mostra as revistas que os ensinam, e essas se marcam sozinhas.	Jocul numără stilurile. Lista asta arată revistele care le învață, iar acelea se bifează singure.
+The game counts books too. The magazines in this list tick themselves.	Das Spiel zählt auch Bücher. Die Magazine in dieser Liste haken sich selbst ab.	El juego también cuenta los libros. Las revistas de esta lista se marcan solas.	O jogo também conta os livros. As revistas desta lista se marcam sozinhas.	Jocul numără și cărțile. Revistele din lista asta se bifează singure.
+opponents	Gegner	rivales	adversários	adversari
+tables	Tische	mesas	mesas	mese
+games	Spiele	juegos	jogos	jocuri
+machines	Automaten	máquinas	máquinas	aparate
+decks	Decks	mazos	baralhos	pachete
+animals	Tiere	animales	animais	animale
+sets	Sets	colecciones	conjuntos	seturi
+cards	Karten	cartas	cartas	cărți
+tasks	Aufgaben	tareas	tarefas	sarcini
+tasks with a name	Aufgaben mit Namen	tareas con nombre	tarefas com nome	sarcini cu nume
+styles	Styles	estilos	estilos	stiluri
+magazines	Magazine	revistas	revistas	reviste
+magazines and books	Magazine und Bücher	revistas y libros	revistas e livros	reviste și cărți
+vaults	Tresorräume	cámaras	cofres	seifuri
+banks	Banken	bancos	bancos	bănci
+The totals match, but the game doesn't say which ones you have.	Die Summen stimmen überein, aber das Spiel sagt nicht, welche du hast.	Los totales coinciden, pero el juego no dice cuáles tienes.	Os totais batem, mas o jogo não diz quais você tem.	Totalurile se potrivesc, dar jocul nu spune pe care le ai.
+Automatic (game language)	Automatisch (Spielsprache)	Automático (idioma del juego)	Automático (idioma do jogo)	Automat (limba jocului)
+General	Allgemein	General	Geral	General
+Keybinds	Tastenbelegung	Atajos	Atalhos	Scurtături
+Keyboard	Tastatur	Teclado	Teclado	Tastatură
+Controller	Controller	Mando	Controle	Controler
+The shortcuts of this mod, for keyboard and controller.	Die Tastenkürzel dieser Mod, für Tastatur und Controller.	Los atajos de este mod, para teclado y mando.	Os atalhos deste mod, para teclado e controle.	Scurtăturile acestui mod, pentru tastatură și controler.
+What shows on the game's map.	Was auf der Karte des Spiels zu sehen ist.	Lo que se muestra en el mapa del juego.	O que aparece no mapa do jogo.	Ce apare pe harta jocului.
+Open and close the menu	Menü öffnen und schließen	Abrir y cerrar el menú	Abrir e fechar o menu	Deschide și închide meniul
+Go to the nearest one	Zum nächsten Ziel	Ir al más cercano	Ir ao mais próximo	Mergi la cel mai apropiat
+Hover cards on and off	Karteninfos an und aus	Fichas del mapa sí y no	Fichas do mapa sim e não	Fișe pe hartă da și nu
+Tick what the card shows	Gezeigtes abhaken	Marcar lo que muestra la ficha	Marcar o que a ficha mostra	Bifează ce arată fișa
+Collectibles on and off	Sammelobjekte an und aus	Coleccionables sí y no	Colecionáveis sim e não	Colecționabile da și nu
+Works at any time	Geht jederzeit	En cualquier momento	A qualquer momento	Oricând
+With the menu closed	Bei geschlossenem Menü	Con el menú cerrado	Com o menu fechado	Cu meniul închis
+On the open map	Auf der offenen Karte	En el mapa abierto	No mapa aberto	Pe harta deschisă
+Keyboard: on the open map. Controller: with it closed	Tastatur: auf der Karte. Controller: ohne Karte	Teclado: en el mapa. Mando: sin el mapa	Teclado: no mapa. Controle: sem o mapa	Tastatură: pe hartă. Controler: fără hartă
+On the open map. Hold the controller button for the cards	Auf der Karte. Controller-Taste halten: Karteninfos	En el mapa. Mantén el botón del mando: fichas	No mapa. Segure o botão do controle: fichas	Pe hartă. Ține apăsat butonul: fișe
+Already used by \"%s\". This one stays off until you pick another.	Schon belegt durch \"%s\". Bleibt aus, bis du etwas anderes wählst.	Ya lo usa \"%s\". Queda desactivado hasta que elijas otro.	Já usado por \"%s\". Fica desligado até você escolher outro.	Deja folosit de \"%s\". Rămâne oprit până alegi altceva.
+Standout Stats	Standout-Werte	Datos del Standout	Dados do Standout	Date Standout
+Also near this place	Auch in der Nähe	También cerca de aquí	Também perto daqui	Și în apropiere
+Gang	Gang	Banda	Gangue	Bandă
+Security	Sicherheit	Seguridad	Segurança	Securitate
+Take value	Beutewert	Botín	Valor do roubo	Valoarea prăzii
+Key valuables	Wichtigste Beute	Botín principal	Principais itens	Obiecte principale
+Take the tick away	Haken entfernen	Quitar la marca	Tirar a marca	Scoate bifa
+Tick as found	Als gefunden abhaken	Marcar como encontrado	Marcar como encontrado	Bifează ca găsit
+The game ticked this one itself	Das hat das Spiel selbst abgehakt	El juego lo marcó solo	O jogo marcou sozinho	Jocul l-a bifat singur
+The game ticks this one itself	Das hakt das Spiel selbst ab	El juego lo marca solo	O jogo marca sozinho	Jocul îl bifează singur
+Lucia and Jason own it all	Lucia und Jason haben alles	Lucia y Jason lo tienen todo	Lucia e Jason têm tudo	Lucia și Jason au totul
+Hover cards on	Karteninfos an	Fichas activadas	Fichas ligadas	Fișe pornite
+Hover cards off	Karteninfos aus	Fichas desactivadas	Fichas desligadas	Fișe oprite
+Hover cards on the map are on.	Die Karteninfos sind an.	Las fichas del mapa están activadas.	As fichas do mapa estão ligadas.	Fișele de pe hartă sunt pornite.
+Hover cards on the map are off.	Die Karteninfos sind aus.	Las fichas del mapa están desactivadas.	As fichas do mapa estão desligadas.	Fișele de pe hartă sunt oprite.
+Collectibles on	Sammelobjekte an	Coleccionables visibles	Colecionáveis visíveis	Colecționabile vizibile
+Collectibles off	Sammelobjekte aus	Coleccionables ocultos	Colecionáveis ocultos	Colecționabile ascunse
+Collectibles on once you close the map	Sammelobjekte an, sobald du die Karte schließt	Coleccionables visibles al cerrar el mapa	Colecionáveis visíveis ao fechar o mapa	Colecționabile vizibile după ce închizi harta
+Collectibles off once you close the map	Sammelobjekte aus, sobald du die Karte schließt	Coleccionables ocultos al cerrar el mapa	Colecionáveis ocultos ao fechar o mapa	Colecționabile ascunse după ce închizi harta
+Collectibles are off. Press %s to show them	Sammelobjekte sind aus. %s zeigt sie	Coleccionables ocultos. Pulsa %s para verlos	Colecionáveis ocultos. Pressione %s para ver	Colecționabile ascunse. Apasă %s ca să le vezi
+Collectibles are off in the mod's settings	Sammelobjekte sind in den Einstellungen aus	Los coleccionables están desactivados en los ajustes	Os colecionáveis estão desligados nas configurações	Colecționabilele sunt oprite în setări
+They are hidden now: press %s on the open map.	Sie sind gerade ausgeblendet: Drück %s auf der offenen Karte.	Ahora están ocultos: pulsa %s en el mapa abierto.	Agora estão ocultos: pressione %s no mapa aberto.	Acum sunt ascunse: apasă %s pe harta deschisă.
+They are hidden now, see the settings.	Sie sind gerade ausgeblendet, siehe Einstellungen.	Ahora están ocultos, mira los ajustes.	Agora estão ocultos, veja as configurações.	Acum sunt ascunse, vezi setările.
+Ready. No list is switched on for the map.	Bereit. Keine Liste ist für die Karte eingeschaltet.	Listo. No hay ninguna lista activada para el mapa.	Pronto. Nenhuma lista está ligada para o mapa.	Gata. Nicio listă nu este pornită pentru hartă.
+Tab: Story & Tasks	Story	Historia	História	Poveste
+Tab: Discovery	Entdeckung	Hallazgos	Descobertas	Descoperiri
+Tab: What Next	Als Nächstes	Qué sigue	A seguir	Ce urmează
+Tab: Settings	Einstellungen	Ajustes	Ajustes	Setări
+Press again: yes, I found it	Nochmal drücken: ja, gefunden	Pulsa otra vez: sí, lo encontré	Prime de novo: sim, encontrei	Apasă din nou: da, l-am găsit
+Press again: yes, take it away	Nochmal drücken: ja, entfernen	Pulsa otra vez: sí, quitarla	Prime de novo: sim, tirar	Apasă din nou: da, scoate-o
+found	gefunden	encontrado	encontrado	găsit
+Missing	Fehlt noch	Falta	Falta	Lipsesc
+Other kinds	Andere Arten	Otros tipos	Outros tipos	Alte feluri
+Has it all	Hat alles	Lo tiene todo	Tem tudo	Are tot
+Play as %s once	Spiele einmal als %s	Juega una vez con %s	Joga uma vez com %s	Joacă o dată cu %s
+Could not be read	Nicht lesbar	No se pudo leer	Não foi possível ler	Nu s-a putut citi
+Nothing here	Hier nichts	Nada aquí	Nada aqui	Nimic aici
+Also here: %s	Auch hier: %s	También aquí: %s	Também aqui: %s	Tot aici: %s
+The menu can show its code.	Das Menü kann den Code zeigen.	El menú puede mostrar su código.	O menu pode mostrar o código.	Meniul poate arăta codul.
+Tops	Oberteile	Partes de arriba	Partes de cima	Topuri
+Jackets	Jacken	Chaquetas	Casacos	Jachete
+Pants	Hosen	Pantalones	Calças	Pantaloni
+Dresses	Kleider	Vestidos	Vestidos	Rochii
+Swimwear	Badesachen	Bañadores	Roupa de banho	Costume de baie
+Shoes	Schuhe	Zapatos	Sapatos	Pantofi
+Hats	Hüte	Sombreros	Chapéus	Pălării
+Masks	Masken	Máscaras	Máscaras	Măști
+Glasses	Brillen	Gafas	Óculos	Ochelari
+Jewelry	Schmuck	Joyas	Joias	Bijuterii
+Clothing Stores	Kleidungsläden	Tiendas de ropa	Lojas de roupa	Magazine de haine
+Shoe Stores	Schuhläden	Zapaterías	Lojas de sapatos	Magazine de pantofi
+Gun Stores	Waffenläden	Armerías	Lojas de armas	Magazine de arme
+Small Shops	Kleine Läden	Tiendas pequeñas	Lojas pequenas	Magazine mici
+In the menu	Im Menü	En el menú	No menu	În meniu
+In the menu. On the lists: start a tour	Im Menü. Auf den Listen: Tour starten	En el menú. En las listas: iniciar un recorrido	No menu. Nas listas: iniciar um passeio	În meniu. Pe liste: pornește un tur
+To find / Found / All	Offen / Gefunden / Alle	Por encontrar / Encontrados / Todos	A encontrar / Encontrados / Todos	De găsit / Găsite / Toate
+By set, categories and sorting	Nach Set, Kategorien, Sortierung	Por colección, categorías y orden	Por coleção, categorias e ordem	Pe seturi, categorii și sortare
+Reveal a mission	Mission zeigen	Mostrar una misión	Mostrar uma missão	Arată o misiune
+The key for this in the menu.	Die Taste dafür im Menü.	La tecla para esto en el menú.	A tecla para isto no menu.	Tasta pentru asta în meniu.
+The controller button for this in the menu.	Die Controller-Taste dafür im Menü.	El botón del mando para esto en el menú.	O botão do controle para isto no menu.	Butonul de controler pentru asta în meniu.
+Collectibles on Map: Controller	Sammelobjekte auf der Karte: Controller	Coleccionables en el mapa: mando	Colecionáveis no mapa: controle	Colecționabile pe hartă: controler
+Hides and shows your lists while the map is open. The game's own icons stay.	Blendet deine Listen auf der offenen Karte aus und ein. Die Symbole des Spiels bleiben.	Oculta y muestra tus listas con el mapa abierto. Los iconos del juego se quedan.	Esconde e mostra suas listas com o mapa aberto. Os ícones do jogo ficam.	Ascunde și arată listele cât timp harta e deschisă. Pictogramele jocului rămân.
+Tick on the Map: Controller	Abhaken auf der Karte: Controller	Marcar en el mapa: mando	Marcar no mapa: controle	Bifează pe hartă: controler
+On the open map: press it to tick what the card shows, press again to confirm. Hold it: hover cards on and off.	Auf der offenen Karte: drücken hakt ab, was die Karte zeigt, nochmal drücken bestätigt. Halten: Karteninfos an und aus.	Con el mapa abierto: púlsalo para marcar lo que muestra la tarjeta y otra vez para confirmar. Mantén pulsado: tarjetas sí o no.	Com o mapa aberto: aperte para marcar o que o cartão mostra e de novo para confirmar. Segure: cartões ligados ou não.	Pe harta deschisă: apasă pentru a bifa ce arată cardul, încă o dată pentru a confirma. Ține apăsat: carduri pornite sau oprite.
+Needed to complete	Nötig zum Abschließen	Necesario para completar	Necessário para completar	Necesar pentru finalizare
+%d of %d taken	%d von %d genommen	%d de %d cogidos	%d de %d pegos	%d din %d luate
+%d things	%d Dinge	%d cosas	%d coisas	%d lucruri
+1 thing	1 Ding	1 cosa	1 coisa	1 lucru
+and %d more	und %d weitere	y %d más	e mais %d	și încă %d
+Taken	Genommen	Cogido	Pego	Luat
+Not taken	Fehlt noch	Falta	Falta	Lipsește
+not certain	nicht sicher	no es seguro	não é certo	nu e sigur
+The mod can't see which of these you have already taken.	Die Mod sieht nicht, was davon du schon genommen hast.	El mod no puede ver cuáles de estas has cogido ya.	O mod não consegue ver quais destas você já pegou.	Modul nu poate vedea pe care dintre ele le-ai luat deja.
+It isn't clear yet what the game wants from a store. To be safe, take the register and the safe, if there is one.	Noch ist nicht klar, was das Spiel bei einem Laden verlangt. Nimm sicherheitshalber die Kasse und, falls vorhanden, den Tresor.	Aún no está claro qué pide el juego en una tienda. Por si acaso, vacía la caja y la caja fuerte, si la hay.	Ainda não está claro o que o jogo pede em uma loja. Por garantia, leve o caixa e o cofre, se houver.	Încă nu e clar ce cere jocul la un magazin. Ca să fii sigur, golește casa de marcat și seiful, dacă există.
+Weapon variant	Waffenvariante	Variante de arma	Variante de arma	Variantă de armă
+Standout vehicle	Besonderes Fahrzeug	Vehículo destacado	Veículo de destaque	Vehicul deosebit
+Luxury watch	Luxusuhr	Reloj de lujo	Relógio de luxo	Ceas de lux
+Safe	Tresor	Caja fuerte	Cofre	Seif
+Cash	Bargeld	Dinero	Dinheiro	Bani
+Cash drawer	Kasse	Cajón del dinero	Gaveta de dinheiro	Sertar cu bani
+Vault	Tresorraum	Cámara acorazada	Caixa-forte	Tezaur
+Back room safe	Tresor im Hinterzimmer	Caja fuerte de la trastienda	Cofre dos fundos	Seiful din spate
+What is on display	Die Auslage	Lo que hay expuesto	O que está exposto	Ce este expus
+Jewelry and goods	Schmuck und Ware	Joyas y mercancía	Joias e mercadoria	Bijuterii și marfă
+The version of this mod. Newer ones are at github.com/GiggleX/LeonidaCollectibles/releases, and update.bat gets them.	Die Version dieser Mod. Neuere gibt es auf github.com/GiggleX/LeonidaCollectibles/releases, und update.bat holt sie.	La versión de este mod. Las nuevas están en github.com/GiggleX/LeonidaCollectibles/releases y update.bat las instala.	A versão deste mod. As novas ficam em github.com/GiggleX/LeonidaCollectibles/releases e o update.bat instala.	Versiunea acestui mod. Cele noi sunt la github.com/GiggleX/LeonidaCollectibles/releases, iar update.bat le instalează.
+Update Notice	Update-Hinweis	Aviso de actualización	Aviso de atualização	Anunț de actualizare
+Update for Leonida Collectibles available	Update für Leonida Collectibles verfügbar	Actualización de Leonida Collectibles disponible	Atualização do Leonida Collectibles disponível	Actualizare pentru Leonida Collectibles disponibilă
+The mouse add-on looks on GitHub for a newer version when the game starts and every 30 minutes, and a message tells you. Nothing about you is sent.	Das Maus-Add-on sucht beim Spielstart und alle 30 Minuten auf GitHub nach einer neueren Version, und eine Meldung sagt es dir. Es wird nichts über dich gesendet.	El complemento del ratón busca en GitHub una versión más nueva al iniciar el juego y cada 30 minutos, y un mensaje te avisa. No se envía nada sobre ti.	O complemento do mouse procura no GitHub uma versão mais nova ao iniciar o jogo e a cada 30 minutos, e uma mensagem avisa você. Nada sobre você é enviado.	Extensia pentru mouse caută pe GitHub o versiune mai nouă la pornirea jocului și la fiecare 30 de minute, iar un mesaj te anunță. Nu se trimite nimic despre tine.
+Nothing looks for newer versions.	Nichts sucht nach neueren Versionen.	Nada busca versiones más nuevas.	Nada procura versões mais novas.	Nimic nu caută versiuni mai noi.
+Vaults	Tresorräume	Cámaras acorazadas	Caixas-fortes	Tezaure
+Fleeca - Ocean Beach (not certain)	Fleeca - Ocean Beach (nicht sicher)	Fleeca - Ocean Beach (no es seguro)	Fleeca - Ocean Beach (não é certo)	Fleeca - Ocean Beach (nesigur)
+Fleeca - Washington Beach (not certain)	Fleeca - Washington Beach (nicht sicher)	Fleeca - Washington Beach (no es seguro)	Fleeca - Washington Beach (não é certo)	Fleeca - Washington Beach (nesigur)
+One of the 8 vaults is here or at the other place. It is not certain which.	Einer der 8 Tresorräume ist hier oder am anderen Ort. Welcher, ist nicht sicher.	Una de las 8 cámaras está aquí o en el otro sitio. No es seguro en cuál.	Uma das 8 caixas-fortes está aqui ou no outro lugar. Não é certo qual.	Unul dintre cele 8 tezaure este aici sau în celălalt loc. Nu e sigur care.
+Your VISE lacks something this mod needs. Please update VISE to 1.0.1 or newer: until then, parts of the mod may be missing or not work.	Deinem VISE fehlt etwas, das diese Mod braucht. Bitte aktualisiere VISE auf 1.0.1 oder neuer: Bis dahin fehlen vielleicht Teile der Mod oder gehen nicht.	A tu VISE le falta algo que este mod necesita. Actualiza VISE a la 1.0.1 o posterior: hasta entonces puede que falten partes del mod o no funcionen.	Falta ao seu VISE algo de que este mod precisa. Atualize o VISE para a 1.0.1 ou mais nova: até lá, partes do mod podem faltar ou não funcionar.	VISE-ului tău îi lipsește ceva de care modul are nevoie. Actualizează VISE la 1.0.1 sau mai nou: până atunci, unele părți ale modului pot lipsi sau să nu meargă.

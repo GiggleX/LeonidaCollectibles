@@ -1,10 +1,17 @@
 """Makes scripts/ from CompletionistVI (MIT) with our changes. Stops when a place to change is not there exactly once.
 usage: build_mod.py <CompletionistVI folder>"""
-import shutil, sys
+import re, shutil, sys
 from pathlib import Path
 src = Path(sys.argv[1]) / 'scripts'; out = Path(__file__).resolve().parent.parent / 'scripts'
 (out / 'lib').mkdir(parents=True, exist_ok=True)
 for f in (src / 'lib').iterdir(): shutil.copy2(f, out / 'lib' / f.name)
+# Two cards the original has no code for; the codes are from Save Garage by NotHGM (GPL-3.0). With them the game ticks these itself.
+data = (out / 'lib/completionist_data.luau').read_text(encoding='utf-8')
+for name, code in (('Lucky', '0x3ff90023'), ('Cleo', '0x800d7c8a')):
+    was = f'"{name}", note = "Set: Delights. Tick this one yourself."'; assert data.count(was) == 1, name
+    data = data.replace(was, f'"{name}", key = {code}, note = "Set: Delights"')
+data = data.replace('hint = "Opens after Credit Check in chapter 3."', 'hint = "Opens later in the story."')
+(out / 'lib/completionist_data.luau').write_text(data, encoding='utf-8', newline='\n')
 def change(path, edits):
     t = path.read_text(encoding='utf-8').replace('\r\n', '\n')
     for old, new in edits:
@@ -237,7 +244,7 @@ end
 '''),
 ('local check, shade_check = 0, 0\n', '''-- Every 5 seconds: where the story is. Once the lists are read, the warnings.
 -- No warning in a mission, a cutscene, a fade or while the game loads, and only after 10 quiet seconds.
-parts.quiet = 0
+parts.calm_for = 0
 function parts.calm(): boolean
     local ok, flag = pcall(function()
         return (vise :: any).gameui.mission_flag()
@@ -251,8 +258,8 @@ function parts.calm(): boolean
         parts.told_flag = true
         log("missables: the game says if a mission runs: " .. tostring(ok and type(flag) == "boolean"))
     end
-    parts.quiet = if busy then 0 else parts.quiet + 0.5
-    return parts.quiet >= 10
+    parts.calm_for = if busy then 0 else parts.calm_for + 0.5
+    return parts.calm_for >= 10
 end
 parts.story_age = 10
 function parts.follow_story()
@@ -549,15 +556,20 @@ function parts.check_counts()
 end
 
 -- The hover cards: drawn by VISE, as scripts stand still while the map is open.
--- A tick on the map itself. auto: the game keeps this one itself, each of them by its own mark.
+-- A tick by hand. auto: not possible, as the game said that it is found (or it is a store or a mission). nil: it can be ticked.
 function parts.mark(s: Spot): string?
     local own: any = s
-    if ticked[s.id] then
-        return "hand"
-    elseif found[s.id] or own.key ~= nil or own.stat ~= nil or own.burnt ~= nil or own.names ~= nil and #own.names > 0 or own.marks ~= nil and own.marks[1][1] ~= "robbed" then
+    if own.shop or own.garment or own.mission then
         return "auto"
+    elseif ticked[s.id] then
+        return "hand"
     end
-    return nil
+    return if found[s.id] then "auto" else nil
+end
+-- Whether the game has a record of this very one, so that it ticks itself. It can be ticked by hand all the same.
+function parts.recorded(s: Spot): boolean
+    local own: any = s
+    return own.shop == true or own.key ~= nil or own.stat ~= nil or own.burnt ~= nil or own.names ~= nil and #own.names > 0 or own.marks ~= nil and own.marks[1][1] ~= "robbed"
 end
 parts.marked = {}
 function parts.tick_here(s: Spot, on: boolean)
@@ -633,9 +645,7 @@ if not PS5 then
     vise.ui.on_hud(function()
         parts.safe("cards", parts.hover.frame, parts.with)
     end)
-    UI.register("CompletionistVI", function()
-        UI.toggle_open(screen)
-    end, { desc = "Progress, lists on the map, hover cards." })
+    -- No UI.register: VISE's shared Mods page would open with LB + RB then, which is the game's own way through the loadout wheel.
 end
 
 -- The tick --------------------------------------------------------------------------------
@@ -661,6 +671,17 @@ function parts.mark_value(m: any): number
     end
     return 0
 end
+-- Cleared places of gangs that are not among the 39.
+function parts.other_gangs(): { string }
+    local names = {}
+    for name, id in pairs({ stilthouse = vise.joaat("compoundkingfishersstilthouse"), nameless = 0xe6902700, goodsstore = vise.joaat("compoundpttyillegalgoodsstore"),
+        druthers = vise.joaat("bankdruthers"), fleeca = vise.joaat("bankfleecavcia") }) do
+        if parts.mark_value({ "ganglocationcleared", 0, id }) >= 1 then
+            table.insert(names, name)
+        end
+    end
+    return names
+end
 parts.robberies = { smash = "smashngrabsrobbery", bank = "bankrobbery", payday = "paydayloanrobbery" }
 function parts.sync_marks(cat: any)
     local begun: { any }, every = {}, true
@@ -672,7 +693,7 @@ function parts.sync_marks(cat: any)
                 robbed = m[1] == "robbed"
                 n += if parts.mark_value(m) >= m[4] then 1 else 0
             end
-            s.left = nil
+            s.left, s.marks_n = nil, n
             if robbed and n > 0 then
                 table.insert(begun, s)
                 s.left = if found[s.id] then nil else "You robbed this one before. The game counts it once everything was taken."
@@ -772,6 +793,18 @@ end
 '''
 main = main[:_a] + _m + main[_b:]
 main = once(main, '        parts.safe("cards", parts.hover.frame, parts.with)\n', '        parts.safe("cards", parts.hover.frame, parts.with)\n        parts.safe("menu text", parts.free.frame)\n')
+# The game's Standout page goes by what you have discovered; only a part of those also count as collected.
+main = once(main, 'local function sync_names(cat: any)\n', '''function parts.met(cat: any, code: number): boolean
+    if cat.id ~= "standout" then
+        return false
+    end
+    local ok, on = pcall(vise.native.call, "PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP", "i32,i32,u32->b", 0, 3, code)
+    return ok and on == true
+end
+
+local function sync_names(cat: any)
+''')
+main = once(main, 'ok, on = true, is_done(cat.base, name)', 'ok, on = true, is_done(cat.base, name) or parts.met(cat, name)')
 main = once(main, 'local synced: { any } = {}\n', '''-- Standout vehicles without a code of their own (completionist_sets).
 function parts.sync_sets(cat: any)
     if cat.of_id == nil then
@@ -781,7 +814,7 @@ function parts.sync_sets(cat: any)
         end
     end
     parts.sets.sync(function(code)
-        return is_done(cat.base, code)
+        return is_done(cat.base, code) or parts.met(cat, code)
     end, found, function(ids)
         local best, best_d = nil, NEAR
         for _, id in ipairs(ids) do
@@ -882,13 +915,7 @@ main = once(main, '''        log(string.format("check: %s: %d of %d, by hand''',
             end
             log(string.format("check: %s: %d of the %d new ones: %s", cat.id, #names, #parts.added.spots[cat.id], string.sub(table.concat(names, " "), 1, 180)))
         elseif cat.id == "gang" then -- places of gangs that are not among the 39
-            local names = {}
-            for name, id in pairs({ stilthouse = vise.joaat("compoundkingfishersstilthouse"), nameless = 0xe6902700, goodsstore = vise.joaat("compoundpttyillegalgoodsstore"),
-                druthers = vise.joaat("bankdruthers"), fleeca = vise.joaat("bankfleecavcia") }) do
-                if parts.mark_value({ "ganglocationcleared", 0, id }) >= 1 then
-                    table.insert(names, name)
-                end
-            end
+            local names = parts.other_gangs()
             log("check: gang: cleared and not among the 39: " .. table.concat(names, " "))
         end
         log(string.format("check: %s: %d of %d, by hand''')
@@ -959,7 +986,7 @@ by_id[parts.pages.cat.id] = parts.pages.cat
 end
 local function remember(off: string?)"""),
 # what the licences ask the mod itself to say
-('    table.insert(lines, { name = "Report a Problem"', f"""    table.insert(lines, {{ name = "Leonida Collectibles", fixed = true, icon = "book", value = "{OURS}", hint = "The version of this mod." }})
+('    table.insert(lines, { name = "Report a Problem"', f"""    table.insert(lines, {{ name = "Leonida Collectibles", fixed = true, icon = "book", value = "{OURS}", hint = "The version of this mod. Newer ones are at github.com/GiggleX/LeonidaCollectibles/releases, and update.bat gets them." }})
 """ + """    table.insert(lines, { name = "Based on Save Garage", fixed = true, icon = "book", value = "",
         hint = "Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM." })
     table.insert(lines, { name = "Based on CompletionistVI", fixed = true, icon = "book", value = "", hint = "The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0." })
@@ -992,7 +1019,9 @@ function parts.pages_changed(change: () -> any): any
     local got = change()
     page_i = table.find(PAGES, now) or 1
     parts.pages.line.value = parts.pages.value()
-    build_list()
+    if open_cat ~= nil then -- it can also change with the menu closed
+        build_list()
+    end
     return got
 end
 function parts.turn(to: number, hidden: boolean?)
@@ -1070,7 +1099,6 @@ function parts.turn(to: number, hidden: boolean?)
 """),
 # the map
 ('elseif string.sub(s.key, 1, 5) == "list-" and s.view ~= 2 and not s.cat.areas then', 'elseif string.sub(s.key, 1, 5) == "list-" and s.view ~= 2 and not s.cat.areas and not s.cat.shop then -- stores are on the minimap already'),
-('    if ticked[s.id] then\n        return "hand"\n', '    if own.shop then\n        return "auto"\n    elseif ticked[s.id] then\n        return "hand"\n'),
 ('                if page ~= PAGES[1] and line.cat', '                if page ~= next_page and line.cat'),
 ('        parts.safe("loading", parts.loading, dt)\n    end\n', """        parts.safe("loading", parts.loading, dt)
         if not PS5 then
@@ -1100,7 +1128,6 @@ local check, shade_check = 0, 0
 """),
 ('{ title = "Collectibles" })', '{ title = "Leonida Collectibles" })'),
 ('report: CompletionistVI %s', f'report: Leonida Collectibles {OURS} (CompletionistVI %s)'),
-('UI.register("CompletionistVI"', 'UI.register("Leonida Collectibles"'),
 ])
 main = main.replace('title = "CompletionistVI"', 'title = "Leonida Collectibles"').replace('else "CompletionistVI" })', 'else "Leonida Collectibles" })')
 main = once(main, '    parts.clothes.reset()\n', '    parts.sets.reset()\n    parts.clothes.reset()\n')
@@ -1119,14 +1146,72 @@ end
 
 -- line.part: 0 to 1 for the bar. line.value''')
 main = once(main, "    l.done = part >= 0.9999\n    if n == nil or of == nil then\n", "    l.done = part >= 0.9999\n    if l.cat == \"flamingo\" or l.cat == \"standout\" then\n        parts.untold(l, cat, n)\n    end\n    if n == nil or of == nil then\n")
-T(out / 'completionist.luau', main)
+# The Standout page's own count: the vehicles you have studied without the base models. The game's "kits collected" can be lower.
+main = once(main, 'function parts.untold(l: any, cat: any, n: number?)\n', '''function parts.studied(): number?
+    local n = {}
+    for i, which in ipairs({ vise.joaat("vehicles"), 0x2b12592f }) do
+        buffer.writeu32(id_buf, 0, vise.joaat("studied"))
+        buffer.writeu32(id_buf, 4, which)
+        buffer.writeu32(id_buf, 8, STORY)
+        buffer.fill(out_buf, 0, 0)
+        local ok, got = pcall(vise.native.call, "STATS::STAT_ID_GET_INT", "buf,buf->b", id_buf, out_buf)
+        if not ok or got ~= true then
+            return nil
+        end
+        n[i] = buffer.readi32(out_buf, 0)
+    end
+    return if n[1] >= n[2] then n[1] - n[2] else nil
+end
+
+function parts.untold(l: any, cat: any, n: number?)
+''')
+main = once(main, 'local n = if l.stat ~= nil then stat(l.stat[1], l.stat[2], l.stat[3]) else nil\n', 'local n = if l.stat ~= nil then stat(l.stat[1], l.stat[2], l.stat[3]) else nil\n    if l.cat == "standout" then\n        n = parts.studied() or n\n    end\n')
+# "Exploration" is shown as "100% Checklist" and "Extras" as "Exploration" (completionist_pages)
+main = once(main, 'capitals(L(PAGES[page_i].name))', 'capitals(L(parts.pages.title(PAGES[page_i].name)))')
+sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
+import more_pages, wide_menu, shortcuts, mouse_side, vaults, buttons
+main = buttons.main_script(vaults.main_script(mouse_side.main_script(shortcuts.main_script(wide_menu.main_script(more_pages.main_script(main, once), once), once), once), once), once)
+sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
+import fewer_locals
+T(out / 'completionist.luau', fewer_locals.fewer(main))
+p = out / 'lib/completionist_lines.luau'; T(p, more_pages.lines(p.read_text(encoding='utf-8'), once))
+for f in ('lines', 'trophies'): p = out / f'lib/completionist_{f}.luau'; T(p, getattr(vaults, f)(p.read_text(encoding='utf-8'), once))
+p = out / 'lib/completionist_data.luau'; T(p, vaults.data(p.read_text(encoding='utf-8')))
+for f in ('trophies', 'sort'): p = out / f'lib/completionist_{f}.luau'; T(p, getattr(more_pages, f)(p.read_text(encoding='utf-8'), once))
 for f in ('lines', 'lang_de', 'lang_es', 'lang_pt', 'lang_ro'):   # nearly all of them have a place now
     p = out / f'lib/completionist_{f}.luau'; x = p.read_text(encoding='utf-8')
     lines = x.split('\n'); hits = [i for i, l in enumerate(lines) if 'Special versions out in the world. 28 of them have a known place.' in l]; assert len(hits) == 1, f
     l = lines[hits[0]].replace('Special versions out in the world. 28 of them have a known place.', 'Special versions out in the world.')
+    assert l.count('of = 280') <= 1; l = l.replace('of = 280', 'of = 281')   # as many as the game's own Standout page lists
     if f != 'lines':
         a, b = l.split('"] = "'); l = a + '"] = "' + b[:b.index('. ') + 1] + '",'
     lines[hits[0]] = l; T(p, '\n'.join(lines))
+
+BEFORE = {
+    'de': '%d weitere wurden vorher gefunden, und das Spiel sagt nicht, welche. Hake sie von Hand ab.',
+    'es': 'Otros %d se encontraron antes, y el juego no dice cuáles. Márcalos a mano.',
+    'pt': 'Mais %d foram encontrados antes, e o jogo não diz quais. Marque-os à mão.',
+    'ro': 'Încă %d au fost găsite înainte, iar jocul nu spune care. Bifează-le manual.'}
+CHECKLIST = {'de': '100%-Checkliste', 'es': 'Lista del 100%', 'pt': 'Lista dos 100%', 'ro': 'Lista pentru 100%'}
+for f, sure in (('lists', 1), ('lang_de', 2), ('lang_es', 1), ('lang_pt', 2), ('lang_ro', 1)):   # the page they mean is called Exploration now
+    p = out / f'lib/completionist_{f}.luau'; x = p.read_text(encoding='utf-8'); assert x.count('on the Extras page.') == sure, f
+    x = x.replace('on the Extras page.', 'on the Exploration page.')
+    if f[:5] == 'lang_':
+        new = re.search(r'\["Exploration"\] = "([^"]+)"', x)[1]
+        x = re.sub(r'(auf der Seite|en la página|na página|pe pagina) Extras?\.', lambda m: f'{m[1]} {new}.', x)
+        x = once(x, '["Exploration"] =', f'["%d more were found before, and the game doesn\'t say which ones. Tick those by hand."] = "{BEFORE[f[5:]]}",\n    ["Exploration"] =')
+        x = once(x, '["Exploration"] =', f'["100% Checklist"] = "{CHECKLIST[f[5:]]}", ["Exploration"] =')
+        x = x.replace('Análise de crédito', 'Credit Check').replace('Spin On This', 'Spin on This')   # by the name the spoiler guard knows
+        have = set(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = ', x)); new = []
+        for row in (Path(__file__).resolve().parent / 'new_words.tsv').read_text(encoding='utf-8').splitlines()[1:]:   # the texts of 1.1
+            w = row.split('\t'); assert len(w) == 5 and all(re.findall('%[ds]', v) == re.findall('%[ds]', w[0]) for v in w), row
+            if w[0] not in have: new.append(f'    ["{w[0]}"] = "{w[dict(de=1, es=2, pt=3, ro=4)[f[5:]]]}",')
+        x = once(x, '\nreturn {\n', '\nreturn {\n' + '\n'.join(new) + '\n')
+    T(p, x)
+
+p = out / 'lib/completionist_look.luau'   # green: what 100% needs, gold: everything. The same in every theme, darker on paper.
+T(p, once(p.read_text(encoding='utf-8'), '    C.fold = ', '    local light = C.panel[1] > 128\n    C.green, C.gold = if light then { 29, 122, 62, 1 } else { 95, 211, 138, 1 }, if light then { 143, 92, 0, 1 } else { 255, 206, 84, 1 }\n    C.fold = '))
+T(p, once(p.read_text(encoding='utf-8'), '    cells[name] = i - 1\nend\n', '    cells[name] = i - 1\nend\ncells.vault = cells.safe -- the same picture\n'))
 
 pins = change(src / 'lib/completionist_pins.luau', [
 ('local pins = {}\n', 'local pins = { live = {}, names = {}, trouble = nil } -- live: what is on the map, by pin, for the hover cards; names: of the lists\n'

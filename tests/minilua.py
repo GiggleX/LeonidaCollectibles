@@ -3,6 +3,7 @@ import re
 TOK = re.compile(r'''\s+|--[^\n]*|(?P<num>0x[0-9a-fA-F]+|\d+\.?\d*(?:e[+-]?\d+)?|\.\d+)|(?P<name>[A-Za-z_]\w*)|(?P<str>"(?:[^"\\\n]|\\.)*")|(?P<op>\.\.\.|\.\.=|[-+]=|\.\.|==|~=|<=|>=|[-+*/%^#<>=(){}\[\];:,.])''')
 KW = set('and break do else elseif end false for function if in local nil not or repeat return then true until while'.split())
 class LuaError(Exception): pass
+class Steps: n = 0  # about what VISE counts for its limit of 120000 a tick: calls, returns and rounds of loops
 class Break(Exception): pass
 class Table:
     def __init__(s, items=(), **kw): s.d = {}; [s.d.__setitem__(i + 1, v) for i, v in enumerate(items)]; s.d.update(kw)
@@ -157,12 +158,12 @@ class Lua:
         return out
     def call(s, f, args, what='a value'):
         if not callable(f): raise LuaError(f'{s.name}:{s.line}: attempt to call {what} ({show(f)})')
-        r = f(*args); return r if isinstance(r, list) else [r]
+        Steps.n += 1; r = f(*args); return r if isinstance(r, list) else [r]
     def fn(s, ps, b, env):
         def f(*a):
             e = Env(env)
             for i, p in enumerate(ps): e.v[p] = a[i] if i < len(a) else None
-            r = s.body(b, e); return [] if r is None else r
+            r = s.body(b, e); Steps.n += 1; return [] if r is None else r
         return f
     def put(s, t, v, env):
         if t[0] == 'name':
@@ -199,7 +200,7 @@ class Lua:
                     while truth(s.ev(t[1], env)): yield []
                 its, ns, b = loop(), [], t[2]
             for v in its:
-                e = Env(env)
+                Steps.n += 1; e = Env(env)
                 for i, n in enumerate(ns): e.v[n] = v[i] if i < len(v) else None
                 try: r = s.body(b, e)
                 except Break: break

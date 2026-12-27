@@ -1,0 +1,41 @@
+// g++ -std=c++20 tests/logic_test.cpp -o /tmp/logic_test && /tmp/logic_test
+#undef NDEBUG
+#include "../src/logic.hpp"
+#include <cassert>
+#include <cstdio>
+#include <string>
+using namespace addon;
+
+int main()
+{
+    // the mouse goes back when the script stops asking
+    assert(!fresh(100, 0) && fresh(100, 100) && fresh(599, 100) && !fresh(600, 100) && !fresh(50, 100));
+    // the look for updates: at once, then every 30 minutes
+    assert(until_next_check(5, 0) == 0);
+    assert(until_next_check(1000 + 60000, 1000) == 29 * 60000);
+    assert(until_next_check(1000 + 30 * 60000, 1000) == 0 && until_next_check(10, 1000) == 0);
+    // buttons
+    std::uint32_t saw = 0;
+    assert(!keep_button(false, 1, true, saw) && saw == 1 && !keep_button(true, 1, false, saw) && saw == 0);
+    assert(keep_button(true, 1, true, saw) && keep_button(true, 1, false, saw) && !keep_button(false, 1, false, saw));
+    assert(filter_raw_buttons(false, 0x0001, saw) == 0x0001 && saw == 1);
+    assert(filter_raw_buttons(true, 0x0402, saw) == 0x0002 && saw == 0); // the release passes, the wheel does not
+    assert(filter_raw_buttons(true, 0x0005, saw) == 0 && filter_raw_buttons(true, 0x000A, saw) == 0);
+    assert(filter_raw_buttons(false, 0x0400, saw) == 0x0400);
+    // the pointer
+    Pointer p;
+    p.move(192, -108, 1920, 1080);
+    assert(p.x > .599f && p.x < .601f && p.y > .399f && p.y < .401f);
+    p.move(-99999, 99999, 1920, 1080);
+    char text[160];
+    write_pointer(text, sizeof(text), p, 3, -120, true);
+    assert(std::string(text) == R"({"x":0.00000,"y":1.00000,"buttons":3,"wheel":-120,"moved":true})");
+    assert(write_pointer(text, sizeof(text), p, ~0u, -2147483647L, false) < 160);
+    // the version in GitHub's answer
+    assert(version_in(R"({"id":1,"tag_name":"v1.0.0","name":"x"})") == "1.0.0");
+    assert(version_in(R"({"tag_name": "1.10"})") == "1.10");
+    for (const char* bad : {"", "{}", R"({"tag_name":null})", R"({"tag_name":"v"})", R"({"tag_name":"1..2"})", R"({"tag_name":"1.2."})",
+                            R"({"tag_name":"1.2-beta"})", R"({"tag_name":"1.2\"})", R"({"tag_name":"1)", R"({"tag_name":"123456789012345678901"})", R"({"tag_name")"})
+        assert(version_in(bad).empty());
+    std::puts("ok");
+}

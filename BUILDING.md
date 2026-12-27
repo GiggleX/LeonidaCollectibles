@@ -11,7 +11,7 @@ The first one takes CompletionistVI 1.6.0 (https://github.com/bigFloofster/Compl
 
 ## Written by hand
 
-In `scripts/lib`: `completionist_clothes`, `_colours`, `_free`, `_hover`, `_missables`, `_missed`, `_notice`, `_pages`, `_saves` and `_sets`. Our changes to CompletionistVI's own files are in `tools/build_mod.py`: change them there, not in `completionist.luau`. `tools/more_icons.py` draws the icons of the stores.
+In `scripts/lib`: `completionist_clothes`, `_colours`, `_free`, `_hover`, `_missables`, `_missed`, `_notice`, `_pages`, `_saves`, `_sets`, `_missions`, `_mission_text`, `_whole`, `_wide`, `_home`, `_folds`, `_neutral`, `_vehicles`, `_teleport`, `_counts`, `_near`, `_binds`, `_mapcard`, `_mapview`, `_texts`, `_jobs` and `_buttons`, and in `scripts` the small script `completionist_map.luau`. Our changes to CompletionistVI's own files are in `tools/build_mod.py`, `tools/more_pages.py`, `tools/wide_menu.py` and `tools/shortcuts.py`: change them there, not in `completionist.luau`. `tools/more_icons.py` draws the icons of the stores, the buttons and the kinds of clothing. `tools/fewer_locals.py` runs last: Luau allows 200 local names at the top of a file, so it moves some of them into the table `parts`.
 
 ## Made by a script
 
@@ -22,12 +22,21 @@ The results are all in `scripts/lib`, so these only have to run again when somet
 | `build_codes.py` | `_codes` | CompletionistVI, Save Garage (4) with its `ui/map/places.json` (from GTAVIMap by jeanropke), the hoops' places from `read_places.py` |
 | `build_marks.py` | `_marks` | Leonida-Map-Tracker (1), `gangs.py` of Save Garage (4) |
 | `build_cards.py` | `_cards1`, `_cards2`, `_places` | CompletionistVI, `locations.json` of Open GTA 6 Map (2) |
-| `build_added.py` | `_added`, `_cards3` | CompletionistVI, `locations.json` of Open GTA 6 Map (2), `tools/added_names.tsv`, `standout_rows.tsv` and `standout_sets.tsv` (here) |
+| `build_added.py` | `_added`, `_cards3` | CompletionistVI, `locations.json` of Open GTA 6 Map (2), `tools/added_names.tsv`, `standout_rows.tsv`, `standout_sets.tsv`, `standout_order.tsv` and `standout_models.tsv` (here) |
 | `read_places.py` | a JSON file for `build_codes.py` | your own copy of the game, VISE (3) |
-| `read_sets.py` | `tools/standout_sets.tsv` | your own copy of the game, VISE (3), CompletionistVI, Open GTA 6 Map (2) |
+| `read_sets.py` | `tools/standout_sets.tsv`, `tools/standout_order.tsv` | your own copy of the game, VISE (3), CompletionistVI, Open GTA 6 Map (2) |
+| `read_models.py` | `tools/standout_models.tsv` | your own copy of the game, CompletionistVI |
+| `check_order.py` | nothing: tries the order rule of `build_added.py` on vehicles whose names are known | CompletionistVI |
 | `build_story.py` | `_story` | VISE (3), Save Garage (4), `tools/side_titles.txt` (here) |
+| `build_linked.py` | `_linked` | `tools/linked.tsv` (here) |
+| `build_tasks.py` | `_tasks` | the engine folder of Save Garage (4) |
+| `build_stats.py` | `_stats` | your own copy of the game, the engine folder of Save Garage (4), `tools/standout_base.tsv` (here) |
+| `build_about.py` | `_kinds`, `installer/texts.txt` (which text belongs to which vehicle, not the texts) | your own copy of the game, the engine folder of Save Garage (4) |
+| `build_needs.py` | `_needs` (what each gang operation and bank needs; the list is in the script itself) | nothing else |
 | `build_gamepics.py` | `_pictures`, `installer/pictures.txt` | `tools/picture_keys.tsv` (here) |
 | `build_stores.py` | `_stores`, `_stores_names` | the engine folder of Save Garage (4) and data read from the game (5) |
+
+`tools/new_words.tsv` has the translations of the texts that came with 1.1. `tests/test_wide.py --test <name>` runs one test of the wide menu, and `tests/test_wide.py <folder> <folder of the pictures>` writes the wide menu as web pages, and `tests/test_mapcard.py` with the same two folders the cards of the map, to look at it without the game.
 
 `convert_pics.ps1` turned WebP pictures of an early version into JPEG. The package does not use it any more.
 
@@ -39,15 +48,52 @@ The results are all in `scripts/lib`, so these only have to run again when somet
 
 The other files in `scripts/lib` come from CompletionistVI, and the scripts named at their top are its author's.
 
+## The optional add-on
+`completionist_mouse.luau` is the mod's side of the mouse add-on, which is a program of its own. Its source is in `addon`; `addon/build.sh <VISE folder>` builds it and `addon/package.sh` makes its zip. The two only talk through VISE's events, all named `leonida_collectibles:...`. The mod says `hello` at most 12 times, 5 seconds apart; if nobody answers with `addon` and the same protocol number, nothing in the menu changes. Half a second without a `pointer` and the mouse is gone. Whatever is changed here: the mod must stay complete with no add-on, a blocked one, and one that stops in the middle of a session.
+
 ## Flamingos and standout vehicles without a code
 
-No free source says which of the game's codes belongs to which flamingo, or to 78 of the standout vehicles. When the game counts one more flamingo, the mod ticks the closest one. For the vehicles it knows the set of each code (`completionist_sets.luau`), so it takes the closest of that set, and all of a set once all its codes are counted. What was found before the mod was installed can't be told this way, and is ticked by hand.
+No free source says which of the game's codes belongs to which flamingo, so when the game counts one more flamingo, the mod ticks the closest one.
+
+The game's own lists give the set of each standout vehicle's code (`read_sets.py`), and its vehicle files give the model (`read_models.py`). With the names and sets of Open GTA 6 Map that leaves one vehicle for most codes. The game also lists each set in the order of the names, with a few exceptions (`standout_order.tsv`), which settles 12 more: only where the model of the codes is known, too. 14 of the other 15 can't be told apart, such as three Avarus bikes of one set: they stay in 5 groups (`completionist_sets`), the mod ticks the closest one when the game counts one of them, and all of them once the whole group is counted. Bret's Rebel is left out of the groups: only elimination speaks for its code, so it is ticked by hand. A standout counts as found when the game has it as discovered, which is what the Standout page goes by.
+
+Standouts in `added_names.tsv` never get a code by hand: it has to come out of these scripts, or the vehicle stays in a group. `tests/test_sets.py` checks that.
 
 If you know codes, put them in `scripts/lib/completionist_own.luau` next to the mod: `return { codes = { ["spot"] = 0x... }, keys = { ["spot"] = { 0x... } } }`. That file is yours: the package never has one, and an update leaves it.
+
+## VISE's limits, and ours
+
+VISE gives every script its own limits. Ours are lower, so that there is room before anything breaks, and the runner test fails above them.
+
+| What | VISE's limit | Ours | Now (1.1.0) |
+|---|---|---|---|
+| Memory of a script | 16 MiB (16,384 KB), with everything not cleared yet | 13,000 KB | about 12,000 KB at most, after 54,000 frames with the map open; `completionist_map.luau` about 3,000 KB |
+| Work per tick (loop rounds, calls and returns) | 120,000 | 80,000 | between 70,000 and 80,000 at worst, when a long list opens |
+| Size of one source file | 256 KiB | 220 KiB | `completionist.luau` 197 KiB, `_stores_names` 179 KiB |
+| Local names at the top of a file | 200 | 190 (`tests/luaucheck.py`) | `completionist.luau` 189 |
+| Garbage per frame while the map is open | none of its own | less than 1 KB, less than 14 KB for a new card | 0.3 KB and 11.2 KB |
+| Pieces the wide menu draws per frame | none known | no more than before a change | 190 to 320, 3 to 9 of them gradients |
+
+- **A tick over the limit stops the script's ticks for good**, not only that one. So nothing may ever come close.
+- **While the map is open there are no ticks.** Nothing is cleared up then except by Luau's own collector, which lets memory grow to about 1.4 times what is in use. Every table or text made per frame counts.
+- Natives do not work in `vise.ui.on_hud`. What a card shows has to be read on a tick and kept.
+
+Rules for new features:
+
+1. An entry of a list is a row: `{ id, x, y, z, name, distance }`, and its other fields are looked up (`parts.ROW` in `tools/shortcuts.py`). In a loop over all entries read `s[1] or s.id`, `s[2]`, `s[3]`. Ask other fields last: each one costs a function call, also when it is not there.
+2. Work over all entries (about 4,300) is spread over several ticks, or gets a tick of its own (`parts.heavy`).
+3. Long texts belong to the small script: a new kind in `completionist_texts.luau`, read one line at a time. The big script never loads such a file.
+4. New lists cost about 0.2 KB of memory for each entry. Tables that are only looked at now and then are kept as one text and read by line, as in `completionist_needs.luau`.
+5. No new tables or texts per frame in `on_hud` or while the map is open: make it once and keep it (`completionist_mapcard.luau` does: `make` once, `draw` every frame).
+6. No new local names at the top of `completionist.luau`: put them into `parts`.
+7. A button of the menu is read from one source (`completionist_buttons`): VISE once it has seen the controller, the game's names only before that. A new action goes through `parts.binds`, and a new game control the menu could trigger goes into the lists that `buttons.block` holds back.
+8. Never replace files while the game runs: VISE loads a changed script again at once.
 
 ## Tests
 
 Without the game: `python -X utf8 -I tests/test_hover.py`, and the same for every other `tests/test_*.py`. `python -X utf8 -I tests/luaucheck.py scripts/completionist.luau scripts/lib/*.luau` checks syntax and names. `minilua.py` is the small Lua interpreter that the tests use.
+
+Before a build goes into a game, it also has to pass VISE's own test runner (`vise-mod-test`, from VISE's releases) with a new save, a full one and one with ticks: all pages, a card of every list, the map open for long and a minute of play. The budgets above are checked there: the memory with VISE's own numbers, the work per tick by wasting 40,000 steps at the start of each tick. The test files are not part of this source.
 
 ## Making a release
 

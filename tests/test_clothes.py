@@ -18,9 +18,9 @@ def base():
         return [True, *(r if isinstance(r, list) else [r])]
     return dict(ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), tostring=show, next=nxt, pcall=pcall,
         type=lambda v: 'nil' if v is None else 'boolean' if isinstance(v, bool) else 'number' if isinstance(v, (int, float)) else 'string' if isinstance(v, str) else 'table',
-        tonumber=lambda v, b=10: int(v, int(b)), math=T(floor=math.floor), string=T(byte=lambda s, i: ord(s[int(i) - 1]), sub=lambda s, i, j=None: s[int(i) - 1:None if j is None else int(j)],
+        tonumber=lambda v, b=10: int(v, int(b)), math=T(floor=math.floor), string=T(format=lambda f, *a: f % tuple(int(x) for x in a), find=lambda s, x, i=1, plain=None: (s.find(x, int(i) - 1) + 1) or None, byte=lambda s, i: ord(s[int(i) - 1]), sub=lambda s, i, j=None: s[int(i) - 1:None if j is None else int(j)],
             gmatch=lambda s, p: (list(m.groups()) or [m[0]] for m in gm(p).finditer(s))),
-        table=T(insert=lambda t, *a: t.set(t.n() + 1, a[0]) if len(a) == 1 else ([t.set(i + 1, t.get(i)) for i in range(t.n(), int(a[0]) - 1, -1)], t.set(int(a[0]), a[1]))[1],
+        table=T(find=lambda t, v: next((i for i in range(1, t.n() + 1) if t.get(i) == v), None), insert=lambda t, *a: t.set(t.n() + 1, a[0]) if len(a) == 1 else ([t.set(i + 1, t.get(i)) for i in range(t.n(), int(a[0]) - 1, -1)], t.set(int(a[0]), a[1]))[1],
             clear=lambda t: t.d.clear(), concat=lambda t, s='': s.join(show(t.d[i + 1]) for i in range(t.n()))))
 class Game:
     def __init__(g, wear, file=None, slot=3):
@@ -94,11 +94,28 @@ def pages(saved=None, names=NAMES):
     m.get('use')(lst, saved, kept.append); return m, (lambda: [lst.get(i).get('name') for i in range(1, m.get('n') + 1)]), kept, lst
 def test_pages():
     m, seen, kept, lst = pages(); assert seen() == NAMES; assert one(m.get('toggle')('Stunts')) is True; assert seen() == ['What Next', 'Missables', 'Clothing', 'Settings'] and lst.n() == 5 and lst.get(5).get('name') == 'Stunts'
-    assert one(m.get('toggle')('Settings')) is False and 'Settings' in seen(); assert one(m.get('move')('Clothing', -1)) == 3; assert one(m.get('move')('What Next', -1)) == 1; assert one(m.get('value')()) == '4 of 5'
+    assert one(m.get('toggle')('Settings')) is False and 'Settings' in seen(); assert one(m.get('move')('Clothing', -1)) == 3; assert one(m.get('move')('What Next', -1)) == 1; assert one(m.get('value')()) == '4 of 5', one(m.get('value')())
     m2, seen2, _, _ = pages(kept[-1]); assert seen2() == seen() == ['What Next', 'Clothing', 'Missables', 'Settings'], seen2()
     one(m2.get('toggle')('Stunts')); assert seen2() == ['What Next', 'Stunts', 'Clothing', 'Missables', 'Settings']; m2.get('reset')(); assert seen2() == NAMES
     m3, seen3, _, _ = pages('Settings\n-Clothing\nGone\nWhat Next\n-Settings'); assert seen3() == ['Settings', 'What Next', 'Stunts', 'Missables'], seen3()
     r = T(); m3.get('rows')(r, T()); assert r.n() == 5 and [r.get(i).get('tag') for i in (1, 2)] == ['Always', 'Hidden']
+def test_page_titles():
+    """Another name on the screen, the same page in the settings."""
+    names = ['What Next', 'Places', 'Settings']; m, seen, kept, lst = pages(None, names); r = T(); m.get('rows')(r, T()); assert [r.get(i).get('name') for i in (1, 2, 3)] == ['What Next', 'Exploration', 'Settings'] and seen() == names
+    # saved by 1.0, with pages that are gone: the new order, and what was hidden stays hidden
+    names = ['What Next', 'Story & Tasks', 'Jobs', 'Places', 'Stunts', 'Settings']; m, seen, kept, lst = pages('Settings\n-Extras\nExploration\n-More\nWhat Next\n-Stunts', names); assert seen() == ['What Next', 'Jobs', 'Settings'], seen()
+def test_story_page():
+    """Not there while story and tasks are off, also not in Menu Pages, and back where it was."""
+    names = ['What Next', 'Story & Tasks', 'Jobs', 'Settings']; m, seen, kept, lst = pages(None, names); r = T(); m.get('rows')(r, T()); assert seen() == ['What Next', 'Jobs', 'Settings'] and [r.get(i).get('page') for i in range(1, r.n() + 1)] == seen() and one(m.get('value')()) == '3 of 3'
+    assert one(m.get('move')('Jobs', -1)) == 1 and seen() == ['Jobs', 'What Next', 'Settings']; assert one(m.get('move')('Jobs', 1)) == 2; assert one(m.get('move')('Jobs', 1)) == 3
+    m.get('show_story')(True); assert set(seen()) == set(names) and lst.n() == 4; m.get('show_story')(False); assert 'Story & Tasks' not in seen()
+def test_pages_without_a_tab():
+    G = base(); m = one(Lua(G).run((LIB / 'completionist_pages.luau').read_text(encoding='utf-8'), 'pages')); lst = T([T(name='A'), T(name='Map', sub=True), T(name='Settings')]); m.get('use')(lst, None, lambda t: None)
+    assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['A', 'Settings', 'Map'] and m.get('n') == 2; m.get('toggle')('A'); assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['Settings', 'A', 'Map']
+def test_page_texts():
+    assert 'L(parts.pages.title(PAGES[page_i].name))' in (LIB.parent / 'completionist.luau').read_text(encoding='utf-8')
+    for f in LIB.glob('completionist_lang_*.luau'):
+        x = f.read_text(encoding='utf-8'); assert all(x.count(w) == 1 for w in ('["100% Checklist"] =', '["Exploration"] =', '["%d more were found before, and')) and 'Extras page' not in x, f.name
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'): f(); print('ok  ', n)

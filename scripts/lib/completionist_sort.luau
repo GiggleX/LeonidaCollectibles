@@ -95,6 +95,8 @@ function sort.page(page: any, how: string, L: (string) -> string)
     table.sort(page.lines, function(a: any, b: any)
         if a.first ~= b.first then
             return a.first
+        elseif (a.group or 0) ~= (b.group or 0) then
+            return (a.group or 0) < (b.group or 0)
         elseif not a.first then
             if how == "name" and key[a] ~= key[b] then
                 return key[a] < key[b]

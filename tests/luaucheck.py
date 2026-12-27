@@ -14,7 +14,7 @@ class P:
             k = m.lastgroup if m.lastgroup in ('num', 'name', 'str', 'op') else None
             if k: s.t.append(('op' if k == 'name' and m[0] in KW else k, m[0], line))
             line += m[0].count('\n'); i = m.end()
-        s.t.append(('eof', '<end>', line)); s.i = 0; s.scopes = [{}]; s.fn = [0]; s.globals = {}; s.most = 0
+        s.t.append(('eof', '<end>', line)); s.i = 0; s.scopes = [{}]; s.fn = [0]; s.globals = {}; s.most = 0; s.top = []; s.inner = 0
     def fail(s, w): raise SyntaxError(f'{s.name}:{s.t[s.i][2]}: {w}, at {s.t[s.i][1]!r}')
     def op(s, *o): return s.t[s.i][0] == 'op' and s.t[s.i][1] in o
     def word(s, w): return s.t[s.i][:2] == ('name', w)
@@ -24,7 +24,7 @@ class P:
     def ident(s):
         if s.t[s.i][0] != 'name': s.fail('expected a name')
         s.i += 1; return s.t[s.i - 1][1]
-    def declare(s, n): s.scopes[-1][n] = 1; s.fn[-1] += 1; s.most = max(s.most, s.fn[-1])
+    def declare(s, n): s.scopes[-1][n] = 1; s.fn[-1] += 1; s.most = max(s.most, s.fn[-1]); s.inner = max(s.inner, s.fn[-1] if len(s.fn) > 1 else 0)
     def use(s, n):
         if not any(n in x for x in s.scopes): s.globals.setdefault(n, s.t[s.i - 1][2])
     # types: only skipped
@@ -79,9 +79,13 @@ class P:
             if not s.take(','): return out
     def stat(s):
         if s.take('local'):
-            if s.take('function'): s.declare(s.ident()); return s.func()
-            ns = s.names()
+            if s.take('function'):
+                n = s.ident(); s.declare(n)
+                if len(s.fn) == 1 and len(s.scopes) == 1: s.top.append(([n], None))
+                return s.func()
+            ns = s.names(); a = s.i
             if s.take('='): s.exprs()
+            if len(s.fn) == 1 and len(s.scopes) == 1: s.top.append((ns, s.t[a + 1:s.i]))
             for n in ns: s.declare(n)
         elif s.take('if'):
             s.expr(); s.need('then'); s.body('elseif', 'else', 'end')
@@ -156,15 +160,36 @@ class P:
         if s.t[s.i][0] == 'str': s.i += 1; return
         s.need('(')
         if not s.take(')'): s.exprs(); s.need(')')
-# os: only the PS5 version has it, and completionist_box asks for it safely
-KNOWN = set('assert buffer error getmetatable setmetatable ipairs pairs next math pcall rawget rawset rawequal require select string table tonumber tostring type typeof utf8 vise bit32 coroutine task os print xpcall unpack vector gcinfo'.split())
+ROOM = 190  # Luau stops at 200 registers; some are needed for the values of a statement
+def held(p):
+    """The locals at the top of the file that take a register. As Luau does it, a local with a fixed value that is never written takes none."""
+    t = p.t; written = set(); inside = []
+    for i, x in enumerate(t):
+        if x[0] == 'op' and x[1] in ('{', '(', '['): inside.append(x[1])
+        elif x[0] == 'op' and x[1] in ('}', ')', ']'): inside.pop()
+        elif x[0] == 'name' and not inside and t[i - 1][1] not in ('.', ':', 'local', 'for'):   # not a field of a table
+            j, names = i, []
+            while t[j][0] == 'name' and t[j + 1][1] == ',': names.append(t[j][1]); j += 2
+            if t[j][0] == 'name' and t[j + 1][1] in ('=', '+=', '-=', '*=', '/=', '//=', '%=', '^=', '..='):
+                b = i
+                while t[b - 1][1] == ',' and t[b - 2][0] == 'name': b -= 2
+                if t[b - 1][1] not in ('local', 'for'): written.update(names + [t[j][1]])
+    n, fixed = 0, set()
+    for names, value in p.top:
+        ok = value is not None and all(x[0] in ('num', 'str') or x[1] in ('true', 'false', '+', '-', '*', '/', ',', '(', ')') or x[0] == 'name' and x[1] in fixed for x in value)
+        if ok and value and not any(x in written for x in names): fixed.update(names)
+        else: n += len(names)
+    return n
+KNOWN = set('assert buffer error getmetatable setmetatable ipairs pairs next math pcall rawget rawset rawequal require select string table tonumber tostring type typeof utf8 vise bit32 coroutine task print xpcall unpack vector gcinfo os'.split())
 def check(path):
     p = P(path); p.block()
     if p.t[p.i][0] != 'eof': p.fail('unexpected')
-    return {n: l for n, l in p.globals.items() if n not in KNOWN}, p.most
+    n = max(held(p), p.inner)
+    if n > ROOM: raise SyntaxError(f'{path}: {n} locals at the top take a register, and {ROOM} is the most allowed here (Luau: 200)')
+    return {n: l for n, l in p.globals.items() if n not in KNOWN}, n
 if __name__ == '__main__':
     bad = 0
     for f in map(Path, sys.argv[1:]):
-        try: g, m = check(f); print(f'{f.name}: ok, at most {m} locals', ('UNKNOWN NAMES ' + str(g)) if g else ''); bad += bool(g)
+        try: g, m = check(f); print(f'{f.name}: ok, {m} registers at the top', ('UNKNOWN NAMES ' + str(g)) if g else ''); bad += bool(g)
         except SyntaxError as e: print('SYNTAX', e); bad += 1
     sys.exit(bad > 0)

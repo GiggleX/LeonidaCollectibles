@@ -56,7 +56,7 @@ local function build()
             local s = { id = id, name = name, cat = cat, x = 0, y = 0, z = 0, dist = 0, nowhere = true, note = e[5] or "", tag = "", state = "open", far = 900, from = chapter,
                 kind = if NAMES[kind] ~= nil then kind else "Other", what = e[5] or "", closes = closes, n = n, inside = e.during ~= nil, till = e.till,
                 side = if n == nil and closes ~= nil then DATA.side[closes] else nil,
-                who = e.who, glitch = e.glitch, unsure = e.unsure, item = e.item, done = e.done, task = e.task, all = e.all, eaten = e.eaten, order = i }
+                real = name, plain = e.plain, who = e.who, glitch = e.glitch, unsure = e.unsure, item = e.item, done = e.done, task = e.task, all = e.all, eaten = e.eaten, order = i }
             s.icon = ICONS[s.kind]
             table.insert(cat.spots, s)
             table.insert(missed.spots, s)
@@ -77,24 +77,30 @@ end
 -- How many missions are still ahead of mission n: those not done, or fewer when a later one is done already
 -- (the story is not played strictly in order).
 -- The second value: the two ways to count differ, so it is only about that many.
+local open_before = {} -- for each mission: how many before it are not done. Counted once for all entries.
 local function ahead(n: number)
-    local open = 0
-    for i = 1, n - 1 do
-        if not done[i] then
-            open += 1
-        end
-    end
+    local open = open_before[n]
     local least = math.max(0, math.min(open, n - missed.last - 1))
     return least, least ~= open
 end
 
+-- A mission not done yet keeps its name to itself.
+local function called(name: string): string
+    return if host.name ~= nil then host.name(name) else name
+end
+-- Story and tasks are hidden: no names of missions, and none on the list.
+local function off(): boolean
+    return host.set.story == false
+end
 local function about(s: any): string
     local out = ""
-    if s.state == "closed" then
-        return "Closed with " .. s.closes .. ". Have it? Tick it. " .. s.what
+    if off() then
+        out = if s.state == "closed" then "Closed. Have it? Tick it. " elseif s.closes ~= nil then "Closes later in the story. " else ""
+    elseif s.state == "closed" then
+        return "Closed with " .. called(s.closes) .. ". Have it? Tick it. " .. s.what
     elseif s.closes ~= nil then
         -- the row says in how many missions it closes, this says with which
-        out = (if s.inside then "In " else "Before ") .. (if s.till ~= nil then s.till else s.closes) .. ". "
+        out = (if s.inside then "In " else "Before ") .. (if s.till ~= nil then s.till else called(s.closes)) .. ". "
     elseif s.from > 1 then
         out = "From chapter " .. s.from .. ". "
     end
@@ -104,7 +110,7 @@ local function about(s: any): string
     if s.glitch then
         out ..= "Needs a glitch. "
     end
-    return out .. s.what .. (if s.unsure then " (Not certain.)" else "")
+    return out .. (if host.mask ~= nil then host.mask(s.what) else s.what) .. (if s.unsure then " (Not certain.)" else "")
 end
 
 -- Where the story is, and what that means for each entry. Every few seconds.
@@ -122,6 +128,11 @@ function missed.look()
         end
     end
     missed.known = missed.count > 0
+    local open = 0
+    for i = 1, #STORY + 1 do
+        open_before[i] = open
+        open += if done[i] then 0 else 1
+    end
     local now = 1
     if missed.last > 0 then
         now = STORY[missed.last][1]
@@ -158,8 +169,14 @@ function missed.look()
             s.state, s.tag, s.far = "closed", "closed", 999
         end
         s.note = about(s)
+        s.name = if off() and s.plain ~= nil then s.plain else s.real
     end
     missed.fill()
+end
+
+-- Not on the page at all: the missions, while story and tasks are hidden.
+function missed.gone(s: any): boolean
+    return s.kind == "Mission" and off()
 end
 
 function missed.hidden(s: any): boolean
@@ -182,7 +199,7 @@ function missed.fill()
     table.clear(soon.spots)
     local lead = if host.set.warn > 0 then host.set.warn else 3
     for _, s in ipairs(missed.spots) do
-        if s.n ~= nil and s.state == "open" and s.far <= lead and not host.found[s.id] and s.from <= missed.reached then
+        if s.n ~= nil and s.state == "open" and s.far <= lead and not host.found[s.id] and not missed.gone(s) and s.from <= missed.reached then
             table.insert(soon.spots, s)
         end
     end
@@ -193,7 +210,9 @@ function missed.fill()
     for c, cat in ipairs(missed.cats) do
         local n, all, later, gone = 0, 0, 0, 0
         for _, s in ipairs(cat.spots) do
-            if missed.hidden(s) then
+            if missed.gone(s) then
+                -- not even counted
+            elseif missed.hidden(s) then
                 later += 1
             else
                 all += 1
@@ -227,7 +246,7 @@ function missed.rows(cat: any, view: number, list: any)
     local groups = {}
     for _, s in ipairs(cat.spots) do
         local got = host.found[s.id] == true
-        if (view == 3 or got == (view == 2)) and not missed.hidden(s) then
+        if (view == 3 or got == (view == 2)) and not missed.hidden(s) and not missed.gone(s) then
             groups[s.kind] = groups[s.kind] or {}
             table.insert(groups[s.kind], s)
         end
@@ -257,7 +276,7 @@ function missed.warn(dt: number)
     end
     local first = nil
     for _, s in ipairs(missed.spots) do
-        if s.n ~= nil and s.state == "open" and not host.found[s.id] and s.far <= host.set.warn and s.from <= missed.reached
+        if s.n ~= nil and s.state == "open" and not host.found[s.id] and not missed.gone(s) and s.far <= host.set.warn and s.from <= missed.reached
             and not told[s.closes .. (if s.far == 0 then "!" else "")] and (first == nil or s.far < first.far or s.far == first.far and s.n < first.n) then
             first = s
         end
@@ -267,7 +286,7 @@ function missed.warn(dt: number)
     end
     local names, more = {}, 0
     for _, s in ipairs(missed.spots) do
-        if s.n == first.n and s.state == "open" and not host.found[s.id] and s.from <= missed.reached then
+        if s.n == first.n and s.state == "open" and not host.found[s.id] and not missed.gone(s) and s.from <= missed.reached then
             if #names < 3 then
                 table.insert(names, s.name)
             else
@@ -281,7 +300,8 @@ function missed.warn(dt: number)
     end
     pause = 20
     local list = table.concat(names, ", ") .. (if more > 0 then " and " .. more .. " more" else "")
-    host.notify((if first.far == 0 then first.closes .. (if first.about then " may be" else " is") .. " your next mission. " else first.closes .. " is " .. (if first.about then "about " else "") .. first.far .. (if first.far == 1 then " mission" else " missions") .. " away. ")
+    host.notify((if off() then "Something " .. (if first.far == 0 then (if first.about then "may close" else "closes") .. " with your next mission. "
+        else "closes in " .. (if first.about then "about " else "") .. first.far .. (if first.far == 1 then " mission. " else " missions. ")) elseif first.far == 0 then called(first.closes) .. (if first.about then " may be" else " is") .. " your next mission. " else called(first.closes) .. " is " .. (if first.about then "about " else "") .. first.far .. (if first.far == 1 then " mission" else " missions") .. " away. ")
         .. "Still open: " .. list .. ".", if first.far == 0 then "Last chance" else "Closing soon")
     host.log("missables: " .. first.closes .. ", " .. first.far .. " missions away: " .. list)
 end

@@ -15,7 +15,7 @@ return {
         waink = "lime", underwater = "blue", dive = "teal", meteorite = "brown", kirk = "green", wyman = "red", playlist = "violet",
         jump = "orange", base = "cyan", bridge = "teal", knife = "red", race = "white", trial = "gold", drone = "cyan", range = "red",
         golf = "green", pool = "teal", arcade = "magenta", gym = "orange", sit = "violet", deck = "brown", kitty = "yellow", drug = "lime",
-        stickup = "green", smash = "cyan", bank = "gold", payday = "lime", bookswap = "brown", towatm = "teal", safe = "white", safeb = "white",
+        stickup = "green", smash = "cyan", bank = "gold", vault = "yellow", payday = "lime", bookswap = "brown", towatm = "teal", safe = "white", safeb = "white",
         clothes = "pink", shoes = "orange", guns = "red", stalls = "yellow",
         scoop = "orange", garage = "blue", egg = "yellow",
     } :: { [string]: string },

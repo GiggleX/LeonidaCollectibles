@@ -3,15 +3,17 @@ import shutil, zipfile
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent; out = root / 'dist/LeonidaCollectibles'
 shutil.rmtree(out, ignore_errors=True); (out / 'installer').mkdir(parents=True)
-for f in ('install.bat', 'uninstall.bat', 'README.txt', 'CREDITS.md'): shutil.copy(root / f, out / f)
-for f in ('install.ps1', 'pictures.cs', 'pictures.txt'): shutil.copy(root / 'installer' / f, out / 'installer' / f)
+for f in ('install.bat', 'update.bat', 'uninstall.bat', 'README.txt', 'CREDITS.md'): shutil.copy(root / f, out / f)
+for f in ('install.ps1', 'pictures.cs', 'pictures.txt', 'texts.cs', 'texts.txt'): shutil.copy(root / 'installer' / f, out / 'installer' / f)
 shutil.copy(root / 'LICENSE.txt', out); shutil.copytree(root / 'licenses', out / 'licenses')
 (out / 'scripts/completionist_game').mkdir(parents=True)
-shutil.copy(root / 'scripts/completionist.luau', out / 'scripts'); shutil.copytree(root / 'scripts/lib', out / 'scripts/lib')
+for f in ('completionist.luau', 'completionist_map.luau'): shutil.copy(root / 'scripts' / f, out / 'scripts')
+shutil.copytree(root / 'scripts/lib', out / 'scripts/lib')
 shutil.copy(root / 'scripts/completionist_game/row.png', out / 'scripts/completionist_game')   # our own drawing
 OURS = {'completionist_art.png', 'row.png'}
 own = out / 'scripts/lib/completionist_own.luau'
 assert not own.exists(), 'completionist_own.luau is for one player only'
+assert not list((out / 'scripts/lib').glob('completionist_about_*')), "the game's own texts stay on the player's computer"
 files = sorted(p for p in out.rglob('*') if p.is_file())
 odd = [p.name for p in files if p.suffix not in ('.luau', '.txt', '.md', '.bat', '.ps1', '.cs') and p.name not in OURS]
 assert not odd, odd

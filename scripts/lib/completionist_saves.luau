@@ -180,14 +180,19 @@ function saves.look(dt, base, fell)
         since_write = since_write + dt
         if since_write >= SETTLE then
             since_write = nil
-            local any = false
+            -- The game sometimes makes its whole list of saves anew, and then every slot looks changed. One write is one slot,
+            -- and an empty one is none: ticks must never go over those of another save.
+            local one, n = nil, 0
             for slot in pairs(changed) do
-                any = true
-                written(slot, "header")
+                if print_of(slot) ~= nil then
+                    one, n = slot, n + 1
+                end
             end
-            if not any and name ~= nil then
+            if n == 1 then
+                written(one, "header")
+            elseif name ~= nil then
                 written(name, "name")
-            elseif not any then
+            else
                 host.log("a save was written, but which one is not known")
             end
             changed, name_was, loading = {}, name, false

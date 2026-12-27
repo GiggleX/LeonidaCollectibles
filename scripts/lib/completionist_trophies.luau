@@ -15,7 +15,7 @@ local ALL: { any } = {
     { "waink", "You WAiNKer!", "silver", "Scan 100 places with the WAiNK app.", of = 100, pct = "wainklocations", cat = "waink" },
     { "ranges", "The Shootist", "silver", "Win all 42 gold medals at the shooting ranges.", of = 42, stat = { "shootingrangegoldmedals" }, cat = "range" },
     { "cards", "Don't Touch My Deck", "silver", "Complete 3 sets of trading cards, with every colour of each card.", of = 3, count = "sets", cat = "card" },
-    { "vaults", "Maximum Withdrawal", "silver", "Rob the vaults of 5 big banks, and get away each time.", of = 5, stat = { "robbedvaultsunique" }, cat = "bank" },
+    { "vaults", "Maximum Withdrawal", "silver", "Rob the vaults of 5 big banks, and get away each time.", of = 5, stat = { "robbedvaultsunique" }, cat = "vault" },
     { "vehicles", "Whip It Good", "bronze", "Discover 100 vehicles. Scanning them with WAiNK counts too.", of = 100, stat = { "studied", 722622767 }, cat = "vehicle" },
     { "challenges", "One Last Thing", "bronze", "Complete 50 of the game's challenges.", of = 50, stat = { "challengescompleted" } },
     { "races", "Earn Cash, Not Kudos", "bronze", "Win 20 different races.", of = 20, stat = { "uniqueraceswon" }, cat = "race" },
@@ -107,6 +107,23 @@ local function sets(): number
 end
 
 -- Reads the whole page. l.auto: the game itself says it is done, so there is nothing to tick.
+local NEUTRAL = {
+    strangers = "Finish the missions of 8 different strangers. Not every stranger counts, and some of them run out.",
+    payday = "As Lucia and alone, rob the Payday Loans in Little Cuba again and get away on foot. Some guides are not sure about this one.",
+    meditate = "Meditate at every spot, as Jason and as Lucia. Stuck at 17? You missed one early on: tick this by hand.",
+    showroom = "Drive the blue Banshee out through the showroom window in the south of Vice City. You need the Key Cloner, which comes later in the story.",
+}
+local function dress(l: any)
+    local id = string.sub(l.trophy, 8)
+    l.real = l.real or { l.name, l.hint }
+    local off = host.hidden() and not l.done
+    if string.find(id, "^s%d%d$") ~= nil then
+        l.name, l.hint = if off then "Story trophy" else l.real[1], if off then "Comes with the story." else l.real[2]
+    elseif NEUTRAL[id] ~= nil then
+        l.hint = if off then NEUTRAL[id] else l.real[2]
+    end
+end
+
 function trophies.read()
     local lines = trophies.page.lines
     trophies.done = 0
@@ -127,6 +144,7 @@ function trophies.read()
         end
         l.auto = n ~= nil and n >= l.of - 0.0001
         l.done = l.auto or host.found[l.trophy] == true
+        dress(l)
         if l.of ~= nil then
             local got = if l.done then l.of else math.floor(n or 0)
             l.part = math.clamp(got / l.of, 0, 1)

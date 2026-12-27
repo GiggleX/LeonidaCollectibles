@@ -55,6 +55,13 @@ def test_same_slot_without_the_load_signal(): g = Game(old(0)); g.load(0); g.sav
 def test_other_slot_without_the_load_signal(): g = Game(old(0, 1)); g.load(0); g.hand('a'); g.load(1, seen=False); assert g.has() == []
 def test_shared_ticks_carry_over(): g = Game(old(0, 1), {'ticked': ['s']}); g.load(0); assert g.has() == ['s']; g.hand('s', False); g.load(1); assert g.has() == ['s']; g.load(0); assert g.has() == []
 def test_nothing_known_keeps_the_shared_list(): g = Game(); g.go(); g.hand('a'); assert g.file == {'ticked': ['a']}; g.boot(); assert g.has() == ['a']
+def test_whole_list_made_anew():   # seen in a log: 1, 2, 3 (empty), 0 and 15 all looked changed after one autosave
+    disk = old(0, 15); disk.update({i: (b'x', None) for i in (1, 2, 3)}); g = Game(disk); g.load(0); g.hand('zero'); g.save(0); g.load(15); g.hand('auto'); g.hand('zero', False)
+    g.writes += 1; g.go(1)
+    for i in (0, 15): g.disk[i] = (b'again %d' % i, None)
+    for i in (1, 2, 3): g.disk[i] = (b'', None)
+    g.go(); assert len([x for x in g.logs if x.startswith('saved to 15')]) == 1 and not [x for x in g.logs if x.startswith(('saved to 1 ', 'saved to 2', 'saved to 3'))], g.logs
+    assert g.has() == ['auto']; g.load(0); assert g.has() == ['zero'], g.logs; g.load(15); assert g.has() == ['auto']
 def test_header_does_not_change(): g = Game(old(0)); g.load(0); g.hand('a'); g.writes += 1; g.go(); g.load(0); assert g.has() == ['a']
 def test_many():
     g = Game(old(0)); g.load(0); want = ['spot-%05d-%d' % (i, i * 7) for i in range(1500)]

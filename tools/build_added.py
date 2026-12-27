@@ -1,8 +1,10 @@
 """What CompletionistVI's lists lack: standout vehicles, a few vehicles and animals, and where nearly all standouts are.
-usage: build_added.py <CompletionistVI/scripts/lib> <Open GTA 6 Map locations.json>
+usage: build_added.py <CompletionistVI/scripts/lib> <Open GTA 6 Map locations.json> [file for a table that says how each link was found]
 What to add: tools/added_names.tsv. Most standouts there have no code: for those the mod gets the codes and places of their set
-(tools/standout_sets.tsv, made by read_sets.py), and ticks the closest one when the game counts one of the set. Places, clues: Open GTA 6 Map (CC BY 4.0), found by name."""
-import json, math, re, sys
+(tools/standout_sets.tsv, made by read_sets.py) and of their model (tools/standout_models.tsv, made by read_models.py). Where that
+leaves one vehicle it gets the code; then the order of the game's list
+(tools/standout_order.tsv) decides. What is still open stays together, and the mod ticks the closest one when the game counts one of them. Places, clues: Open GTA 6 Map (CC BY 4.0), found by name."""
+import itertools, json, math, re, sys
 from pathlib import Path
 lib, rows_file = map(Path, sys.argv[1:3]); HERE = Path(__file__).resolve().parent; OUT = HERE.parent / 'scripts/lib'
 A, B, C, D = 31.9646, -16372.07, -31.9862, 16378.67   # Open map x, y -> game x, y
@@ -29,7 +31,7 @@ def row(name):
     return same[0]
 have = {}
 for i in (1, 2):
-    for a, b in re.findall(r'^\["(k-[^"]+)"\] = "((?:[^"\\]|\\.)*)",', (OUT / f'completionist_cards{i}.luau').read_text(encoding='utf-8'), re.M): have[a] = b
+    for a, b in re.findall(r'(?m)^(k-\S+) (.*)$', (OUT / f'completionist_cards{i}.luau').read_text(encoding='utf-8').replace('\\n', '\n')): have[a] = b
 places, cards = {}, {}
 def card(sid, name):
     r = row(name)
@@ -59,18 +61,90 @@ for l in (HERE / 'standout_sets.tsv').read_text(encoding='utf-8').splitlines():
     if l[0] == '#': continue
     s, codes = l.split('\t'); codes = [int(c, 16) for c in codes.split() if int(c, 16) not in known]
     mine = [sid for name, sid, p, k in adds['standout'] if not k and in_set[sid] == s]
-    if len(codes) == 1 == len(mine): next(r for r in adds['standout'] if r[1] == mine[0])[3].append(codes[0])   # only one left
-    elif codes: sets[s] = (codes, mine, [] if len(codes) <= len(mine) else unknown)
+    if codes: sets[s] = (codes, mine)
+# What each code can be: a vehicle of its set (or of no known set), and of its model where standout_models.tsv has it
+model = dict((int(c, 16), n) for l in (HERE / 'standout_models.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#' for c, n in [l.split('\t')])
+name_of = {sid: name for name, sid, *_ in adds['standout']}
+def fits(code, sid):
+    car = {w for w in words(model.get(code, '')) if not w.isdigit() and len(w) > 2} - {'classic', 'custom', 'drop'}
+    return not car or bool(car & words(name_of[sid]))
+can = {c: {i for i in mine + unknown if fits(c, i)} for codes, mine in sets.values() for c in codes}
+code_of, why = {}, {}
+def settle():
+    """One step: a code with one vehicle left, a vehicle with one code left, or as many codes as vehicles among themselves."""
+    for c, v in can.items():
+        if len(v) == 1: return c, next(iter(v)), 'the only vehicle left for this code'
+    for i in sorted({i for v in can.values() for i in v}):
+        who = [c for c in can if i in can[c]]
+        if len(who) == 1: return who[0], i, 'the only code left for this vehicle'
+    for v in {frozenset(v) for v in can.values() if v}:
+        if sum(bool(w) and w <= v for w in can.values()) == len(v):
+            for c in can:
+                if not can[c] <= v and can[c] & v: can[c] -= v; return settle()
+while step := settle():
+    code_of[step[1]] = step[0]; why[step[1]] = ('set and model', step[2], len(can[step[0]])); del can[step[0]]
+    for v in can.values(): v.discard(step[1])
+# Elimination alone is no proof: neither a set on the map nor a model speaks for it. That one is left fully by hand, not in a group of one
+alone = [sid for sid, c in code_of.items() if sid in unknown and c not in model]
+for sid in alone: del code_of[sid]; why[sid] = ('open', 'by elimination alone: no set on the map, no model', '')
+for name, sid, p, k in adds['standout']:
+    if sid in code_of: k.append(code_of[sid])
+# The game lists each set in the order of the names, with a few exceptions. An answer counts where it fits that order clearly better than any other
+order = [[int(c, 16) for c in l.split('\t')[1].split()] for l in (HERE / 'standout_order.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#']
+name_at = {int(k, 16): m[1] for m in re.finditer(r'^\{ "[^"]+",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', part(lists, 'standout'), re.M) for k in re.findall('0x[0-9a-f]+', m[2])}
+name_at |= {c: name for name, sid, p, k in adds['standout'] for c in k}
+def chain(g):
+    """The longest run of known names that is in order: the few that are out of place would only mislead."""
+    best = []
+    for o, c in enumerate(g):
+        if c in name_at: best.append(max((b for b in best if b[-1][1] <= name_at[c].lower()), key=len, default=[]) + [(o, name_at[c].lower())])
+    return max(best, key=len, default=[])
+def off(names):
+    """How many pairs are the wrong way round, with the known names and among these."""
+    n = 0
+    for g in order:
+        known_names = chain(g)
+        mine = [(o, names[c].lower()) for o, c in enumerate(g) if c in names]
+        n += sum((o < i) != (a < b) for i, b in mine for o, a in known_names) + sum(a > b for (_, a), (_, b) in itertools.combinations(mine, 2))
+    return n
+def together():
+    """Codes that share vehicles."""
+    out = []
+    for c, v in can.items():
+        if v: near = [g for g in out if g[1] & v]; out = [g for g in out if not g[1] & v] + [([c] + [x for g in near for x in g[0]], set(v).union(*(g[1] for g in near)))]
+    return out
+def by_order():
+    """One group settled, or None. Each one settled can help with the next."""
+    for codes, ids in together():
+        if len(codes) != len(ids) or any(c not in model for c in codes): continue   # without a model, the order would be all there is
+        tries = sorted((off({c: name_of[i] for c, i in zip(codes, t)}), t) for t in itertools.permutations(sorted(ids)) if all(i in can[c] for c, i in zip(codes, t)))
+        if len(tries) > 1 and tries[0][0] <= 1 and tries[1][0] - tries[0][0] >= 3:
+            for i in ids: why[i] = ('order of the list', f'{len(ids)} vehicles together: {tries[0][0]} pairs out of order, the next best answer {tries[1][0]}', len(ids))
+            return list(zip(codes, tries[0][1]))
+while took := by_order():
+    for c, i in took: next(r for r in adds['standout'] if r[1] == i)[3].append(c); name_at[c] = name_of[i]; del can[c]
+    print('by the order:', ', '.join(name_of[i] for c, i in took))
+groups = together()   # once all of a group's codes count, all of its vehicles are found
+sets = {i: (sorted(cs), sorted(v), []) for i, (cs, v) in enumerate(sorted(groups, key=lambda g: sorted(g[1])))}
+print('by elimination alone, so left by hand:', alone)
+print('settled by set and model', len(code_of), 'open', sum(len(g[0]) for g in groups), 'no vehicle left for', [hex(c) for c, v in can.items() if not v])
 at3 = lambda p: ', '.join(f'{a:.1f}' for a in p); hx = lambda k: ', '.join(map(hex, k))
 o = ['-- Made by tools/build_added.py: what CompletionistVI\'s lists lack. Places: Open GTA 6 Map, CC BY 4.0; heights: about.', 'return {', 'places = {']
 o += [f'["{i}"] = {{ {at3(p)} }},' for i, p in sorted(places.items())] + ['},', 'keys = {'] + [f'["{i}"] = {{ {hx(k)} }},' for i, k in keys.items()] + ['},', 'drop = { ' + ', '.join(f'["{i}"] = true' for i in drop) + ' }, -- the game does not count these', 'spots = {']
 o.insert(o.index('drop = { ' + ', '.join(f'["{i}"] = true' for i in drop) + ' }, -- the game does not count these'), 'sets = { -- codes, places in the set, places that may be in it')
 at = o.index('sets = { -- codes, places in the set, places that may be in it') + 1; ids = lambda v: ', '.join(f'"{i}"' for i in v)
-o[at:at] = [f'{{ codes = {{ {hx(c)} }}, spots = {{ {ids(m)} }}, maybe = {{ {ids(u)} }} }}, -- {s}' for s, (c, m, u) in sets.items()] + ['},']
+o[at:at] = [f'{{ codes = {{ {hx(c)} }}, spots = {{ {ids(m)} }}, maybe = {{ {ids(u)} }} }}, -- {", ".join(sorted({model.get(x, "model not known") for x in c}))}' for s, (c, m, u) in sets.items()] + ['},']
 print('sets', len(sets), 'codes', sum(len(v[0]) for v in sets.values()), 'places', sum(len(v[1]) for v in sets.values()), 'no set', len(unknown), {s: (len(v[0]), len(v[1])) for s, v in sets.items() if v[2]})
 for kind, rows in adds.items():
     o += [f'{kind} = {{'] + [f'{{ "{i}", ' + (at3(p) + ', ' if p else '') + f'{q(n)}' + (f', keys = {{ {hx(k)} }}' if k else '') + ' },' for n, i, p, k in rows] + ['},']
 (OUT / 'completionist_added.luau').write_text('\n'.join(o + ['},', '} :: any']) + '\n', encoding='utf-8', newline='\n')
-(OUT / 'completionist_cards3.luau').write_text('-- Made by tools/build_added.py, as completionist_cards1. Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0.\nreturn {\n' + '\n'.join(f'["{i}"] = {q(t)},' for i, t in sorted(cards.items())) + '\n} :: { [string]: string }\n', encoding='utf-8', newline='\n')
+(OUT / 'completionist_cards3.luau').write_text('-- Made by tools/build_added.py, as completionist_cards1. Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0.\nreturn { text = "\\n' + ''.join(f'{i} {q(t)[1:-1]}\\n' for i, t in sorted(cards.items())) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
 print({k: len(v) for k, v in adds.items()}, 'places', len(places), 'texts', len(cards), '| not on the map:', without)
 for s in several: print('several places:', *s)
+if len(sys.argv) > 3:
+    set_name = {c: l.split('\t')[0] for l in (HERE / 'standout_order.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#' for c in [int(x, 16) for x in l.split('\t')[1].split()]}
+    out = ['name\tcode\tset of the code (the game)\tset of the vehicle (Open GTA 6 Map)\tmodel of the code (the game)\trule\thow\tvehicles it could still be at that step']
+    for name, sid, p, k in sorted(adds['standout']):
+        w = why.get(sid, ('open', 'more than one answer fits', len(next((v for c, v in groups if sid in v), '')))); c = k[0] if k else None
+        out.append('\t'.join([name, f'0x{c:08x}' if c else '-', set_name.get(c, '-') if c else '-', in_set[sid] if in_set[sid] != '?' else 'not named', model.get(c, 'not known') if c else '-', *map(str, w)]))
+    Path(sys.argv[3]).write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')

@@ -8,6 +8,7 @@ scripts/completionist_game/*.jpg
 
 # What the build makes
 dist/
+addon/out/
 __pycache__/
 
 # Codes of one player only

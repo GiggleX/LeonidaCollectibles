@@ -1,5 +1,5 @@
 -- Where each icon is in completionist_art.png: made by tools/build_icons.py, our own drawings.
-return { w = 2048, h = 94, cell = 46, cols = 44, names = {
+return { w = 2048, h = 140, cell = 46, cols = 44, names = {
     "animal",
     "arcade",
     "art",
@@ -82,4 +82,14 @@ return { w = 2048, h = 94, cell = 46, cols = 44, names = {
     "shoes",
     "stalls",
     "guns",
+    "ps_cross",
+    "ps_triangle",
+    "press",
+    "jacket",
+    "pants",
+    "dress",
+    "swim",
+    "hat",
+    "mask",
+    "hanger",
 } }

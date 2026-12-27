@@ -4,8 +4,20 @@
 local pages = { n = 0, cat = { id = "x-pages", name = "Menu Pages", one = "Page", spots = {}, found = 0, total = 0, placed = false, fixed = true, bare = true } }
 
 local ALWAYS = "Settings" -- the way back to all others
+-- What a page is called on the screen, where that differs. The settings keep the names on the left, so that the pages someone
+-- has hidden or moved stay the same pages.
+local TITLES = { Places = "Exploration" }
+
+function pages.title(name)
+    return TITLES[name] or name
+end
+local subs = {}
 local host, all, start = nil, nil, {} -- keep; the menu's own list, sorted here; its first order
 local order, off = {}, {}
+pages.story = false -- are story and tasks shown?
+local function gone(name) -- not hidden by the player, but not there either
+    return name == "Story & Tasks" and not pages.story
+end
 
 -- As one text: the names in order, with a "-" in front of those that are hidden.
 function pages.text()
@@ -24,7 +36,7 @@ local function apply()
     end
     for pass = 1, 2 do
         for _, name in ipairs(order) do
-            if (off[name] == true) == (pass == 2) then
+            if (off[name] == true or gone(name)) == (pass == 2) then
                 k = k + 1
                 all[k] = by[name]
             end
@@ -33,15 +45,44 @@ local function apply()
             pages.n = k
         end
     end
+    for _, p in ipairs(subs) do -- no tab: a line of the settings leads there
+        k = k + 1
+        all[k] = p
+    end
+end
+
+function pages.show_story(on)
+    pages.story = on
+    apply()
 end
 
 function pages.use(list, saved, keep)
     all, host = list, keep
     local known, seen = {}, {}
-    for i, p in ipairs(list) do
-        start[i], known[p.name] = p.name, true
+    for _, p in ipairs(list) do
+        if p.sub then
+            table.insert(subs, p)
+        else
+            table.insert(start, p.name)
+            known[p.name] = true
+        end
     end
-    for sign, name in string.gmatch(type(saved) == "string" and saved or "", "(%-?)([^\n]+)") do
+    saved = type(saved) == "string" and saved or ""
+    -- Saved before the pages were put together anew: only which ones were hidden still says something.
+    local old = false
+    for name in string.gmatch(saved, "([^\n]+)") do
+        old = old or name == "More" or name == "-More"
+    end
+    if old then
+        for sign, name in string.gmatch(saved, "(%-?)([^\n]+)") do
+            name = name == "Extras" and "Places" or name
+            if sign == "-" and known[name] and name ~= ALWAYS then
+                off[name] = true
+            end
+        end
+        saved = ""
+    end
+    for sign, name in string.gmatch(saved, "(%-?)([^\n]+)") do
         if known[name] and not seen[name] then
             seen[name] = true
             table.insert(order, name)
@@ -80,17 +121,22 @@ end
 
 -- by: -1 to the front, 1 to the back.
 function pages.move(name, by)
-    for i, other in ipairs(order) do
-        if other == name then
-            if order[i + by] == nil then
-                return i
-            end
-            order[i], order[i + by] = order[i + by], name
-            changed()
-            return i + by
+    local shown = {} -- without the one that is not there now
+    for _, other in ipairs(order) do
+        if not gone(other) then
+            table.insert(shown, other)
         end
     end
-    return 1
+    local i = table.find(shown, name)
+    if i == nil then
+        return 1
+    elseif shown[i + by] == nil then
+        return i
+    end
+    local a, b = table.find(order, name), table.find(order, shown[i + by])
+    order[a], order[b] = order[b], order[a]
+    changed()
+    return i + by
 end
 
 function pages.reset()
@@ -106,16 +152,21 @@ function pages.is_off(name)
 end
 
 function pages.value()
-    return pages.n .. " of " .. #order
+    local all = 0
+    for _, name in ipairs(order) do
+        all = all + (gone(name) and 0 or 1)
+    end
+    return pages.n .. " of " .. all
 end
 
 function pages.rows(list, icons)
     table.clear(list)
-    for i, name in ipairs(order) do
+    for _, name in ipairs(order) do
+        local i = #list + 1
         local hint = name == ALWAYS and "This page always stays, so that you can bring the others back." or off[name] and "Hidden. Its ticks, map icons and warnings go on."
             or "Shown."
-        list[i] = { id = "x-page" .. i, name = name, cat = pages.cat, x = 0, y = 0, z = 0, dist = 0, nowhere = true, page = name, icon = icons[name] or "check",
-            tag = name == ALWAYS and "Always" or off[name] and "Hidden" or "Shown", state = off[name] and "closed" or "open", note = hint }
+        list[i] = not gone(name) and { id = "x-page" .. i, name = pages.title(name), cat = pages.cat, x = 0, y = 0, z = 0, dist = 0, nowhere = true, page = name, icon = icons[name] or "check",
+            tag = name == ALWAYS and "Always" or off[name] and "Hidden" or "Shown", state = off[name] and "closed" or "open", note = hint } or nil
     end
 end
 

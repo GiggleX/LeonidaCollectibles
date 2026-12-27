@@ -12,5 +12,5 @@ for spot, cat, key in rows:
     size = SIZE.get(cat, '512 288')
     assert pics.setdefault(name(key), (key, size)) == (key, size), key
 (root / 'installer/pictures.txt').write_text(''.join(f'{n} {size} {key}\n' for n, (key, size) in sorted(pics.items())), encoding='utf-8', newline='\n')
-(root / 'scripts/lib/completionist_pictures.luau').write_text('-- Made by tools/build_gamepics.py: the picture of a spot, taken out of the player\'s own game by install.bat.\nreturn {\n' + '\n'.join(f'["{s}"] = "{name(k)} {SIZE.get(c, "512 288")}",' for s, c, k in rows) + '\n} :: { [string]: string }\n', encoding='utf-8', newline='\n')
+(root / 'scripts/lib/completionist_pictures.luau').write_text('-- Made by tools/build_gamepics.py: the picture of a spot, taken out of the player\'s own game by install.bat.\n-- One text, looked through when a picture is wanted: a small one for each spot takes four times the memory.\nreturn { text = "\\n' + ''.join(f'{s} {name(k)} {SIZE.get(c, "512 288")}\\n' for s, c, k in rows) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
 print(len(rows), 'spots,', len(pics), 'pictures')

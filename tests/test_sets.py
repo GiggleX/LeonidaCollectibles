@@ -70,10 +70,32 @@ def start(own):
     g['table'] = T(insert=lambda t, v: t.set(t.n() + 1, v), remove=lambda t, i: None, clone=clone); Lua(g).run(src, 'start')
     return {s.get(1): (seq(s.get('keys')) if s.get('keys') else []) for s in seq(got['standout'])}, parts.get('codes').d, known
 def test_own_codes_reach_every_entry():
-    rows, codes, known = start(None); assert rows['k-old'] == [7] and len(rows) == 81 and rows['s-ahol-blista'] == [] and not known
+    rows, codes, known = start(None); assert rows['k-old'] == [7] and len(rows) == 82 and rows['s-cheetah-1010'] == [] and rows['s-ahol-blista'] == [0xa703f269] and not known
     own = T(codes=T(), keys=T()); own.get('codes').set('f-1', 5)
     for i in rows: own.get('keys').set(i, arr([99])) if i[0] == 's' and not rows[i] else None
     rows, codes, known = start(own); assert codes == {'f-1': 5} and known == {99: True}; assert all(k for k in rows.values()), [i for i, k in rows.items() if not k]
+def test_no_standout_code_by_hand():   # each link has to come from the game's files and the free sources, through build_added.py
+    rows = [l.split('\t') for l in (LIB.parent.parent / 'tools/added_names.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#']
+    assert sum(r[0] == 'standout' for r in rows) == 81 and not [r for r in rows if r[0] == 'standout' and r[2] != '-']
+    rows = start(None)[0]; assert sorted(i for i in rows if not rows[i]) == ['s-applesauce-bobcat', 's-audacity-sanchez', 's-axanthic-transgressor', 's-brets-rebel', 's-cheetah-1010', 's-class-act-comet', 's-emancipator-stallion', 's-final-chapter-avarus', 's-highwayman-sanchez', 's-holdout-sungrazer', 's-memorial-sanchez', 's-midnight-sun-avarus', 's-monarch-avarus', 's-obsidian-sovereign', 's-preziosa-cheetah']
+def test_discovered_counts():
+    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8'); a = main.index('function parts.met('); src = main[a:main.index('\nend\n', a) + 4].replace('(cat: any, code: number): boolean', '(cat, code)')
+    asked = []; parts = T(); call = lambda n, sig, who, kind, code: asked.append((n, who, kind)) or code == 5
+    Lua(dict(G, parts=parts, vise=T(native=T(call=call)), pcall=lambda f, *a: [True, f(*a)])).run(src, 'met'); f = lambda *a: one(parts.get('met')(*a))
+    assert f(T(id='standout'), 5) and not f(T(id='standout'), 6) and not f(T(id='variant'), 5); assert asked == [('PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP', 0, 3)] * 2
+    assert main.count('is_done(cat.base, name) or parts.met(cat, name)') == 1 and main.count('is_done(cat.base, code) or parts.met(cat, code)') == 1
+def test_the_count_of_the_page():
+    import struct
+    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8'); a = main.index('function parts.studied('); src = main[a:main.index('\nend\n', a) + 4].replace('(): number?', '()').replace('{} \n', '{}\n')
+    def run(have):
+        buf = T(writeu32=lambda b, o, v: b.set(o, v), fill=lambda b, o, v: b.set('v', 0), readi32=lambda b, o: b.get('v'))
+        def call(n, sig, i, o):
+            assert n == 'STATS::STAT_ID_GET_INT' and i.get(0) == 'studied' and i.get(8) == 'S'
+            if i.get(4) not in have: return False
+            o.set('v', have[i.get(4)]); return True
+        parts = T(); Lua(dict(G, parts=parts, buffer=buf, id_buf=T(), out_buf=T(), STORY='S', vise=T(joaat=lambda s: s, native=T(call=call)), pcall=lambda f, *a: [True, f(*a)])).run(src, 'studied'); return one(parts.get('studied')())
+    assert run({'vehicles': 352, 0x2b12592f: 195}) == 157 and run({'vehicles': 352}) is None and run({'vehicles': 1, 0x2b12592f: 2}) is None
+    assert 'n = parts.studied() or n' in main and 'of = 281' in (LIB / 'completionist_lines.luau').read_text(encoding='utf-8')
 def test_the_menu_says_so():
     main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8'); a = main.index('function parts.untold('); src = main[a:main.index('\n-- line.part', a)].replace('(l: any, cat: any, n: number?)', '(l, cat, n)')
     parts, found = T(), T(); Lua(dict(G, parts=parts, found=found, F=lambda t, n: t % n)).run(src, 'untold'); f = parts.get('untold')

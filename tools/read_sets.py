@@ -1,7 +1,8 @@
 """The standout vehicles' sets as the game lists them, for the ones CompletionistVI has no code for: tools/standout_sets.tsv. Only reads.
 usage: read_sets.py <game folder> <VISE source folder, for tools/rpf9_meta_inspect.py> <CompletionistVI/scripts/lib> <Open GTA 6 Map locations.json>
 One metadata file in pack/story000/story000.rpf has a list of codes for each set. A list gets its name from the vehicles in it that
-CompletionistVI knows and Open GTA 6 Map (CC BY 4.0) puts in a set. Which code is which vehicle is not said there."""
+CompletionistVI knows and Open GTA 6 Map (CC BY 4.0) puts in a set. Which code is which vehicle is not said there, but most of each list is in the order
+of the names: that order goes to tools/standout_order.tsv."""
 import collections, importlib.util, json, os, re, struct, sys, zlib
 from pathlib import Path
 game, vise, lib, rows_file = map(Path, sys.argv[1:5]); HERE = Path(__file__).resolve().parent; path = game / 'pack/story000/story000.rpf'; size = os.path.getsize(path); STEP = 32 << 20
@@ -39,12 +40,13 @@ with open(path, 'rb') as f:
             if not blob or len(blob[0]) > 1 << 19: continue
             b = blob[0]; n = len(set(base) & set(struct.unpack(f'<{len(b) // 4}I', b[:len(b) // 4 * 4])))
             if n > best[0]: best = (n, b)
-out = {}
+out, order = {}, {}
 for g in lists(best[1]):
     mine = [x for x in g if x in base]
     if mine:
         name = collections.Counter(s for x in mine for s in [set_of(base[x])] if s).most_common(1)
         rest = [x for x in g if x not in base]
-        if rest: out[name[0][0]] = rest
+        if rest: out[name[0][0]] = rest; order[name[0][0]] = g
 (HERE / 'standout_sets.tsv').write_text('# Made by read_sets.py: the set, and the codes in it that no free list names\n' + ''.join(f'{s}\t{" ".join(f"0x{x:08x}" for x in sorted(g))}\n' for s, g in sorted(out.items())), encoding='utf-8', newline='\n')
+(HERE / 'standout_order.tsv').write_text('# Made by read_sets.py: the set, and all of its codes in the order the game lists them\n' + ''.join(f'{s}\t{" ".join(f"0x{x:08x}" for x in g)}\n' for s, g in sorted(order.items())), encoding='utf-8', newline='\n')
 print(best[0], 'known codes in the file,', len(out), 'sets,', sum(map(len, out.values())), 'codes without a name')
