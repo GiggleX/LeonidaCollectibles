@@ -64,5 +64,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh run download "$GITHUB_RUN_ID" --name package --dir package
-          gh release create "$GITHUB_REF_NAME" package/LeonidaCollectibles.zip \
-            --verify-tag --title "Leonida Collectibles ${GITHUB_REF_NAME#v}" --notes-file package/notes.md
+          title="Leonida Collectibles ${GITHUB_REF_NAME#v}"
+          # Published on the website: the release is there already and only needs the zip and the notes.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" package/LeonidaCollectibles.zip --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file package/notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" package/LeonidaCollectibles.zip \
+              --verify-tag --title "$title" --notes-file package/notes.md
+          fi

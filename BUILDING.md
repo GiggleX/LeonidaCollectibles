@@ -53,9 +53,9 @@ Without the game: `python -X utf8 -I tests/test_hover.py`, and the same for ever
 
 1. Put the new version in `version.txt`, for example `1.0.1`, and run `build_mod.py` so that the menu shows it. In `CHANGELOG.md`, put the changes under a heading with that version, `## 1.0.1`.
 2. Push that to `main` and wait until the build passes.
-3. Mark that commit with the tag `v1.0.1`, and push the tag.
+3. Mark that commit with the tag `v1.0.1`, and push the tag. Or publish a release with that new tag on the website, without notes or files.
 
-GitHub then runs the tests, makes the zip and publishes it as a release with those notes (`.github/workflows/release.yml`). It stops if a test fails, if the tag is not the version in `version.txt` and in `CHANGELOG.md`, or if the tag is not on `main`.
+GitHub then runs the tests, makes the zip and publishes it with those notes (`.github/workflows/release.yml`). It stops if a test fails, if the tag is not the version in `version.txt` and in `CHANGELOG.md`, or if the tag is not on `main`.
 
 ## Licence
 
