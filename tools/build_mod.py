@@ -838,6 +838,7 @@ for _, c in ipairs(all_data) do
             end
         end
         for _, s in ipairs(parts.added.spots[c.id]) do
+            s.keys = parts.added.all_keys(s[1], s.keys)
             table.insert(c.spots, s)
         end
     end
@@ -1103,6 +1104,21 @@ local check, shade_check = 0, 0
 ])
 main = main.replace('title = "CompletionistVI"', 'title = "Leonida Collectibles"').replace('else "CompletionistVI" })', 'else "Leonida Collectibles" })')
 main = once(main, '    parts.clothes.reset()\n', '    parts.sets.reset()\n    parts.clothes.reset()\n')
+# What the game counted before the mod was there, and can't be told apart: said at the foot of the menu.
+main = once(main, '-- line.part: 0 to 1 for the bar. line.value', '''function parts.untold(l: any, cat: any, n: number?)
+    l.own_hint = l.own_hint or l.hint
+    local more = 0
+    if not cat.waiting and (cat.seen or n) ~= nil then
+        more = cat.seen or n
+        for _, s in ipairs(cat.spots) do
+            more -= if found[s.id] then 1 else 0
+        end
+    end
+    l.hint = if more >= 1 then F("%d more were found before, and the game doesn't say which ones. Tick those by hand.", more) else l.own_hint
+end
+
+-- line.part: 0 to 1 for the bar. line.value''')
+main = once(main, "    l.done = part >= 0.9999\n    if n == nil or of == nil then\n", "    l.done = part >= 0.9999\n    if l.cat == \"flamingo\" or l.cat == \"standout\" then\n        parts.untold(l, cat, n)\n    end\n    if n == nil or of == nil then\n")
 T(out / 'completionist.luau', main)
 for f in ('lines', 'lang_de', 'lang_es', 'lang_pt', 'lang_ro'):   # nearly all of them have a place now
     p = out / f'lib/completionist_{f}.luau'; x = p.read_text(encoding='utf-8')

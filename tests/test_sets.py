@@ -49,5 +49,35 @@ def test_the_real_lists():
         for i in seq(g.get('spots')) + seq(g.get('maybe')): assert i in spots and spots[i].get('keys') is None, i
     assert len(codes) == len(set(codes)) and len(places) == len(set(places)); mine = {c for t in spots.values() if t.get('keys') for c in seq(t.get('keys'))}; assert not mine & set(codes)
     lists = (LIB / 'completionist_lists.luau').read_text(encoding='utf-8'); assert not [c for c in codes if '%x' % c in lists]
+def start(own):
+    """The part of completionist.luau that puts the added entries and your own codes into the lists, run for real."""
+    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8'); cut = lambda a, b: main[main.index(a):main.index(b, main.index(a))]
+    fn = cut('function parts.added.all_keys(', '\nlocal cats').replace('(id: string, own: any): any', '(id, own)'); src = fn + '\n' + cut('-- lib/completionist_own.luau, if', 'for id, at in pairs(parts.added.places)')
+    got = {}; lists = T(); known = {}
+    for name in ('standout', 'flamingo'): c = T(id=name, spots=T()); c.get('spots').set(1, T(**{'keys': arr([7])})); c.get('spots').get(1).set(1, 'k-old'); lists.set(lists.n() + 1, c); got[name] = c.get('spots')
+    def need(n):
+        if own is None: raise LookupError(n)
+        return own
+    def pcall(f, *a):
+        try: return [True, f(*a)]
+        except LookupError as e: return [False, str(e)]
+    def clone(t):
+        c = T()
+        for k, v in t.d.items(): c.set(k, v)
+        return c
+    parts = T(added=load('completionist_added'), codes=T(), sets=T(use=lambda l, k: known.update(k.d)))
+    g = dict(G, parts=parts, all_data=lists, require=need, pcall=pcall, type=lambda v: 'table' if isinstance(v, T) else 'string')
+    g['table'] = T(insert=lambda t, v: t.set(t.n() + 1, v), remove=lambda t, i: None, clone=clone); Lua(g).run(src, 'start')
+    return {s.get(1): (seq(s.get('keys')) if s.get('keys') else []) for s in seq(got['standout'])}, parts.get('codes').d, known
+def test_own_codes_reach_every_entry():
+    rows, codes, known = start(None); assert rows['k-old'] == [7] and len(rows) == 81 and rows['s-ahol-blista'] == [] and not known
+    own = T(codes=T(), keys=T()); own.get('codes').set('f-1', 5)
+    for i in rows: own.get('keys').set(i, arr([99])) if i[0] == 's' and not rows[i] else None
+    rows, codes, known = start(own); assert codes == {'f-1': 5} and known == {99: True}; assert all(k for k in rows.values()), [i for i, k in rows.items() if not k]
+def test_the_menu_says_so():
+    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8'); a = main.index('function parts.untold('); src = main[a:main.index('\n-- line.part', a)].replace('(l: any, cat: any, n: number?)', '(l, cat, n)')
+    parts, found = T(), T(); Lua(dict(G, parts=parts, found=found, F=lambda t, n: t % n)).run(src, 'untold'); f = parts.get('untold')
+    cat = T(spots=arr([T(id='a'), T(id='b'), T(id='c')])); l = T(hint='Old.'); found.set('a', True); f(l, cat, 3); assert l.get('hint').startswith('2 more were found before'), l.get('hint')
+    cat.set('seen', 1); f(l, cat, 3); assert l.get('hint') == 'Old.'; cat.set('seen', None); cat.set('waiting', True); f(l, cat, 3); assert l.get('hint') == 'Old.'; cat.set('waiting', None); f(l, cat, None); assert l.get('hint') == 'Old.'
 for n, f in list(globals().items()):
     if n.startswith('test_'): f(); print('ok', n)

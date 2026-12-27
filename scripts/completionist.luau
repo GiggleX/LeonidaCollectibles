@@ -384,6 +384,7 @@ for _, c in ipairs(all_data) do
             end
         end
         for _, s in ipairs(parts.added.spots[c.id]) do
+            s.keys = parts.added.all_keys(s[1], s.keys)
             table.insert(c.spots, s)
         end
     end
@@ -1083,6 +1084,18 @@ local function shade_index(key: string): number?
     return nil
 end
 
+function parts.untold(l: any, cat: any, n: number?)
+    l.own_hint = l.own_hint or l.hint
+    local more = 0
+    if not cat.waiting and (cat.seen or n) ~= nil then
+        more = cat.seen or n
+        for _, s in ipairs(cat.spots) do
+            more -= if found[s.id] then 1 else 0
+        end
+    end
+    l.hint = if more >= 1 then F("%d more were found before, and the game doesn't say which ones. Tick those by hand.", more) else l.own_hint
+end
+
 -- line.part: 0 to 1 for the bar. line.value: the text. line.done: nothing left to do.
 local function read_line(l: any)
     if l.fixed or l.trophy ~= nil then
@@ -1113,6 +1126,9 @@ local function read_line(l: any)
     local part = if pct ~= nil then pct / 100 elseif n ~= nil and of ~= nil then n / of else 0
     l.part = math.clamp(part, 0, 1)
     l.done = part >= 0.9999
+    if l.cat == "flamingo" or l.cat == "standout" then
+        parts.untold(l, cat, n)
+    end
     if n == nil or of == nil then
         l.value = if pct ~= nil then string.format("%.0f%%", pct) else "-"
     elseif l.money then

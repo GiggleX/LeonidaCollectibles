@@ -136,11 +136,13 @@ You get at most two messages for each closing mission: one when it is three miss
 
 ### 6. Tick what you found before
 
-Lists that tick themselves pick up what you found before you installed the mod. For the others, open the list, pick an entry and press **Space**, or use the hover card. The next section says which lists those are.
+Lists that tick themselves pick up what you found before you installed the mod, except for flamingos and some standout vehicles. For the others, open the list, pick an entry and press **Space**, or use the hover card. The next section says which lists those are.
 
 ## What ticks itself, and what doesn't
 
 The mod can only tick what the game records. For some things the game remembers each item, for some only a total, and for some nothing at all.
+
+> **Installing with progress?** Flamingos you already found, and up to 78 standout vehicles, still show as open on the map and in their lists, because the mod can't tell which ones they were. The main count in the menu is the game's own number and is right, and the foot of the menu says how many were found before. Tick those by hand. The ones you find afterwards tick at the closest spot, which hasn't been tried in the game yet. If the mod can't tell which spot it was, it ticks none.
 
 | How it works | Lists |
 |---|---|
@@ -161,7 +163,7 @@ The game's **Challenges** only show as a total. The game keeps no list of them t
 ### How reliable are the automatic ticks?
 
 - **They can lag behind the game.** In an earlier version, compared with the game's own counts, hoops, WAiNK locations, underwater finds, fish, weapons, payday loan jobs and race challenges agreed. Gang operations, vehicles, animals and especially standout vehicles had some missing. The last three lists were extended after that check and have not been counted again.
-- **Flamingos and those 78 standout vehicles are the least tested.** Ticking them from the game's count has only been tested outside the game so far. If one is missing or the wrong one is ticked, correct it by hand and please report it.
+- **Flamingos and those 78 standout vehicles are the least tested.** If one is missing or the wrong one is ticked, correct it by hand and please report it.
 - **Icons go away with a slight delay.** After you pick something up, it takes a moment before its icon disappears. If an icon stays for good, please report it.
 - **The number on a page can differ from the ticks in its list.** Where the game keeps a count, the page shows the game's number.
 
