@@ -50,9 +50,13 @@ frame_gen_compat = off
 
 ### PlayStation buttons are shown for another controller
 
-The menu and the hover cards can show PlayStation buttons although you use a different controller. This was seen with an 8BitDo controller. With **Button Names** set to **Automatic**, the mod only shows Xbox buttons if VISE detects the controller as an Xbox controller, and PlayStation buttons otherwise.
+The menu and the hover cards can show PlayStation buttons although you use a different controller. This was seen with an 8BitDo controller.
 
-To change the icons, set **Settings > Button Names** to **Xbox**. This only affects the icons, not the controls.
+With **Button Names** set to **Automatic**, the mod checks only once, while it loads, whether VISE detects an Xbox-compatible controller. If the controller is detected later, PlayStation buttons are shown until you restart the game.
+
+To change the icons, set **Settings > Button Names** to **Xbox**. The setting applies immediately and only affects the icons, not the controls. Turning the controller on before you start the game may also help, but this has not been tested.
+
+If you use a PlayStation controller and see Xbox buttons, set **Button Names** to **PlayStation**.
 
 ### The installer does not find the mod loader or the game
 
