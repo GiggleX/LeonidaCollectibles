@@ -108,7 +108,7 @@ The most recent change applies, whether you made it in the file or in the menu. 
 | Tour Length | 10 stops | 5, 10, 15 or 20 stops. |
 | Progress Box | Off | Shows a small progress display on the screen. |
 | Theme | Vice | One of six colour themes. |
-| Button Names | Automatic | Xbox or PlayStation button names. |
+| Button Names | Automatic | Xbox or PlayStation button icons. **Automatic** shows PlayStation buttons unless VISE detects an Xbox controller. |
 | Update Notice | On | Only with the [mouse add-on](mouse-add-on.md). Checks GitHub for a newer version. |
 
 **Menu Pages** hides categories or changes their order. Hidden categories are still tracked. **Reset Settings** restores all settings and keybinds and leaves your progress unchanged.

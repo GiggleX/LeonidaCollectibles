@@ -48,6 +48,12 @@ If the game shows a message about `frame_gen_compat`, VISE is using a drawing mo
 frame_gen_compat = off
 ```
 
+### PlayStation buttons are shown for another controller
+
+The menu and the hover cards can show PlayStation buttons although you use a different controller. This was seen with an 8BitDo controller. With **Button Names** set to **Automatic**, the mod only shows Xbox buttons if VISE detects the controller as an Xbox controller, and PlayStation buttons otherwise.
+
+To change the icons, set **Settings > Button Names** to **Xbox**. This only affects the icons, not the controls.
+
 ### The installer does not find the mod loader or the game
 
 Select the folder when the installer asks for it:
