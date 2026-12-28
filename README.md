@@ -251,5 +251,3 @@ Leonida Collectibles as a whole is under the **GNU General Public License, versi
 What gang operations need was put together from several players' guides: facts only, no text taken over.
 
 The pictures and descriptions the installer takes out of your game, and the game shown in the screenshots, are © Rockstar Games. This mod is not made or endorsed by Rockstar Games or Take-Two Interactive.
-
-Fluxer: GiggleX#9701
