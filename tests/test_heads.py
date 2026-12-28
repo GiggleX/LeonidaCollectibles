@@ -1,10 +1,11 @@
 """Moving through a list with headings: never on one, every entry reached, both ways.
 usage: python -X utf8 -I tests/test_heads.py"""
 import re, sys
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    ')
+src = whole(HERE.parent / 'scripts').replace('\t', '    ')
 cut = lambda a, b: src[src.index(a):src.index(b, src.index(a))]
 code = cut('function parts.past_head(', '-- The page as rows') + cut('function parts.fold()', 'local function keep_in_view') + cut('local function step(', 'local function go_nearest')
 code = re.sub(r'\): (?:\(number, number\)|number)\n', ')\n', re.sub(r'(\w+): (?:number|any)(?=[,)])', r'\1', code)).replace(' :: any', '')

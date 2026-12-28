@@ -6,7 +6,16 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $page = 'https://github.com/GiggleX/LeonidaCollectibles/issues/new'
 . (Join-Path $here 'find.ps1')
 
-if (-not $Target) { $Target = $dirs | Where-Object { (Test-Loader $_) -and (Test-Path -LiteralPath (Join-Path $_ 'scripts\completionist.luau')) } | Select-Object -First 1 }
+if (-not $Target) {
+    $all = @(Get-Loaders | Where-Object { $_.Mod })
+    $Target = $all | Select-Object -First 1 | ForEach-Object { $_.Path }
+    if ($all.Count -gt 1 -and -not $Quiet) {
+        Say 'This mod is installed in several mod loaders:'
+        for ($i = 0; $i -lt $all.Count; $i++) { Say "  $($i + 1)  $($all[$i].Path)" White }
+        $n = Read-Host 'Which one is the report about? Its number, or Enter for the first'
+        if ($n -match '^\d{1,2}$' -and [int]$n -ge 1 -and [int]$n -le $all.Count) { $Target = $all[[int]$n - 1].Path }
+    }
+}
 if (-not $Target) {
     Say 'Please pick the folder of your mod loader, for example Vodka-continued.'
     $Target = Select-Folder 'The folder of your mod loader, with vise_core.dll in it (for example Vodka-continued)'

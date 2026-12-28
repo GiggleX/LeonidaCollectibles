@@ -32,8 +32,9 @@ The mod was only tested on one PC, with Vodka-continued. Other mod loaders with 
 2. INSTALLATION
 
 1. Close the game.
-2. Extract this folder anywhere and run install.bat. It looks for your mod loader and the game, and asks for a folder if it
-   cannot find one.
+2. Extract this folder anywhere and run install.bat. It lists the mod loaders it finds, with their full paths, and asks which
+   one to use: enter its number, F to choose another folder, or X to stop. If it cannot find your mod loader or the
+   game, it asks for the folder.
 3. Start the game and press F3, or R3 + D-pad down on a controller.
 
 Keep this folder. You need it to update, uninstall or report a problem.
@@ -54,6 +55,9 @@ installed is not changed.
 
 Close the game and run update.bat. It downloads the newest release from GitHub, verifies it and installs it. You can also
 download the new version and run its install.bat. Your progress, settings and keybind file are kept.
+
+If the mod is installed in several mod loaders, update.bat, uninstall.bat and report.bat ask which one you
+mean.
 
 update.bat does not update the mouse add-on.
 
@@ -155,6 +159,7 @@ Savegames
 - Story & Tasks and Mission Spoilers: story missions and optional tasks are hidden by default.
 - Missables: Warning: how many story missions in advance a warning appears.
 - UI Scale: 75, 100 or 125 %.
+- Button Names: "Automatic" follows the controller in use. If the menu shows the wrong buttons, select Xbox or PlayStation.
 - Teleport: off by default.
 - Menu Pages: hides categories or changes their order. Hidden categories are still tracked.
 - Menu Guide: explains the colours and symbols of the menu and shows the installed version.

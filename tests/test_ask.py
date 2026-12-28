@@ -1,10 +1,11 @@
 """The question before a tick by hand: the press that asks never answers, and only a new press does.
 usage: python -X utf8 -I tests/test_ask.py"""
 import re, sys
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); code = src[src.index('function parts.ask('):src.index('parts.told_own = {')]
+src = whole(HERE.parent / 'scripts').replace('\t', '    '); code = src[src.index('function parts.ask('):src.index('parts.told_own = {')]
 code = re.sub(r'(\w+): (string|boolean|number|\(\) -> \(\))(?=[,)])', r'\1', code); code = re.sub(r'\): boolean', ')', code).replace('a.age += dt', 'a.age = a.age + dt').replace('Input.state.held.accept or 0', 'Input.held_for')
 def run(steps):
     now, ticked = {}, []; inp = T(pressed=lambda a: a in now['p']); g = dict(parts=T(), Input=inp); Lua(g).run(code, 'ask'); P = g['parts']

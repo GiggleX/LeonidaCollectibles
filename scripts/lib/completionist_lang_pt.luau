@@ -632,7 +632,7 @@ return {
     ["R3 + Down"] = "R3 + baixo", ["R3 + Up"] = "R3 + cima", ["R3 + Left"] = "R3 + esquerda", ["R3 + Right"] = "R3 + direita",
     ["Button Names"] = "Nomes dos botões", ["The names of the controller buttons in this menu."] = "Os nomes dos botões do controle neste menu.",
     ["Automatic"] = "Automático",
-    ["PlayStation names when the controller is not an Xbox one (VISE only sees Xbox ones)."] = "Nomes de PlayStation quando o controle não é de Xbox (o VISE só vê os de Xbox).",
+    ["It follows the controller you use."] = "Eles seguem o controle que você usa.",
     ["Hint Area"] = "Área de dicas",
     ["Exact spot"] = "Lugar exato",
     ["Hidden things only get a wide circle to search. Stuck? Press right on a spot in its list to see exactly where it is."] =

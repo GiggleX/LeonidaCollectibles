@@ -48,13 +48,13 @@ If you know codes, put them in `scripts/lib/completionist_own.luau` next to the 
 
 VISE limits every script. The budgets of this project are lower, so that there is room before anything breaks, and the runner test fails above them.
 
-| What | VISE's limit | Budget | Now (1.2.1) |
+| What | VISE's limit | Budget | Now (1.2.2) |
 |---|---|---|---|
-| Memory of a script | 16 MiB (16,384 KB), with everything not cleared yet | 14,000 KB (was 13,000 before the new menu and the longer lists) | about 13,600 KB at most, and it stays there, after 40,500 frames with the map open; `completionist_map.luau` about 3,000 KB |
+| Memory of a script | 16 MiB (16,384 KB), with everything not cleared yet | 14,000 KB (was 13,000 before the new menu and the longer lists) | about 13,400 KB at most, and it stays there, after 40,500 frames with the map open; `completionist_map.luau` about 3,000 KB |
 | Work per tick (loop rounds, calls and returns) | 120,000 | 80,000 | between 70,000 and 80,000 at worst, when a long list opens |
 | Work in one stage of the start | 120,000 | 60,000 | under 30,000, also with a language selected and every entry marked |
-| Size of one source file | 256 KiB | 220 KiB | `completionist.luau` 215 KiB, `_stores_names` 179 KiB |
-| Local names at the top of a file | 200 | 190 (`tests/luaucheck.py`) | `completionist.luau` 190 |
+| Size of one source file | 256 KiB | 220 KiB | `_stores_names` 179 KiB, `completionist.luau` 148 KiB, `_menu` 74 KiB |
+| Local names at the top of a file | 200 | 190 (`tests/luaucheck.py`) | `_wide` 183, `completionist.luau` 138, `_menu` 112 |
 | Garbage per frame while the map is open | none of its own | less than 1 KB, less than 14 KB for a new card | 0.3 KB and 11.2 KB |
 | Pieces the wide menu draws per frame | none known | no more than before a change | 190 to 320, 3 to 9 of them gradients |
 
@@ -65,12 +65,12 @@ VISE limits every script. The budgets of this project are lower, so that there i
 
 ## Rules for new features
 
-1. An entry of a list is a row: `{ id, x, y, z, name, distance }`, and its other fields are looked up (`parts.ROW` in `tools/shortcuts.py`). In a loop over all entries read `s[1] or s.id`, `s[2]`, `s[3]`. Ask other fields last: each one costs a function call, also when it is not there.
+1. An entry of a list is a row: `{ id, where its place starts, distance, name }`, and its other fields are looked up (`tools/pack.py`). The places of a list are in one buffer, `cat.at`. In a loop over all entries read `s[1] or s.id`, `s[3]` for the distance and `buffer.readf32(cat.at, s[2])` for x (`+ 4` for y), if the list has a `cat.at`. Ask other fields last: each one costs a function call, also when it is not there. The codes and areas of an entry are read through `completionist_pack.luau`.
 2. Work over all entries (about 4,300) is spread over several ticks, or gets a tick of its own (`parts.heavy`).
 3. Long texts belong to the small script: a new kind in `completionist_texts.luau`, read one line at a time. The big script never loads such a file.
 4. New lists cost about 0.2 KB of memory for each entry. Tables that are only looked at now and then are kept as one text and read by line, as in `completionist_needs.luau`.
 5. No new tables or texts per frame in `on_hud` or while the map is open: make it once and keep it (`completionist_mapcard.luau` does: `make` once, `draw` every frame).
-6. No new local names at the top of `completionist.luau`: put them into `parts`.
+6. No new local names at the top of `completionist.luau`: put them into `parts`. The menu is cut out of it into `completionist_menu.luau` as the last step (`tools/split.py`). What both files use goes through the table `share`, and the tool works that out by itself. A test that looks for code reads both as one with `tests/source.py`.
 7. A button of the menu is read from one source (`completionist_buttons`): VISE once it has seen the controller, the game's names only before that. A new action goes through `parts.binds`, and a new game control the menu could trigger goes into the lists that `buttons.block` holds back.
 8. The whole mod is inside the function `start` of `completionist.luau`, which gives up the current tick at every `vise.wait(0)` (`tools/stages.py`, the last build step). Put new work at the start between two of these calls, or add another one. Never put it outside of `start`.
 9. Never replace files while the game runs: VISE loads a changed script again at once.

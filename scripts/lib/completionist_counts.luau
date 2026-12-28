@@ -64,7 +64,7 @@ local function mine(cat, rule)
             end
             if got and ticked[id] then
                 hand = hand + 1
-            elseif not got and (rule.blind and not host.recorded(s) or not rule.blind and (s.names == nil or #s.names == 0)) then
+            elseif not got and (rule.blind and not host.recorded(s) or not rule.blind and s.names == nil) then
                 blind = blind + 1
             end
         end

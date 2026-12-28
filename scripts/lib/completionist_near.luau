@@ -1,6 +1,7 @@
 -- What is found close by leaves the map at once: entries near the player are asked for twice a second, on top of the
 -- round through all lists (one list each half second). Also which entries are the closest to another one.
 
+local pack = require("completionist_pack")
 local near = {}
 local host = nil
 local FAR = 250 -- metres; some things are shot from far away
@@ -17,11 +18,7 @@ end
 
 local function apart(s, x, y)
     if s.areas ~= nil then
-        local best = math.huge
-        for i = 1, #s.areas, 4 do
-            best = math.min(best, math.sqrt((s.areas[i] - x) ^ 2 + (s.areas[i + 1] - y) ^ 2) - s.areas[i + 3])
-        end
-        return best
+        return pack.edge(s.areas, x, y)
     elseif s.nowhere or s.x == nil then
         return math.huge
     end
@@ -46,9 +43,9 @@ local function look(x, y)
             local few = {}
             if not cat.waiting then
                 local areas, found = areas_in(cat), host.found
+                local at = cat.at -- the places, in a list the game keeps (tools/pack.py)
                 for _, s in ipairs(cat.spots) do
-                    local sx, sy = s[2], s[3]
-                    if not areas and sx ~= nil and (math.abs(sx - x) > FAR or math.abs(sy - y) > FAR) then
+                    if not areas and at ~= nil and (math.abs(buffer.readf32(at, s[2]) - x) > FAR or math.abs(buffer.readf32(at, s[2] + 4) - y) > FAR) then
                         -- far away: most of them
                     elseif not found[s[1] or s.id] and apart(s, x, y) <= FAR then
                         table.insert(few, s)
@@ -104,9 +101,15 @@ function near.others(s, most)
     local found, lim = host.found, WIDE -- lim: as far as an entry may be to get into the list
     for _, cat in ipairs(host.all) do
         if cat ~= s.cat and not cat.missions and not cat.shop and (host.shown == nil or host.shown(cat)) then
+            local at = cat.at
             for _, o in ipairs(cat.spots) do
                 -- This looks at every entry there is, so the cheap questions come first: a field that is not there costs a step (BUILDING.md)
-                local dx, dy = (o[2] or o.x or 1e9) - sx, (o[3] or o.y or 1e9) - sy
+                local dx, dy
+                if at ~= nil then
+                    dx, dy = buffer.readf32(at, o[2]) - sx, buffer.readf32(at, o[2] + 4) - sy
+                else
+                    dx, dy = (o.x or 1e9) - sx, (o.y or 1e9) - sy
+                end
                 if dx < lim and dx > -lim and dy < lim and dy > -lim and not found[o[1] or o.id] and dx * dx + dy * dy < lim * lim
                     and not o.nowhere and o.areas == nil and not o.mission and not o.shop and not o.garment then
                     local d = math.sqrt(dx * dx + dy * dy)

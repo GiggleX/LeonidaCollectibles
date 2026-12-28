@@ -1,10 +1,11 @@
 """A tick from the map: only its own icons go, the lists stay in step. Runs parts.take_off out of the built script.
 usage: python -X utf8 -I tests/test_take_off.py"""
 import re, sys
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    ')
+src = whole(HERE.parent / 'scripts').replace('\t', '    ')
 code = src[src.index('function parts.take_off'):src.index('-- Found since the last look')].replace('(spot: Spot)', '(spot)').replace('local s: any', 'local s').replace('n += 1', 'n = n + 1')
 def remove(t, i): v = t.get(i); n = t.n(); [t.set(j, t.get(j + 1)) for j in range(int(i), n + 1)]; return v
 def run(which, view=1, nxt=None):

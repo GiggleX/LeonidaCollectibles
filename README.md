@@ -92,7 +92,7 @@ More screenshots, including the menu, are in the [user guide](docs/user-guide.md
 
 1. Close the game.
 2. Download `LeonidaCollectibles.zip` from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest) and extract it to any folder.
-3. Run `install.bat`. It looks for your mod loader and the game, and asks for a folder if it cannot find one.
+3. Run `install.bat`. It lists the mod loaders it finds and asks which one to use: enter its number, or <kbd>F</kbd> to choose another folder. If it cannot find your mod loader or the game, it asks for the folder.
 4. Start the game and press <kbd>F3</kbd>, or R3 + D-pad down on a controller.
 
 Keep the extracted folder. You need it to update, uninstall or report a problem.

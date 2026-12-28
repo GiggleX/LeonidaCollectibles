@@ -33,7 +33,7 @@ For limits of automatic tracking, see [Progress tracking](progress-tracking.md).
 
 1. Check that VISE is installed in the mod loader you start the game with, and that its version is 1.0.1 or newer.
 2. Another program or mod may use <kbd>F3</kbd>. Try R3 + D-pad down on a controller, or [change the key in the keybind file](controls-and-settings.md#in-a-file).
-3. If you have several mod loaders, run `install.bat` again and choose the one you play with.
+3. If you have several mod loaders, run `install.bat` again and choose the one you play with. The installer shows the full path of each one.
 4. If you use version 1.2.0, [update the mod](../README.md#updating-and-uninstalling). That version can fail to load if a language other than English is selected manually, or if a very large number of entries, about 1,500 or more, were marked as found. This was only seen in tests and was fixed in 1.2.1.
 
 ### Two menus open at once
@@ -48,19 +48,24 @@ If the game shows a message about `frame_gen_compat`, VISE is using a drawing mo
 frame_gen_compat = off
 ```
 
-### PlayStation buttons are shown for another controller
+### The menu shows the wrong controller buttons
 
-The menu and the hover cards can show PlayStation buttons although you use a different controller. This was seen with an 8BitDo controller.
+With **Button Names** set to **Automatic**, the icons follow the type of controller in use, usually within a second. The wrong icons can still appear for a moment after the game starts.
 
-With **Button Names** set to **Automatic**, the mod checks only once, while it loads, whether VISE detects an Xbox-compatible controller. If the controller is detected later, PlayStation buttons are shown until you restart the game.
 
-To change the icons, set **Settings > Button Names** to **Xbox**. The setting applies immediately and only affects the icons, not the controls. Turning the controller on before you start the game may also help, but this has not been tested.
+- DualSense and DualShock controllers show PlayStation buttons.
+- Xbox and Nintendo controllers show Xbox buttons. There are no Nintendo icons.
+- A controller whose type VISE cannot identify shows PlayStation buttons.
 
-If you use a PlayStation controller and see Xbox buttons, set **Button Names** to **PlayStation**.
+If you switch controllers while the map is open, the hover cards change after you close the map. The icons were confirmed in the game with an 8BitDo controller. Other types and switching between them were only tested with simulated controllers.
+
+To choose the icons yourself, set **Settings > Button Names** to **Xbox** or **PlayStation**. This only affects the icons, not the controls.
+
+In versions before 1.2.2, the mod checked the controller only once, while it loaded, and could show the wrong buttons until the game was restarted.
 
 ### The installer does not find the mod loader or the game
 
-Select the folder when the installer asks for it:
+The installer checks the settings of known launchers, and searches the desktop, downloads, documents and drives a few folders deep for up to 10 seconds. If your folder is not found, select it when the installer asks for it:
 
 - **Mod loader:** the folder that contains `vise_core.dll` and `scripts`, for example the one of Vodka-continued.
 - **Game:** the folder that contains `game_scarlett_master.exe`.

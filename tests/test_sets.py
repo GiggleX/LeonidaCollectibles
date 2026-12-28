@@ -1,5 +1,6 @@
 """Standout vehicles without a code of their own: ticked by set. usage: python -X utf8 -I tests/test_sets.py"""
 import re, sys
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.setrecursionlimit(20000)
 from minilua import Lua, Table as T
@@ -51,7 +52,7 @@ def test_the_real_lists():
     lists = (LIB / 'completionist_lists.luau').read_text(encoding='utf-8'); assert not [c for c in codes if '%x' % c in lists]
 def start(own):
     """The part of completionist.luau that puts the added entries and your own codes into the lists, run for real."""
-    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); cut = lambda a, b: main[main.index(a):main.index(b, main.index(a))]
+    main = whole(LIB.parent).replace('\t', '    '); cut = lambda a, b: main[main.index(a):main.index(b, main.index(a))]
     fn = cut('function parts.added.all_keys(', '\nlocal cats').replace('(id: string, own: any): any', '(id, own)'); src = fn + '\n' + cut('-- lib/completionist_own.luau, if', 'for id, at in pairs(parts.added.places)')
     got = {}; lists = T(); known = {}
     for name in ('standout', 'flamingo'): c = T(id=name, spots=T()); c.get('spots').set(1, T(**{'keys': arr([7])})); c.get('spots').get(1).set(1, 'k-old'); lists.set(lists.n() + 1, c); got[name] = c.get('spots')
@@ -79,14 +80,14 @@ def test_no_standout_code_by_hand():   # each link has to come from the game's f
     assert sum(r[0] == 'standout' for r in rows) == 81 and not [r for r in rows if r[0] == 'standout' and r[2] != '-']
     rows = start(None)[0]; assert sorted(i for i in rows if not rows[i]) == []
 def test_discovered_counts():
-    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); a = main.index('function parts.met('); src = main[a:main.index('\nend\n', a) + 4].replace('(cat: any, code: number): boolean', '(cat, code)')
+    main = whole(LIB.parent).replace('\t', '    '); a = main.index('function parts.met('); src = main[a:main.index('\nend\n', a) + 4].replace('(cat: any, code: number): boolean', '(cat, code)')
     asked = []; parts = T(in_its_list=lambda kind, code: asked.append(('PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP', 0, kind)) or code == 5); call = lambda n, sig, who, kind, code: asked.append((n, who, kind)) or code == 5
     Lua(dict(G, parts=parts, vise=T(native=T(call=call)), pcall=lambda f, *a: [True, f(*a)])).run(src, 'met'); f = lambda *a: one(parts.get('met')(*a))
     assert f(T(id='standout'), 5) and not f(T(id='standout'), 6) and not f(T(id='variant'), 5); assert asked == [('PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP', 0, 3)] * 2
     assert main.count('is_done(cat.base, name) or parts.met(cat, name)') == 1 and main.count('is_done(cat.base, code) or parts.met(cat, code)') == 1
 def test_the_count_of_the_page():
     import struct
-    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); a = main.index('function parts.studied('); src = main[a:main.index('\nend\n', a) + 4].replace('(): number?', '()').replace('{} \n', '{}\n')
+    main = whole(LIB.parent).replace('\t', '    '); a = main.index('function parts.studied('); src = main[a:main.index('\nend\n', a) + 4].replace('(): number?', '()').replace('{} \n', '{}\n')
     def run(have):
         buf = T(writeu32=lambda b, o, v: b.set(o, v), fill=lambda b, o, v: b.set('v', 0), readi32=lambda b, o: b.get('v'))
         def call(n, sig, i, o):
@@ -97,7 +98,7 @@ def test_the_count_of_the_page():
     assert run({'vehicles': 352, 0x2b12592f: 195}) == 157 and run({'vehicles': 352}) is None and run({'vehicles': 1, 0x2b12592f: 2}) is None
     assert 'n = parts.studied() or n' in main and 'of = 281' in (LIB / 'completionist_lines.luau').read_text(encoding='utf-8')
 def test_the_menu_says_so():
-    main = (LIB.parent / 'completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); a = main.index('function parts.untold('); src = main[a:main.index('\n-- line.part', a)].replace('(l: any, cat: any, n: number?)', '(l, cat, n)')
+    main = whole(LIB.parent).replace('\t', '    '); a = main.index('function parts.untold('); src = main[a:main.index('\n-- line.part', a)].replace('(l: any, cat: any, n: number?)', '(l, cat, n)')
     parts, found = T(), T(); parts.set('linked', T(counts=lambda i, f: f.get(i) is True)); Lua(dict(G, parts=parts, found=found, F=lambda t, n: t % n)).run(src, 'untold'); f = parts.get('untold')
     cat = T(spots=arr([T(id='a'), T(id='b'), T(id='c')])); l = T(hint='Old.'); found.set('a', True); f(l, cat, 3); assert l.get('hint').startswith('2 more were found before'), l.get('hint')
     cat.set('seen', 1); f(l, cat, 3); assert l.get('hint') == 'Old.'; cat.set('seen', None); cat.set('waiting', True); f(l, cat, 3); assert l.get('hint') == 'Old.'; cat.set('waiting', None); f(l, cat, None); assert l.get('hint') == 'Old.'

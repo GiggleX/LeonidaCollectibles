@@ -2,6 +2,28 @@
 
 Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your ticks or settings.
 
+## 1.2.2
+
+This version makes the installer easier to use and fixes the button icons of some controllers. Lists and tracking are unchanged.
+
+**To update:** close the game and run `update.bat` if you have 1.1.0 or newer, or the new `install.bat` from any version. Your progress and settings are kept. The mouse add-on has not changed.
+
+### Changed
+
+- `install.bat` finds mod loaders in more places, lists them with their full paths, and asks which one to use.
+- `update.bat`, `uninstall.bat` and `report.bat` ask which mod loader you mean if the mod is installed in several.
+- The mod uses about 0.5 MB less memory.
+- This version was tested in the game with VISE 1.2.0 on Vodka-continued.
+
+### Fixed
+
+- The menu and the map cards could show the wrong controller buttons, for example PlayStation buttons for an 8BitDo controller. With **Button Names** set to **Automatic**, they now follow the controller in use.
+
+### Known issues
+
+- The new search for mod loaders has only been tested with test folders, not with every kind of mod loader. If yours is not found, you can select its folder.
+- The known issues of 1.2.1 still apply. See [Troubleshooting](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#known-issues).
+
 ## 1.2.1
 
 This version fixes a problem that could keep 1.2.0 from loading after a restart. Lists, tracking and settings are unchanged.

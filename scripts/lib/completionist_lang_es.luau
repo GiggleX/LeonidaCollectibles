@@ -824,6 +824,6 @@ return {
     ["Button Names"] = "Nombres de botones",
     ["The names of the controller buttons in this menu."] = "Los nombres de los botones del mando en este menú.",
     ["Automatic"] = "Automático",
-    ["PlayStation names when the controller is not an Xbox one (VISE only sees Xbox ones)."] = "Nombres de PlayStation cuando el mando no es de Xbox (VISE solo ve los de Xbox).",
+    ["It follows the controller you use."] = "Siguen al mando que usas.",
     ["Space"] = "Espacio",
 }

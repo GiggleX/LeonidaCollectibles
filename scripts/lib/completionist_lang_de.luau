@@ -802,7 +802,7 @@ return {
     ["Button Names"] = "Tastennamen",
     ["The names of the controller buttons in this menu."] = "Die Namen der Controller-Tasten in diesem Menü.",
     ["Automatic"] = "Automatisch",
-    ["PlayStation names when the controller is not an Xbox one (VISE only sees Xbox ones)."] = "PlayStation-Namen, wenn es kein Xbox-Controller ist (VISE erkennt nur diese).",
+    ["It follows the controller you use."] = "Sie richten sich nach dem Controller, den du benutzt.",
     ["Spot"] = "Ort",
     ["NE"] = "NO",
     ["SE"] = "SO",

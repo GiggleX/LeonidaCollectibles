@@ -1,10 +1,11 @@
 """The menu's keys with a tool that presses controller buttons for them: Q also comes as RB. Runs the built code on a small copy of ui_kit_input's poll.
 usage: python -X utf8 -I tests/test_keys.py"""
 import re, sys
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T, LuaError
-src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    ')
+src = whole(HERE.parent / 'scripts').replace('\t', '    ')
 code = src[src.index('    local MENU_KEYS'):]; code = code[:code.index('\nend\n')]
 code = re.sub(r'    parts\.buttons\.use\(.*\)\n', '', code)
 for a, b in ((': { [string]: string }', ''), (': { [string]: boolean }', ''), ('(dt: number)', '(dt)'), ('since += dt', 'since = since + dt')): code = code.replace(a, b)

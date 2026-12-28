@@ -1192,9 +1192,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecod
 import more_lists, more_pages, wide_menu, shortcuts, mouse_side, vaults, buttons, from_before, columns, settings, findings, keys, manual, legend
 main = legend.main_script(manual.main_script(keys.main_script(findings.main_script(settings.main_script(columns.main_script(from_before.main_script(buttons.main_script(vaults.main_script(mouse_side.main_script(shortcuts.main_script(wide_menu.main_script(more_pages.main_script(main, once), once), once), once), once), once), once), once), once), once), once), once), once)
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
-import fewer_locals, after_25, after_26, stages
-main = after_26.main_script(after_25.main_script(main, once), once)
-T(out / 'completionist.luau', stages.main_script(findings.tabs(fewer_locals.fewer(main))))
+import fewer_locals, after_25, after_26, stages, split, pack, pads
+main = pads.main_script(pack.main_script(after_26.main_script(after_25.main_script(main, once), once), once), once)
+main, part = split.menu(stages.main_script(findings.tabs(fewer_locals.fewer(main))))   # last: nothing may change the main script after this
+T(out / 'completionist.luau', main); T(out / 'lib/completionist_menu.luau', part)
 p = out / 'lib/completionist_lines.luau'; T(p, more_pages.lines(p.read_text(encoding='utf-8'), once))
 for f in ('lines', 'trophies'): p = out / f'lib/completionist_{f}.luau'; T(p, getattr(vaults, f)(p.read_text(encoding='utf-8'), once))
 p = out / 'lib/completionist_data.luau'; T(p, more_lists.data(vaults.data(p.read_text(encoding='utf-8'))))
@@ -1392,4 +1393,5 @@ T(out / 'lib/completionist_pins.luau', pins)
 T(out / 'lib/completionist_box.luau', change(src / 'lib/completionist_box.luau', [('-- where: "top",', '-- Is this no time to show anything?\nfunction box.is_hidden(): boolean\n    return hidden ~= nil\nend\n\n-- where: "top",')]))
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
 import more_icons; more_icons.add(out / 'lib')
+for f in pads.WORDS: p = out / f'lib/completionist_lang_{f}.luau'; T(p, pads.words(p.read_text(encoding='utf-8'), f, once))
 print('made', len(list(out.rglob('*.luau'))), 'scripts')

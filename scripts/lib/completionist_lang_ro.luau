@@ -824,6 +824,6 @@ return {
     ["Button Names"] = "Numele butoanelor",
     ["The names of the controller buttons in this menu."] = "Numele butoanelor de pe controller în acest meniu.",
     ["Automatic"] = "Automat",
-    ["PlayStation names when the controller is not an Xbox one (VISE only sees Xbox ones)."] = "Nume de PlayStation când controllerul nu e de Xbox (VISE le vede doar pe cele de Xbox).",
+    ["It follows the controller you use."] = "Se potrivesc cu controllerul pe care îl folosești.",
     ["Space"] = "Spațiu",
 }

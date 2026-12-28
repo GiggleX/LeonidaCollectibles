@@ -1,5 +1,6 @@
 """Any key or button for a shortcut, and the player's file for them. usage: python -X utf8 -I tests/test_listen.py"""
 import re, sys
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.argv = sys.argv[:1]
 from test_wide import T, load, one, vals, D
@@ -29,7 +30,7 @@ def test_vodka():   # the launcher's own keys: not by pressing, not from the fil
     for n in ('F5', 'F6', 'F8', 'F9', 'F10', 'F11'):
         for i in ('key', 'mark_key'): w.start(i); w.go(); w.tap([n]); assert w.on and not w.set and 'VODKA' in w.said[0], (n, i); assert w.l.get('read')(i, n, False)[0] is None
     r = w.l.get('file')(True, D(dict(open_menu='F6')), one(w.b.get('names')()), None, w.b.get('in_menu')); assert not vals(r[0]) and vals(w.l.get('trouble')) == ['open_menu = "F6" (VODKA)']
-    s = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8'); assert not re.search(r'\{ "F(5|6|8|9|10|11)", "F', s)
+    s = whole(HERE.parent / 'scripts'); assert not re.search(r'\{ "F(5|6|8|9|10|11)", "F', s)
 def test_buttons():
     w = World()
     def pick(id_, *seq):
@@ -50,7 +51,7 @@ def test_file():
 def test_template():   # every line of the file that comes with the mod can be used, and says what the mod starts with
     text = (HERE.parent / 'installer/completionist_keys.luau').read_text(encoding='utf-8'); w = World(); names = one(w.b.get('names')()); lines = dict(re.findall(r'(?m)^    -- (\w+) = "([^"]+)",', text)); assert set(lines) == set(names.d), set(lines) ^ set(names.d)
     now = w.l.get('file')(True, D(lines), names, None, w.b.get('in_menu'))[1].d; assert not vals(w.l.get('trouble')) and '\nreturn {\n' in text
-    start = {}; s = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8'); [start.__setitem__(i, v.strip('"')) for i, v in re.findall(r'id = "(\w+)", name = "[^"]+", start = ("[^"]*"|true)', s)]; L = T(); L.set(1, T(id='icons_pad')); w.b.get('add')(L); [start.__setitem__(x.get('id'), x.get('start')) for x in vals(L) if x.get('start')]
+    start = {}; s = whole(HERE.parent / 'scripts'); [start.__setitem__(i, v.strip('"')) for i, v in re.findall(r'id = "(\w+)", name = "[^"]+", start = ("[^"]*"|true)', s)]; L = T(); L.set(1, T(id='icons_pad')); w.b.get('add')(L); [start.__setitem__(x.get('id'), x.get('start')) for x in vals(L) if x.get('start')]
     assert all(('true' if v is True else v) == start[i] for i, v in now.items()), {i: (v, start[i]) for i, v in now.items() if ('true' if v is True else v) != start[i]}
 if __name__ == '__main__':
     for n, f in list(globals().items()):

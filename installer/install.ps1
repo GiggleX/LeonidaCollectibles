@@ -1,8 +1,9 @@
 # Installs Leonida Collectibles, takes it out again with -Uninstall, or gets the newest release with -Update.
 # Started by install.bat, uninstall.bat and update.bat. Only -Update goes online, and installing VISE where it is missing,
 # which asks first. -Vise: yes to that question. -Clean: yes to moving other copies of the mod out of the way. -ViseZip: VISE's package, already downloaded.
+# -Target: the mod loader, without a question. -Look: only look for mod loaders in this folder.
 # It reads the pictures from the player's own copy of the game and never writes there.
-param([string]$Target, [string]$Game, [switch]$Uninstall, [switch]$Update, [switch]$Quiet, [switch]$Vise, [switch]$Clean, [string]$ViseZip)
+param([string]$Target, [string]$Game, [switch]$Uninstall, [switch]$Update, [switch]$Quiet, [switch]$Vise, [switch]$Clean, [string]$ViseZip, [string[]]$Look)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $from = Join-Path (Split-Path -Parent $here) 'scripts'
@@ -14,17 +15,14 @@ function Test-Game($d) { $d -and (Test-Path -LiteralPath (Join-Path $d $pack)) }
 # ---- the mod loader ----
 # A loader without VISE: ask, then let vise.ps1 get it. Says nothing about a loader that has VISE already.
 function Add-Vise($found) {
-    if ($Uninstall -or $Update) { Stop-Here 'No mod loader with VISE was found, so this mod is not installed there. Nothing was changed.' }
+    if ($Uninstall -or $Update) {   # only another folder that has the mod helps
+        $dir = if (-not $Quiet) { Select-Folder 'The folder of the mod loader this mod is installed in' }
+        if ($dir -and (Test-Loader $dir)) { return $dir }
+        Stop-Here 'This mod is not installed there. Nothing was changed.'
+    }
     . (Join-Path $here 'vise.ps1')
-    Say "`nThis mod needs VISE (VI Script Extender, by letilav0), and it was not found in your mod loader." Yellow
     $dir = $null
     if ($found.Count -eq 1) { $dir = $found[0] }
-    elseif ($found.Count -gt 1 -and -not $Quiet) {
-        Say 'Several mod loaders were found:'
-        for ($i = 0; $i -lt $found.Count; $i++) { Say "  $($i + 1)  $($found[$i])" }
-        $n = Read-Host 'Which one do you play with? Its number, or Enter to pick another folder'
-        if ($n -match '^\d{1,2}$' -and [int]$n -ge 1 -and [int]$n -le $found.Count) { $dir = $found[[int]$n - 1] }
-    }
     if (-not $dir) {
         Say 'Please pick the folder of your mod loader: the one with the program that starts the game, for example Vodka-continued.'
         $dir = Select-Folder 'The folder of your mod loader, with the program that starts the game in it (for example Vodka-continued)'
@@ -34,7 +32,7 @@ function Add-Vise($found) {
         if (Test-Game $dir) { Stop-Here "That is the game's own folder. VISE belongs into the folder of your mod loader.`nNothing was changed." }
         if (-not (Get-ChildItem -LiteralPath $dir -Filter '*.exe' -File) -and -not (Get-ChildItem -Path (Join-Path $dir 'bin\*.exe') -File -ErrorAction SilentlyContinue)) { Stop-Here "There is no program in $dir, so it can't be a mod loader.`nNothing was changed." }
     }
-    Say "`nMod loader without VISE:  $dir"
+    Say "`nThis mod needs VISE (VI Script Extender, by letilav0), and it was not found in $dir" Yellow
     Say 'This script can install VISE there now. EXPERIMENTAL: there are many different mod loaders, and not all were tried.' Yellow
     Say "  - It downloads VISE's newest release (about 20 MB) from $visePage and checks it."
     Say "  - VISE's own installer puts it into the folder above. Files it replaces are kept as copies ending in .pre-vise.bak."
@@ -52,22 +50,52 @@ function Assert-Closed($dir) {
         if ($exe -and $exe.StartsWith($dir.TrimEnd('\') + '\', 'OrdinalIgnoreCase') -and $p.ProcessName -notlike '*launcher*') { Stop-Here "The game is running. Please close it, wait a few seconds and start this again.`nNothing was changed." }
     }
 }
+# Shows every mod loader that was found, with its path, and asks. Also when there is only one.
+function Select-Loader($all) {
+    $n = 0
+    if ($all) {
+        Say $(if ($all.Count -eq 1) { "`nOne mod loader was found:" } else { "`n$($all.Count) mod loaders were found:" })
+        foreach ($l in $all) {
+            $n++; $about = @()
+            if ($l.Chosen) { $about += 'set in your launcher' }
+            if ($l.Mod) { $about += 'has this mod' }
+            if (-not $l.Vise) { $about += 'without VISE' }
+            Say ("  {0,2}  {1}{2}" -f $n, $l.Path, $(if ($about) { "   ($($about -join ', '))" })) White
+        }
+        $verb = if ($Update) { 'Which one should be updated?' } elseif ($Uninstall) { 'Which one should the mod be removed from?' } else { 'Which one do you play with?' }
+        for ($try = 0; $try -lt 5; $try++) {
+            $a = "$(Read-Host "$verb Type its number, F for another folder, or X to stop")".Trim()
+            if ($a -match '^\d{1,3}$' -and [int]$a -ge 1 -and [int]$a -le $n) {
+                $l = $all[[int]$a - 1]
+                if ($l.Vise) { return $l.Path }
+                return Add-Vise @($l.Path) | Select-Object -Last 1
+            }
+            if ($a -eq 'x') { Stop-Here 'Nothing was changed.' }
+            if ($a -eq 'f') { break }
+            Say "Please type a number from 1 to $n, F or X."
+        }
+        if ($try -eq 5) { Stop-Here 'Nothing was changed.' }
+    }
+    Add-Vise @() | Select-Object -Last 1   # pick a folder
+}
 if ($Target) {
     if (-not (Test-Path -LiteralPath $Target -PathType Container)) { Stop-Here "There is no folder $Target." }
     if (-not (Test-Loader $Target)) { $Target = Add-Vise @((Resolve-Path -LiteralPath $Target).ProviderPath) | Select-Object -Last 1 }
-} else {
-    $all = @($dirs | Where-Object { Test-Loader $_ } | ForEach-Object { (Resolve-Path -LiteralPath $_).ProviderPath.TrimEnd('\') } | Group-Object { $_.ToLowerInvariant() } | ForEach-Object { $_.Group[0] })
+} elseif ($Quiet) {   # nobody to ask: only what the launchers and the folders around this one say
+    $all = @($dirs | Where-Object { Test-Loader $_ })
+    if ($Update -or $Uninstall) { $all = @($all | Where-Object { Test-Path -LiteralPath (Join-Path $_ 'scripts\lib\completionist_files.txt') }) }
     $Target = $all | Select-Object -First 1
-    if ($all.Count -gt 1) {
-        Say 'Several mod loaders with VISE were found:'
-        for ($i = 0; $i -lt $all.Count; $i++) { Say "  $($i + 1)  $($all[$i])" }
-        if (-not $Quiet) {
-            $n = Read-Host 'Which one do you play with? Its number, or Enter for the first'
-            if ($n -match '^\d{1,2}$' -and [int]$n -ge 1 -and [int]$n -le $all.Count) { $Target = $all[[int]$n - 1] }
-        }
-        Say "Only this one is used: $Target" Yellow
-    }
     if (-not $Target) { $Target = Add-Vise @($dirs | Where-Object { Test-Runner $_ }) | Select-Object -Last 1 }
+} else {
+    Say 'Looking for mod loaders ...'
+    $all = @(Get-Loaders $Look)
+    if ($cut) { Say 'This took long, so not every folder was looked at.' }
+    if ($Update -or $Uninstall) {   # only where the mod is; one place needs no question
+        $all = @($all | Where-Object { $_.Mod })
+        if (-not $all) { Stop-Here "This mod was not found in any mod loader. If you have not installed it with install.bat yet, do that first.`nNothing was changed." }
+        if ($all.Count -eq 1) { $Target = $all[0].Path }
+    }
+    if (-not $Target) { $Target = Select-Loader $all }
 }
 $Target = (Resolve-Path -LiteralPath $Target).ProviderPath.TrimEnd('\')
 Say "Mod loader:  $Target"

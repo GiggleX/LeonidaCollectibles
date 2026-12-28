@@ -1,11 +1,12 @@
 """Manual Ticks: what can't be ticked by hand while the setting is off. Runs the functions out of the built script.
 usage: python -X utf8 -I tests/test_manual.py"""
 import re, sys
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
 def one(r): return r[0] if isinstance(r, list) else r
-src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    ')
+src = whole(HERE.parent / 'scripts').replace('\t', '    ')
 i = src.index('function parts.mark(s: Spot)'); code = src[i:src.index('\nend\n', src.index('function parts.locked')) + 5]
 code = re.sub(r'\(s: (?:any|Spot)\)', '(s)', re.sub(r'\): (?:string\?|boolean)', ')', code)).replace('local own: any', 'local own')
 def world(manual=False, recorded=True, read=True, ticked=(), found=(), unsure=(), sure=False, likely=False):

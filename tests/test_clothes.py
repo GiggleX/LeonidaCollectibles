@@ -1,6 +1,7 @@
 """Clothing: the store lists, the wardrobe of a pretend game, what is kept, and the pages of the menu.
 usage: python -X utf8 -I tests/test_clothes.py [file with the wardrobe of a real save]"""
 import re, sys, math
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.setrecursionlimit(20000)
 from minilua import Lua, Table as T, show
@@ -127,7 +128,7 @@ def test_pages_without_a_tab():
     G = base(); m = one(Lua(G).run((LIB / 'completionist_pages.luau').read_text(encoding='utf-8'), 'pages')); lst = T([T(name='A'), T(name='Map', sub=True), T(name='Settings')]); m.get('use')(lst, None, lambda t: None)
     assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['A', 'Settings', 'Map'] and m.get('n') == 2; m.get('toggle')('A'); assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['Settings', 'A', 'Map']
 def test_page_texts():
-    assert 'L(parts.pages.title(PAGES[page_i].name))' in (LIB.parent / 'completionist.luau').read_text(encoding='utf-8').replace('\t', '    ')
+    assert 'L(parts.pages.title(PAGES[page_i].name))' in whole(LIB.parent).replace('\t', '    ')
     for f in LIB.glob('completionist_lang_*.luau'):
         x = f.read_text(encoding='utf-8'); assert all(x.count(w) == 1 for w in ('["100% Checklist"] =', '["Exploration"] =', '["%d more were found before, and')) and 'Extras page' not in x, f.name
 if __name__ == '__main__':

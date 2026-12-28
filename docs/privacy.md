@@ -15,6 +15,7 @@ None of them sends information about you. As with any website, GitHub sees your 
 ## Access to your files
 
 - **Game files** are only read. The installer extracts pictures and vehicle descriptions from them into your mod loader's folder. Do not share a folder that contains them.
+- **Folders:** to find your mod loader, the scripts look through your desktop, downloads, documents and drives, a few folders deep and for 10 seconds at most. This only reads the names of folders and files.
 - **Savegames** are only read, never changed.
 - **The mod's data** is stored in `scripts\.data\completionist.json` in your mod loader's folder.
 
