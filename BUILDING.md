@@ -53,7 +53,7 @@ The wide menu has two further options:
 - `tests/test_wide.py --test <name>` runs a single test.
 - `tests/test_wide.py <folder> <folder of the pictures>` writes the menu as web pages, so that you can view it without the game. `tests/test_mapcard.py` does the same for the map cards.
 
-Before a build goes into a game, it also has to pass VISE's own test runner (`vise-mod-test`, from VISE's releases) with a new save, a full one and one with ticks: all pages, a card of every list, the map open for long and a minute of play. The [performance budgets](docs/technical-notes.md#limits-and-performance-budgets) are checked there: the memory with VISE's own numbers, the work per tick by wasting 40,000 steps at the start of each tick. The test files are not part of this source.
+Before a build goes into a game, it also has to pass VISE's own test runner (`vise-mod-test`, from VISE's releases) with a new save, a full one and one with ticks: all pages, a card of every list, the map open for long and a minute of play. The [performance budgets](docs/technical-notes.md#limits-and-performance-budgets) are checked there: the memory with VISE's own numbers, the work per tick by wasting 40,000 steps at the start of each tick, and the start by wasting 60,000 in each of its stages, with every language and every entry marked. The test files are not part of this source.
 
 ## Source files
 

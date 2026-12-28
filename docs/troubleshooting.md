@@ -7,15 +7,6 @@
 
 ## Known issues
 
-### The mod does not load after a restart
-
-Version 1.2.0 can exceed VISE's limit for starting a script. In VISE's test runner, this happened in two cases:
-
-- A language other than English was selected manually. **Automatic** works, including for games in another language.
-- More than about 1,470 different entries had ever been marked as found.
-
-This has not been observed in the real game. To avoid the first case, leave **Language** on **Automatic**. If the mod does not load for you, please [report it](#reporting-a-problem).
-
 ### An empty black box appears on the map
 
 While hover cards are on, an empty black box can appear next to the selected icon. It is only a visual problem. To avoid it, turn hover cards off with <kbd>H</kbd>, or by holding Y on a controller.
@@ -43,7 +34,7 @@ For limits of automatic tracking, see [Progress tracking](progress-tracking.md).
 1. Check that VISE is installed in the mod loader you start the game with, and that its version is 1.0.1 or newer.
 2. Another program or mod may use <kbd>F3</kbd>. Try R3 + D-pad down on a controller, or [change the key in the keybind file](controls-and-settings.md#in-a-file).
 3. If you have several mod loaders, run `install.bat` again and choose the one you play with.
-4. See [The mod does not load after a restart](#the-mod-does-not-load-after-a-restart).
+4. If you use version 1.2.0, [update the mod](../README.md#updating-and-uninstalling). That version can fail to load if a language other than English is selected manually, or if a very large number of entries, about 1,500 or more, were marked as found. This was only seen in tests and was fixed in 1.2.1.
 
 ### Two menus open at once
 

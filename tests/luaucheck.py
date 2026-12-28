@@ -14,7 +14,7 @@ class P:
             k = m.lastgroup if m.lastgroup in ('num', 'name', 'str', 'op') else None
             if k: s.t.append(('op' if k == 'name' and m[0] in KW else k, m[0], line))
             line += m[0].count('\n'); i = m.end()
-        s.t.append(('eof', '<end>', line)); s.i = 0; s.scopes = [{}]; s.fn = [0]; s.globals = {}; s.most = 0; s.top = []; s.inner = 0
+        s.t.append(('eof', '<end>', line)); s.i = 0; s.scopes = [{}]; s.fn = [0]; s.globals = {}; s.most = 0; s.top = []; s.inner = 0; s.main = False  # main: inside `start`, which holds all of completionist.luau
     def fail(s, w): raise SyntaxError(f'{s.name}:{s.t[s.i][2]}: {w}, at {s.t[s.i][1]!r}')
     def op(s, *o): return s.t[s.i][0] == 'op' and s.t[s.i][1] in o
     def word(s, w): return s.t[s.i][:2] == ('name', w)
@@ -24,7 +24,8 @@ class P:
     def ident(s):
         if s.t[s.i][0] != 'name': s.fail('expected a name')
         s.i += 1; return s.t[s.i - 1][1]
-    def declare(s, n): s.scopes[-1][n] = 1; s.fn[-1] += 1; s.most = max(s.most, s.fn[-1]); s.inner = max(s.inner, s.fn[-1] if len(s.fn) > 1 else 0)
+    def declare(s, n): s.scopes[-1][n] = 1; s.fn[-1] += 1; s.most = max(s.most, s.fn[-1]); s.inner = max(s.inner, s.fn[-1] if len(s.fn) > (2 if s.main else 1) else 0)
+    def outer(s): return len(s.fn) == len(s.scopes) == (2 if s.main else 1)
     def use(s, n):
         if not any(n in x for x in s.scopes): s.globals.setdefault(n, s.t[s.i - 1][2])
     # types: only skipped
@@ -81,11 +82,12 @@ class P:
         if s.take('local'):
             if s.take('function'):
                 n = s.ident(); s.declare(n)
-                if len(s.fn) == 1 and len(s.scopes) == 1: s.top.append(([n], None))
+                if s.outer(): s.top.append(([n], None))
+                if n == 'start' and len(s.fn) == 1: s.main, s.top = True, []; s.func(); s.main = False; return
                 return s.func()
             ns = s.names(); a = s.i
             if s.take('='): s.exprs()
-            if len(s.fn) == 1 and len(s.scopes) == 1: s.top.append((ns, s.t[a + 1:s.i]))
+            if s.outer(): s.top.append((ns, s.t[a + 1:s.i]))
             for n in ns: s.declare(n)
         elif s.take('if'):
             s.expr(); s.need('then'); s.body('elseif', 'else', 'end')

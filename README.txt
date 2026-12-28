@@ -1,158 +1,218 @@
 LEONIDA COLLECTIBLES
 
-Every collectible of GTA VI on the game's own map, with pictures and clues, ticked off as you find them.
+A single-player mod for GTA VI on PC. It shows collectibles on the game's own map and keeps track of what you have found.
 
-YOU NEED
-- GTA VI 1.0.2.1
-- a mod loader, for example Vodka-continued, with VISE 1.0.1 or newer in it (install.bat can put VISE in, see below)
-- Windows 10 or 11, and about 60 MB of space
+Full documentation: https://github.com/GiggleX/LeonidaCollectibles
 
-INSTALL
+CONTENTS
+  1. Requirements
+  2. Installation
+  3. Updating
+  4. Uninstalling
+  5. Controls
+  6. Progress tracking
+  7. Settings
+  8. Mouse add-on (optional)
+  9. Known issues
+ 10. Reporting a problem
+ 11. Privacy
+ 12. Credits and licence
+
+
+1. REQUIREMENTS
+
+- GTA VI for PC, version 1.0.2.1
+- A mod loader with VISE 1.0.1 or newer, for example Vodka-continued. The mod was tested with VISE 1.1.0 and 1.2.0.
+- Windows 10 or 11
+- About 60 MB of disk space
+
+The mod was only tested on one PC, with Vodka-continued. Other mod loaders with VISE are untested.
+
+
+2. INSTALLATION
+
 1. Close the game.
-2. Unzip this folder anywhere and double-click install.bat.
-   It finds your mod loader and your game by itself, and asks if it can't. It takes the pictures and the vehicles'
-   descriptions out of your own copy of the game (this only reads the game's files) and copies the mod. This takes about half a minute.
-3. Start the game. F3, or R3 + D-pad down, opens the menu.
+2. Extract this folder anywhere and run install.bat. It looks for your mod loader and the game, and asks for a folder if it
+   cannot find one.
+3. Start the game and press F3, or R3 + D-pad down on a controller.
 
-NO VISE YET? (EXPERIMENTAL)
-This mod runs on VISE (VI Script Extender, by letilav0). If your mod loader has none, install.bat offers to install it, and
-asks before it does anything: it downloads the newest VISE from https://github.com/letilav0/VISE/releases, checks it, and runs
-VISE's own installer for your mod loader's folder. If it finds no mod loader, or more than one, you pick. There are many mod
-loaders, and we could not try them all, so this may fail with yours: then it says so, and you can install VISE yourself from
-that page. A VISE that is already there is left alone. VISE's trainer menu is not installed; run VISE's Install-VISE.cmd if you
-want it. uninstall.bat takes out this mod, not VISE.
+Keep this folder. You need it to update, uninstall or report a problem.
 
-To update, close the game and run update.bat. It looks at this mod's page on GitHub, and
-if there is a newer version it checks the download and installs it. It only goes online
-when you run it. Or download the new version yourself and run its install.bat. Your ticks
-and settings stay either way.
-If you had CompletionistVI, it is replaced; a copy is kept in completionist_backup in your mod loader's folder.
+The installer extracts the pictures and the vehicle descriptions from your own copy of the game. It only reads the game's
+files. Do not share a folder that contains the extracted files.
 
-UNINSTALL
-Double-click uninstall.bat. It takes out only this mod's files. Your ticks stay in scripts\.data\completionist.json,
-and your keybind file in scripts\lib\completionist_keys.luau.
+If CompletionistVI is installed, it is replaced. A backup is kept in completionist_backup in your mod loader's folder.
 
-ON THE MAP
-The icon under the cursor shows a card: picture, clue, how far its list is, and at a clothing store what Lucia and Jason
-still miss there, by kind.
-                                  Keyboard    Controller
-  hover cards on and off          H           hold Y (Triangle)
-  the mod's icons on and off      J           press both sticks in (L3 + R3)
-  tick what the card shows        Y           Y (Triangle), and once more to confirm
-  teleport to what it shows       T           X (Square), once more, then close the map. Only with Teleport on in the settings
-What you find near you leaves the map a second or two later. While the map is open, the mod's lists stand still.
+Installing VISE (experimental)
+If your mod loader does not have VISE, install.bat can install it. It asks for permission first, then downloads the newest
+release from https://github.com/letilav0/VISE/releases, verifies the file and runs VISE's own installer, without VISE's trainer
+menu. This was only tried in test folders. If it fails, install VISE manually and run install.bat again. A VISE that is already
+installed is not changed.
 
-SETTINGS
-Language: "Automatic" takes the language of the game, or English if the mod does not have it. English, German, Spanish,
-Portuguese and Romanian can be picked.
-Keybinds: the mod's shortcuts for keyboard and controller. When two have the same button, the upper one works, and the lower one
-gets a gold frame and stays off until you pick another. Pick a row and press Enter or A, then press the key or button you want.
-Backspace or B leaves it as it was; Delete, or LB alone, turns it off. The key that opens the menu has to be pressed once more
-before it changes. The arrows, Enter, Backspace, A, B, LB and RB always stay the same in the menu. All icons follow your keys.
-Keybind file: does F3 clash with something else before you can even open the menu? Open scripts\lib\completionist_keys.luau in your
-mod loader's folder with a text editor and write your key there. Whatever you changed last counts, there or in the menu; keys
-picked in the menu don't show in the file. Updates leave the file as it is, and the mod works without it.
-Button Names: which controller buttons the menu shows, Xbox or PlayStation.
 
-CLOTHING
-Clothing stores and shoe stores are on the map until Lucia and Jason own everything they sell. The card of a store shows
-how much each of them has. Gun stores and small shops can be switched on from the Clothing page of the menu, which also
-lists every piece, and those no store sells. The game only shows the wardrobe of the one you play: play each of them once.
+3. UPDATING
 
-THE MENU
-Categories, their lists and the entries from left to right, picture and details at the far right. The foot of the menu shows the keys that
-do something where you are.
-                                  Keyboard    Xbox          PlayStation
-  move                            arrows      D-pad         D-pad
-  open, set a route               Enter       A             X
-  back                            Backspace   B             O
-  another category                 Q / E       LB / RB       L1 / R1
-  nearest one still to find       F           Y             Triangle
-  mark as found, or not found     Space       X             Square        (asks first; on a list: starts a tour)
-  list on the map or off          M           LT            L2
-  to find / found / all           V           View          Share
-  next place of the same thing    N           press RS      R3
-  reveal a hidden mission         R           press RS      R3            (press twice)
-  groups (cards, weapons, ...)    G           press RS      R3            (by set or type, or all in one list)
-  vehicles: by type and sorting   G           press RS      R3
-  search (in the first column)    Space       X             Square
-  show or hide a code             C           press LS      L3
-  teleport                        T           RT            R2            (press twice; only if you turn it on in Settings)
-"Also near this place" in the details lists what else you still need close by. Missions you have not revealed are never in it.
-LT and RT only work in a vehicle while it stands still.
+Close the game and run update.bat. It downloads the newest release from GitHub, verifies it and installs it. You can also
+download the new version and run its install.bat. Your progress, settings and keybind file are kept.
 
-COUNTS
-The same watch can lie at several places: one found ticks all of them, and it counts once (34 watches at 39 places).
-The two playlists have 7 posters. The Sniper of La Perle needs all 4 of its posters, The Vault Radio any 1 of its 3.
-Gold is Completionist: everything the mod keeps track of. Green is what 100% needs. Settings > Completionist Mode picks which
-of the two you see. With it off, Hide Extras takes away the lists 100% doesn't need. What Next shows what is almost done.
+update.bat does not update the mouse add-on.
 
-VEHICLES
-The Vehicles list is there to look things up: picture, category, the game's own description and ratings, also of vehicles you
-have not found. The descriptions are taken out of your own game by install.bat, in English, German, Spanish and Portuguese.
-Standout vehicles have ratings of their own, better than those of the normal model. The mod does not know them yet: it says TBD.
 
-SPOILERS
-The Story & Tasks page is hidden until you turn it on in Settings; then nothing in the menu counts missions.
-Missions you have not done yet show as "Story mission 48", in every list, message and card. Reveal them one at a time, or all
-with Settings > Mission Spoilers.
+4. UNINSTALLING
 
-MOUSE AND UPDATE NOTICE (OPTIONAL)
-The mouse in the F3 menu, and a message when a newer version is out, need a small add-on: Optional-Mouse-Addon, a download of
-its own next to the mod's. VISE scripts can't do either by themselves. The mod does not need it: if you leave it out, or your
-antivirus blocks it, everything works with keyboard and controller. If it stops while you play, the pointer goes away and the
-keys go on. With the add-on: move the mouse in the menu; left click picks and opens, right click goes back, the wheel scrolls.
-Every 30 minutes, and when the game starts, the add-on asks this mod's GitHub page for the newest version number. It sends
-nothing about you and installs nothing. Settings > Update Notice turns that off.
+Close the game and run uninstall.bat. It removes only the files of this mod, not VISE. These files stay in your mod loader's
+folder, and you can delete them:
+- scripts\.data\completionist.json             your progress and settings
+- scripts\lib\completionist_keys.luau          your keybind file
 
-THE MENU'S PAGES
-Settings > Menu Pages: show or hide a page, move it with left and right, or go back to the default order (F, or the button
-shown at the foot of the menu). A hidden page only leaves the menu; its ticks, icons and warnings go on.
 
-KNOWN ISSUES
-The black box: while the mod's cards are on, an empty black box can show next to the icon under the cursor on the map. It only
-looks wrong, everything works. H (or holding Y on a controller) turns the cards off.
+5. CONTROLS
 
-Homestead and the mouse: after you open and close Homestead, the mouse may no longer turn the camera. Press F6 once to get it
-back. F6 is the mouse lock of VODKA Continued; if you gave it another key, press that one. Homestead can switch this lock off
-when it opens and not back on when it closes. It is not caused by this mod, and it was reported to Homestead's author.
-Seen with Homestead 0.5.0 and VODKA Continued 1.1.0-beta.1; it may not happen on every PC.
+These are the defaults. The bottom of the menu shows the controls that are available at that moment. LS and RS mean pressing
+the left or right stick.
 
-REPORT A PROBLEM
-Something doesn't tick, or something is wrong? Open Settings > Report a Problem in the menu and press the button, close the
-game, and run report.bat from this folder. It puts copies of up to four files into one zip and explains each before it does.
-You can leave out any of them:
-- Your newest save, the whole file: how far you are in the story, what you collected, bought and wear, your money and your
-  statistics. Whoever has it can probably play on from it. It can't be read like a text. In the saves we looked through there
-  was no player name, e-mail address or account name, but we don't know what every value in it means.
-- vise.log: what VISE and all your mods wrote down since the game last started. Names of your mods, the folders they are in,
-  versions, times and errors. Your Windows name and your PC's name are replaced by "(name removed)"; other folder names stay.
-- completionist.json: your ticks for each save, the mod's settings, places where things were found, the clothes you own, and
-  when and how long you played your last sessions.
-- completionist_keys.luau: your keybind file.
-What becomes public: nothing until you add the zip to a report on GitHub. report.bat sends nothing. Reports on GitHub are
-public: anyone can see yours with your GitHub name on it, download the zip and open every file in it. GitHub takes the file the
-moment you drop it into the page, even before you post the report. You can delete it later, but others may have a copy by then,
-and an old link may still work. A report without the zip helps too.
+General                              Keyboard       Controller
+  Open or close the menu             F3             R3 + D-pad down
+  Go to the nearest open entry       not assigned   R3 + D-pad up       (with the menu closed)
 
-TICKS
-Entries that surely tick themselves can't be ticked by hand, because a wrong tick would hide what is still missing. If one is
-wrong, please send a report instead. Settings > Manual Ticks turns ticking by hand on for everything.
-While Manual Ticks is off, the mod also compares the ticks you made by hand with the game, after loading and every few minutes. If
-the game says twice that you don't have that very thing, the tick goes. It keeps a copy of your ticks first, inside
-completionist.json, and vise.log names each one. Where the game can't answer for a single entry, your tick stays.
-Most things tick themselves from what the game has counted, also what you found before, flamingos and all
-standout vehicles included. Races, challenges, video games, pool, mini golf and messages in a bottle only tick while the
-single ones add up to the game's own total. If they don't, the menu says so and you tick them by hand.
-SCOOP containers tick as you open them, and those from before if the game still has them in its list: look through the rest
-yourself. The containers need game version 1.0.2.1; on another one you tick them all by hand.
+In the menu                          Keyboard       Xbox          PlayStation
+  Move                               Arrow keys     D-pad         D-pad
+  Previous or next category          Q / E          LB / RB       L1 / R1
+  Open, set a route                  Enter          A             Cross
+  Back, close                        Backspace      B             Circle
+  Mark as found, or remove the mark  Space          X             Square
+  Start a tour (on a list)           Space          X             Square
+  Search (in the first column)       Space          X             Square
+  Go to the nearest entry            F              Y             Triangle
+  Show a list on the map, or not     M              LT            L2
+  Filter: to find, found, all        V              View          Share
+  Groups or one list, sorting        G              RS            R3
+  Next location of the same entry    N              RS            R3
+  Reveal a hidden mission (twice)    R              RS            R3
+  Show a safe code                   C              LS            L3
+  Copy a guide's link (add-on)       L              RS            R3
+  Teleport (twice, if turned on)     T              RT            R2
 
-MISSABLES
-The Missables page of the menu lists what can be missed for good, by chapter. "closes in 3" means: three story missions
-from now. A message warns you when a closing point is near; how early, and if later chapters show, is on the Settings page.
-Most of what the game records ticks itself. Where nobody has seen that work yet, the entry says "Ticked, but not certain": take the
-tick away if it is wrong, and the mod won't set it again. The rest is ticked by hand, for each savegame.
-The entries are in scripts\lib\completionist_missables.luau, a text file you can edit. An update replaces it: keep a copy.
+On the open map                      Keyboard       Controller
+  Mark the selected entry (twice)    Y              Y / Triangle
+  Hover cards on or off              H              hold Y / Triangle
+  Hide or show the mod's icons       J              L3 + R3
+  Teleport (twice, if turned on)     T              X / Square          (then close the map)
 
-CREDITS AND LICENCE
-See CREDITS.md. The mod may be shared under the GPL, version 3 (LICENSE.txt).
+In a vehicle, LT and RT only work while it is standing still.
+
+To change a shortcut, open Settings > Keybinds, choose an action, press Enter or A, then press the new key or button.
+Backspace or B cancels. Delete, or LB alone, turns the shortcut off.
+
+If you cannot open the menu because F3 is already in use, open scripts\lib\completionist_keys.luau in your mod loader's folder
+with a text editor before you start the game. The file explains its format. The most recent change applies, in the file or in
+the menu.
+
+
+6. PROGRESS TRACKING
+
+The mod can only track what the game records. The menu calls the mark of a found entry a "tick".
+
+Automatic
+  Most lists, usually including what you found before you installed the mod.
+Automatic, checked against the game's total
+  Races, challenges, video games, pool, mini golf, messages in a bottle and meteorites. If the individual records do not add up
+  to the game's total, the menu says so and you mark the entries yourself.
+Partly automatic
+  Missables (78 of 118), gym memberships (8 of 10), shooting ranges (the 12 with medals), and SCOOP containers (when you open
+  them).
+Manual
+  Safes, towable ATMs, arcade machines, Kirk's effigies, secrets and easter eggs, and 40 missables.
+
+Items found before installation
+  The game may not record which gold doubloons you already have. If its total is higher than the number of marked entries, mark
+  the missing ones manually. Check earlier SCOOP containers yourself too.
+
+Manual marks
+  Entries that the mod tracks reliably cannot be marked manually, unless you set Manual Ticks to "Everything". Otherwise the mod
+  compares your manual marks with the game, after loading and every few minutes. If the game reports twice that you do not have
+  an entry, its mark is removed. A copy of your marks is kept first, and vise.log names each removed mark.
+
+Missables
+  Some information is uncertain and is marked as such, and countdowns are approximate. Do not rely on the mod alone for something
+  you do not want to miss. "Ticked, but not certain" means that the automatic mark has not been confirmed in the game yet. If you
+  remove such a mark, the mod does not set it again. You can edit the entries in scripts\lib\completionist_missables.luau. Updates
+  replace this file, so keep a copy.
+
+Clothing
+  The game only exposes the wardrobe of the character you are playing, so play Lucia and Jason once each. Tracking starts in
+  chapter 2, because clothes from chapter 1 may be lost.
+
+Savegames
+  Progress is kept separately for each manual save. The autosave is a single shared slot. The mod never writes to your savegames.
+
+
+7. SETTINGS
+
+- Language: follows the game's language, or uses the one you select: English, German, Spanish, Brazilian Portuguese or Romanian.
+- Completionist Mode: on, the menu counts everything (gold). Off, it counts only what 100% requires (green). Hide Extras then
+  removes the other lists.
+- Story & Tasks and Mission Spoilers: story missions and optional tasks are hidden by default.
+- Missables: Warning: how many story missions in advance a warning appears.
+- UI Scale: 75, 100 or 125 %.
+- Teleport: off by default.
+- Menu Pages: hides categories or changes their order. Hidden categories are still tracked.
+- Menu Guide: explains the colours and symbols of the menu and shows the installed version.
+- Reset Settings: restores all settings and keybinds. Your progress stays.
+
+
+8. MOUSE ADD-ON (OPTIONAL)
+
+The separate download Optional-Mouse-Addon adds mouse support in the menu, a notice when a newer version of the mod is available,
+and copying of guide links. It requires VISE 1.1.0 or newer. The mod works fully without it, using a keyboard or controller.
+
+The add-on asks GitHub for the number of the newest version when the game starts and every 30 minutes. It sends no information
+about you and installs nothing. You can turn this off with Settings > Update Notice.
+
+
+9. KNOWN ISSUES
+
+- An empty black box can appear next to the selected map icon while hover cards are on. It is only a visual problem. Turn hover
+  cards off with H, or by holding Y on a controller.
+- After you open and close the Homestead mod, the mouse may no longer turn the camera. Press F6 once. This key controls the mouse
+  lock of VODKA Continued; if you assigned another key to it, press that one. The problem was seen with Homestead 0.5.0 and VODKA
+  Continued 1.1.0-beta.1. It appears to be caused by Homestead and has been reported to its author.
+- Typing in the search with a keyboard is experimental, because other mods also react to the keys.
+- The ratings of standout vehicles show TBD, because they are not known yet.
+- Mission, missable and challenge texts are only available in English.
+
+
+10. REPORTING A PROBLEM
+
+1. In the menu, open Settings and select Report a Problem.
+2. Close the game and run report.bat from this folder. It creates a zip file and sends nothing.
+3. Open an issue at https://github.com/GiggleX/LeonidaCollectibles/issues and describe the problem. Attach the zip file if you
+   want to. A report without it is helpful too.
+
+The zip file can contain up to four files. report.bat explains each one, and you can leave out any of them:
+- Your newest savegame: story progress, items, money and statistics. Anyone who has it can probably continue playing from it.
+- vise.log: messages of VISE and all your mods, including mod names and folders. Your Windows user name and the name of your PC
+  are replaced.
+- completionist.json: your marks, settings, owned clothing, and the times and length of your last sessions
+- completionist_keys.luau: your keybind file
+
+The savegames examined so far contained no player name, e-mail address or account name, but the meaning of every value is not
+known.
+
+Issues on GitHub are public, including every attached file. GitHub uploads a file as soon as you drop it into the page, even
+before you submit the issue. Others may keep a copy after you delete it.
+
+
+11. PRIVACY
+
+The mod itself does not go online. Only these parts connect to GitHub: update.bat when you run it, install.bat if you agree to
+install VISE, and the optional mouse add-on. As with any website, GitHub sees your IP address.
+
+
+12. CREDITS AND LICENCE
+
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). This is a modified work, not an official version, and it
+is not made, checked or supported by NotHGM. Built on CompletionistVI by bigFloofster. See CREDITS.md for all credits.
+
+The mod is released under the GNU General Public License, version 3 (LICENSE.txt). It comes with no warranty.
+This project is not made or endorsed by Rockstar Games or Take-Two Interactive.

@@ -1192,9 +1192,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecod
 import more_lists, more_pages, wide_menu, shortcuts, mouse_side, vaults, buttons, from_before, columns, settings, findings, keys, manual, legend
 main = legend.main_script(manual.main_script(keys.main_script(findings.main_script(settings.main_script(columns.main_script(from_before.main_script(buttons.main_script(vaults.main_script(mouse_side.main_script(shortcuts.main_script(wide_menu.main_script(more_pages.main_script(main, once), once), once), once), once), once), once), once), once), once), once), once), once)
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
-import fewer_locals, after_25, after_26
+import fewer_locals, after_25, after_26, stages
 main = after_26.main_script(after_25.main_script(main, once), once)
-T(out / 'completionist.luau', findings.tabs(fewer_locals.fewer(main)))
+T(out / 'completionist.luau', stages.main_script(findings.tabs(fewer_locals.fewer(main))))
 p = out / 'lib/completionist_lines.luau'; T(p, more_pages.lines(p.read_text(encoding='utf-8'), once))
 for f in ('lines', 'trophies'): p = out / f'lib/completionist_{f}.luau'; T(p, getattr(vaults, f)(p.read_text(encoding='utf-8'), once))
 p = out / 'lib/completionist_data.luau'; T(p, more_lists.data(vaults.data(p.read_text(encoding='utf-8'))))

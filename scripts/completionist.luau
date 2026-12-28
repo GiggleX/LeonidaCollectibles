@@ -7,18 +7,25 @@
 -- Open: F3, or R3 + D-pad down. Both can be changed on the Settings page.
 -- The PS5 version runs this same file (ps5/mod).
 
+-- The start is spread over many ticks: VISE allows 120,000 steps in one go (tools/stages.py).
+local host: any = {}
+local function start()
 local UI = require("ui_kit")
 local GameUI = require("game_ui")
+vise.wait(0)
 local DATA = require("completionist_data")
 local EXTRA = require("completionist_extra")
 local ACTIVITIES = require("completionist_activities")
 local MORE = require("completionist_more")
+vise.wait(0)
 local ANIMALS = require("completionist_animals")
 local LISTS = require("completionist_lists")
+vise.wait(0)
 local PINS: any = require("completionist_pins")
 local LOOK: any = require("completionist_look")
 local PAGES: { any } = require("completionist_lines")
 -- Luau allows 200 names at the top of a file: what came later shares this one.
+vise.wait(0)
 local parts: any = { trophies = require("completionist_trophies"), session = require("completionist_session"),
 	search = require("completionist_search"), box = require("completionist_box"),
 	sort = require("completionist_sort"), hover = require("completionist_hover"), free = require("completionist_free"), codes = require("completionist_codes"), marks = require("completionist_marks"), sets = require("completionist_sets"), saves = require("completionist_saves"),
@@ -26,6 +33,7 @@ local parts: any = { trophies = require("completionist_trophies"), session = req
 	clothes = require("completionist_clothes"), pages = require("completionist_pages"),
 	linked = require("completionist_linked"), whole = require("completionist_whole"), missions = require("completionist_missions"),
 	wide = require("completionist_wide"), extras = require("completionist_extras"), buttons = require("completionist_buttons"), mouse = require("completionist_mouse"), counts = require("completionist_counts"), binds = require("completionist_binds"), near = require("completionist_near"), world = require("completionist_world"), proof = require("completionist_proof"), check = require("completionist_check"), needs = require("completionist_jobs"), teleport = require("completionist_teleport"), folds = require("completionist_folds"), cars = require("completionist_vehicles"), stats = require("completionist_stats"), art = require("completionist_art") }
+vise.wait(0)
 for _, name in ipairs({ "codes", "marks", "places" }) do
 	local box = parts[name]
 	parts[name], box[1] = box[1], nil
@@ -57,7 +65,12 @@ local function use_language(id: string)
 		elseif id == "de" then require("completionist_lang_de")
 		elseif id == "pt" then require("completionist_lang_pt") else nil
 	if t ~= nil then
+		local done = 0
 		for k, v in pairs(t) do
+			done += 1
+			if host.tick == nil and done % 400 == 0 then -- at the start: a language is up to 2,500 texts
+				vise.wait(0)
+			end
 			t[k] = fold(v)
 		end
 	end
@@ -534,10 +547,14 @@ for id, at in pairs(parts.added.places) do
 	parts.places[id] = at
 end
 parts.added.places, parts.added.keys = nil, nil -- not needed any more
+vise.wait(0)
 local by_id: { [string]: any } = {}
 ;(require("completionist_icons") :: any).vault = (require("completionist_icons") :: any).safe
 ;(require("completionist_icons") :: any).drivethru = (require("completionist_icons") :: any).stickup
-for _, c in ipairs(all_data) do
+for nth, c in ipairs(all_data) do
+	if nth % 12 == 0 then
+		vise.wait(0)
+	end
 	-- VISE stops a script that does too much at its start, so no L() for each of the 4,000 spots.
 	local one, w = L(c.one), words or {}
 	local cat = { id = c.id, name = c.name, one = c.one, hint = c.hint, spots = {} :: { Spot }, found = 0,
@@ -616,6 +633,7 @@ end
 parts.codes, parts.marks, parts.places = nil, nil, nil -- all of it is with the entries now
 -- Its codes are only used while they agree with the game's total. These are the ones without a certain place: asked, never ticked.
 by_id.meteorite.prove = { 0xf141533c, 0xd6e3c981, 0xbb9f12f8, 0xe7996c30, 0xd2c8c38b, 0x159e8adc }
+vise.wait(0)
 for id in pairs(parts.proof.groups) do
 	by_id[id].proved = true
 end
@@ -761,6 +779,7 @@ do
 			end
 		end
 	end
+	vise.wait(0)
 	for _, cat in ipairs(cats) do
 		for _, s in ipairs(cat.spots) do
 			if cat.more and seen[s.id] then
@@ -820,6 +839,7 @@ local function recount(step: number?)
 	end
 	parts.all_found = all -- of every list, each spot once
 end
+vise.wait(0)
 recount()
 
 -- Asks before a tick by hand. Closing the question any other way than Yes changes nothing.
@@ -1683,7 +1703,7 @@ do
 		end
 	end
 	table.insert(lines, { name = "Reset Settings", hint = "Puts every setting and keybind back to default. Your ticks stay.", action = "reset" })
-	-- Read by install.ps1 -Update, leave it like this: name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.2.0"
+	-- Read by install.ps1 -Update, leave it like this: name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.2.1"
 	table.insert(lines, { name = "Based on Save Garage", fixed = true, icon = "book", value = "",
 		hint = "Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM." })
 	table.insert(lines, { name = "Based on CompletionistVI", fixed = true, icon = "book", value = "", hint = "The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0." })
@@ -1717,7 +1737,7 @@ do
 			break
 		end
 	end
-	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.2.0", hint = "What the signs and colours in this menu mean, and which version this is." }
+	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.2.1", hint = "What the signs and colours in this menu mean, and which version this is." }
 	table.insert(lines, 1, parts.mouse.about)
 	parts.mouse.lines = lines
 	table.insert(PAGES, { name = "Settings", lines = lines, binds = true } :: any)
@@ -3213,7 +3233,7 @@ local function report()
 	for _, s in ipairs(SETTINGS) do
 		table.insert(parts, s.id .. "=" .. tostring(set[s.id]))
 	end
-	log(string.format("report: Leonida Collectibles 1.2.0 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
+	log(string.format("report: Leonida Collectibles 1.2.1 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
 		Draw.font_source(), tostring(vise.native.available())))
 	log("report: settings " .. table.concat(parts, " ") .. " sort=" .. set.sort)
 	log(string.format("report: %s%% done, %d of %d spots found, %d ticked by hand, %d of %d lists read, position %s",
@@ -5101,7 +5121,7 @@ end, found = found, mask = parts.missions.mask, neutral = parts.missions.neutral
 	return parts.colours.rgb[set["colour_" .. id]]
 end }
 if not PS5 then
-	vise.ui.on_hud(function()
+	host.hud = (function()
 		parts.safe("pictures", function()
 			if parts.notice.no_pictures(vise.ui, vise.perf.now_ms()) then
 				parts.picture_hint = true
@@ -5381,7 +5401,7 @@ vise.events.on("completionist_here", function(token: any)
 		parts.twice = true
 	end
 end)
-vise.on_tick(function(dt: number)
+host.tick = (function(dt: number)
 	parts.since_switch += dt
 	parts.free.tick(dt)
 	if parts.twice ~= false and parts.load.done == true then
@@ -5601,7 +5621,7 @@ vise.on_tick(function(dt: number)
 end)
 
 -- The optional add-on. Without it nobody answers, and nothing here happens.
-parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.2.0", known = function(version: string)
+parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.2.1", known = function(version: string)
 	log("the mouse add-on " .. version .. " is there")
 	for i, l: any in ipairs(parts.mouse.lines) do
 		if l.fixed and not l.legend then
@@ -5637,3 +5657,18 @@ vise.on_unload(function()
 end)
 
 log(string.format("loaded: %d spots in %d categories", total, #cats))
+end
+
+vise.on_tick(function(dt: number)
+	if host.tick ~= nil then
+		host.tick(dt)
+	elseif not host.started then
+		host.started = true
+		start()
+	end
+end)
+vise.ui.on_hud(function()
+	if host.hud ~= nil then
+		host.hud()
+	end
+end)

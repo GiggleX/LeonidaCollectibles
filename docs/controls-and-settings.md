@@ -91,7 +91,7 @@ The most recent change applies, whether you made it in the file or in the menu. 
 
 | Setting | Default | Description |
 |---|---|---|
-| Language | Automatic | Follows the game's language, or uses the one you select. See the [known issue with version 1.2.0](troubleshooting.md#the-mod-does-not-load-after-a-restart). |
+| Language | Automatic | Follows the game's language, or uses the one you select. |
 | Manual Ticks | Where needed | Decides whether you can mark entries that the game tracks. See [Manual marks](progress-tracking.md#manual-marks). |
 | Missables | On | Shows the Missables category and its messages. |
 | Missables: Warning | 3 missions | How many story missions in advance a warning appears. |

@@ -76,12 +76,12 @@ More screenshots, including the menu, are in the [user guide](docs/user-guide.md
 | Component | Requirement |
 |---|---|
 | Game | GTA VI for PC, version 1.0.2.1 |
-| Script extender | VISE 1.0.1 or newer. Version 1.1.0 is recommended, as this release was only tested with it. |
+| Script extender | VISE 1.0.1 or newer. Version 1.1.0 or 1.2.0 is recommended, as the mod was only tested with these. |
 | Mod loader | One with VISE installed: the folder contains `vise_core.dll` and a `scripts` folder |
 | Operating system | Windows 10 or 11 |
 | Disk space | About 60 MB |
 
-**Tested configuration:** the mod has been tested on one PC, with Vodka-continued, VISE 1.1.0 and game version 1.0.2.1. The installer accepts other mod loaders with VISE, but they are untested.
+**Tested configuration:** the mod has been tested on one PC, with Vodka-continued, VISE 1.1.0 and 1.2.0, and game version 1.0.2.1. The installer accepts other mod loaders with VISE, but they are untested.
 
 **Other mods and tools:**
 
@@ -134,7 +134,6 @@ How an entry is tracked depends on what the game records:
 - Some missables information is uncertain, and warnings can come too early or too late. Do not rely on the mod alone for something you do not want to miss.
 - An empty black box can appear next to the selected map icon. It is only a visual problem.
 - After closing the Homestead mod, the mouse may no longer turn the camera. Press <kbd>F6</kbd> to restore it.
-- Version 1.2.0 can fail to start if you select a language other than English manually, or have marked a very large number of entries. This was only seen in tests outside the game.
 
 [Troubleshooting](docs/troubleshooting.md) has the details, workarounds and all other known issues.
 

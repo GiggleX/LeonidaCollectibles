@@ -2,6 +2,25 @@
 
 Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your ticks or settings.
 
+## 1.2.1
+
+This version fixes a problem that could keep 1.2.0 from loading after a restart. Lists, tracking and settings are unchanged.
+
+**To update:** close the game and run `update.bat` if you have 1.1.0 or newer, or the new `install.bat` from any version. Your progress and settings are kept. The mouse add-on has not changed.
+
+### Changed
+
+- The instructions in `README.txt` have been rewritten, and the [documentation on GitHub](https://github.com/GiggleX/LeonidaCollectibles#documentation) has a new structure.
+- This version was tested in the game with VISE 1.2.0 on Vodka-continued.
+
+### Fixed
+
+- The mod could fail to load after a restart if a language other than English was selected manually, or if a very large number of entries, about 1,500 or more, had been marked as found. The mod now loads in several smaller steps. The failure was found in VISE's test runner, and no case in the game is known.
+
+### Known issues
+
+- The known issues of 1.2.0 still apply. See [Troubleshooting](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#known-issues).
+
 ## 1.2.0
 
 Far more ticks itself now, also what you found before you had the mod. The F3 menu has a new layout with a search, and ticks no longer carry over into a new game.
