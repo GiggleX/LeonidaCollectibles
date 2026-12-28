@@ -19,6 +19,7 @@ local pins = { live = {}, names = {}, trouble = nil } -- live: what is on the ma
 local mode, row, sprites, colours = "story", nil, {}, {} -- the rows of the map they show in; our own row; icons made so far; a colour for each list
 local groups: { [string]: number } = {} -- the groups in our own row
 local words: { [string]: number }, quiet: { [string]: boolean }, claimed = {}, {}, 0 -- the text of each name on the map, and which are blank now
+local blanks = 0
 local looks: { [string]: any }, up: { [string]: boolean } = {}, {} -- how each style was made, and whether the game has it: without it, its pins do not show
 
 -- What the game gives us to make them with (the tests put their own here).
@@ -226,7 +227,9 @@ function pins.quiet(now: { [string]: boolean })
     for name in pairs(now) do
         if words[name] ~= nil and not quiet[name] then
             -- The game keeps its empty box: no text at all (text_clear) and only a mark ("~s~") did not take it away either.
-            local ok, got, why = pcall(pins.api.text_set, words[name], " ")
+            -- It may only place that box anew when the text is another one, so the next name gets one space more (up to three).
+            blanks = blanks % 3 + 1
+            local ok, got, why = pcall(pins.api.text_set, words[name], string.rep(" ", blanks))
             if ok and got == true then
                 quiet[name] = true
             else

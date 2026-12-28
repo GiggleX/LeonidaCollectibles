@@ -1,0 +1,55 @@
+-- Your keybinds for Leonida Collectibles. Open this file with any text editor, for example Notepad.
+--
+-- You don't need it: the menu can change every key too (Settings, Keybinds). It helps when F3 already does something else.
+-- 1. Take the two dashes at the start of a line away, and write your key between the quotes. Keep the quotes and the comma.
+-- 2. Save the file and start the game.
+--
+-- What you change last counts, here or in the menu. A key you pick in the menu does not show in this file.
+-- Updates of the mod leave this file as it is.
+--
+-- Keys: A to Z, 0 to 9, F1 to F24 (not F4, VISE needs it, and not F5, F6, F8, F9, F10 or F11, which VODKA uses), Space, Tab, Enter, Home, End, Insert, Page Up, Page Down, Up, Down, Left, Right,
+--   Left Shift, Right Shift, Left Ctrl, Right Ctrl, Left Alt, Right Alt, Num 0 to Num 9, Num +, Num -, Num *, Num /, Mouse 3, Mouse 4, Mouse 5
+-- Buttons: X, Y, LT, RT, View, LS, RS (LS and RS: the sticks pressed in). PlayStation names work too, like L2 or Square.
+--   Two at once: "RS + Down". Hold the first one, press the second one. A, B, LB, RB and the D-pad work there too.
+-- "off" turns a line off. That does not work for open_menu.
+
+return {
+    -- open_menu = "F3",                         -- opens and closes the menu
+    -- open_menu_button = "RS + Down",           -- two buttons
+    -- nearest = "off",                          -- a route to the nearest one, with the menu closed
+    -- nearest_button = "RS + Up",               -- two buttons
+
+    -- On the open map
+    -- cards = "H",                              -- hover cards on and off
+    -- cards_button = "RS + Right",              -- two buttons, with the map closed
+    -- tick = "Y",                               -- ticks what the card shows
+    -- tick_button = "Y",
+    -- collectibles = "J",                       -- hides and shows your lists
+    -- collectibles_button = "LS + RS",          -- one button or two
+    -- teleport = "T",                           -- only with Teleport turned on in the settings
+    -- teleport_button = "X",
+
+    -- In the menu
+    -- menu_left = "Q",
+    -- menu_right = "E",
+    -- menu_nearest = "F",
+    -- menu_nearest_button = "Y",
+    -- menu_mark = "Space",
+    -- menu_mark_button = "X",
+    -- menu_list_on_map = "M",
+    -- menu_list_on_map_button = "LT",
+    -- menu_filter = "V",
+    -- menu_filter_button = "View",
+    -- menu_sets = "G",
+    -- menu_sets_button = "RS",
+    -- menu_next_place = "N",
+    -- menu_next_place_button = "RS",
+    -- menu_reveal = "R",
+    -- menu_reveal_button = "RS",
+    -- menu_code = "C",
+    -- menu_code_button = "LS",
+    -- menu_copy = "L",
+    -- menu_copy_button = "RS",
+    -- menu_teleport = "T",
+    -- menu_teleport_button = "RT",
+}

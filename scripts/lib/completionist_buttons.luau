@@ -26,7 +26,12 @@ local function own(action, name)
         return false
     end
     local ok, v = pcall(vise.input.pad_axis, axis[1])
-    return ok and type(v) == "number" and v * axis[2] > 0.6
+    if not ok or type(v) ~= "number" or v * axis[2] <= 0.6 then
+        return false
+    end
+    local fine, other = pcall(vise.input.pad_axis, axis[1] == "LX" and "LY" or "LX") -- held at a slant: only the stronger way counts
+    other = fine and type(other) == "number" and math.abs(other) or 0
+    return math.abs(v) > other or axis[1] == "LY" and math.abs(v) == other
 end
 
 -- readers: how the game is asked for each action. button: the controller button of a menu action that can be set.

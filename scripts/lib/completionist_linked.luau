@@ -1,5 +1,5 @@
 --!nonstrict
--- Spots that are one and the same thing: the same watch at several places, or posters of which one is enough. Made by tools/build_linked.py.
+-- Spots that are one and the same thing: the same watch at several places, or posters of which one is enough, or a book. Made by tools/build_linked.py.
 -- One found, all found; counted once. Names of the watches: game text, from Save Garage by NotHGM (GPL-3.0); playlists: Open GTA 6 Map (CC BY 4.0).
 local linked = {
     codes = {
@@ -106,17 +106,90 @@ local linked = {
         ["playlist--789-476"] = "Scan any 1 of the 3 posters in The Vault nightclub.",
         ["playlist--795-482"] = "Scan any 1 of the 3 posters in The Vault nightclub.",
         ["playlist--759-482"] = "Scan any 1 of the 3 posters in The Vault nightclub.",
+        ["k2b73a5e4"] = "Only there once you have seen the Snapmatic post.",
+        ["k1889000f"] = "Only there once you have seen the Snapmatic post.",
+        ["k998181d6"] = "Only there once you have seen the Snapmatic post.",
+        ["k3d39c970"] = "Only there once you have seen the Snapmatic post.",
     },
     groups = {
         { "watch-2111-1397", "watch-1911--1646" },
         { "watch--2591-4100", "watch--6632-67", "watch--1937--5433", "watch--6742-22" },
         { "watch--6847-176", "watch--5388--3113" },
         { "playlist--789-476", "playlist--795-482", "playlist--759-482" },
-        { "vault-6f955edd", "vault-1566072a" },
+        { "book--2619-6790", "book--1238--2600" },
+        { "book--2354--5533", "book--3023-3874", "book--5300-1089", "book--6246-3474", "book--874-1570", "book-342-4437" },
+        { "book-1428-1747", "book--2351--5518", "book--826--558" },
+        { "book--1300--767", "book--385-1819", "book--5329-3445", "book--576-1104" },
+        { "book--1039-110", "book--1519--642", "book--2945--6524", "book--6758-3810", "book-1816-38" },
+        { "book--1416-2520", "book--770-886", "book-612-1220", "book--7302-5185" },
+        { "book-534-2878", "book-429-1411", "book--7-3506" },
+        { "book--1504-2989", "book--4237--3698" },
+        { "book--1394-2793", "book--1416-2992", "book--1660--2050", "book--5126--3075", "book--5342-3509", "book--6798-3737", "book-1669-1864", "book-1993-1574" },
+        { "book--699-1209", "book--281--806", "book-349--274" },
+        { "book--2695--3176", "book-1840-1878" },
+        { "book--2349--5526", "book--893-314", "book-1503-1174", "book-1680-1130", "book-1911-1579" },
+        { "book--1249--1606", "book--2724-478", "book--362--2633", "book--471-1802", "book--6--939", "book--677-1202" },
+        { "book--2349--5521", "book--2268--5917", "book--6379-4201" },
+        { "book--2347--5528", "book--888--134", "book--9--920", "book-120-5014" },
+        { "book--1126-240", "book--2475--5653", "book--477-1236", "book-648-1152" },
+        { "book--1415-2520", "book--3331-856", "book--1863--5335", "book--1103--2774" },
+        { "book--15--962", "book--1717-420", "book--1905-7060", "book-1430-1747" },
+        { "book--1107-6489", "book--1951-7047", "book--2551--5862", "book--4236-7349", "book--5622-6300" },
+        { "book--6859-3883", "book--1425-6805", "book--2826--6219" },
+        { "book--1419--1956", "book--168-2184", "book--469-1242", "book--7426-547" },
+        { "book--728-1567", "book--2725--3168", "book--1163--202" },
     },
     -- One thing in several parts: found once every part is.
     whole = {
         { "playlist--683-1199", "playlist--942-1312", "playlist--1057-1395", "playlist--1011-1491" },
+    },
+    -- On the map, but the game counts nothing here: nothing to tick, and out of the way once the ones to find are asked for.
+    loose = {
+        ["range--5968-4545"] = "This range has no medals, so it does not count.",
+        ["range--2321-1246"] = "This range has no medals, so it does not count.",
+        ["range--2301-1241"] = "This range has no medals, so it does not count.",
+        ["range--2397-1396"] = "This range has no medals, so it does not count.",
+        ["golf--4510-3830"] = "Only a golf challenge: this course does not count.",
+        ["pool-2023--1266"] = "No opponent plays at this table, so it does not count.",
+        ["pool--1036--1278"] = "No opponent plays at this table, so it does not count.",
+        ["pool--3240--6526"] = "No opponent plays at this table, so it does not count.",
+        ["pool-3--938"] = "No opponent plays at this table, so it does not count.",
+        ["pool--6324--6440"] = "No opponent plays at this table, so it does not count.",
+        ["pool-345-4418"] = "No opponent plays at this table, so it does not count.",
+        ["pool--274-898"] = "No opponent plays at this table, so it does not count.",
+        ["pool--5290--2957"] = "No opponent plays at this table, so it does not count.",
+        ["pool--2489--5657"] = "No opponent plays at this table, so it does not count.",
+        ["pool--2795-747"] = "No opponent plays at this table, so it does not count.",
+    },
+    -- Each magazine, book and comic: the game's code, one of its places, and whether only what is left over pairs the two.
+    titles = {
+        { 0xf23c4e7e, "book--2349--5526" },
+        { 0x01832c64, "book--2354--5533" },
+        { 0x970debe3, "book--2347--5528" },
+        { 0xdbbb16b1, "book--699-1209", issues = { 0x18e781c6, 0x2aa2253b, 0xf747be87 } },
+        { 0x34c31cda, "book-534-2878", issues = { 0xae66b8c6, 0x0011dc23, 0x83f8e3eb } },
+        { 0x366ba856, "book--1107-6489" },
+        { 0x71722012, "book--1039-110" },
+        { 0x73cf7b3a, "book--2695--3176" },
+        { 0x6e69f5f0, "book--15--962" },
+        { 0xf117fc1a, "book--1126-240" },
+        { 0xbddb04f2, "book--1394-2793" },
+        { 0xb472752c, "book--1300--767" },
+        { 0x5ff750e5, "book--1249--1606" },
+        { 0xdcda07aa, "book--1419--1956" },
+        { 0x4354f2a1, "book--628-1921" },
+        { 0x5de029f9, "book--628-1920" },
+        { 0xb62aeacf, "book--5287-3587" },
+        { 0x224543af, "book--1999--5345" },
+        { 0x1740a366, "book--1416-2520", issues = { 0xc994e301, 0xb862409c, 0xa5321a3c } },
+        { 0x4b05caad, "book--2349--5521", issues = { 0xf4b87d75, 0xc6062011, 0x93cabb9b } },
+        { 0x9bc2e95d, "book-1428-1747", issues = { 0xd4b6f9a5, 0xe67c9d30, 0x1cb18999 } },
+        { 0xb99ae042, "book--6859-3883", issues = { 0x88f0cac1, 0x9739e753, 0xf8fcaad3 } },
+        { 0x05063356, "book--1504-2989", issues = { 0xb6640127, 0x2ad86a0a } },
+        { 0x082aef7e, "book--2619-6790", issues = { 0xccc6c25e, 0xeb6effae } },
+        { 0x84c90081, "book--728-1567", issues = { 0x8bebf003, 0x7da9537e, 0xd878091a } },
+        { 0x8bfd8fef, "book--1415-2520", issues = { 0x62c89449, 0x743e3734, 0x87735d9e } },
+        { 0xf0fad292, "book--5831-5260", issues = { 0xc6d2af85 } },
     },
 }
 
@@ -131,6 +204,9 @@ for k, groups in ipairs({ linked.groups, linked.whole }) do
             linked.special[id] = extra[id] or parts[id]
         end
     end
+end
+for id in pairs(linked.loose) do
+    extra[id], linked.special[id] = true, true
 end
 
 -- Not the first of its group: it is on the map, but it counts for nothing.
@@ -186,6 +262,28 @@ function linked.spread(found)
             end
         end
     end
+    for id in pairs(linked.loose) do -- never among those to find; linked.got still says no
+        found[id] = true
+    end
+end
+
+-- Marks the titles the game says yes to; true: one is new. ask(code, issues): its answer. Those paired by what was left over only count once all of them are found.
+function linked.read(ask, found)
+    local fresh, rest, whole = false, {}, true
+    for _, t in ipairs(linked.titles) do
+        local yes = ask(t[1], t.issues)
+        if t[3] then
+            whole = whole and yes
+            table.insert(rest, t[2])
+        elseif yes and not found[t[2]] then
+            found[t[2]], fresh = true, true
+        end
+    end
+    for _, id in ipairs(whole and rest or {}) do
+        fresh = fresh or not found[id]
+        found[id] = true
+    end
+    return fresh
 end
 
 -- A list to look through shows a group once: at its closest place. Changes the list.

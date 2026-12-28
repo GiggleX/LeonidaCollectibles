@@ -2,18 +2,24 @@
 -- Which save is loaded comes from the game's memory, only read: the name of the active save (SARC0000 to SARC0014 by hand,
 -- SARC0015 the autosave) and a header of each save, which tells two saves in one slot apart. Nothing goes into a save.
 -- When the game writes a save, the ticks of that moment are kept for it in our own file. When it loads one, they come back.
+-- A new game does not load a save and does not tell anyone: the name of the save played before stays. What gives it away is the
+-- game's total progress, which never goes down within one playthrough. Each save's progress is kept next to its ticks, and
+-- ticks from further on than the game is now belong to another playthrough.
 -- Addresses: VISE's docs/re/save-slots.md, build 1.0.2.1. In plain Lua, for tests/test_saves.py.
 
-local saves = { cur = nil, active = false }
+local saves = { cur = nil, active = false, fresh = false } -- fresh: a new game that was not saved yet
 
 local ACTIVE, HEADERS, ONE, SLOTS = 0x78B4880, 0x78B4AD0, 0x138, 16
 local SETTLE = 6 -- seconds after a write before its header counts as final
 
 local host = nil -- log, keep_lines, get (all lines of a key), ticks (now), unsure (ticked since the last save), load
 local ids, index = {}, {} -- every id ever ticked; only grows, so the saves can name them by number
-local kept = {} -- slot -> { print, ticks }
+local kept = {} -- slot -> { print, ticks, at: the progress when it was saved, in percent, or nil }
 local seen, writes, changed = nil, nil, {}
 local since_write, name_was, loading, calm = nil, nil, false, 0
+local LESS = 0.02 -- percent: progress is kept with two decimals
+local DOUBT = 5 -- seconds a reading that would drop ticks has to stay the same
+local doubt, asked_for, was_at, tidy = 0, false, nil, false -- asked_for: the game said it is loading a save
 
 local HEX = "0123456789abcdef"
 local function pack(ticks)
@@ -51,18 +57,21 @@ local function unpack_ticks(text)
 end
 
 local function store()
-    local lines = {}
+    local lines, ats = {}, {}
     for slot = 0, SLOTS - 1 do
         local k = kept[slot]
         if k ~= nil then
             table.insert(lines, slot .. "|" .. k.print .. "|" .. k.ticks)
+            if k.at ~= nil then -- a text of its own, so that an older version of the mod still reads the ticks
+                table.insert(ats, slot .. "|" .. string.format("%.2f", k.at))
+            end
         end
     end
-    return host.keep_lines("save_ids", ids) and host.keep_lines("saves", lines)
+    return host.keep_lines("save_ids", ids) and host.keep_lines("saves", lines) and host.keep_lines("save_at", ats)
 end
 
-local function put(slot, print, ticks)
-    kept[slot] = { print = print, ticks = pack(ticks) }
+local function put(slot, print, ticks, at)
+    kept[slot] = { print = print, ticks = pack(ticks), at = at }
     return store()
 end
 
@@ -112,7 +121,9 @@ end
 -- Ticks changed by hand: they belong to the save you play from at once, so they are not lost when you stop without saving.
 -- False: no save is known, and the caller keeps its one shared list.
 function saves.changed()
-    if not saves.active or saves.cur == nil then
+    if saves.fresh then
+        return true -- a new game that was not saved yet: its ticks are kept with its first save
+    elseif not saves.active or saves.cur == nil then
         return false
     end
     local ticks, unsure = {}, host.unsure()
@@ -122,19 +133,44 @@ function saves.changed()
         end
     end
     local k = kept[saves.cur]
-    return put(saves.cur, k ~= nil and k.print or print_of(saves.cur) or "?", ticks)
+    return put(saves.cur, k ~= nil and k.print or print_of(saves.cur) or "?", ticks, k ~= nil and k.at or was_at)
 end
 
-local function loaded(slot, why)
+-- Do the ticks kept for this slot belong to another playthrough? now: the game's progress, nil when it gives none.
+local function other(slot, now)
+    local k = kept[slot]
+    if now == nil then -- a new game may have no number yet; but if there never was one, nothing can be said
+        return k ~= nil and (k.at or 0) > LESS
+    elseif k ~= nil and k.at ~= nil then
+        return now < k.at - LESS
+    end
+    return now <= LESS
+end
+
+local function loaded(slot, why, now)
     local print = print_of(slot) or "?"
     local k = kept[slot]
-    saves.cur, saves.active = slot, true
+    saves.cur, saves.active, saves.fresh = slot, true, false
+    if other(slot, now) then
+        -- Not a load: a new game, which has no save yet. What is kept for the slot stays with the save in it.
+        saves.fresh = not asked_for or (now or 0) < 1
+        host.load({})
+        host.log("save " .. slot .. " (" .. why .. ", " .. print .. "): progress " .. string.format("%.2f", now or 0) .. ", the ticks kept for it are from "
+            .. (k ~= nil and k.at ~= nil and string.format("%.2f", k.at) or "an earlier game") .. ": " .. (saves.fresh and "a new game" or "another playthrough") .. ", it starts without ticks")
+        if saves.fresh then
+            saves.cur = nil
+        else
+            put(slot, print, {}, now)
+        end
+        return
+    end
     if k == nil then
         host.load(nil) -- the shared list, as from before this save was known
         host.log("save " .. slot .. " (" .. why .. ", " .. print .. ") is new here: it starts with the shared ticks")
         saves.changed()
         return
     end
+    k.at = k.at or now
     local ticks = unpack_ticks(k.ticks)
     local n = 0
     for _ in pairs(ticks) do
@@ -144,11 +180,11 @@ local function loaded(slot, why)
     host.log("save " .. slot .. " (" .. why .. ", " .. print .. ")" .. (k.print == print and "" or ", saved again without the mod or seen differently, was " .. k.print) .. ": " .. n .. " ticks")
 end
 
-local function written(slot, how)
-    saves.cur, saves.active = slot, true
+local function written(slot, how, now)
+    saves.cur, saves.active, saves.fresh = slot, true, false
     host.sure()
     local print = print_of(slot) or "?"
-    host.log("saved to " .. slot .. " (" .. how .. ", " .. print .. "): ticks kept " .. tostring(put(slot, print, host.ticks())))
+    host.log("saved to " .. slot .. " (" .. how .. ", " .. print .. "): ticks kept " .. tostring(put(slot, print, host.ticks(), now)))
 end
 
 -- Twice a second on the tick, with the player in the world. fell: the game's own counts went down, so another save is loaded.
@@ -166,6 +202,17 @@ function saves.look(dt, base, fell)
     end
     if saves.wait_load() then
         return
+    end
+    if not tidy then
+        tidy = true
+        saves.tidy()
+    end
+    local at = host.progress ~= nil and host.progress() or nil
+    -- It went down: a new game, or another save. Or it was only late: nobody gets that far in half a second.
+    -- was_at waits meanwhile, so a number that was only missing for a moment changes nothing.
+    local jumped = was_at ~= nil and ((at or 0) < was_at - LESS or saves.fresh and (at or 0) > was_at + 5)
+    if not jumped then
+        was_at = at or was_at
     end
     for slot = 0, SLOTS - 1 do
         if now[slot] ~= seen[slot] then
@@ -189,13 +236,13 @@ function saves.look(dt, base, fell)
                 end
             end
             if n == 1 then
-                written(one, "header")
+                written(one, "header", at)
             elseif name ~= nil then
-                written(name, "name")
+                written(name, "name", at)
             else
                 host.log("a save was written, but which one is not known")
             end
-            changed, name_was, loading = {}, name, false
+            changed, name_was, loading, was_at = {}, name, false, at
         end
         return
     end
@@ -209,17 +256,19 @@ function saves.look(dt, base, fell)
     local why = nil
     if name ~= nil and name ~= name_was then
         why = name_was == nil and "start" or "other name"
-    elseif name ~= nil and loading then
+    elseif name ~= nil and (loading or jumped) then
         why = "loaded"
     end
     if why ~= nil then
         calm = calm + dt -- a write tells itself a moment later than the name
-        if calm >= 2 then
-            calm, loading, name_was = 0, false, name
-            loaded(name, why)
+        doubt = other(name, at) and doubt + dt or 0
+        if calm >= 2 and (doubt == 0 or doubt >= DOUBT) then
+            calm, doubt, loading, name_was, was_at = 0, 0, false, name, at
+            loaded(name, why, at)
+            asked_for, was_at = false, at or saves.fresh and 0 or nil
         end
     else
-        calm = 0
+        calm, doubt = 0, 0
     end
 end
 
@@ -229,10 +278,27 @@ function saves.wait_load()
         if not loading then
             host.log("the game is loading a save")
         end
-        loading, since_write, changed = true, nil, {}
+        loading, since_write, changed, asked_for = true, nil, {}, true
         return true
     end
     return false
+end
+
+-- Once the slots were read: ticks for a slot that holds no save came there by an old mistake, and would wait for the next game in it.
+function saves.tidy()
+    local any, gone = false, false
+    for slot = 0, SLOTS - 1 do
+        any = any or print_of(slot) ~= nil
+    end
+    for slot = 0, SLOTS - 1 do
+        if any and kept[slot] ~= nil and kept[slot].print == "?" and print_of(slot) == nil then
+            kept[slot], gone = nil, true
+        end
+    end
+    if gone then
+        host.log("ticks kept for empty slots were taken out")
+        store()
+    end
 end
 
 function saves.use(h)
@@ -245,6 +311,13 @@ function saves.use(h)
         local slot, print, ticks = string.match(line, "^(%d+)|([^|]*)|(%x*)$")
         if slot ~= nil then
             kept[tonumber(slot)] = { print = print, ticks = ticks }
+        end
+    end
+    for _, line in ipairs(host.get("save_at")) do
+        local slot, at = string.match(line, "^(%d+)|([%d.]+)$")
+        local k = slot ~= nil and kept[tonumber(slot)] or nil
+        if k ~= nil then
+            k.at = tonumber(at)
         end
     end
 end

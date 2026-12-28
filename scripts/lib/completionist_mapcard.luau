@@ -56,8 +56,8 @@ local function wrap(text, size, weight, room, most)
     return out
 end
 
--- d: name, under, found, colour, icon, texts, facts { { label, value } }, bars { name, green, gold: { text, part } },
--- needs: completionist_jobs.of, with the words needed, open ("Not taken") and rest ("and %d more"),
+-- d: name, under, found, colour, icon, texts, facts { { label, value } }, bars { name, text, part, gold, done, enough },
+-- needs: completionist_jobs.of, with the words needed, open ("Not taken"), dark ("Not known") and rest ("and %d more"),
 -- shop { { name, count, part, state, kinds, names } }, foot { how, text, key, pad }, picture { file, w, h }.
 function card.make(d, k, C)
     scale = k
@@ -160,6 +160,9 @@ function card.make(d, k, C)
             elseif o.taken == false then
                 text(d.open, right, y + 2, 16, C.gold, 0, 2)
                 right = right - width(d.open, 16, 0) - 10
+            elseif n.partly then
+                text(d.dark, right, y + 2, 16, C.soft, 0, 2)
+                right = right - width(d.dark, 16, 0) - 10
             end
             local size = 17
             local what = o.unsure and not o.taken and o.name .. " (?)" or o.name
@@ -245,40 +248,60 @@ function card.make(d, k, C)
 
     if d.bars ~= nil then
         y = y + GAP
-        local right = W - PAD
-        for _, one in ipairs({ { d.bars.gold, C.gold }, { d.bars.green, C.green } }) do
-            if one[1] ~= nil then
-                text(one[1].text, right, y, 17, one[2], 1, 2)
-                right = right - width(one[1].text, 17, 1) - 10
-            end
+        local b, right = d.bars, W - PAD
+        local colour = b.gold and C.gold or C.green
+        text(b.text, right, y, 17, colour, 1, 2)
+        right = right - width(b.text, 17, 1) - 8
+        if b.done or b.enough then -- all of it, or enough for 100%: as in the menu
+            icon("check", right - 18, y + 2, 18, b.done and C.good or C.green)
+            right = right - 26
         end
-        text(fit(d.bars.name, 17, 0, right - PAD - 8), PAD, y, 17, C.soft)
+        text(fit(b.name, 17, 0, right - PAD - 8), PAD, y, 17, C.soft)
         y = y + 26
-        for _, one in ipairs({ { d.bars.green, C.green }, { d.bars.gold, C.gold } }) do
-            if one[1] ~= nil then
-                bar(PAD, y, INNER, 5, one[1].part, one[2])
-                y = y + 8
-            end
-        end
+        bar(PAD, y, INNER, 5, b.part, colour)
+        y = y + 8
         y = y - 3
     end
 
     local foot = d.foot
     if foot ~= nil then
         y = y + GAP
-        local x, high, colour = PAD, 30, C.text
-        if foot.how == "auto" then
+        local x, high, colour, right = PAD, 30, C.text, W - PAD
+        local t = foot.more -- the teleport, on the right
+        if t ~= nil then
+            local w = (t.pad and t.wide or width(t.key, 18, 1) + 20) + 10
+            local said = fit(t.text, 17, 0, INNER - w) -- measured once: it is never cut to the room it was measured for
+            local all = w + width(said, 17, 0)
+            local mine = foot.text == nil and 0 or foot.how == "auto" and 30 + width(foot.text, 17, 0) or (foot.pad and 46 or width(foot.key, 18, 1) + 30) + width(foot.text, 18, 0)
+            local top = y
+            if mine > 0 and mine + 18 + all > INNER then -- no room beside it: a line of its own
+                top, high = y + 36, 66
+            else
+                right = right - all - 18
+            end
+            local at = W - PAD - all
+            if t.pad then
+                table.insert(ops, { "button", at, top, 30, t.id })
+            else
+                rect(at, top, w - 10, 30, C.s2, 7)
+                text(t.key, at + 10, top + 3, 18, C.text, 1)
+            end
+            text(said, at + w, top + 3, 17, C.text)
+        end
+        if foot.text == nil then
+            colour = nil
+        elseif foot.how == "auto" then
             icon("check", x, y + 4, 20, C.good)
-            text(fit(foot.text, 17, 0, INNER - 30), x + 30, y + 3, 17, C.soft)
+            text(fit(foot.text, 17, 0, right - x - 30), x + 30, y + 3, 17, C.soft)
         else
             local size, weight = 18, 0
             if foot.how == "ask" then
                 high, colour, x, weight = 46, C.ink, x + 10, 2
                 rect(PAD, y, INNER, 46, C.accent, 10)
             end
-            local mid, room = y + high / 2, W - PAD - x - 10
+            local mid, room = y + (high == 66 and 30 or high) / 2, right - x
             if foot.pad then
-                table.insert(ops, { "button", x, mid - 15, 30 })
+                table.insert(ops, { "button", x, mid - 15, 30, foot.id })
                 text(fit(foot.text, size, weight, room - 44), x + 10, mid - 12, size, colour, weight, 0, true)
             else
                 local w = width(foot.key, 18, 1) + 20
@@ -334,7 +357,7 @@ function card.draw(c, x, y, with)
                 ui.pop_clip_rect()
             end
         else
-            shift = with.button(x + o[2] * k, y + o[3] * k, o[4] * k, k) / k
+            shift = with.button(x + o[2] * k, y + o[3] * k, o[4] * k, k, o[5]) / k
         end
     end
 end

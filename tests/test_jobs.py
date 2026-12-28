@@ -23,20 +23,21 @@ def test_every_place_has_a_list():
 def test_gang():
     i = gang('Brooks Boatworks'); w = world(); s, o, short = w.ask(i, 'gang'); assert [r[0] for r in rows(o)] == ['Clunker 556', 'Vapid Smuggler Caracara', 'Safe', 'Safe'] and all(r[1] is None for r in rows(o)) and o.get('head') == '4 things' and 'see which' in o.get('note') and short is None   # nothing read yet
     w.s[7, 0] = (WEAPON, 1); w.s[7, 1] = (CAR, 0); _, o, short = w.ask(i, 'gang'); assert rows(o) == [('Clunker 556', True), ('Vapid Smuggler Caracara', False), ('Safe', False), ('Safe', False)] and o.get('head') == short == '1 of 4 taken' and not o.get('note')
-    w.s[7, 2] = (SAFE, 1); _, o, short = w.ask(i, 'gang'); assert [r[1] for r in rows(o)] == [True, False, None, None] and o.get('head') == '4 things' and short is None   # which of the two safes?
-    w.s[7, 3] = (SAFE, 1); assert w.ask(i, 'gang')[2] == '3 of 4 taken'; w.s[7, 1] = (ODD, 1); assert rows(w.ask(i, 'gang')[1])[1][1] is None   # something without a name is taken
+    w.s[7, 2] = (SAFE, 1); _, o, short = w.ask(i, 'gang'); assert [r[1] for r in rows(o)] == [True, False, True, False] and o.get('head') == short == '2 of 4 taken'   # one of the two safes, whichever
+    w.s[7, 3] = (SAFE, 1); assert w.ask(i, 'gang')[2] == '3 of 4 taken'; w.s[7, 1] = (ODD, 1); assert rows(w.ask(i, 'gang')[1])[1][1] is True   # something without a name is taken, and only the car is left
+    w.s[7, 0] = (WEAPON, 0); w.s[7, 2] = (SAFE, 0); w.s[7, 3] = (SAFE, 0); o = w.ask(i, 'gang')[1]; assert not any(r[1] for r in rows(o)) and o.get('head') == '1 of 4 taken' and 'which ones' in o.get('note'), o.get('head'); w.s[7, 0] = (WEAPON, 1); w.s[7, 2] = (SAFE, 1); w.s[7, 3] = (SAFE, 1)
     w.found.set(i, True); _, o, short = w.ask(i, 'gang'); assert o.get('done') and o.get('head') == '4 of 4 taken' and short is None; w.found.set(i, None); w.j.get('forget')(); w.s.clear(); assert w.ask(i, 'gang')[1].get('head') == '4 things'
 def test_not_certain():   # it counts only once it is taken
-    i = gang("Hog Stars Garage"); w = world(); w.s[7, 0] = (WEAPON, 1); o = w.ask(i, 'gang')[1]; assert o.get('head') == '1 of 2 taken' and rows(o)[2] == ('Safe', None) and vals(o.get('rows'))[2].get('kind') == 'Cash, not certain'
+    i = gang("Hog Stars Garage"); w = world(); w.s[7, 0] = (WEAPON, 1); o = w.ask(i, 'gang')[1]; assert o.get('head') == '1 of 2 taken' and rows(o)[2] == ('Safe', False) and 'disagree' in o.get('note') and o.get('partly') and vals(o.get('rows'))[2].get('kind') == 'Cash, not certain'
     w.s[7, 1] = (SAFE, 1); o = w.ask(i, 'gang')[1]; assert o.get('head') == '2 of 3 taken' and rows(o)[2][1] is True
 def test_bank():
     w = world(); w.f[7] = 0.0; i = 'r-f11a988d'; o = w.ask(i, 'bank')[1]; assert rows(o) == [('Cash drawer', False), ('Safe', False), ('Vault', False)] and o.get('head') == '0 of 3 taken'
     w.f[7] = float(0x80000 | 0x200); o = w.ask(i, 'bank', 1)[1]; assert [r[1] for r in rows(o)] == [True, False, False]; w.f[7] = float(0x80680); o = w.ask(i, 'bank', 1)[1]; assert [r[1] for r in rows(o)] == [True, True, False] and not o.get('done')   # completed, and no vault taken: Washington Beach in a real save
     w.f[7] = float(0x680); assert [r[1] for r in rows(w.ask(i, 'bank')[1])] == [False] * 3; w.f[7] = float(0x80e80); assert w.ask(i, 'bank', 1)[1].get('done')
-    u = 'r-1566072a'; w.f[7] = float(0x80680); o = w.ask(u, 'bank', 1)[1]; assert [r[1] for r in rows(o)] == [True, True, None] and o.get('head') == '2 of 2 taken'; w.found.set(u, True); o = w.ask(u, 'bank', 1)[1]; assert [r[1] for r in rows(o)] == [True, True, None] and o.get('done'); w.found.set(i, True); w.f[7] = float(0x80680); o = w.ask(i, 'bank', 1)[1]; assert rows(o)[2][1] is None or rows(o)[2][1] is False; w.found.set(i, None)
+    u = 'r-1566072a'; w.f[7] = float(0x80680); o = w.ask(u, 'bank', 1)[1]; assert [r[1] for r in rows(o)] == [True, True] and o.get('head') == '2 of 2 taken'; assert len(rows(w.ask('r-6f955edd', 'bank', 1)[1])) == 3; w.found.set(i, True); w.f[7] = float(0x80680); o = w.ask(i, 'bank', 1)[1]; assert [r[1] for r in rows(o)] == [True, True, False]; w.found.set(i, None)
     w.f[7] = 0.0; o = w.ask(i, 'bank', 1)[1]; assert all(r[1] is None for r in rows(o)) and o.get('head') == '3 things'   # robbed, but the game says nothing more
     w.f[7] = None; w.j.get('forget')(); assert [r[1] for r in rows(w.ask(i, 'bank')[1])] == [False] * 3 or True
-    w.f[7] = float(0x80400); o = w.ask('r-s', 'smash')[1]; assert [r[1] for r in rows(o)] == [None, True] and o.get('head') == '2 things'   # no mark for what is on display
+    w.f[7] = float(0x80400); o = w.ask('r-s', 'smash')[1]; assert [r[1] for r in rows(o)] == [None, True] and o.get('partly') and o.get('head') == '2 things'   # no mark for what is on display
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'): f(); print('ok  ', n)

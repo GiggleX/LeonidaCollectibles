@@ -18,7 +18,7 @@ at = dict(flamingo=[], hoop=keyed('hoops', lambda n: f'basketballhoop{n}'), doub
 for h, x, y in (json.loads(Path(sys.argv[3]).read_text(encoding='utf-8')) if len(sys.argv) > 3 else []):
     for lid, codes in family.items():
         if h in codes: at[lid] = [r for r in at[lid] if r[0] != h] + [(h, x, y)]
-out = ['-- Made by tools/build_codes.py: [spot] = the game\'s code of the item there.', '-- Codes: Save Garage by NotHGM. Licence: GPL-3.0. Places: GTAVIMap by jeanropke and the game.', 'return {']
+out = ['-- Made by tools/build_codes.py: [spot] = the game\'s code of the item there.', '-- Codes: Save Garage by NotHGM. Licence: GPL-3.0. Places: GTAVIMap by jeanropke and the game.', 'return { {']
 text = (lib / 'completionist_data.luau').read_text(encoding='utf-8') + (lib / 'completionist_activities.luau').read_text(encoding='utf-8')
 def spots(lid):
     part = text.split(f'id = "{lid}"', 1)[1].split('\n{ id = ', 1)[0].split('\n    { id = ', 1)[0]
@@ -35,4 +35,4 @@ for owner, w in re.findall(r"\('(\w+)', '(\w+\d{3})'\)", re.search(r'^HIDEOUT_WA
     for a, x, y, name in spots('watch'):
         if name.endswith(' - ' + gangs[owner]): out.append(f'["{a}"] = 0x{joaat("watch" + w):08x},'); n += 1
 print('watches', n)
-(Path(__file__).resolve().parent.parent / 'scripts/lib/completionist_codes.luau').write_text('\n'.join(out) + '\n} :: { [string]: number }\n', encoding='utf-8', newline='\n')
+(Path(__file__).resolve().parent.parent / 'scripts/lib/completionist_codes.luau').write_text('\n'.join(out) + '\n} :: { [string]: number } }\n', encoding='utf-8', newline='\n')

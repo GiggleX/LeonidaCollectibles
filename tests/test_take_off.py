@@ -4,7 +4,7 @@ import re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8')
+src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    ')
 code = src[src.index('function parts.take_off'):src.index('-- Found since the last look')].replace('(spot: Spot)', '(spot)').replace('local s: any', 'local s').replace('n += 1', 'n = n + 1')
 def remove(t, i): v = t.get(i); n = t.n(); [t.set(j, t.get(j + 1)) for j in range(int(i), n + 1)]; return v
 def run(which, view=1, nxt=None):
@@ -21,7 +21,7 @@ assert run('b') == ([12], ['a', 'a', 'c'], [11, 13, 14], [0, 20, 30], [])
 assert run('abc')[1:] == ([], [], [], ['list-x'])
 assert run('b', view=3)[2] == [11, 12, 13, 14] and run('b', nxt=2)[2] == [11, 12, 13, 14]
 print('ok   take_off')
-code = src[src.index('function parts.clear_found'):src.index('parts.near.use({')].replace('n += cat.found', 'n = n + cat.found').replace('local gone: { any }, seen: { [string]: boolean } = {}, {}', 'local gone, seen = {}, {}').replace(' :: any)', ')')
+code = src[src.index('function parts.clear_found'):src.index('function parts.on_the_map')].replace('n += cat.found', 'n = n + cat.found').replace('local gone: { any }, seen: { [string]: boolean } = {}, {}', 'local gone, seen = {}, {}').replace(' :: any)', ')')
 def clear(before, now, ready=True, more=None, ids='bc', far=dict(a=1.0, b=9.0, c=5.0, d=7.0, e=6.0)):
     off = []; sp = {i: T(id=i) for i in 'abcde'}; import math
     g = dict(cats=T([T(found=now)]), found=T(**{i: True for i in ids}), shades=T([T(view=1, spots=T([sp[i] for i in 'abde'])), T(view=1, next=3, spots=T([sp['c']])), T(view=3, spots=T([sp['c']]))]), parts=T(found_before=before, clear_more=more, load=T(done=ready), take_off=lambda s: off.append(s.get('id'))),

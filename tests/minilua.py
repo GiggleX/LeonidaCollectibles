@@ -27,6 +27,8 @@ def show(v):
 def lex(src, name):
     out, i, line = [], 0, 1
     while i < len(src):
+        if src.startswith('[[', i):   # a long text
+            e = src.index(']]', i); out.append(('str', src[i + 2:e].removeprefix('\n'), line)); line += src.count('\n', i, e); i = e + 2; continue
         m = TOK.match(src, i)
         if not m: raise SyntaxError(f'{name}:{line}: {src[i:i+20]!r}')
         k = m.lastgroup

@@ -1,66 +1,121 @@
 # Installs Leonida Collectibles, takes it out again with -Uninstall, or gets the newest release with -Update.
-# Started by install.bat, uninstall.bat and update.bat. Only -Update goes online.
+# Started by install.bat, uninstall.bat and update.bat. Only -Update goes online, and installing VISE where it is missing,
+# which asks first. -Vise: yes to that question. -Clean: yes to moving other copies of the mod out of the way. -ViseZip: VISE's package, already downloaded.
 # It reads the pictures from the player's own copy of the game and never writes there.
-param([string]$Target, [string]$Game, [switch]$Uninstall, [switch]$Update, [switch]$Quiet)
+param([string]$Target, [string]$Game, [switch]$Uninstall, [switch]$Update, [switch]$Quiet, [switch]$Vise, [switch]$Clean, [string]$ViseZip)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $from = Join-Path (Split-Path -Parent $here) 'scripts'
 $pack = 'data\ttdb\ui\ttdb_ui.ttpf'
 
-function Say($text, $colour = 'Gray') { Write-Host $text -ForegroundColor $colour }
-function Stop-Here($text) { Write-Host ''; Write-Host $text -ForegroundColor Yellow; exit 1 }
-function Test-Loader($d) { $d -and (Test-Path -LiteralPath (Join-Path $d 'vise_core.dll')) -and (Test-Path -LiteralPath (Join-Path $d 'scripts')) }
+. (Join-Path $here 'find.ps1')
 function Test-Game($d) { $d -and (Test-Path -LiteralPath (Join-Path $d $pack)) }
-function Get-Parent($d) { if ($d) { Split-Path -Parent $d } }
-function Select-Folder($text) {
-    if ($Quiet) { return $null }
-    Add-Type -AssemblyName System.Windows.Forms
-    $w = New-Object System.Windows.Forms.FolderBrowserDialog
-    $w.Description = $text; $w.ShowNewFolderButton = $false
-    if ($w.ShowDialog() -eq 'OK') { $w.SelectedPath }
-}
-
-# What the VODKA launcher was set to: the game folder and the program it starts.
-$dirs = @(); $games = @()
-foreach ($f in @("$env:APPDATA\app.skuza.vodka\launcher-config.json", "$env:LOCALAPPDATA\app.skuza.vodka\launcher-config.json", "$env:LOCALAPPDATA\VODKA\launcher-config.json")) {
-    if (Test-Path -LiteralPath $f) {
-        try {
-            $c = Get-Content -LiteralPath $f -Raw -Encoding UTF8 | ConvertFrom-Json
-            if ($c.larpExe) { $dirs += Get-Parent $c.larpExe }
-            foreach ($k in 'gameDir', 'game_dir', 'gamePath') { if ($c.$k) { $games += $c.$k } }
-        } catch { }
-    }
-}
 
 # ---- the mod loader ----
-if ($Target) {
-    if (-not (Test-Loader $Target)) { Stop-Here "There is no VISE in $Target. Please install VISE first, then try again." }
-} else {
-    $up = Split-Path -Parent $here
-    for ($i = 0; $i -lt 3 -and $up; $i++) { $dirs = @($up) + $dirs; $up = Get-Parent $up }
-    $Target = $dirs | Where-Object { Test-Loader $_ } | Select-Object -First 1
-    if (-not $Target) {
-        Say 'Please pick the folder of your mod loader, for example Vodka-continued.'
-        $Target = Select-Folder 'The folder of your mod loader, with vise_core.dll in it (for example Vodka-continued)'
-        if (-not (Test-Loader $Target)) { Stop-Here "No VISE found there (vise_core.dll and a scripts folder). Install VISE first: this mod needs it.`nNothing was changed." }
+# A loader without VISE: ask, then let vise.ps1 get it. Says nothing about a loader that has VISE already.
+function Add-Vise($found) {
+    if ($Uninstall -or $Update) { Stop-Here 'No mod loader with VISE was found, so this mod is not installed there. Nothing was changed.' }
+    . (Join-Path $here 'vise.ps1')
+    Say "`nThis mod needs VISE (VI Script Extender, by letilav0), and it was not found in your mod loader." Yellow
+    $dir = $null
+    if ($found.Count -eq 1) { $dir = $found[0] }
+    elseif ($found.Count -gt 1 -and -not $Quiet) {
+        Say 'Several mod loaders were found:'
+        for ($i = 0; $i -lt $found.Count; $i++) { Say "  $($i + 1)  $($found[$i])" }
+        $n = Read-Host 'Which one do you play with? Its number, or Enter to pick another folder'
+        if ($n -match '^\d{1,2}$' -and [int]$n -ge 1 -and [int]$n -le $found.Count) { $dir = $found[[int]$n - 1] }
     }
+    if (-not $dir) {
+        Say 'Please pick the folder of your mod loader: the one with the program that starts the game, for example Vodka-continued.'
+        $dir = Select-Folder 'The folder of your mod loader, with the program that starts the game in it (for example Vodka-continued)'
+        if (-not $dir) { Stop-Here "No folder was picked. Nothing was changed.`nVISE itself is at $visePage" }
+        $has = Find-Vise $dir
+        if ($has) { return $has }
+        if (Test-Game $dir) { Stop-Here "That is the game's own folder. VISE belongs into the folder of your mod loader.`nNothing was changed." }
+        if (-not (Get-ChildItem -LiteralPath $dir -Filter '*.exe' -File) -and -not (Get-ChildItem -Path (Join-Path $dir 'bin\*.exe') -File -ErrorAction SilentlyContinue)) { Stop-Here "There is no program in $dir, so it can't be a mod loader.`nNothing was changed." }
+    }
+    Say "`nMod loader without VISE:  $dir"
+    Say 'This script can install VISE there now. EXPERIMENTAL: there are many different mod loaders, and not all were tried.' Yellow
+    Say "  - It downloads VISE's newest release (about 20 MB) from $visePage and checks it."
+    Say "  - VISE's own installer puts it into the folder above. Files it replaces are kept as copies ending in .pre-vise.bak."
+    Say "  - VISE's trainer menu is left out: this mod doesn't need it. Your game and your saves are not touched."
+    if (-not $Vise) {
+        if ($Quiet) { Stop-Here 'VISE is missing. Nothing was changed.' }
+        if ((Read-Host 'Install VISE there now? Type Y for yes, anything else stops') -notmatch '^\s*(y|yes)\s*$') { Stop-Here "Nothing was changed. You can install VISE yourself: $visePage`nThen start this install.bat again." }
+    }
+    Assert-Closed $dir
+    Install-Vise $dir $ViseZip
+}
+function Assert-Closed($dir) {
+    foreach ($p in Get-Process) {
+        $exe = $null; try { $exe = $p.Path } catch { }
+        if ($exe -and $exe.StartsWith($dir.TrimEnd('\') + '\', 'OrdinalIgnoreCase') -and $p.ProcessName -notlike '*launcher*') { Stop-Here "The game is running. Please close it, wait a few seconds and start this again.`nNothing was changed." }
+    }
+}
+if ($Target) {
+    if (-not (Test-Path -LiteralPath $Target -PathType Container)) { Stop-Here "There is no folder $Target." }
+    if (-not (Test-Loader $Target)) { $Target = Add-Vise @((Resolve-Path -LiteralPath $Target).ProviderPath) | Select-Object -Last 1 }
+} else {
+    $all = @($dirs | Where-Object { Test-Loader $_ } | ForEach-Object { (Resolve-Path -LiteralPath $_).ProviderPath.TrimEnd('\') } | Group-Object { $_.ToLowerInvariant() } | ForEach-Object { $_.Group[0] })
+    $Target = $all | Select-Object -First 1
+    if ($all.Count -gt 1) {
+        Say 'Several mod loaders with VISE were found:'
+        for ($i = 0; $i -lt $all.Count; $i++) { Say "  $($i + 1)  $($all[$i])" }
+        if (-not $Quiet) {
+            $n = Read-Host 'Which one do you play with? Its number, or Enter for the first'
+            if ($n -match '^\d{1,2}$' -and [int]$n -ge 1 -and [int]$n -le $all.Count) { $Target = $all[[int]$n - 1] }
+        }
+        Say "Only this one is used: $Target" Yellow
+    }
+    if (-not $Target) { $Target = Add-Vise @($dirs | Where-Object { Test-Runner $_ }) | Select-Object -Last 1 }
 }
 $Target = (Resolve-Path -LiteralPath $Target).ProviderPath.TrimEnd('\')
 Say "Mod loader:  $Target"
 
-function Assert-Closed {
-    foreach ($p in Get-Process) {
-        $exe = $null; try { $exe = $p.Path } catch { }
-        if ($exe -and $exe.StartsWith($Target + '\', 'OrdinalIgnoreCase') -and $p.ProcessName -notlike '*launcher*') { Stop-Here "The game is running. Please close it, wait a few seconds and start this again.`nNothing was changed." }
-    }
-}
-Assert-Closed
+$log = Join-Path $Target 'vise.log'   # VISE itself has no version in its file; its log says it once the game ran
+if ((Test-Path -LiteralPath $log) -and "$(Get-Content -LiteralPath $log -TotalCount 5)" -match 'vise_core bootstrap started; version=(\d+\.\d+\.\d+)') { Say "VISE:        $($Matches[1]), left as it is" }
+Assert-Closed $Target
 
 $to = Join-Path $Target 'scripts'
 $list = Join-Path $to 'lib\completionist_files.txt'   # what this script put there, for uninstalling
 $old = @(); if (Test-Path -LiteralPath $list) { $old = @(Get-Content -LiteralPath $list -Encoding UTF8) }
 # Only names this mod uses count, whatever the list says.
-$old = @($old | Where-Object { $_ -match '^(completionist(_map)?\.luau|lib\\completionist_\w+\.(luau|png)|completionist_game\\\w+\.(jpg|png))$' })
+$old = @($old | Where-Object { $_ -match '^(completionist(_map)?\.luau|lib\\completionist_\w+\.(luau|png)|completionist_game\\\w+\.(jpg|png))$' -and $_ -ne 'lib\completionist_keys.luau' })
+# Other copies of this mod, or of CompletionistVI it is made from: VISE runs every script in "scripts" and every package, so one of
+# them is a second menu on the same key. Told by what is inside, whatever the name. Only looks. What lies in packages\.disabled does not run.
+function Test-Copy($f) {
+    try { $text = [IO.File]::ReadAllText($f) } catch { return $false }
+    $text -match 'CompletionistVI' -and $text -match 'require\(\s*["''][^"'']*completionist_(data|mapview)["'']\s*\)'
+}
+function Find-Copies {
+    foreach ($f in Get-ChildItem -LiteralPath $to -Filter '*.luau' -File -ErrorAction SilentlyContinue) {
+        if ($f.Extension -eq '.luau' -and $f.Name -notin 'completionist.luau', 'completionist_map.luau' -and (Test-Copy $f.FullName)) { $f }
+    }
+    $packs = Join-Path $Target 'packages'
+    if (-not (Test-Path -LiteralPath $packs -PathType Container)) { return }
+    foreach ($d in Get-ChildItem -LiteralPath $packs -Directory -ErrorAction SilentlyContinue) {
+        if ($d.Name -eq '.disabled') { continue }
+        $entry = "$((Read-Json (Join-Path $d.FullName 'vise.mod.json')).entry)"
+        if (-not $entry -or $entry -match '\.\.|:') { continue }
+        if (Test-Copy (Join-Path $d.FullName $entry)) { $d }
+    }
+}
+# Asks, then moves them into completionist_backup. Nothing is deleted.
+function Move-Copies {
+    $more = @(Find-Copies)
+    if (-not $more) { return }
+    Say "`nThere are other copies of this mod in your mod loader. They would run next to this one, as a second menu on the same key:" Yellow
+    foreach ($m in $more) { Say "  $($m.FullName)" }
+    $yes = $Clean -or (-not $Quiet -and (Read-Host 'Move them into the folder completionist_backup? Nothing is deleted. Type Y for yes, anything else leaves them') -match '^\s*(y|yes)\s*$')
+    if (-not $yes) { Say 'They were left where they are. If F3 opens two menus, start this again and type Y.' Yellow; return }
+    $keep = Join-Path $Target ('completionist_backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss') + '_copies')
+    foreach ($m in $more) {
+        $in = Join-Path $keep $(if ($m.PSIsContainer) { 'packages' } else { 'scripts' })
+        $null = New-Item -ItemType Directory -Force -Path $in
+        try { Move-Item -LiteralPath $m.FullName -Destination $in; Say "  moved: $($m.Name)" } catch { Say "  $($m.Name) could not be moved: $($_.Exception.Message)" Yellow }
+    }
+    Say "They are in $keep"
+}
 function Remove-Empty($d) { if ((Test-Path -LiteralPath $d) -and -not (Get-ChildItem -LiteralPath $d -Force)) { Remove-Item -LiteralPath $d } }
 
 if ($Uninstall) {
@@ -69,6 +124,7 @@ if ($Uninstall) {
     Remove-Item -LiteralPath $list
     Remove-Empty (Join-Path $to 'completionist_game')
     Say "`nThe mod is gone. Your ticks and settings are still in scripts\.data\completionist.json, in case you come back." Green
+    if (Test-Path -LiteralPath (Join-Path $to 'lib\completionist_keys.luau')) { Say 'Your keybind file is still there too: scripts\lib\completionist_keys.luau. You can delete it.' }
     exit 0
 }
 
@@ -88,7 +144,7 @@ if ($Update) {
     if ("$($r.tag_name)" -notmatch '^v?(\d+\.\d+\.\d+)$') { Stop-Here "The newest release has no version number this script knows.`nNothing was changed. You can look yourself: $page" }
     $newest = [version]$Matches[1]
     Say "Newest:      $newest"
-    if ($newest -le $have) { Say "`nThere is nothing to do: you have the newest version." Green; exit 0 }
+    if ($newest -le $have) { Move-Copies; Say "`nThere is nothing to do: you have the newest version." Green; exit 0 }
     $a = @($r.assets | Where-Object { $_.name -match '^LeonidaCollectibles(-\d+\.\d+\.\d+)?\.zip$' }) | Select-Object -First 1
     if (-not $a -or -not "$($a.browser_download_url)".StartsWith("$page/download/") -or "$($a.digest)" -notmatch '^sha256:([0-9a-f]{64})$') { Stop-Here "The release has no file this script can check.`nNothing was changed. You can get it yourself: $page" }
     $sum = $Matches[1]
@@ -108,7 +164,7 @@ if ($Update) {
         $new = Join-Path $tmp 'LeonidaCollectibles'
         $script = Join-Path $new 'installer\install.ps1'; $main = Join-Path $new 'scripts\completionist.luau'
         if (-not (Test-Path -LiteralPath $script) -or -not (Test-Path -LiteralPath $main) -or (Get-Version (Get-Content -LiteralPath $main -Raw -Encoding UTF8)) -ne $newest) { Stop-Here "The download is not version $newest of this mod.`nNothing was changed." }
-        Assert-Closed   # the download took a while
+        Assert-Closed $Target   # the download took a while
         Say "Installing version $newest ...`n"
         $more = @('-Target', $Target); if ($Game) { $more += '-Game', $Game }; if ($Quiet) { $more += '-Quiet' }
         & powershell -NoProfile -ExecutionPolicy Bypass -File $script @more
@@ -173,7 +229,8 @@ try {
     if (-not $about) { Say '  Without the descriptions of the vehicles: they were not found in your game.' }
 
     # ---- the files ----
-    Assert-Closed   # taking the pictures out took a while
+    Assert-Closed $Target   # taking the pictures out took a while
+    Move-Copies
     $main = Join-Path $to 'completionist.luau'
     if ((Test-Path -LiteralPath $main) -and -not $old) {   # a CompletionistVI, or a copy made by hand
         $keep = Join-Path $Target ('completionist_backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
@@ -189,11 +246,14 @@ try {
     foreach ($f in Get-ChildItem -LiteralPath $tmp -File) { $new += 'completionist_game\' + $f.Name; Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to 'completionist_game') -Force }
     foreach ($f in Get-ChildItem -LiteralPath (Join-Path $from 'lib') -File) { $new += 'lib\' + $f.Name; Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to 'lib') -Force }
     foreach ($f in $about) { $new += 'lib\' + $f.Name; Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to 'lib') -Force }
+    $keys = Join-Path $to 'lib\completionist_keys.luau'   # the player's own keybinds: never written over, and not in the list of what is taken out
+    if (-not (Test-Path -LiteralPath $keys)) { Copy-Item -LiteralPath (Join-Path $here 'completionist_keys.luau') -Destination $keys }
     foreach ($f in 'completionist_map.luau', 'completionist.luau') { Copy-Item -LiteralPath (Join-Path $from $f) -Destination $to -Force; $new += $f }   # last: these start the rest
     foreach ($f in $old) { $x = Join-Path $to $f; if ($new -notcontains $f -and (Test-Path -LiteralPath $x)) { Remove-Item -LiteralPath $x } }
     [IO.File]::WriteAllLines($list, [string[]]$new)
     Say "`nDone: $($rows.Count - $bad) of $($rows.Count) pictures and $($new.Count - $rows.Count + $bad) files of the mod." Green
-    Say 'Your ticks and settings were left as they are. Start the game; F3 opens the menu.'
+    Say 'Your ticks and settings were left as they are. Start the game; F3 opens the menu, if you did not pick another key.'
+    Say "Other keys: in the menu, or before you start the game in $keys"
     if (-not (Test-Path -LiteralPath (Join-Path $Target 'plugins\leonida_collectibles_addon.asi'))) { Say 'The optional mouse add-on is not installed: everything works without it, with keyboard and controller.' }
 } finally {
     if ($reader) { $reader.Dispose() }

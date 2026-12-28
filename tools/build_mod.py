@@ -224,7 +224,19 @@ end
             return -- the headings would be counted too
         end
         local at, all = F("%d of %d", spot_i, #list), '''),
-('    parts.session.use({ L = L, F = F, log = log,', '''    parts.missed.use({ set = set, found = found, log = log, task = function(id: number): boolean -- only asked: is the job marked as done?
+('    parts.session.use({ L = L, F = F, log = log,', '''    local known = {} -- those asked for before: the menu asks again and again
+    function parts.spot_of(id: string): any -- an entry of any list, by its id
+        for _, cat in pairs(if known[id] == nil then by_id :: any else {}) do
+            for _, s in ipairs(if cat.mixed or cat.fixed then {} else cat.spots) do
+                if s.id == id then
+                    known[id] = s
+                    return s
+                end
+            end
+        end
+        return known[id]
+    end
+    parts.missed.use({ set = set, found = found, log = log, F = F, spot = parts.spot_of, task = function(id: number): boolean -- only asked: is the job marked as done?
         local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", id)
         return ok and type(flags) == "number" and bit32.band(flags, 0x80) ~= 0
     end, notify = function(text: string, title: string)
@@ -279,7 +291,7 @@ function parts.follow_story()
     if parts.story_ready == 1 then
         parts.missed.reset()
     elseif parts.story_ready == 20 then -- the loading message had its time
-        log(string.format("missables: %d story missions done, chapter %d, %d close soon", parts.missed.count, parts.missed.reached, #parts.missed.soon.spots))
+        log(string.format("missables: %d story missions done, chapter %d, %d close soon", parts.missed.count, parts.missed.reached, parts.missed.near))
     elseif parts.story_ready > 20 and not screen.is_open and not UI.busy() and parts.calm() then
         parts.missed.warn(0.5)
     end
@@ -331,7 +343,9 @@ function parts.lines_of(key: string): { string }
     return out
 end
 if not PS5 then
-    parts.saves.use({ log = log, keep_lines = parts.keep_lines, get = parts.lines_of, load = parts.load_ticks,
+    parts.saves.use({ log = log, keep_lines = parts.keep_lines, get = parts.lines_of, load = parts.load_ticks, progress = function()
+            return stat("totalprogressmade", nil)
+        end,
         ticks = function()
             return ticked
         end,
@@ -421,7 +435,7 @@ local told_own: {"""),
         end)
 """),
 ('    parts.fold_age += dt\n    local lines = PAGES[page_i].lines\n', '    parts.fold_age += dt\n    if parts.answer(dt) then\n        return true\n    end\n    local lines = PAGES[page_i].lines\n'),
-('    parts.search.wanted = false\n    self.is_open = false\n', '    parts.search.wanted = false\n    parts.asking = nil\n    self.is_open = false\n'),
+('    parts.search.wanted = false\n    self.is_open = false\n', '    parts.search.wanted = false\n    parts.asking = nil\n    parts.wide.rest()\n    parts.sort.rest()\n    self.is_open = false\n'),
 ('    scroll_bar(all)\n    if parts.at == "line" then\n', """    scroll_bar(all)
     local ask = parts.asking
     if ask ~= nil then
@@ -794,12 +808,12 @@ end
 main = main[:_a] + _m + main[_b:]
 main = once(main, '        parts.safe("cards", parts.hover.frame, parts.with)\n', '        parts.safe("cards", parts.hover.frame, parts.with)\n        parts.safe("menu text", parts.free.frame)\n')
 # The game's Standout page goes by what you have discovered; only a part of those also count as collected.
-main = once(main, 'local function sync_names(cat: any)\n', '''function parts.met(cat: any, code: number): boolean
-    if cat.id ~= "standout" then
-        return false
-    end
-    local ok, on = pcall(vise.native.call, "PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP", "i32,i32,u32->b", 0, 3, code)
+main = once(main, 'local function sync_names(cat: any)\n', '''function parts.in_its_list(kind: number, code: number): boolean
+    local ok, on = pcall(vise.native.call, "PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP", "i32,i32,u32->b", 0, kind, code)
     return ok and on == true
+end
+function parts.met(cat: any, code: number): boolean
+    return cat.id == "standout" and parts.in_its_list(3, code)
 end
 
 local function sync_names(cat: any)
@@ -879,6 +893,7 @@ end
 for id, at in pairs(parts.added.places) do
     parts.places[id] = at
 end
+parts.added.places, parts.added.keys = nil, nil -- not needed any more
 local by_id: { [string]: any } = {}
 for _, c in ipairs(all_data) do
 ''')
@@ -973,6 +988,11 @@ by_id[parts.pages.cat.id] = parts.pages.cat
     end, offered = function(hash: number): boolean -- only asked: does the game offer it at all?
         local ok, on = pcall(vise.native.call, "UNLOCK::UNLOCK_IS_VISIBLE", "u32,u32->b", hash, 0)
         return not ok or on ~= false
+    end, early = function(): any -- chapter 1? nil: not known
+        if not parts.missed.seen or not parts.missed.known then
+            return nil
+        end
+        return parts.missed.reached < 2
     end })
     parts.clothes.fill()
     parts.session.use({ L = L, F = F, log = log,"""),
@@ -1169,15 +1189,20 @@ main = once(main, 'local n = if l.stat ~= nil then stat(l.stat[1], l.stat[2], l.
 # "Exploration" is shown as "100% Checklist" and "Extras" as "Exploration" (completionist_pages)
 main = once(main, 'capitals(L(PAGES[page_i].name))', 'capitals(L(parts.pages.title(PAGES[page_i].name)))')
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
-import more_pages, wide_menu, shortcuts, mouse_side, vaults, buttons
-main = buttons.main_script(vaults.main_script(mouse_side.main_script(shortcuts.main_script(wide_menu.main_script(more_pages.main_script(main, once), once), once), once), once), once)
+import more_lists, more_pages, wide_menu, shortcuts, mouse_side, vaults, buttons, from_before, columns, settings, findings, keys, manual, legend
+main = legend.main_script(manual.main_script(keys.main_script(findings.main_script(settings.main_script(columns.main_script(from_before.main_script(buttons.main_script(vaults.main_script(mouse_side.main_script(shortcuts.main_script(wide_menu.main_script(more_pages.main_script(main, once), once), once), once), once), once), once), once), once), once), once), once), once)
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
-import fewer_locals
-T(out / 'completionist.luau', fewer_locals.fewer(main))
+import fewer_locals, after_25, after_26
+main = after_26.main_script(after_25.main_script(main, once), once)
+T(out / 'completionist.luau', findings.tabs(fewer_locals.fewer(main)))
 p = out / 'lib/completionist_lines.luau'; T(p, more_pages.lines(p.read_text(encoding='utf-8'), once))
 for f in ('lines', 'trophies'): p = out / f'lib/completionist_{f}.luau'; T(p, getattr(vaults, f)(p.read_text(encoding='utf-8'), once))
-p = out / 'lib/completionist_data.luau'; T(p, vaults.data(p.read_text(encoding='utf-8')))
+p = out / 'lib/completionist_data.luau'; T(p, more_lists.data(vaults.data(p.read_text(encoding='utf-8'))))
+p = out / 'lib/completionist_activities.luau'; T(p, more_lists.activities(p.read_text(encoding='utf-8')))
+p = out / 'lib/completionist_search.luau'; T(p, columns.search_file(p.read_text(encoding='utf-8'), once))
 for f in ('trophies', 'sort'): p = out / f'lib/completionist_{f}.luau'; T(p, getattr(more_pages, f)(p.read_text(encoding='utf-8'), once))
+import late
+for f in ('sort', 'trophies', 'search', 'lines'): p = out / f'lib/completionist_{f}.luau'; T(p, getattr(late, f)(p.read_text(encoding='utf-8'), once))
 for f in ('lines', 'lang_de', 'lang_es', 'lang_pt', 'lang_ro'):   # nearly all of them have a place now
     p = out / f'lib/completionist_{f}.luau'; x = p.read_text(encoding='utf-8')
     lines = x.split('\n'); hits = [i for i, l in enumerate(lines) if 'Special versions out in the world. 28 of them have a known place.' in l]; assert len(hits) == 1, f
@@ -1195,9 +1220,9 @@ BEFORE = {
 CHECKLIST = {'de': '100%-Checkliste', 'es': 'Lista del 100%', 'pt': 'Lista dos 100%', 'ro': 'Lista pentru 100%'}
 for f, sure in (('lists', 1), ('lang_de', 2), ('lang_es', 1), ('lang_pt', 2), ('lang_ro', 1)):   # the page they mean is called Exploration now
     p = out / f'lib/completionist_{f}.luau'; x = p.read_text(encoding='utf-8'); assert x.count('on the Extras page.') == sure, f
-    x = x.replace('on the Extras page.', 'on the Exploration page.')
+    x = x.replace('on the Extras page.', 'on the Nature & Sea page.')
     if f[:5] == 'lang_':
-        new = re.search(r'\["Exploration"\] = "([^"]+)"', x)[1]
+        new = dict(de='Natur & Meer', es='Naturaleza y mar', pt='Natureza e mar', ro='Natură și mare')[f[5:]]
         x = re.sub(r'(auf der Seite|en la página|na página|pe pagina) Extras?\.', lambda m: f'{m[1]} {new}.', x)
         x = once(x, '["Exploration"] =', f'["%d more were found before, and the game doesn\'t say which ones. Tick those by hand."] = "{BEFORE[f[5:]]}",\n    ["Exploration"] =')
         x = once(x, '["Exploration"] =', f'["100% Checklist"] = "{CHECKLIST[f[5:]]}", ["Exploration"] =')
@@ -1211,13 +1236,13 @@ for f, sure in (('lists', 1), ('lang_de', 2), ('lang_es', 1), ('lang_pt', 2), ('
 
 p = out / 'lib/completionist_look.luau'   # green: what 100% needs, gold: everything. The same in every theme, darker on paper.
 T(p, once(p.read_text(encoding='utf-8'), '    C.fold = ', '    local light = C.panel[1] > 128\n    C.green, C.gold = if light then { 29, 122, 62, 1 } else { 95, 211, 138, 1 }, if light then { 143, 92, 0, 1 } else { 255, 206, 84, 1 }\n    C.fold = '))
-T(p, once(p.read_text(encoding='utf-8'), '    cells[name] = i - 1\nend\n', '    cells[name] = i - 1\nend\ncells.vault = cells.safe -- the same picture\n'))
+T(p, once(p.read_text(encoding='utf-8'), '    cells[name] = i - 1\nend\n', '    cells[name] = i - 1\nend\ncells.vault, cells.videogame, cells.challenge, cells.drivethru = cells.safe, cells.arcade, cells.activities, cells.stickup -- the same pictures\n'))
 
 pins = change(src / 'lib/completionist_pins.luau', [
 ('local pins = {}\n', 'local pins = { live = {}, names = {}, trouble = nil } -- live: what is on the map, by pin, for the hover cards; names: of the lists\n'
  'local mode, row, sprites, colours = "story", nil, {}, {} -- the rows of the map they show in; our own row; icons made so far; a colour for each list\n'
  'local groups: { [string]: number } = {} -- the groups in our own row\n'
- 'local words: { [string]: number }, quiet: { [string]: boolean }, claimed = {}, {}, 0 -- the text of each name on the map, and which are blank now\n'
+ 'local words: { [string]: number }, quiet: { [string]: boolean }, claimed = {}, {}, 0 -- the text of each name on the map, and which are blank now\nlocal blanks = 0\n'
  'local looks: { [string]: any }, up: { [string]: boolean } = {}, {} -- how each style was made, and whether the game has it: without it, its pins do not show\n'),
 ('local FULL = 7168', 'local FULL = 13312'),
 ('(8 MB for a script', '(16 MB for a script'),
@@ -1316,7 +1341,9 @@ function pins.quiet(now: { [string]: boolean })
     for name in pairs(now) do
         if words[name] ~= nil and not quiet[name] then
             -- The game keeps its empty box: no text at all (text_clear) and only a mark ("~s~") did not take it away either.
-            local ok, got, why = pcall(pins.api.text_set, words[name], " ")
+            -- It may only place that box anew when the text is another one, so the next name gets one space more (up to three).
+            blanks = blanks % 3 + 1
+            local ok, got, why = pcall(pins.api.text_set, words[name], string.rep(" ", blanks))
             if ok and got == true then
                 quiet[name] = true
             else

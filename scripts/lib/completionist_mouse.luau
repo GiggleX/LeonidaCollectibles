@@ -13,6 +13,7 @@ local wide, high = 1920, 1080 -- the picture in the menu's own measure
 local open, silent = false, 0
 local held, left, right, wheel = 0, false, false, 0
 local asked, wait = 0, 0
+local letting, out = 0, false -- so many more times it hears that the mouse is free; another mod opened
 local sent, told, logged = nil, nil, nil
 
 local function number(v, low, most)
@@ -25,6 +26,39 @@ end
 local function gone()
     mouse.live, mouse.shown, mouse.n = false, false, 0
     left, right, wheel, silent = false, false, 0, 0
+end
+
+-- A link for the clipboard: the add-on answers once. The answer can come while it is still being asked.
+local waits, waited = nil, 0
+local function copied(ok)
+    local answer = waits
+    waits = nil
+    if answer ~= nil then
+        answer(ok)
+    end
+end
+function mouse.copy(link, answer) -- answer: called with true or false
+    waits, waited = answer, 0
+    host.events.emit(NAME .. "copy_link", { url = link })
+end
+
+-- The player asks if there is a newer version. The add-on answers once; answer(ok, version, newer).
+local checks, checking = nil, 0
+local function checked(ok, version)
+    local answer = checks
+    checks = nil
+    if answer ~= nil then
+        answer(ok, version, ok and mouse.newer(version, host.version))
+    end
+end
+function mouse.check(answer)
+    if checks == nil then
+        checks, checking = answer, 0
+        host.events.emit(NAME .. "check_now", {})
+    end
+end
+local function is_version(v)
+    return type(v) == "string" and #v <= 20 and string.find(v, "^%d[%d%.]*$") ~= nil
 end
 
 -- "1.10.0" is newer than "1.9".
@@ -54,7 +88,24 @@ function mouse.use(with)
                 mouse.known = true
                 host.known(tostring(p.version))
             end
+            mouse.can_copy = p.copy_link == true
+            if mouse.can_check ~= (p.check_now == true) then
+                mouse.can_check = p.check_now == true
+                if host.can_check ~= nil then
+                    host.can_check(mouse.can_check)
+                end
+            end
         end
+    end)
+    host.events.on(NAME .. "yield", function() -- another mod's menu has the mouse now: this one closes
+        out = open
+    end)
+    host.events.on(NAME .. "copied", function(p)
+        copied(type(p) == "table" and p.ok == true)
+    end)
+    host.events.on(NAME .. "checked", function(p)
+        local good = type(p) == "table" and p.ok == true and is_version(p.version)
+        checked(good, good and p.version or nil)
     end)
     host.events.on(NAME .. "pointer", function(p)
         if not open or not mouse.known or type(p) ~= "table" then
@@ -83,7 +134,7 @@ function mouse.use(with)
     end)
     host.events.on(NAME .. "latest", function(p)
         local v = type(p) == "table" and p.version or nil
-        if type(v) ~= "string" or #v > 20 or string.find(v, "^%d[%d%.]*$") == nil or host.set.updates == false or told == v then
+        if not is_version(v) or host.set.updates == false or told == v then
             return
         end
         local newer = mouse.newer(v, host.version)
@@ -100,6 +151,22 @@ end
 
 -- On every tick. on: the wide menu is open.
 function mouse.tick(dt, on)
+    if checks ~= nil then
+        checking = checking + dt
+        if checking > 20 then
+            checked(false)
+        end
+    end
+    if waits ~= nil then
+        waited = waited + dt
+        if waited > 2 then
+            copied(false)
+        end
+    end
+    if open and dt > 0.5 then -- the game stood still (its pause menu): given back, and asked for anew. The add-on begins afresh then
+        mouse.stop()
+        return
+    end
     dt = math.min(dt, 0.1) -- a long tick is not the add-on's silence
     if not mouse.known then
         wait = wait - dt
@@ -113,6 +180,10 @@ function mouse.tick(dt, on)
     if want ~= sent then
         sent = want
         host.events.emit(NAME .. (want and "updates_on" or "updates_off"))
+    end
+    if letting > 0 and not on then -- said more than once: a word that got lost must not keep the camera still
+        letting = letting - 1
+        host.events.emit(NAME .. "mouse_off")
     end
     if on then
         open = true
@@ -131,10 +202,17 @@ end
 -- The menu closed, or the script ends.
 function mouse.stop()
     if open then
-        open = false
+        open, out, letting = false, false, 10
         gone()
         host.events.emit(NAME .. "mouse_off")
     end
+end
+
+-- Does the menu have to close? Once.
+function mouse.leaves()
+    local yes = out
+    out = false
+    return yes
 end
 
 -- What can be clicked ----------------------------------------------------------------------

@@ -17,6 +17,10 @@ end
 -- For one line of a page, after the menu has read it. l.raw: the game's count, l.share: its percentage of what 100% needs.
 function whole.line(l)
     l.green, l.gold = nil, nil
+    if l.misc then -- it counts for nothing: only how many places there are
+        l.value, l.done, l.part = tostring(host.lists[l.cat].total), false, 0
+        return
+    end
     if l.first or l.action ~= nil or l.set ~= nil or l.fixed then
         return
     end
@@ -47,13 +51,30 @@ function whole.line(l)
         if not readable or l.green ~= nil and l.units == nil and cat.total < l.green.of then
             l.gold = l.green or count(l.raw or 0, l.of, l.raw ~= nil)
         else
-            local n = cat.found
+            local n = math.max(cat.found, cat.seen or 0) -- the game's own number, if it has more
             if l.units == nil and l.raw ~= nil then
                 n = math.max(n, l.raw)
             end
             l.gold = count(n, cat.total, not cat.waiting)
         end
     end
+end
+
+-- For a card on the map, by the rules of the menu's lines: one count, gold in Completionist Mode or where 100% needs nothing of it, else green.
+-- l: the list's line, all: Completionist Mode, hidden: the extras are hidden, set, n, of: the set of a trading card, if it has one. nil: no bar.
+function whole.card(l, all, hidden, L, short, set, n, of)
+    if l == nil or l.gold == nil or hidden and l.green == nil then
+        return nil
+    end
+    local gold = all or l.green == nil
+    if set ~= nil then
+        return { name = L(set), text = n .. "/" .. of, part = n / of, gold = gold, done = n >= of }
+    end
+    local c = gold and l.gold or l.green
+    if not c.known then
+        return nil
+    end
+    return { name = L(l.name), text = short(l, c), part = c.part, gold = gold, done = c.part >= 0.9999, enough = gold and l.green ~= nil and l.green.known and l.green.part >= 0.9999 }
 end
 
 local function average(sum, n)
@@ -83,29 +104,43 @@ function whole.page(page)
     end
     local a, an, b, bn = 0, 0, 0, 0
     for _, l in ipairs(page.lines) do
-        if not l.kind then -- the kinds of stunts: the line for all of them has them already
-            if l.green ~= nil then
-                a, an = a + l.green.part, an + 1
-            end
-            if l.gold ~= nil then
-                b, bn = b + l.gold.part, bn + 1
-            end
+        if l.green ~= nil then
+            a, an = a + l.green.part, an + 1
+        end
+        if l.gold ~= nil then
+            b, bn = b + l.gold.part, bn + 1
         end
     end
     return average(a, an), average(b, bn)
+end
+
+-- The average of a page's lists. which: "green" for 100%, "gold" for everything. group: only the lists of this part.
+function whole.avg(page, which, group)
+    local sum, n = 0, 0
+    for _, l in ipairs(page.lines) do
+        local c = l[which]
+        if c ~= nil and (group == nil or l.group == group) then
+            sum, n = sum + c.part, n + 1
+        end
+    end
+    return average(sum, n)
 end
 
 -- Everything: every list once, and the clothes of both, the missables and the trophies as one list each.
 function whole.part(pages)
     local sum, n = 0, 0
     for _, page in ipairs(pages) do
+        local off = page.name == "Missables" and host.set ~= nil and host.set.missables == false
+        if off then
+            page = { lines = {} }
+        end
         if page.name == "Missables" or page.name == "Trophies" or page.name == "Clothing" then
             local _, part = whole.page(page)
             local times = page.name == "Clothing" and 2 or 1
             sum, n = sum + (part or 0) * times, n + times
         elseif page.tab then
             for _, l in ipairs(page.lines) do
-                if l.gold ~= nil and not l.kind then
+                if l.gold ~= nil then
                     sum, n = sum + l.gold.part, n + 1
                 end
             end

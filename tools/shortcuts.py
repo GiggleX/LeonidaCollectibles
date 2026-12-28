@@ -21,9 +21,12 @@ SETTINGS = '''    { id = "icons_pad", name = "Collectibles on Map: Controller", 
     { id = "teleport_pad", name = "Teleport", start = "RT", hint = "The controller button for this in the menu.", choices = parts.menu_choices.pad, spoils = true },
 '''
 MENU_KEYS = '''-- The keys and buttons of the actions in the menu, as picked in the settings.
+parts.ps_names = {}
 function parts.pad_name(name: string): string
     if glyphs_now ~= "ps" then
         return name
+    elseif parts.ps_names[name] ~= nil then
+        return parts.ps_names[name]
     end
     return (({ X = "Square", Y = "Triangle", LT = "L2", RT = "R2", View = "Share", LS = "L3", RS = "R3" }) :: any)[name] or name
 end
@@ -77,7 +80,7 @@ end
 local function choice(s: any): number
 ''')
     put('use_language(set.lang)\nLOOK.use(set.theme)', 'use_language(if set.lang ~= "auto" then set.lang else "en") -- the game is asked on the first ticks\nLOOK.use(set.theme)')
-    put('        use_language(set.lang)\n    end\n    if s.id == "glyphs"', '        use_language(parts.language())\n    end\n    if s.id == "glyphs"')
+    put('        use_language(set.lang)\n    end\n    if s.id == "glyphs"', '        use_language(parts.language())\n        parts.new_words = true\n    end\n    if s.id == "glyphs"')
     put('    if vise.native.available() then\n        parts.work()\n', '    if vise.native.available() then\n        parts.find_language()\n        parts.work()\n')
     # shortcuts
     a = x.index('-- The keys on the open map: one for one thing.\nfunction parts.same_key'); b = x.index('use_language(if set.lang ~= "auto"')
@@ -127,7 +130,7 @@ function parts.card_count(s: any): any
     end
     local of_set, n, all = parts.folds.count(s, found)
     if of_set ~= nil then
-        return { name = of_set, gold = { text = n .. "/" .. all, part = n / all } }
+        return { name = L(of_set), gold = { text = n .. "/" .. all, part = n / all } }
     end
     if parts.card_lines[cat.id] == nil then
         parts.card_lines[cat.id] = false
@@ -338,10 +341,10 @@ function parts.after_marks()
         end
     end
     if parts.count_due then
-        -- every entry there is, twice: with the menu open that is too much for one tick, so it takes three
+        -- every entry there is, twice: with the menu open that is too much for one tick, so it takes four
         local step = parts.count_step or 1
-        parts.count_step = if step < 3 then step + 1 else nil
-        if step < 3 then
+        parts.count_step = if step < 4 then step + 1 else nil
+        if step < 4 then
             recount(step)
         else
             parts.count_due = nil
@@ -368,12 +371,13 @@ function parts.after_marks()
     for name in ('cat = cat, id = ', ' x = ', ' y = ', '            z = ', ' name = ', ' dist = '):
         assert row.count(name) == 1, name; row = row.replace(name, name[:len(name) - len(name.lstrip())] if name[0] == ' ' else '')
     x = x[:a] + row.replace('local spot: Spot = {', 'local spot: Spot = setmetatable({').replace(' }\n', ' }, its_cat) :: any\n') + x[b:]
-    put('local function recount()\n', '-- step: 1 or 2 for one half of it, nothing for all of it\nlocal function recount(step: number?)\n')
+    put('    parts.sync_list(cat)\n    recount()\n', '    parts.sync_list(cat)\n    parts.count_due, parts.count_step = true, nil -- in the next ticks: both together can be too much for one\n')
+    put('local function recount()\n', '-- step: 1 to 3 for a third of it, nothing for all of it\nlocal function recount(step: number?)\n')
     a = x.index('    local all = 0\n', x.index('local function recount(step: number?)\n')); b = x.index('    parts.all_found = all', a); assert b - a < 700
     x = x[:a] + '''    -- after every find, over every entry there is: as few steps as possible
     local special: any, counts = parts.linked.special, parts.linked.counts
     local all = near_cat.found
-    if step ~= 2 then
+    if (step or 1) == 1 then
         all = 0
         for _, s: any in ipairs(near_cat.spots) do
             local id = s[1]
@@ -386,19 +390,28 @@ function parts.after_marks()
             return
         end
     end
-    for _, cat in ipairs(cats) do
+    if step == 3 then
+        all = parts.count_half
+    end
+    local half = #cats // 2
+    for at = if step == 3 then half + 1 else 1, if step == 2 then half else #cats do
+        local cat = cats[at]
         local n, more = 0, cat.more
         for _, s: any in ipairs(cat.spots) do
             local id = s[1]
             if found[id] and (special[id] == nil or counts(id, found)) then
                 n += 1
-                if more and not s.twin then
+                if more and not rawget(s, "twin") then
                     all += 1
                 end
             end
         end
         -- the game's own count wins where it has one
         cat.found = cat.seen or n
+    end
+    if step == 2 then
+        parts.count_half = all
+        return
     end
 ''' + x[b:]
     # the closest of thousands: sorting them all takes more steps than there are, so the far ones go first

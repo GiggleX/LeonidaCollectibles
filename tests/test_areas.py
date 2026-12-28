@@ -5,7 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
 S = HERE.parent / 'scripts'
-src = (S / 'completionist.luau').read_text(encoding='utf-8'); code = src[src.index('parts.area_pins, parts.area_moved'):src.index('-- Every found spot of a list, or all of them:')]
+src = (S / 'completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); code = src[src.index('parts.area_pins, parts.area_moved'):src.index('-- Every found spot of a list, or all of them:')]
 for a, b in ((r'\(on :: any\)', 'on'), (r' :: (\{ \w+ \}|number\?|any)', ''), (r'local (\w+): \{ Spot \}, ', r'local \1, '), (r'local (\w+): \{ Spot \} ', r'local \1 '), (r'(cat|view): \w+', r'\1'),
              (r'\(if want then view ~= 1 else view ~= 2\)', '(want and view ~= 1 or not want and view ~= 2)'), (r'if more then (\{ px, py \}) else nil', r'more and \1 or nil')): code = re.sub(a, b, code)
 animals = (S / 'lib/completionist_animals.luau').read_text(encoding='utf-8')

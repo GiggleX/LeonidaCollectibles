@@ -7,10 +7,33 @@ local waiting = {}
 local drawn = false
 local WIDTH, PAD = 460, 18
 
+-- VISE can draw in a window of its own (frame_gen_compat = auto or safe). Text and boxes are there then, but no picture ever.
+-- Tried with the mod's own drawing, one pixel nobody can see. Called on every frame that is drawn, until one is there.
+-- Returns true once, when it is certain: 120 frames and 5 seconds without one.
+local ART = "lib/completionist_art.png"
+local frames, since, settled = 0, nil, false
+function notice.no_pictures(ui, now)
+    if settled then
+        return false
+    end
+    local w, h = ui.viewport_size()
+    if w < 100 or h < 100 then
+        return false
+    end
+    if ui.draw_image(ART, 1, 1, 1, 1, 1, 1, 1, 0.01) == true then
+        settled = true
+        return false
+    end
+    since = since or now
+    frames = frames + 1
+    settled = frames >= 120 and now - since >= 5000
+    return settled
+end
+
 -- Like UI.notify.
 function notice.show(text, o)
     local words = tostring(text)
-    local item = { text = words, title = if o ~= nil and o.title ~= nil then tostring(o.title) else "", left = 5 + #words / 25, age = 0 }
+    local item = { text = words, title = if o ~= nil and o.title ~= nil then tostring(o.title) else "", left = 5 + #words / 25, age = 0, about = if o ~= nil then o.about else nil }
     if notice.open() then
         waiting = { item } -- the answer to what was just pressed
         return
@@ -37,6 +60,16 @@ function notice.tick(dt)
         end
     end
     drawn = false
+end
+
+-- What the message that can be seen now is about, or nil. It is asked for when the menu opens: that shows more, so the message goes.
+function notice.about()
+    local item = waiting[1]
+    if item == nil or item.about == nil or item.age <= 0 then
+        return nil
+    end
+    table.remove(waiting, 1)
+    return item.about
 end
 
 -- The message for the foot of the menu, or nil. row: the one picked now.

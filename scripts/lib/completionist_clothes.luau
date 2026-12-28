@@ -21,6 +21,13 @@ local KINDS = { ["Tops"] = { "Tops", "clothes" }, ["Jackets"] = { "Jackets", "ja
     ["Jewelry and Watches"] = { "Jewelry", "watch" } }
 local OTHER = { "Other", "hanger" }
 
+-- What is owned in chapter 1 may be gone from the wardrobe after it, so nothing is read before chapter 2, and what an
+-- older version read there is dropped. host.early() says where the story is: true, false, or nil when that is not known yet.
+-- It covers every group of this page. The luxury watches are a list of their own (Extras) and count from the start.
+local EARLY = "Clothes are tracked from chapter 2 on. Luxury watches count from the start."
+
+clothes.page.about = EARLY -- said once, at the category
+
 local host = nil -- log, found, keep, get, slot, distance
 local groups, first = DATA.groups, {} -- first: the number before the first piece of each group
 local group_of_piece = {} -- the number of its group. Codes and names stay the texts they came as: 4,700 small ones are 0.6 MB
@@ -242,7 +249,7 @@ end
 -- known: this character was seen. gap: the store's list could not be read. names: all that is missing, if it is 5 or fewer.
 function clothes.info(spot, who)
     local have, all = clothes.count(spot, who)
-    local info = { name = CALLED[who], have = have, all = all, known = own[who] ~= nil, gap = spot.gap == who, kinds = {}, names = {} }
+    local info = { name = CALLED[who], have = have, all = all, known = own[who] ~= nil, early = clothes.early == true, gap = spot.gap == who, kinds = {}, names = {} }
     local by = {}
     for _, r in ipairs(spot[who]) do
         for g, n in pairs(rules[r].by) do
@@ -280,7 +287,7 @@ local function look_at(spot)
             line = "nothing here"
         elseif own[who] == nil then
             done = false
-            line = "? of " .. all .. ", play as " .. CALLED[who] .. " once"
+            line = clothes.early == true and "? of " .. all .. ", tracked from chapter 2 on" or "? of " .. all .. ", play as " .. CALLED[who] .. " once"
         else
             done = done and have >= all
             line = have .. " of " .. all
@@ -329,18 +336,20 @@ end
 function clothes.fill()
     for i, cat in ipairs(clothes.cats) do
         row(i, cat.name, cat.id, cat.id, clothes.ready and cat.found .. "/" .. cat.total or "...", cat.hint .. " The number is how many are done.", false, clothes.ready and cat.found == cat.total)
+        clothes.page.lines[i].bar = { n = clothes.ready and cat.found or 0, of = cat.total }
     end
     for g, list in ipairs(clothes.lists) do
         local who, unsold = groups[g][1], groups[g][2] == "Not Sold in Stores"
         local known = own[who] ~= nil
-        local hint = "Every piece a store sells, each colour on its own. The game keeps this itself."
+        local hint = "Every piece a store sells, each colour on its own."
         if unsold then
             hint = "Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is on the Missables page."
         end
-        if not known then
+        if not known and clothes.early ~= true then
             hint = "Play as " .. CALLED[who] .. " once: the game only shows the wardrobe of the one you play."
         end
         row(#clothes.cats + g, list.name, list.icon, list.id, not known and "?" or unsold and list.found .. " owned" or list.found .. "/" .. list.total, hint, not known, known and not unsold and list.found == list.total)
+        clothes.page.lines[#clothes.cats + g].bar = not unsold and { n = known and list.found or 0, of = list.total } or nil
     end
 end
 
@@ -355,10 +364,17 @@ function clothes.sum(who)
     return n, of, own[who] ~= nil and clothes.ready == true
 end
 
+-- By the game's own code, also for pieces that are on no list: was it in the wardrobe since this save was loaded?
+local raw = {}
+function clothes.has(code)
+    return raw[code] == true
+end
+
 -- Another save: what is on the way belongs to the last one.
 local scan = nil
 function clothes.reset()
-    kept_for, scan, clothes.age = nil, nil, 100
+    kept_for, scan, clothes.age, clothes.early = nil, nil, 100, nil
+    raw = {}
 end
 
 local function load_kept()
@@ -386,7 +402,7 @@ local function read_some()
         if not ok or type(n) ~= "number" or n <= 0 then
             return
         end
-        scan = { n = n, at = 0, L = {}, J = {}, l = 0, j = 0, other = 0 }
+        scan = { n = n, at = 0, raw = {}, L = {}, J = {}, l = 0, j = 0, other = 0 }
     end
     for _ = 1, PER_TICK do
         if scan.at >= scan.n then
@@ -398,6 +414,7 @@ local function read_some()
             clothes.age = 0
             return
         end
+        scan.raw[#scan.raw + 1] = hash % 4294967296
         local i = number(hash)
         if i == nil then
             scan.other = scan.other + 1
@@ -415,6 +432,9 @@ local function read_some()
     scan, clothes.age = nil, 0
     if not ok or n ~= got.n or got.l == got.j then
         return -- someone else is played now, or something was bought: next time
+    end
+    for _, code in ipairs(got.raw) do
+        raw[code] = true
     end
     -- Each piece is made for one of the two, so the clothes say who is played.
     local who = got.l > got.j and "L" or "J"
@@ -462,6 +482,19 @@ function clothes.tick(dt, calm)
             save()
         end
     end
+    local early = false
+    if host.early ~= nil then
+        early = host.early()
+    end
+    if early ~= nil and early ~= clothes.early then
+        clothes.early, scan, dirty = early, nil, true
+        if early and (own.L ~= nil or own.J ~= nil) then
+            own.L, own.J, clothes.now = nil, nil, nil
+            save()
+            again(WHO)
+            host.log("clothing: chapter 1, so nothing is counted yet")
+        end
+    end
     for _ = 1, 3 do
         local r = next(queue)
         if r == nil then
@@ -478,9 +511,50 @@ function clothes.tick(dt, calm)
         clothes.fresh = true -- the menu may show an old list
         return
     end
+    if early ~= false then
+        return
+    end
     clothes.age = clothes.age + dt
     if scan ~= nil or clothes.age >= 5 then
         read_some()
+    end
+end
+
+-- For the search: the clothes of a group with these words in their names. add: called with each entry.
+clothes.groups = #groups
+function clothes.find(typed, g, add)
+    local text = TEXTS.get("pieces", typed, g)
+    local who = groups[g][1]
+    for n, name in string.gmatch(type(text) == "string" and text or "", "(%d+) ([^\n]+)") do
+        local i = first[g] + tonumber(n)
+        local v, best, others = i - 1, nil, 0
+        local a, b = math.floor(v / 91), v % 91
+        local code = string.char(a + 35 + (a >= 57 and 1 or 0)) .. string.char(b + 35 + (b >= 57 and 1 or 0))
+        for r, stores in pairs(using) do
+            local rule = DATA.rules[r]
+            if string.sub(rule, 1, 1) == who then
+                local at = string.find(rule, code, 2, true)
+                while at ~= nil and at % 2 == 1 do
+                    at = string.find(rule, code, at + 1, true)
+                end
+                for _, s in ipairs(at ~= nil and stores or {}) do
+                    s.dist = host.distance(s)
+                    others = others + 1
+                    best = (best == nil or s.dist < best.dist) and s or best
+                end
+            end
+        end
+        local got = own[who] ~= nil and own[who][i] == true
+        local s = { id = "x-piece" .. i, name = name, cat = clothes.lists[g], x = 0, y = 0, z = 0, dist = 9e6, garment = true, icon = got and "check" or clothes.lists[g].icon, state = got and "closed" or "open" }
+        if best == nil then
+            s.nowhere, s.tag, s.note = true, "", "No store sells it. It may come from a mission, a gift or loot."
+        else
+            s.x, s.y, s.z, s.dist = best.x, best.y, best.z, best.dist
+            s.tag = best.name .. (others > 1 and " +" .. others - 1 or "")
+            s.note = "Closest store: " .. best.name .. (others > 1 and ", and " .. others - 1 .. " more." or ".")
+        end
+        s.tag = got and "owned" or hidden[i] and "not offered" or s.tag
+        add(s, got)
     end
 end
 

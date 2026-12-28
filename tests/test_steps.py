@@ -11,7 +11,7 @@ def test_missables():   # as at the start of the game: no text was looked throug
     from test_missables import World
     for story in (False, True):
         w = World(later=True); m, _ = world(story); w.set.set('story', story)
-        w.m.get('use')(T(set=w.set, found=w.found, log=w.logs.append, task=lambda i: False, notify=lambda t, h: None, read=lambda b, q, o: 0, mask=m.get('mask')))
+        w.m.get('use')(T(set=w.set, found=w.found, log=w.logs.append, task=lambda i: False, F=lambda f, *a: f, notify=lambda t, h: None, read=lambda b, q, o: 0, mask=m.get('mask')))
         steps(f'missables, first look, story {"on" if story else "off"}', w.m.get('look')); steps('  and again', w.m.get('look'))
 def test_missions():
     m, _ = world(False); steps('story and tasks, look', m.get('look')); t = T()

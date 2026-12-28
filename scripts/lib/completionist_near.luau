@@ -10,7 +10,7 @@ local part, turn, full = 0, 0, 0
 local close = {} -- by the place in host.lists: the entries of that list that are near
 
 -- with: lists (those the game keeps), all (every list), found, at (the player's place or nil), spots (asks for some
--- entries of a list), list (asks for all of a list), done (after them), place, distance between
+-- entries of a list), list (asks for all of a list), done (after them), shown (is this list on the map?)
 function near.use(with)
     host, close = with, {}
 end
@@ -93,7 +93,7 @@ function near.tick()
     host.done()
 end
 
--- The closest entries of other lists that are not found yet. Nothing hidden, nothing without a place.
+-- The closest entries of the other lists on the map that are not found yet. Nothing hidden, nothing without a place.
 local WIDE = 3000 -- metres: further away is not close
 function near.others(s, most)
     local best = {}
@@ -103,7 +103,7 @@ function near.others(s, most)
     end
     local found, lim = host.found, WIDE -- lim: as far as an entry may be to get into the list
     for _, cat in ipairs(host.all) do
-        if cat ~= s.cat and not cat.missions and not cat.shop then
+        if cat ~= s.cat and not cat.missions and not cat.shop and (host.shown == nil or host.shown(cat)) then
             for _, o in ipairs(cat.spots) do
                 -- This looks at every entry there is, so the cheap questions come first: a field that is not there costs a step (BUILDING.md)
                 local dx, dy = (o[2] or o.x or 1e9) - sx, (o[3] or o.y or 1e9) - sy

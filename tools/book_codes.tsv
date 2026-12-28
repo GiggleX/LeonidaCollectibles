@@ -1,0 +1,32 @@
+# Code to title for the 27 magazines, books and comics (category f00dfd81, ambientreadables; code = joaat of name).
+# basis: observed = seen in a save right after the pickup (Save Garage #266; GTA-VI-Save-Library 10b, GPL-3.0); name = the game's own name fits only this title;
+# rest = what is left over, the weakest.
+# issues = the magazines have up to three, each with a code of its own, and the running game only answers to these (own reading of the list in story3.rpf: type 1, array at +0x70).
+code	name	title	basis	issues
+f23c4e7e	collectibleambientbooklethal	Lethal By Design	observed
+01832c64	collectibleambientbookashes	Ashes of Glory	observed
+970debe3	collectibleambientbookorca	Orca: A Whole Different Animal	observed
+dbbb16b1	collectiblemagazinewealth	High Rollerz	observed	18e781c6 2aa2253b f747be87
+34c31cda	collectiblemagazinesuperrich	Endowed	name	ae66b8c6 0011dc23 83f8e3eb
+366ba856	collectibleambientbookcowboysprayer	The Cowboy's Prayer Is To Die Young	name
+71722012	collectibleambientbookdeep	Dicked Down in Deep Space: An Alien Love Saga	name
+73cf7b3a	collectibleambientbooklaw	Law & Litigation In Leonida	name
+6e69f5f0	collectibleambientbookmilitarymemoir	Remote Strike	name
+f117fc1a	collectibleambientbookpassion	Passion B.C.	name
+bddb04f2	collectibleambientbookpyramid	Help Me Help You Help Me	name
+b472752c	collectibleambientbookfantasy	Children of Wizard Wang	name
+5ff750e5	collectibleambientbookmemoir	Lights, Camera, Affirmative Action	name
+dcda07aa	collectibleambientbookromance	Two Pricks In The Bush	name
+4354f2a1	collectibleambientbookcomicspecialfriends	Special Friends Force	name
+5de029f9	collectibleambientbookcomicratface	Ratface	name
+b62aeacf	collectibleambientbookcomicjohnsons	The Johnsons	name
+224543af	collectibleambientbookcomicplacebo	RX-Men	name
+1740a366	collectiblemagazinecars	DriveShaft	name	c994e301 b862409c a5321a3c
+4b05caad	collectiblemagazinefishing	Off the Hook	name	f4b87d75 c6062011 93cabb9b
+9bc2e95d	collectiblemagazinefitness	Body Copy	name	d4b6f9a5 e67c9d30 1cb18999
+b99ae042	collectiblemagazineguns	Trigger Happy	name	88f0cac1 9739e753 f8fcaad3
+05063356	collectiblemagazineconspiracy	Foiled	name	b6640127 2ad86a0a
+082aef7e	collectiblemagazineprepper	11:59	name	ccc6c25e eb6effae
+84c90081	collectiblemagazinespanishgossip	Bombazo!	name	8bebf003 7da9537e d878091a
+8bfd8fef	collectiblemagazinefemaleporno	Peche	name	62c89449 743e3734 87735d9e
+f0fad292	collectiblemagazinemaleporno	Manly Gaze	name	c6d2af85

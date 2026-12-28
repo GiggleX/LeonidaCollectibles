@@ -1,5 +1,6 @@
 --!nonstrict
 -- The story's missions in order: chapter, name, codes (one of them done: the mission is done). Made by tools/build_story.py.
+-- id: a mission added later. Ticks are saved under the number, so the others keep theirs.
 -- Order: VISE (MIT). Codes: Save Garage by NotHGM (GPL-3.0).
 return {
     { 1, "Prologue", 0x62131f35, 0x98c85f2a },
@@ -13,6 +14,7 @@ return {
     { 1, "Island Dreams", 0x617a1865 },
     { 1, "Feng Shui", 0x2f494854 },
     { 1, "Coming Home", 0x97628e9f, 0xe5a812fe },
+    { 1, "Donnie's Drop", 0x0094c57a, 0xeab842ac, 0x063d968f, id = 93 },
     { 1, "Buck Me", 0x07560abe },
     { 1, "Down to Earth", 0x4cb8cc47, 0x3aa96629 },
     { 1, "Clear Skies", 0xfe5bfe97 },
@@ -29,7 +31,9 @@ return {
     { 2, "Just Moved In", 0x145c5b23 },
     { 2, "Ambulance Chaser", 0x43449fd5 },
     { 2, "Girls' Trip", 0x80c53aad },
+    { 2, "Moses", 0x6b92d0ba, id = 94 },
     { 2, "Play Nurse", 0xa3e62b5f },
+    { 2, "Daily Driver", 0xbcb712d0, id = 95 },
     { 2, "Slam Dunk", 0x91e56ead },
     { 2, "Behind on Payments", 0x0bda9996, 0xcc9c15c2 },
     { 2, "Breakfast Run", 0x9b42c930 },
@@ -60,9 +64,11 @@ return {
     { 3, "Cooties", 0xb5c5cbea },
     { 3, "Hidden Charges", 0x373641d7, 0x6bf5fc36 },
     { 3, "Bricked Up", 0xef2899ea },
+    { 3, "South Leonida Real Estate", 0x02a29f45, id = 96 },
     { 3, "The Cartel Heist", 0xe9816d77 },
     { 3, "Ocean Beach", 0x2625203a },
     { 4, "Another Life", 0x0044803f },
+    { 4, "Lawyer Up", 0x41183694, id = 97 },
     { 4, "Heavy Lifting", 0xc78679a8 },
     { 4, "Company Cars", 0x641c4974 },
     { 4, "Party Hard", 0xf8869e20 },

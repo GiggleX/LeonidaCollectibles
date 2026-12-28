@@ -11,7 +11,7 @@ The first one takes CompletionistVI 1.6.0 (https://github.com/bigFloofster/Compl
 
 ## Written by hand
 
-In `scripts/lib`: `completionist_clothes`, `_colours`, `_free`, `_hover`, `_missables`, `_missed`, `_notice`, `_pages`, `_saves`, `_sets`, `_missions`, `_mission_text`, `_whole`, `_wide`, `_home`, `_folds`, `_neutral`, `_vehicles`, `_teleport`, `_counts`, `_near`, `_binds`, `_mapcard`, `_mapview`, `_texts`, `_jobs` and `_buttons`, and in `scripts` the small script `completionist_map.luau`. Our changes to CompletionistVI's own files are in `tools/build_mod.py`, `tools/more_pages.py`, `tools/wide_menu.py` and `tools/shortcuts.py`: change them there, not in `completionist.luau`. `tools/more_icons.py` draws the icons of the stores, the buttons and the kinds of clothing. `tools/fewer_locals.py` runs last: Luau allows 200 local names at the top of a file, so it moves some of them into the table `parts`.
+In `scripts/lib`: `completionist_clothes`, `_colours`, `_free`, `_hover`, `_missables`, `_missed`, `_notice`, `_pages`, `_saves`, `_sets`, `_missions`, `_mission_text`, `_whole`, `_wide`, `_extras`, `_groups`, `_folds`, `_neutral`, `_vehicles`, `_teleport`, `_counts`, `_near`, `_binds`, `_mapcard`, `_mapview`, `_texts`, `_jobs`, `_buttons`, `_autos`, `_box`, `_check`, `_details`, `_listen`, `_lines`, `_look`, `_mouse`, `_search`, `_session` and `_world`, and in `scripts` the small script `completionist_map.luau`. Our changes to CompletionistVI's own files are in `tools/build_mod.py`, `tools/more_pages.py`, `tools/wide_menu.py`, `tools/shortcuts.py` and the other `tools/*.py` that `build_mod.py` calls (the last ones are `after_25.py` and `after_26.py`; `late.py` changes the files taken over from CompletionistVI): change them there, not in `completionist.luau`. `tools/more_icons.py` draws the icons of the stores, the buttons and the kinds of clothing. `tools/fewer_locals.py` runs last: Luau allows 200 local names at the top of a file, so it moves some of them into the table `parts`.
 
 ## Made by a script
 
@@ -24,10 +24,12 @@ The results are all in `scripts/lib`, so these only have to run again when somet
 | `build_cards.py` | `_cards1`, `_cards2`, `_places` | CompletionistVI, `locations.json` of Open GTA 6 Map (2) |
 | `build_added.py` | `_added`, `_cards3` | CompletionistVI, `locations.json` of Open GTA 6 Map (2), `tools/added_names.tsv`, `standout_rows.tsv`, `standout_sets.tsv`, `standout_order.tsv` and `standout_models.tsv` (here) |
 | `read_places.py` | a JSON file for `build_codes.py` | your own copy of the game, VISE (3) |
+| `read_presets.py` | `tools/standout_named.tsv` | a table of the vehicle configurations in your own copy of the game, Save Garage (4) |
 | `read_sets.py` | `tools/standout_sets.tsv`, `tools/standout_order.tsv` | your own copy of the game, VISE (3), CompletionistVI, Open GTA 6 Map (2) |
 | `read_models.py` | `tools/standout_models.tsv` | your own copy of the game, CompletionistVI |
 | `check_order.py` | nothing: tries the order rule of `build_added.py` on vehicles whose names are known | CompletionistVI |
 | `build_story.py` | `_story` | VISE (3), Save Garage (4), `tools/side_titles.txt` (here) |
+| `build_proof.py` | `_proof`: marks that are only used while they add up to the game's total | `tools/races.tsv`, `tools/challenges.tsv` and the lists built before (here) |
 | `build_linked.py` | `_linked` | `tools/linked.tsv` (here) |
 | `build_tasks.py` | `_tasks` | the engine folder of Save Garage (4) |
 | `build_stats.py` | `_stats` | your own copy of the game, the engine folder of Save Garage (4), `tools/standout_base.tsv` (here) |
@@ -35,8 +37,9 @@ The results are all in `scripts/lib`, so these only have to run again when somet
 | `build_needs.py` | `_needs` (what each gang operation and bank needs; the list is in the script itself) | nothing else |
 | `build_gamepics.py` | `_pictures`, `installer/pictures.txt` | `tools/picture_keys.tsv` (here) |
 | `build_stores.py` | `_stores`, `_stores_names` | the engine folder of Save Garage (4) and data read from the game (5) |
+| `build_sold.py` | `_sold` | a table of the game's gun shop stock lists: which shop sells which standard weapon |
 
-`tools/new_words.tsv` has the translations of the texts that came with 1.1. `tests/test_wide.py --test <name>` runs one test of the wide menu, and `tests/test_wide.py <folder> <folder of the pictures>` writes the wide menu as web pages, and `tests/test_mapcard.py` with the same two folders the cards of the map, to look at it without the game.
+`tools/new_words.tsv` has the translations of the texts that came with 1.1 and 1.2. `tests/test_wide.py --test <name>` runs one test of the wide menu, and `tests/test_wide.py <folder> <folder of the pictures>` writes the wide menu as web pages, and `tests/test_mapcard.py` with the same two folders the cards of the map, to look at it without the game.
 
 `convert_pics.ps1` turned WebP pictures of an early version into JPEG. The package does not use it any more.
 
@@ -48,14 +51,35 @@ The results are all in `scripts/lib`, so these only have to run again when somet
 
 The other files in `scripts/lib` come from CompletionistVI, and the scripts named at their top are its author's.
 
+## Added with 1.2
+
+- `tools/keys.py`, `completionist_listen.luau`, `installer/completionist_keys.luau`: keybinds by pressing a key, and the file for them. `install.ps1` copies that file only when there is none.
+- `tools/manual.py`: Manual Ticks. `parts.SURE` names the lists whose ticks were compared with the game's own count or name by name; only their entries, and the certain missables, are locked. A new list goes in there only after such a check.
+- `completionist_missables.luau`: the entries; its header explains every field (`doubt`, `worn`, `wait`, `link`, `post`, `part` are new). `completionist_autos.luau`: what the game records about them. `likely = true` ticks with a warning; a tick the player takes back is kept as `not-<id>` among the ticks of that save.
+- `completionist_check.luau`: compares ticks made by hand with the game while Manual Ticks is off. It asks only where the game answers for the very entry, needs two answers in a row, leaves a list alone when the game confirms none of it, and keeps a copy of the ticks before the first one goes. `tests/test_check.py`.
+- `tools/book_codes.tsv`: the 27 titles with the codes of their issues (column `issues`): the running game only answers to those.
+- `installer/find.ps1`: finds the mod loader, the game and the saves, for `install.ps1` and `report.ps1`. `installer/vise.ps1`: installs VISE where it is missing. To try it without a download: `install.ps1 -Target <folder> -Vise -ViseZip <VISE-Runner-Bundle zip>`. `installer/report.ps1 -Quiet -Skip 1 -Out <folder>` makes a report's zip without questions. Try all of these in a folder of their own, not in a mod loader you play with.
+
 ## The optional add-on
 `completionist_mouse.luau` is the mod's side of the mouse add-on, which is a program of its own. Its source is in `addon`; `addon/build.sh <VISE folder>` builds it and `addon/package.sh` makes its zip. The two only talk through VISE's events, all named `leonida_collectibles:...`. The mod says `hello` at most 12 times, 5 seconds apart; if nobody answers with `addon` and the same protocol number, nothing in the menu changes. Half a second without a `pointer` and the mouse is gone. Whatever is changed here: the mod must stay complete with no add-on, a blocked one, and one that stops in the middle of a session.
 
-## Flamingos and standout vehicles without a code
+## What was found before the mod was there
 
-No free source says which of the game's codes belongs to which flamingo, so when the game counts one more flamingo, the mod ticks the closest one.
+- **Flamingos:** the game's own map file has all 125 codes with their places (`tools/found_codes.tsv`, put into `completionist_codes` by `build_taken.py`).
+- **Meteorites:** 297 of the 311 places have a certain code. The codes are only used when they say as many as the game's total; else the mod ticks the closest one when the total goes up, as before. The six codes without a certain place count for that comparison, but tick nothing. The total covers 10 more items that are not among the 303 codes, so it can be higher although the codes are right; the log has both numbers.
+- **SCOOP containers** (`completionist_world`): the game keeps a list of what was opened, with model and place, at image `+0x76D47D8` of build 1.0.2.1. A container that turns up in it within 25 m of the player is ticked. Those already in it after loading are ticked, by their place (within 0.5 m), once they were in it three times in a row. It isn't proven that the game keeps every one, so a missing one means nothing. The log lists containers opened where the mod has no place. On another build, or when the numbers there can't be right, it stops, and the list is ticked by hand.
+- **Banks, payday loans, smash 'n' grabs, stick ups:** the state flags of the place, 0x80000 (something was taken) and 0x80 (all the game asks for) together. 0x80 alone means nothing. The code is the one of the place's name on the map; that also holds for A&L Surf Mart and Sarena's Bargain Store, whose robbery itself hasn't been seen in a save yet. Stick Ups has the 91 stores of the game's list on the pause map: 72 convenience, 14 liquor, 5 fast food. The 16 drive-throughs are a list of their own (`drivethru`). Whether robbing one raises the game's stick up total isn't known.
+- **Garages:** flag 0x80 of the garage's place. **Gym memberships:** an item in the inventory; two of the ten gyms have none.
+- **Kenton's wrecks:** all treasures of a wreck found. **Wyman's cars:** which car a code belongs to is certain, which of its places isn't, so a car's places tick together once all its codes are found.
+- These rules were checked with a player's save, name by name. `world.trust` in `completionist_world` turns each off; the log has the raw answers ("the game says").
+- **Book swaps, magazines and books:** a code each; magazines have one for every issue (`tools/book_codes.tsv`).
+- **Not used:** Kirk's effigies, safes, towable ATMs and secrets: no record of them is known. An equal total is no proof: a place of the game's own files or a check by a player is.
 
-The game's own lists give the set of each standout vehicle's code (`read_sets.py`), and its vehicle files give the model (`read_models.py`). With the names and sets of Open GTA 6 Map that leaves one vehicle for most codes. The game also lists each set in the order of the names, with a few exceptions (`standout_order.tsv`), which settles 12 more: only where the model of the codes is known, too. 14 of the other 15 can't be told apart, such as three Avarus bikes of one set: they stay in 5 groups (`completionist_sets`), the mod ticks the closest one when the game counts one of them, and all of them once the whole group is counted. Bret's Rebel is left out of the groups: only elimination speaks for its code, so it is ticked by hand. A standout counts as found when the game has it as discovered, which is what the Standout page goes by.
+Nothing in this section ever takes a tick away. Only `completionist_check` does, for ticks made by hand.
+
+## Standout vehicles without a code
+
+The game's own lists give the set of each standout vehicle's code (`read_sets.py`), and its vehicle files give the model (`read_models.py`). With the names and sets of Open GTA 6 Map that leaves one vehicle for most codes. The game also lists each set in the order of the names, with a few exceptions (`standout_order.tsv`), which settles 12 more: only where the model of the codes is known, too. Before that, `read_presets.py` settles 8 by name: Save Garage's named recipes and the game's vehicle files share a preset, and the file has the code next to it (tried on 170 standouts with a known name: 169 agree, one has another spelling). The last 6 are settled by the game's own preset names from GTA-VI-Save-Library, such as `vehiclepreset_rebel_excon_hunting_preset1`: each name hashes to its code and names the model. `completionist_sets` stays for a code that no name is known for. A standout counts as found when the game has it as discovered, which is what the Standout page goes by.
 
 Standouts in `added_names.tsv` never get a code by hand: it has to come out of these scripts, or the vehicle stays in a group. `tests/test_sets.py` checks that.
 
@@ -65,9 +89,9 @@ If you know codes, put them in `scripts/lib/completionist_own.luau` next to the 
 
 VISE gives every script its own limits. Ours are lower, so that there is room before anything breaks, and the runner test fails above them.
 
-| What | VISE's limit | Ours | Now (1.1.0) |
+| What | VISE's limit | Ours | Now (1.2.0) |
 |---|---|---|---|
-| Memory of a script | 16 MiB (16,384 KB), with everything not cleared yet | 13,000 KB | about 12,000 KB at most, after 54,000 frames with the map open; `completionist_map.luau` about 3,000 KB |
+| Memory of a script | 16 MiB (16,384 KB), with everything not cleared yet | 14,000 KB (was 13,000 before the new menu and the longer lists) | about 13,600 KB at most, and it stays there, after 40,500 frames with the map open; `completionist_map.luau` about 3,000 KB |
 | Work per tick (loop rounds, calls and returns) | 120,000 | 80,000 | between 70,000 and 80,000 at worst, when a long list opens |
 | Size of one source file | 256 KiB | 220 KiB | `completionist.luau` 197 KiB, `_stores_names` 179 KiB |
 | Local names at the top of a file | 200 | 190 (`tests/luaucheck.py`) | `completionist.luau` 189 |

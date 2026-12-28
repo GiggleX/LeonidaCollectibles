@@ -1,6 +1,6 @@
 """Makes completionist_needs.luau: what has to be taken at each gang operation and bank for the game to count it.
 Gang operations: read together from several guides, facts only, not checked in the game. "?": the guides disagree. Which banks have a vault:
-the clues the mod has (Open GTA 6 Map, CC BY 4.0) and Save Garage's notes (GPL-3.0). That gives 7 of the game's 8. usage: build_needs.py"""
+the clues the mod has (Open GTA 6 Map, CC BY 4.0) and Save Garage's notes (GPL-3.0). That gives 7 of the game's 8; the eighth was seen in the game (SEEN). usage: build_needs.py"""
 import re
 from pathlib import Path
 LIB = Path(__file__).resolve().parent.parent / 'scripts/lib'
@@ -45,8 +45,8 @@ Vespucci Mansion: w Kingpin Heathen | v Progen Royal Ruby Emerus | s | s?
 Gas Station Meth Front: s
 Walker Farm: s
 Carter Mining Boathouse: s
-Illegal Goods Store: w Eris Fresh DSG9 | v Maibatsu Tropical Manchez | s?
-'''   # Backroom Weed Front: a safe, but the mod has no place of that name
+Backroom Weed Front: s
+'''
 data = (LIB / 'completionist_data.luau').read_text(encoding='utf-8')
 def spots(cat): return re.findall(r'\{ "([^"]+)", [-\d.]+, [-\d.]+, [-\d.]+, "([^"]+)" \}', re.search(r'\{ id = "%s", name.*?\n    \} \}' % cat, data, re.S)[0])
 want = dict(l.split(': ', 1) for l in GANGS.strip().splitlines()); out = {}
@@ -56,9 +56,10 @@ assert not want, want
 clues = ''.join((LIB / f'completionist_cards{n}.luau').read_text(encoding='utf-8') for n in (1, 2, 3)).replace('\\n', '\n')
 told = {i: 'Robbery: Vault' in m[0] for i, name in spots('bank') for m in [re.search(rf'^{i} .*Robbery: \w+', clues, re.M)] if m}
 SAVES = {'r-f11a988d', 'r-22c7ce5a', 'r-b23735cd', 'r-4e0ef11d', 'r-e9f95df9'}   # Save Garage: taken vaults in saves
-vaults = SAVES | {i for i, v in told.items() if v}; open_ = {i for i, name in spots('bank')} - vaults - set(told)
-assert not [i for i in SAVES if told.get(i) is False] and len(vaults) == 7 and len(open_) == 2, (vaults, open_)   # the game has 8: one of the two
-for i, name in spots('bank'): out[i] = 'c |s |b ' if i in vaults else 'c |s |b?' if i in open_ else 'c |s '
+SEEN = {'r-6f955edd'}   # Fleeca - Ocean Beach, in the south: its vault was seen in the game
+vaults = SAVES | SEEN | {i for i, v in told.items() if v}
+assert not [i for i in SAVES | SEEN if told.get(i) is False] and len(vaults) == 8, vaults   # as many as the game has
+for i, name in spots('bank'): out[i] = 'c |s |b ' if i in vaults else 'c |s '
 text = '\\n' + ''.join(f'{i} {t}\\n' for i, t in out.items()); assert '"' not in text
 (LIB / 'completionist_needs.luau').write_text('-- Made by tools/build_needs.py. What has to be taken at a place, by kind; "?": not certain. Banks and stores without a line: completionist_jobs.\nreturn { text = "' + text + '" }\n', encoding='utf-8', newline='\n')
 print(len(out), 'places')

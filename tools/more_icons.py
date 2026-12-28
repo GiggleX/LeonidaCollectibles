@@ -9,9 +9,11 @@ def inside(poly, x, y):
 oval = lambda x, y, cx, cy, rx, ry: ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1
 SHIRT = [(16, 8), (32, 8), (44, 16), (39, 25), (34, 22), (34, 41), (14, 41), (14, 22), (9, 25), (4, 16)]
 SHOE = [(5, 38), (5, 17), (12, 21), (19, 13), (24, 20), (30, 25), (40, 27), (44, 32), (44, 38)]
+BOTTLE = [(21, 8.5), (27, 8.5), (27, 15), (34, 23), (34, 45), (14, 45), (14, 23), (21, 15)]
 SHAPES = dict(
     clothes=lambda x, y: inside(SHIRT, x, y) and not oval(x, y, 24, 7.5, 5.5, 4.5),
     shoes=lambda x, y: inside(SHOE, x, y) and not 32.6 < y < 34.4 and not (abs(y - 20.5 - (x - 21) * .75 * -1) < .9 and 18 < x < 23.5) and not (abs(y - 24.5 - (x - 25) * -.75) < .9 and 22 < x < 27.5),
+    bottle=lambda x, y: (20 < x < 28 and 3 < y < 7 or inside(BOTTLE, x, y)) and not (18.5 < x < 29.5 and 26 < y < 39),
     stalls=lambda x, y: oval(x, y, 13.5, 25, 10, 9) and y > 17 or oval(x, y, 34.5, 25, 10, 9) and y > 17 or 4 < x < 44 and 15.5 < y < 19.5)
 def line(x, y, ax, ay, bx, by, r):
     u = max(0, min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2))); return (x - ax - u * (bx - ax)) ** 2 + (y - ay - u * (by - ay)) ** 2 < r * r

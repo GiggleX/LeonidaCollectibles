@@ -41,7 +41,7 @@ def test_tabs():
         g = [l.get('group') or 0 for l in vals(p.get('lines'))]; assert g == sorted(g), p.get('name')   # the parts of a page stand together
         for l in vals(p.get('lines')):
             assert l.get('name') not in home, l.get('name'); home[l.get('name')] = p.get('name'); assert l.get('name') == 'Closest To You' or (l.get('pct') is not None) == (l.get('group') == 1), l.get('name')
-    assert [p.get('name') for p in vals(pages)] == ['Story & Tasks', 'Jobs', 'Activities', 'Discovery', 'Collectibles', 'Places'] and len(home) == 2 + 10 + 15 + 6 + 17 + 14, len(home)
+    assert [p.get('name') for p in vals(pages)] == ['Story & Tasks', 'Crime', 'Activities', 'Vehicles & Weapons', 'Nature & Sea', 'Collectibles', 'Misc'] and len(home) == 2 + 16 + 13 + 6 + 11 + 13, len(home)
 def test_two_counts():
     m = load('completionist_whole'); L = lambda n, of, **k: T(found=n, total=of, waiting=False, **k); lists = T(race=L(9, 28), card=L(336, 480), watch=L(9, 34), jump=L(50, 120), base=L(5, 60), vehicle=L(214, 282), arcade=L(0, 4), art=L(0, 10, )); lists.get('art').set('waiting', True)
     lua = T(name='Clothing'); m.get('use')(T(lists=lists, found=T(a=True), read=lambda i: i != 'arcade', missed=T(spots=arr([T(id='a'), T(id='b')]), gone=lambda s: False), trophies=T(done=1, page=T(lines=arr([1, 2, 3, 4]))), clothes=T(sum=lambda who: [10, 40, who == 'L'])))
@@ -52,9 +52,19 @@ def test_two_counts():
     assert line(cat='watch')[1:] == (None, (9, 34, .265)) and line(pct='x', of=4, raw=2, share=50.0, cat='arcade')[1:] == ((2, 4, .5), (2, 4, .5))
     s, g, o = line(pct='x', of=300, raw=60, share=20.0, sum=arr(['jump', 'base'])); assert g == (60, 300, .2) and o == (60, 180, .333)
     assert line(set=T())[1:] == (None, None) and line(fixed=True)[1:] == (None, None) and line(cat='art')[0].get('gold').get('known') is False
-    a, b, k = line(pct='x', of=4, raw=2, share=50.0, cat='arcade')[0], line(cat='watch')[0], line(cat='jump', kind=True)[0]; p = T(name='X', tab=True, lines=arr([a, b, k])); green, gold = m.get('page')(p); assert green == .5 and abs(gold - (.5 + 9 / 34) / 2) < 1e-9   # kinds are in the line of all stunts
+    a, b = line(pct='x', of=4, raw=2, share=50.0, cat='arcade')[0], line(cat='watch')[0]; p = T(name='X', tab=True, lines=arr([a, b])); green, gold = m.get('page')(p); assert green == .5 and abs(gold - (.5 + 9 / 34) / 2) < 1e-9
+    c = line(cat='watch', misc=True); assert c[1:] == (None, None) and c[0].get('value') == '34'; both = T(name='X', tab=True, lines=arr([a, b, c[0]])); assert m.get('page')(both) == [green, gold] and one(m.get('part')(arr([both]))) == one(m.get('part')(arr([p])))   # Misc counts nowhere
     more = [T(name=n, lines=T()) for n in ('Missables', 'Trophies', 'Clothing')]; assert [m.get('page')(x)[1] for x in more] == [.5, .25, .125]
     assert abs(one(m.get('part')(arr([p] + more))) - (.5 + 9 / 34 + .5 + .25 + .25) / 6) < 1e-9
+def test_card_line():   # a card on the map counts like the line in the menu
+    m = load('completionist_whole'); c = lambda n, of: T(n=n, of=of, part=n / of, known=True); L = lambda x: x; short = lambda l, k: '%d/%d' % (k.get('n'), k.get('of'))
+    def card(all_, hidden=False, *more, **k): r = one(m.get('card')(T(name='X', **k), all_, hidden, L, short, *more)); return r and (r.get('text'), r.get('gold'), r.get('done'), r.get('enough'))
+    both = dict(green=c(70, 100), gold=c(70, 125)); assert card(True, **both) == ('70/125', True, False, False) and card(False, **both) == ('70/100', False, False, False) == card(False, True, **both)
+    full = dict(green=c(100, 100), gold=c(100, 125)); assert card(True, **full) == ('100/125', True, False, True) and card(False, **full)[1:3] == (False, True)
+    extra = dict(gold=c(9, 34)); assert card(False, **extra) == ('9/34', True, False, False) and card(False, True, **extra) is None and card(True, True, 'Set', 3.0, 3.0, **both)[2] is True and card(False) is None
+def test_missables_off():
+    m = load('completionist_whole'); off = T(missables=False); m.get('use')(T(set=off, missed=T(spots=arr([T(id='a')]), gone=lambda s: False), found=T(), trophies=T(done=1, page=T(lines=arr([1])))))
+    p = arr([T(name='Missables', lines=T()), T(name='Trophies', lines=T())]); assert one(m.get('part')(p)) == 1; off.set('missables', True); assert one(m.get('part')(p)) == .5
 def missions(done=(), marks=()):
     m = load('completionist_missions'); found, setting = T(), T(titles=False, story=True)
     m.get('use')(T(found=found, set=setting, F=lambda t, n: t % n, read=lambda b, q, c: 1 if c in done else 0, task=lambda c: c in marks)); m.get('look')(); return m, found, setting
@@ -72,7 +82,7 @@ def test_missions():
     assert [x.get('name') for x in rows(m, 'story', 2) if not x.get('head')] == ['Prologue', 'Gone Fishing']
 def test_names_on_other_pages():
     m, _, setting = missions(done=(0x03da4607,)); f = lambda s: one(m.get('mask')(s)); g = lambda s: one(m.get('name')(s))
-    assert f('After Gone Fishing, not Slam Dunk or Slam Dunk.') == 'After Gone Fishing, not Story mission 29 or Story mission 29.' and f('In Ocean Beach.') == 'In Ocean Beach.' and g('Slam Dunk') == 'Story mission 29' and g('Gone Fishing') == 'Gone Fishing' and g('nobody') == 'nobody'
+    assert f('After Gone Fishing, not Slam Dunk or Slam Dunk.') == 'After Gone Fishing, not Story mission 32 or Story mission 32.' and f('In Ocean Beach.') == 'In Ocean Beach.' and g('Slam Dunk') == 'Story mission 32' and g('Gone Fishing') == 'Gone Fishing' and g('nobody') == 'nobody'
     setting.set('titles', True); assert f('Slam Dunk') == 'Slam Dunk'
 def test_texts_have_a_mission():
     t = (LIB / 'completionist_mission_text.luau').read_text(encoding='utf-8'); m, _, _ = missions(); names = {x.get('real') for c in ('story', 'tasks') for x in vals(m.get(c).get('spots'))}

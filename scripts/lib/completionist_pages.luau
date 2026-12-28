@@ -4,9 +4,11 @@
 local pages = { n = 0, cat = { id = "x-pages", name = "Menu Pages", one = "Page", spots = {}, found = 0, total = 0, placed = false, fixed = true, bare = true } }
 
 local ALWAYS = "Settings" -- the way back to all others
+local LAST = "= Misc is last"
 -- What a page is called on the screen, where that differs. The settings keep the names on the left, so that the pages someone
 -- has hidden or moved stay the same pages.
-local TITLES = { Places = "Exploration" }
+local TITLES = {}
+local NOW = { Jobs = "Crime" } -- pages that have another name since then
 
 function pages.title(name)
     return TITLES[name] or name
@@ -14,9 +16,9 @@ end
 local subs = {}
 local host, all, start = nil, nil, {} -- keep; the menu's own list, sorted here; its first order
 local order, off = {}, {}
-pages.story = false -- are story and tasks shown?
+pages.story, pages.missables = false, true -- are these shown?
 local function gone(name) -- not hidden by the player, but not there either
-    return name == "Story & Tasks" and not pages.story
+    return name == "Story & Tasks" and not pages.story or name == "Missables" and not pages.missables
 end
 
 -- As one text: the names in order, with a "-" in front of those that are hidden.
@@ -25,6 +27,7 @@ function pages.text()
     for i, name in ipairs(order) do
         out[i] = (off[name] and "-" or "") .. name
     end
+    table.insert(out, LAST) -- saved after Misc went down to the settings
     return table.concat(out, "\n")
 end
 
@@ -51,8 +54,8 @@ local function apply()
     end
 end
 
-function pages.show_story(on)
-    pages.story = on
+function pages.show_story(on, missables)
+    pages.story, pages.missables = on, missables ~= false
     apply()
 end
 
@@ -75,15 +78,19 @@ function pages.use(list, saved, keep)
     end
     if old then
         for sign, name in string.gmatch(saved, "(%-?)([^\n]+)") do
-            name = name == "Extras" and "Places" or name
+            name = NOW[name] or name
             if sign == "-" and known[name] and name ~= ALWAYS then
                 off[name] = true
             end
         end
         saved = ""
     end
+    local moved = string.find(saved, LAST, 1, true) ~= nil
     for sign, name in string.gmatch(saved, "(%-?)([^\n]+)") do
-        if known[name] and not seen[name] then
+        name = NOW[name] or name
+        if name == "Misc" and not moved then -- it had its first place further up: only hidden stays hidden
+            off[name] = sign == "-" or nil
+        elseif known[name] and not seen[name] then
             seen[name] = true
             table.insert(order, name)
             off[name] = sign == "-" and name ~= ALWAYS or nil
@@ -96,6 +103,9 @@ function pages.use(list, saved, keep)
             for k, other in ipairs(order) do
                 if other == start[i - 1] then
                     at = k + 1
+                elseif name == "Misc" and other == ALWAYS then
+                    at = k
+                    break
                 end
             end
             table.insert(order, at, name)

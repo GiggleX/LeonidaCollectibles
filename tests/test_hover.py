@@ -61,7 +61,8 @@ class World:
         w.set = T(hover=True, hover_key='H', map_pad=True); w.found = T(); cat = T(name='Flamingos')
         def pin(sid, x, y, name): s = T(id=sid, note='A note.'); return T(spot=s, cat=cat, name=name, x=x, y=y, words=name)
         w.pins = T(); w.pins.set(7, pin('f--6414-4039', 500.0, -300.0, 'Flamingo A')); w.pins.set(9, pin('nowhere', 1100.0, -100.0, 'Flamingo B'))
-        w.with_ = T(set=w.set, found=w.found, pins=w.pins, L=lambda s: s, where=lambda s: '1.2 km N', vague=lambda s: False, C=lambda: T(**{n: T([200.0, 200.0, 200.0]) for n in 'side s1 s2 bar accent ink text soft gold green good'.split()}), icon=lambda *a: w.drawn.append(('icon', a[0])), button=lambda x, y, h, k: (w.drawn.append(('button',)), h)[1], pad=lambda: w.pad, quiet=lambda t: setattr(w, 'quiet', set(t.d)))
+        w.held, w.which = set(), []
+        w.with_ = T(set=w.set, found=w.found, pins=w.pins, L=lambda s: s, where=lambda s: '1.2 km N', vague=lambda s: False, C=lambda: T(**{n: T([200.0, 200.0, 200.0]) for n in 'side s1 s2 bar accent ink text soft gold green good'.split()}), icon=lambda *a: w.drawn.append(('icon', a[0])), button=lambda x, y, h, k, i=None: (w.drawn.append(('button',)), w.which.append(i), h)[2], buttons_of=lambda v: T([]) if v in (None, False, 'off') else T(['Y']) if v is True else T(['LS', 'RS']) if v == 'sticks' else T(v.split(' + ')), pad_down=lambda n: n in w.held, key_name=lambda i: {'PAGEUP': 'Page Up'}.get(w.set.get(i), w.set.get(i)), button_width=lambda h, i: h, pad=lambda: w.pad, quiet=lambda t: setattr(w, 'quiet', set(t.d)))
         w.h.get('find_game')()
     cards = {}
     def go(w, sec=0.3):
@@ -126,9 +127,20 @@ def test_device():   # the controller's button or the key: by what was used last
     keys.add('W'); assert not now(); w.put(at, 'I', 0x1000); assert not now(); keys.clear(); w.put(at, 'I', 0); assert not now(0.1) and not now(2)   # a key that also reaches the game as a button
     w.put(at, 'I', 0x40); assert now(); w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 1); assert not now()   # opened again: what the mod saw in the game
     w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.pad = True; w.put(w.mgr + 0x40D, 'B', 1); assert now(); keys.add('A'); assert not now()
+def test_own_keys():   # any key, and any button: what the card says, and what works
+    w = pad_world(); calls = []; w.with_.set('mark', lambda s: None); w.with_.set('tick', lambda s, on: calls.append(on)); w.set.set('mark_key', 'PAGEUP'); w.set.set('map_pad', 'LT'); w.go(0.05); w.held = {'LT'}; w.go(0.2); w.held = set(); assert 'Press again: yes, I found it' in w.go()[0]; w.held = {'LT'}; w.go(0.2); w.held = set(); w.go(); assert calls == [True] and 'map_pad' in w.which
+    w.keys = {'PAGEUP'}; w.go(); w.keys = set(); assert 'Page Up' in w.go()[0]
+def test_teleport():   # only while it is on, twice, and only once the map is closed
+    w = World(); [w.pins.get(i).get('spot').d.update(x=1.0, y=2.0, z=3.0) for i in (7, 9)]; w.with_.set('mark', lambda s: 'auto'); w.set.set('tele_key', 'T'); w.set.set('tele_pad', 'X'); w.set.set('map_pad', True); tap = lambda k: (setattr(w, 'keys', {k}), w.go(), setattr(w, 'keys', set()), w.go()[0])[3]
+    assert 'Teleport' not in w.go()[0]; assert 'Teleport' not in tap('T') and w.h.get('to') is None
+    w.set.set('teleport', True); w.put(w.sel, 'I', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 1); w.put(w.sel, 'I', 7); t = w.go()[0]; assert 'Teleport' in t and 'T' in t and not any('itself' in x for x in t), t
+    t = tap('T'); assert 'Press again to teleport' in t and w.h.get('to') is None; w.put(w.sel, 'I', 9); w.go(); w.put(w.sel, 'I', 7); assert 'Teleport' in w.go()[0]   # off the icon: no
+    tap('T'); t = tap('T'); s = w.h.get('to'); assert s is w.pins.get(7).get('spot') and 'Close the map: the teleport starts then' in t and w.h.get('open') is True; tap('T'); assert w.h.get('to') is None
+    tap('T'); tap('T'); w.put(w.mgr + 0x40D, 'B', 0); w.go(); assert w.h.get('to') is s and w.h.get('open') is False; w.h.set('to', None)
+    w.put(w.mgr + 0x40D, 'B', 1); s.set('nowhere', True); w.go(); assert 'Teleport' not in w.go()[0] and 'Press again' not in str(tap('T'))
 def test_pad_missing(): w = World(); assert 'Flamingo A' in w.go()[0]
 def test_tick_auto():
-    w = World(); w.set.set('mark_key', 'Y'); w.with_.set('mark', lambda s: 'auto'); w.with_.set('tick', None); assert 'The game ticks this one itself' in w.go()[0]
+    w = World(); w.set.set('mark_key', 'Y'); w.with_.set('mark', lambda s: 'auto'); w.with_.set('tick', None); assert not any('itself' in t for t in w.go()[0])   # its list says it, not the card
     w.keys = {'Y'}; w.go(); w.keys = set(); w.go(); w.keys = {'Y'}; w.go(); w.put(w.sel, 'I', 0); w.go()
 def test_tick_no_card():   # held or pressed without a card: nothing waits
     w = World(selected=0); w.set.set('mark_key', 'Y'); w.with_.set('mark', lambda s: None); w.keys = {'Y'}; w.go(); w.put(w.sel, 'I', 7); t = w.go()[0]; assert 'Y' in t and 'Tick as found' in t

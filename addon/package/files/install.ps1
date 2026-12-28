@@ -51,7 +51,7 @@ if ($Uninstall) {
 }
 
 $blocked = "`nThe add-on is not there. Your antivirus may have blocked it. You don't need it: Leonida Collectibles works" +
-    "`nfully without it, only the mouse in the F3 menu and the update notice are missing."
+    "`nfully without it, only the mouse in the F3 menu, the update notice and copying links are missing."
 $from = Join-Path $here $name
 if (-not (Test-Path -LiteralPath $from)) { Stop-Here $blocked }
 try { Copy-Item -LiteralPath $from -Destination $to -Force } catch { Stop-Here "$blocked`n($($_.Exception.Message))" }

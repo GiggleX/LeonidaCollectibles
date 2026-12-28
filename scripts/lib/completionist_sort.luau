@@ -6,13 +6,25 @@ local search = require("completionist_search")
 local sort = {}
 
 -- A name as it is compared: "É" next to "e", and 2 before 10.
-local function plain(s: string): string
-    s = search.plain(s)
+local kept: { [string]: string }, n_kept = {}, 0 -- a list is put in order several times in a row: letter by letter only once
+function sort.rest() -- the menu closed
+    kept, n_kept = {}, 0
+end
+local function plain(name: string): string
+    local s = kept[name]
+    if s ~= nil then
+        return s
+    end
+    s = search.plain(name)
     if string.find(s, "%d") ~= nil then
         s = string.gsub(s, "%d+", function(d)
             return string.rep("0", 6 - #d) .. d
         end)
     end
+    if n_kept >= 700 then
+        kept, n_kept = {}, 0
+    end
+    kept[name], n_kept = s, n_kept + 1
     return s
 end
 

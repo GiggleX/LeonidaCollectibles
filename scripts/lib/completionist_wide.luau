@@ -1,45 +1,45 @@
 --!nonstrict
--- The wide menu: lists on the left, their entries in the middle, the picked one with picture and details on the right.
+-- The wide menu: the categories, the lists of the open one, the entries of the open list, and the picked one with picture and details.
 -- Added for Leonida Collectibles. The menu itself (lists, ticks, routes, settings) stays completionist.luau's:
 -- this only says what the keys do here (wide.update), writes down what is to be seen (wide.build, on the tick) and draws it
 -- (wide.frame, on every frame of VISE's layer, where no natives work and the writing can be measured).
 -- Which lists are on which page comes from completionist_lines.luau and is not known here.
-local wide = { layer = 0, model = nil, focus = "lists" }
+local wide = { layer = 0, model = nil, focus = "lists" } -- focus: "cats", "lists" or "entries"
 
-local X, Y, W, H = 210, 130, 1500, 820 -- on a screen 1920 x 1080
-local WIDEST = 1600 -- the panel gets this wide when the tabs need it (another language, more tabs)
-local TOP, FOOT = 64, 46
-local LEFT = 384 -- how wide the lists are
-local RIGHT = 456 -- how wide the details are
-local MID, SIDE = X + LEFT, X + W - RIGHT -- where the entries and the details begin
-local HIGH = Y + H - FOOT -- the end of the lists and entries
-local LIST_TOP, FROM_TOP = TOP + 110, TOP + 100
-local LIST_Y, LIST_H, GROUP_H = Y + LIST_TOP, 54, 28
-local FROM_X, FROM_Y, ROOM = MID + 12, Y + FROM_TOP, W - LEFT - RIGHT - 32
+local BASE, WIDEST = 1487, 1600 -- the panel gets wider when the names of the lists need it (another language)
+local X, Y, W, H = 216, 165, BASE, 750 -- on a screen 1920 x 1080
+local FOOT = 46
+local EDGE_GAP = 16 -- pixels that stay free around the panel, left and right together
+local CATS, LISTS = 250, 306 -- how wide the categories and the lists are
+local RIGHT = 447 -- how wide the details are
+local LIST_X, MID, SIDE = X + CATS, X + CATS + LISTS, X + W - RIGHT -- where the lists, the entries and the details begin
+local HIGH = Y + H - FOOT -- the end of all columns
+local LIST_TOP, FROM_TOP = 46, 88
+local LIST_Y, LIST_H, GROUP_H = Y + LIST_TOP, 46, 28
+local ROOM = BASE - CATS - LISTS - RIGHT - 28 -- for an entry
+local FROM_X, FROM_Y = MID + 12, Y + FROM_TOP
 local SET_H, BIND_H, NOTE_H = 48, 74, 66 -- the settings, their keybinds and the box below both
-local more = 0 -- a list's line of text may need a second line: then its entries begin lower
-local GROUPS = { "Needed for 100%", "Completionist only", "Stunts by kind" } -- the parts of a page
-local KIND = { -- how entries look: how many in a row, their picture, the gap
-    tiles = { n = 3, w = 512, h = 288, gap = 8 },
-    cards = { n = 4, w = 286, h = 400, gap = 8 },
-    rows = { n = 1, gap = 5 },
-    pairs = { n = 2, gap = 5 }, -- rows, two side by side
+local SET_W = 430 -- how wide the settings are beside their keybinds
+local GROUPS = { "Needed for 100%", "Extras", "Almost done" } -- the parts of a page, and the one of What Next
+local KIND = { -- how entries look: how high a row is, and its picture
+    tiles = { high = 62, w = 96, h = 54 },
+    cards = { high = 74, w = 48, h = 66 },
+    rows = { high = 56, w = 0, h = 0 },
 }
+local GAP, INSET = 4, 14 -- between the rows, and how far the entries of a set are set in
 local CARS_H = 50 -- the two buttons above the vehicles
-local CAPTION = 58 -- the two lines below a picture
-local ROW_H, NAME_ROOM = 56, 243 -- an entry without a picture, and how long its name may be with two side by side
 -- Every surface is solid: with any alpha the game shines through, also with one close to 1.
 -- head, tab: the top bar and its closed tabs. side: the lists, the details, the bottom bar. mid: the entries.
--- s1: every row and box. s2: the open list, the picked row without focus, the keys. bar: the empty part of a bar.
+-- s1: every row and box. s2: the headings of sets, the keys. open: the open row of a column. bar: the empty part of a bar.
 local SOLID = {
-    vice = "3e1a58 4f2d67 0f0b1a 1b1628 2b2638 3d3849 4f4a5a ff5c9e 1e0e28 f6f0fa b2a6c2 ffce54 5fd38a",
-    tide = "0a3a52 1e4b61 07121d 101f2c 202e3b 32404c 44525d 3ecde2 051c2a ecf7fa 96b4c2 ffd666 5fd38a",
-    dusk = "70262e 7d383f 1b0e15 2b1922 3a2931 4b3b41 5d4d52 ff924a 301212 fff3ea d0aca4 ffce54 5fd38a",
-    paper = "ffdeaa ffedd0 fcedd5 faf4e8 fefcf9 fde9c9 d9d2cb c92c5c fffaf4 2c2034 685a6c 8f5c00 1d7a3e",
-    night = "1a1a1e 2e2e31 060608 0f0f11 202022 323234 454547 f4f4f6 0e0e12 f4f4f6 a2a2aa ffce54 5fd38a",
-    ember = "24130c 372720 080809 111113 212122 343334 464646 ff6a1a 0c0c0e f2f0ec 9d9ba2 ffc53d 5fd38a",
+    vice = "3e1a58 4f2d67 0f0b1a 1b1628 3a2058 532c74 614080 ff5c9e 1e0e28 f6f0fa cdb8e2 ffce54 5fd38a 6a2f78",
+    tide = "0a3a52 1e4b61 07121d 101f2c 0f3a50 154a62 285f78 3ecde2 051c2a ecf7fa a9cede ffd666 5fd38a 17506a",
+    dusk = "70262e 7d383f 1b0e15 2b1922 4c2230 6b2f3a 7a4650 ff924a 301212 fff3ea e2beb4 ffce54 5fd38a 7c3a3c",
+    paper = "ffdeaa ffedd0 fcedd5 faf4e8 fefcf9 fde9c9 e8cfaa c92c5c fffaf4 2c2034 685a6c 8f5c00 1d7a3e fde9c9",
+    night = "1a1a1e 2e2e31 060608 0f0f11 202022 28282b 454547 f4f4f6 0e0e12 f4f4f6 a2a2aa ffce54 5fd38a 323234",
+    ember = "24130c 372720 080809 111113 33201a 4a2b1e 5e4034 ff6a1a 0c0c0e f2f0ec c2b0a6 ffc53d 5fd38a 5c3420",
 }
-local PARTS = { "head", "tab", "side", "mid", "s1", "s2", "bar", "accent", "ink", "text", "soft", "gold", "green" }
+local PARTS = { "head", "tab", "side", "mid", "s1", "s2", "bar", "accent", "ink", "text", "soft", "gold", "green", "open" }
 -- The second colours of what runs from one to another: the accent's and the top bar's.
 local SECOND = { vice = "ff9a4d 8a2060", tide = "6ff0b4 0f7a86", dusk = "ffd05c a8482c", paper = "b8421f ffc98f", night = "c4c4d0 3a3a42", ember = "ffb02e 6b2a0e" }
 local PER_FRAME = 4 -- pictures that are asked for at once
@@ -63,10 +63,11 @@ local function colours()
         end
         local a, b = string.match(SECOND[id], "(%S+) (%S+)")
         solid.accent2, solid.head2 = rgb(a), rgb(b)
-        solid.side1, solid.mid1 = mix(solid.side, solid.head, 0.5), mix(solid.mid, solid.head, 0.3)
-        solid.card0, solid.box = mix(solid.head, { 255, 255, 255 }, 0.1), mix(solid.s1, solid.head, 0.4) -- the top of a card, and the boxes on it
-        solid.card1, solid.card2 = mix(solid.side, solid.head, 0.88), mix(solid.side, solid.mid, 0.25)
-        solid.shut = id == "paper" and { 255, 255, 255, 0.4 } or { 0, 0, 0, 0.24 } -- a closed tab, on the top bar
+        solid.side1 = mix(solid.side, solid.head, 0.5)
+        solid.card0 = mix(solid.head, { 255, 255, 255 }, 0.1) -- the top of a card
+        solid.card1, solid.card2 = mix(solid.side, solid.head, 0.88), mix(solid.side, solid.head, 0.42)
+        solid.cats1, solid.cats2 = mix(solid.head, solid.accent, 0.06), mix(solid.side, solid.head, 0.3)
+        solid.lists1, solid.mid1 = mix(solid.side, solid.head, 0.57), mix(solid.mid, solid.head, 0.45)
     end
     solid.good = host.C.good
     return solid
@@ -87,12 +88,12 @@ function wide.use(with)
     for i, name in ipairs(with.art.names) do
         art[name] = i - 1
     end
-    art.vault = art.safe
+    art.vault, art.videogame, art.challenge, art.stunt, art.drivethru = art.safe, art.arcade, art.activities, art.stunts, art.stickup
 end
 
 -- Is VISE's layer there and able to draw this? If not, the narrow menu shows.
 function wide.on()
-    return host ~= nil and host.set.wide ~= false and wide.ready == true and wide.layer < 30
+    return host ~= nil and wide.ready == true and wide.layer < 30
 end
 
 function wide.say(text)
@@ -103,8 +104,10 @@ end
 
 -- Tiles when a list has pictures. Lists of lists stay rows: their entries are of all kinds.
 local function kind_of(cat)
-    if cat.mixed or cat.missions or cat.shop then
+    if cat.missions or cat.shop then
         return "rows"
+    elseif cat.mixed and not cat.kinds then
+        return "tiles" -- entries of all kinds: each picture as large as it can be there
     end
     if kinds[cat.id] == nil then
         local how = "rows"
@@ -119,96 +122,47 @@ local function kind_of(cat)
     end
     return kinds[cat.id]
 end
--- Two rows side by side, if every name has room there. Nothing can be measured on the tick: this guesses rather too wide,
--- and what turns out to be cut all the same when it is drawn (tight) goes back to one.
-local WIDE_LETTERS, SLIM_LETTERS = "[mwMW%%@]", "[iljtfrI'%.,:;!%-%(%) |]"
-local tight = {}
-local function long(name)
-    local n = #(string.gsub(name, "[\xC2-\xDF][\x80-\xBF]", "a"))
-    local _, big = string.gsub(name, WIDE_LETTERS, "")
-    local _, caps = string.gsub(name, "[A-Z0-9]", "")
-    local _, slim = string.gsub(name, SLIM_LETTERS, "")
-    return n * 11.6 + big * 6 + caps * 1.6 - slim * 5.6
+local function look_of(cat)
+    return cat.steps and "rows" or kind_of(cat)
 end
-local looked = {} -- the answer for the list as it is: asked on every tick
-local function look_of(cat, list)
-    local how = kind_of(cat)
-    if how ~= "rows" or tight[cat.id] then
-        return how
-    end
-    local n, lang = #list, host.set.language
-    if looked.cat ~= cat or looked.n ~= n or looked.first ~= list[1] or looked.last ~= list[n] or looked.lang ~= lang then
-        looked.cat, looked.n, looked.first, looked.last, looked.lang = cat, n, list[1], list[n], lang
-        looked.how = "pairs"
-        for _, s in ipairs(list) do
-            if not s.head and (host.linked.special[s.id] ~= nil and host.linked.places(s.id) ~= nil or long(host.linked.title(s.name)) > NAME_ROOM) then
-                looked.how = "rows"
-                break
-            end
-        end
-    end
-    return looked.how
-end
-wide.kind_of = kind_of
 
--- Where each entry goes: headings take a line of their own. Returns the whole height.
+-- Where each entry goes: one below the other. inset: the entries lie under the headings of sets. Returns the whole height.
 local at = {}
-local function lay(list, how)
-    local k = KIND[how]
-    local w = (ROOM - (k.n - 1) * k.gap) / k.n
-    local h = (how == "rows" or how == "pairs") and ROW_H or math.floor(w * k.h / k.w) + CAPTION
-    local col, y = 0, 0
+local RAIL = 34 -- the timeline is drawn on the left of its entries
+local function lay(list, how, rail, inset, room)
+    local y = 0
     for i, s in ipairs(list) do
         local a = at[i] or {}
         at[i] = a
-        if s.head then
-            if col > 0 then
-                y, col = y + h + k.gap, 0
-            end
-            a.x, a.y, a.w, a.h = 0, y, ROOM, s.fold and 54 or 34
-            y = y + (s.fold and 59 or 38)
-        else
-            a.x, a.y, a.w, a.h = col * (w + k.gap), y, w, h
-            col = col + 1
-            if col == k.n then
-                y, col = y + h + k.gap, 0
-            end
-        end
+        local h = s.fold and 46 or s.head and 34 or KIND[how].high
+        local x = rail + (inset and not s.head and INSET or 0)
+        a.x, a.y, a.w, a.h = x, y, (room or ROOM) - x, h
+        y = y + h + GAP
     end
     for i = #at, #list + 1, -1 do
         at[i] = nil
     end
-    return col > 0 and y + h or math.max(0, y - k.gap)
+    return math.max(0, y - GAP)
 end
 wide.lay, wide.at = lay, at
 
--- The entry one step away from i: "up" and "down" keep the column as far as they can. nil: there is none.
-local function step(list, i, way)
-    local now = at[i]
-    if now == nil then
-        return nil
-    end
-    local by = (way == "right" or way == "down") and 1 or -1
+-- The entry after i or before it. Headings are passed over, but for those that open. nil: there is none.
+local function step(list, i, by)
     local k = i + by
-    if way == "left" or way == "right" then
-        return list[k] ~= nil and not list[k].head and at[k].y == now.y and k or nil
-    end
-    while list[k] ~= nil and (list[k].head and not list[k].fold or at[k].y == now.y) do
+    while list[k] ~= nil and list[k].head and not list[k].fold do
         k = k + by
     end
-    if list[k] == nil then
-        return nil
-    end
-    local row, best = at[k].y, k
-    while list[k] ~= nil and not list[k].head and at[k].y == row do
-        if math.abs(at[k].x - now.x) < math.abs(at[best].x - now.x) then
-            best = k
-        end
-        k = k + by
-    end
-    return best
+    return list[k] ~= nil and k or nil
 end
 wide.step = step
+local function index(list, x)
+    for i, o in ipairs(list) do
+        if o == x then
+            return i
+        end
+    end
+    return nil
+end
 
 -- The places of an entry, the closest first, and the one it shows.
 local function places(s)
@@ -266,7 +220,7 @@ end
 
 -- Pages without lists (settings, trophies, the map): rows from the left to the details, worked by the narrow menu's code.
 local function plain(page)
-    if page.tab then
+    if page.tab or page.next or page.lists then
         return false
     end
     local n = 0
@@ -285,7 +239,7 @@ local function go_near(cat)
     end
     host.set_target(near)
     wide.say(host.F("Route set to %s", host.linked.title(near.name)))
-    local head = host.folds.head(near)
+    local head = host.folds.can(cat) and host.folds.head(near) or nil
     if head ~= nil then
         head.open, host.folds.last = true, near
         host.build()
@@ -302,7 +256,7 @@ end
 -- Trading cards under their sets, or all in one list.
 local function switch_sets(cat, s)
     local folds, on = host.folds, not host.folds.on(cat)
-    host.by_set(on)
+    host.by_set(on, cat)
     folds.off[cat.id] = not on or nil
     if s ~= nil and s.fold then
         s = nil
@@ -321,13 +275,195 @@ local function switch_sets(cat, s)
     end
 end
 
+-- Moving about: from the entries to the lists to the categories. Each page keeps its list and each list its entry.
+local on_cats, on_search = false, false -- the keys are in the first column, and there on the search
+local typed_on = false -- the letters were on the screen a tick ago
+local last_line, last_spot = {}, {}
+local function fresh(way) -- a press, not a held button: one column at a time
+    return host.Input.pressed(way) and (host.Input.state.held[way] or 0) == 0
+end
+local edit_off
+local function clear()
+    edit_off()
+    settle, scroll, line_top, sure, place_of = 0, 0, 0, nil, nil
+    armed = {}
+    host.missions.forget()
+    host.cars.shut()
+end
+local function turn(to)
+    on_search = false
+    host.search.leave()
+    local page_i, line_i = host.state()
+    local page = host.PAGES[page_i]
+    last_line[page] = page.lines[line_i]
+    wide.leave()
+    host.go(host.PAGES[to], last_line[host.PAGES[to]])
+    settle, moved = moved < 0.25 and 0.12 or 0, 0
+end
+-- The page beside this one, around the ends. A page of the settings counts as the settings.
+local function beside(by)
+    local page_i, n = host.state(), host.pages_n()
+    if page_i > n then
+        for i = 1, n do
+            page_i = host.PAGES[i].binds and i or page_i
+        end
+    end
+    return (page_i - 1 + by) % n + 1
+end
+-- Out of a page without lists: to the categories, or from a page of the settings back to these.
+local function out_of(page)
+    if page.sub then
+        local to = beside(0)
+        turn(to)
+        for i, l in ipairs(host.PAGES[to].lines) do
+            if l.page == page.name then
+                host.line(i)
+            end
+        end
+    else
+        on_cats = true
+    end
+    return true
+end
+-- Into the entries, to the one the player was on last.
+local function enter_list(cat, list)
+    local s = last_spot[cat.id]
+    local k = s ~= nil and (index(list, s) or index(list, host.folds.head(s))) or 1
+    host.to("spot")
+    host.pick(k)
+end
+
+local click, pick_next = nil, nil -- a key at the bottom that was clicked, and a match that was
+local inside = false -- in the search field, not only passing by in the first column
+local function type_on(letters, into) -- to the search. letters: a controller picks them right away. into: down leads to the matches
+    host.shut()
+    host.to("line")
+    on_cats, on_search, scroll = true, true, 0
+    host.search.enter(letters and host.Input.device() == "pad", letters and into)
+    inside = letters or into or false
+    if letters and into then -- back from the matches: what is typed goes on
+        host.search.field().marked, host.search.field().max = false, 24
+    end
+end
+-- While the keys are on the search: what is typed goes in, the arrows go on to the matches or to the categories.
+local hits, hits_rev = {}, nil
+local function to_hits()
+    if #string.gsub(host.search.query, "%s", "") >= 2 and not (host.search.done and #hits == 0) then
+        host.search.letters, host.search.wanted = false, true -- the menu opens their list once all are in
+    end
+end
+local function searching(dt)
+    local I, S = host.Input, host.search
+    if not S.here then
+        S.enter()
+    end
+    if S.letters and (I.device() ~= "pad" or M ~= nil and M.live and M.shown) then
+        S.letters = false -- keyboard or mouse: no letters on the screen
+    end
+    local was, clicked = S.letters, click
+    click = nil
+    local some = #hits > 0 and #string.gsub(S.query, "%s", "") >= 2
+    if was and (I.pressed("down") and S.field().row >= #S.field().rows or I.pressed("up") and S.field().row <= 1) then -- past the letters
+        local down = I.pressed("down")
+        I.state.pressed.up, I.state.pressed.down = nil, nil
+        if down and some then
+            to_hits()
+            return true
+        end
+    end
+    local go = I.device() == "pad" and (I.pressed("tab_left") and -1 or I.pressed("tab_right") and 1) or nil -- the letters take all keys
+    local say = S.type(dt)
+    if hits_rev ~= S.rev then
+        hits_rev = S.rev
+        if S.done or S.some or #hits == 0 then -- those of the word before stay until the new ones are in
+            S.rows(hits)
+        end
+    end
+    local pad = I.device() == "pad"
+    inside = inside or S.letters or S.query ~= "" and not S.field().marked
+    if say == "go" then
+        to_hits()
+    elseif was and go ~= nil then -- LB and RB from anywhere
+        S.leave()
+        turn(beside(go))
+    elseif was then
+        S.letters = S.letters and say ~= "out" and clicked ~= "back"
+        inside = S.letters
+        if not inside then
+            S.field().marked, S.field().max = S.query ~= "", S.query ~= "" and 25 or 24
+        end
+    elseif fresh("left") and inside then -- back to the categories: down is the next one again
+        inside, S.field().marked, S.field().max = false, S.query ~= "", S.query ~= "" and 25 or 24
+    elseif I.pressed("down") and inside and some then
+        to_hits()
+    elseif I.pressed("up") or I.pressed("down") then
+        local now, down = beside(0), I.pressed("down")
+        S.leave()
+        on_search = false
+        local to = down and 1 or host.pages_n()
+        if to ~= now then
+            turn(to)
+        end
+    elseif clicked == "back" or pad and I.pressed("back") then
+        return false
+    elseif clicked == "tab_right" or pad and (I.pressed("tab_left") or I.pressed("tab_right")) then
+        S.leave()
+        turn(beside(I.pressed("tab_left") and -1 or 1))
+    elseif pad and (I.pressed("accept") or I.pressed("alt")) or pad and fresh("right") and #hits == 0 then
+        S.letters = true
+    elseif fresh("right") or clicked == "accept" then
+        to_hits()
+    end
+    return true
+end
+
+-- A setting changes once it is picked: then left and right go through its values. One with two values changes with each
+-- press. Before that left goes back, as everywhere, and changes nothing.
+local edit = nil -- the line whose value is being changed
+local function setting(line, dt)
+    local I = host.Input
+    if line == nil or line.set == nil then
+        edit = nil
+        return false
+    elseif edit ~= line then
+        edit = nil
+        if I.pressed("accept") and #(line.set.choices or {}) > 2 then
+            edit = line
+        elseif I.pressed("accept") then
+            hand_over("accept", dt)
+        else
+            return I.pressed("right") -- nothing
+        end
+        return true
+    end
+    if I.pressed("left") or I.pressed("right") then
+        hand_over(I.pressed("left") and "left" or "right", dt)
+    elseif I.pressed("accept") or I.pressed("back") then
+        edit = nil
+    elseif I.pressed("up") or I.pressed("down") then
+        edit = nil
+        return false
+    end
+    return true
+end
+
+function edit_off()
+    edit = nil
+end
+
 -- The keybinds beside the settings: which cell is picked, nil while the settings are.
 local cell = nil
 local function board(dt, page, line)
     local I, B = host.Input, host.binds
     if cell == nil then
-        if I.pressed("right") or I.pressed("accept") and line ~= nil and line.page == "Keybinds" then
+        if setting(line, dt) then
+            return true
+        elseif line ~= nil and line.page == "Keybinds" and (fresh("right") or I.pressed("accept")) then
             cell = { row = 1, col = I.device() == "pad" and "pad" or "key" }
+            return true
+        elseif I.pressed("back") or fresh("left") then
+            return out_of(page)
+        elseif I.pressed("left") or I.pressed("right") then
             return true
         end
         return host.old(dt)
@@ -342,13 +478,13 @@ local function board(dt, page, line)
         cell = nil
         return true
     elseif I.pressed("accept") then
-        B.next(B.rows[cell.row][cell.col] or B.rows[cell.row].key)
+        B.listen_to(B.rows[cell.row][cell.col] or B.rows[cell.row].key)
     end
     return true
 end
 
 -- The mouse, before the keys. What it can say with a key it only presses; true: the tick is done.
-local BOARD = 584 -- where the keybinds begin beside the settings
+local BOARD = CATS + 12 + SET_W + 24 -- where the keybinds begin beside the settings
 local function mouse_turn()
     local I = host.Input
     for _ in pairs(I.state.pressed) do
@@ -360,8 +496,9 @@ local function mouse_turn()
         return false
     end
     local press = I.state.pressed
+    local seeking = on_cats and on_search and host.asking() == nil and not host.search.wanted
     if r then
-        press.back = true
+        press.back, click = true, seeking and "back" or nil
         return false
     end
     local page_i, line_i, cat, list, i = host.state()
@@ -370,40 +507,72 @@ local function mouse_turn()
         local way, x = notch > 0 and "up" or "down", M.place() - X
         if host.asking() ~= nil or host.search.wanted then
             return false
-        elseif page.binds and cat == nil then
-            cell = x >= BOARD and (cell or { row = 1, col = "key" }) or nil
-        elseif not page.first and not plain(page) and host.cars.panel == nil then
-            if x < LEFT and host.at() == "spot" then
-                host.to("line")
+        elseif seeking then
+            if x >= CATS then
+                to_hits()
                 return true
-            elseif x >= LEFT and host.at() == "line" and cat ~= nil and #list > 0 then
-                host.to("spot")
-                host.pick(1)
-                return true
+            end
+        elseif host.cars.panel == nil then
+            if x < CATS then
+                if host.at() == "line" and cell == nil then
+                    on_cats = true
+                end
+            elseif page.binds and cat == nil then
+                on_cats = false
+                cell = x >= BOARD and cell or nil
+            else
+                on_cats = false
+                if not plain(page) then
+                    if x < CATS + LISTS and host.at() == "spot" then
+                        host.to("line")
+                        return true
+                    elseif x >= CATS + LISTS and host.at() == "line" and cat ~= nil and #list > 0 then
+                        enter_list(cat, list)
+                        return true
+                    end
+                end
             end
         end
         press[way] = true
         return false
     end
     local what, one, two = M.on()
-    if what == "key" then
-        press[one] = true
-    elseif what == "tab" and one ~= page_i and host.PAGES[one] ~= nil then
-        wide.reset()
-        host.go(host.PAGES[one], nil)
+    if seeking and (what == "key" or what == "entry" or what == "find") then
+        if what == "key" then
+            click = one
+        else
+            pick_next = what == "entry" and one or nil
+            to_hits()
+        end
+        return false
+    end
+    host.search.leave()
+    if what == "find" then
+        type_on(false, true)
         return true
-    elseif what == "home" then
-        host.home.col, host.home.row = one, two
-        press.accept = true
+    elseif what == "key" then
+        press[one] = true
+    elseif what == "tab" and host.PAGES[one] ~= nil then
+        if one ~= page_i then
+            turn(one)
+        end
+        cell, on_cats, on_search = nil, true, false
+        host.to("line")
+        return true
+    elseif what == "search" then
+        type_on()
+        return true
     elseif what == "row" then
-        cell = nil
+        cell, on_cats = nil, false
         if one == host.row() then
             press.accept = true
             return false
         end
+        edit = nil
         host.row_to(one)
         return true
     elseif what == "bind" then
+        on_cats = false
         if cell ~= nil and cell.row == one and cell.col == two then
             press.accept = true
             return false
@@ -411,8 +580,10 @@ local function mouse_turn()
         cell = { row = one, col = two }
         return true
     elseif what == "line" and page.lines[one] ~= nil then
+        local here = not on_cats and host.at() == "line"
+        on_cats = false
         if one == line_i then
-            if host.at() == "line" then
+            if here then
                 press.accept = true
                 return false
             end
@@ -426,6 +597,7 @@ local function mouse_turn()
         return true
     elseif what == "entry" and list[one] ~= nil then
         local again = host.at() == "spot" and one == i
+        on_cats = false
         host.to("spot")
         host.pick(one)
         if again or list[one].fold then
@@ -446,20 +618,39 @@ local function mouse_turn()
     return false
 end
 
-function wide.reset() -- another page, or the menu opened
+function wide.to_entry() -- straight to an entry: nothing of the first column is picked
+    on_cats, on_search, scroll = false, false, 0
+end
+function wide.leave() -- another page
     cell = nil
-    settle, scroll, line_top, sure, place_of = 0, 0, 0, nil, nil
-    armed = {}
-    host.missions.forget()
-    host.cars.shut()
+    clear()
+end
+function wide.reset() -- the menu opened
+    last_line, last_spot = {}, {}
+    wide.leave()
+    host.search.leave()
 end
 
 function wide.update(dt)
     local I = host.Input
+    local L = host.binds.listen
+    if L.on ~= nil then -- all that is pressed now is for that
+        local _, away = nil, nil
+        if M ~= nil and M.live then
+            _, away = M.take()
+        end
+        if away then
+            L.stop()
+        else
+            L.tick(dt)
+        end
+        toast_age = toast_age + dt
+        return true
+    end
     if M ~= nil and M.live and wide.on() and mouse_turn() then
         return true
     end
-    for _, action in ipairs({ "next", "sets", "reveal", "code" }) do
+    for _, action in ipairs({ "next", "sets", "reveal", "code", "copy" }) do
         taps[action] = tap(action)
     end
     sure_age = sure_age + dt
@@ -469,37 +660,76 @@ function wide.update(dt)
     toast_age = toast_age + dt
     local page_i, line_i, cat, list, i, filter = host.state()
     if host.asking() ~= nil or host.search.wanted then
-        return host.old(dt)
+        local wanted = host.search.wanted
+        local keep = host.old(dt)
+        if wanted and not host.search.wanted then
+            on_cats, on_search, scroll = false, false, 0 -- the matches are there
+            host.search.leave()
+            if pick_next ~= nil and host.list()[pick_next] ~= nil then
+                host.pick(pick_next)
+            end
+            pick_next = nil
+        end
+        return keep
     end
-    if I.pressed("tab_left") or I.pressed("tab_right") then
-        wide.reset()
-        return host.old(dt)
+    if on_cats and on_search then
+        return searching(dt)
     end
     local page = host.PAGES[page_i]
-    local lines = page.lines
-    if page.binds and cat == nil then
-        return board(dt, page, lines[line_i])
-    end
-    if not page.first and plain(page) and (cat == nil or cat ~= host.search.cat) then
-        return host.old(dt)
-    end
-    if page.first then
-        for _, way in ipairs({ "up", "down", "left", "right" }) do
-            if I.pressed(way) then
-                host.home.move(way)
-                return true
-            end
+    if I.pressed("tab_left") or I.pressed("tab_right") then
+        if host.at() == "spot" and cat ~= nil then
+            last_spot[cat.id] = list[i]
         end
-        if I.pressed("back") then
-            return false
-        elseif I.pressed("accept") then
-            local to = host.home.picked()
-            if to ~= nil then
-                wide.reset()
-                host.go(to.page, to.line)
-            end
-        end
+        turn(beside(I.pressed("tab_right") and 1 or -1))
         return true
+    end
+    local lines = page.lines
+    local open = host.open_line()
+    if open ~= nil and cat ~= host.search.cat and index(lines, open) == nil then -- its line is hidden now
+        host.shut()
+        host.line(1)
+        return true
+    elseif line_i > #lines and #lines > 0 then
+        line_i = #lines
+        host.line(line_i)
+    end
+    local show = false
+    if on_cats then
+        if I.pressed("up") or I.pressed("down") then -- the search is the first row
+            local down, now, n = I.pressed("down"), beside(0), host.pages_n()
+            if now == (down and n or 1) then
+                type_on()
+            else
+                turn(now + (down and 1 or -1))
+            end
+            return true
+        elseif I.pressed("alt") then
+            type_on(true)
+            return true
+        elseif I.pressed("back") then
+            return false
+        elseif (I.pressed("accept") or fresh("right")) and #lines > 0 then
+            on_cats = false
+            return true
+        end
+        show = I.pressed("show") -- which entries show can be changed from here as well
+        table.clear(I.state.pressed)
+    end
+    if page.binds and cat == nil then
+        return on_cats or board(dt, page, lines[line_i])
+    end
+    if plain(page) and (cat == nil or cat ~= host.search.cat) then
+        if on_cats then
+            return true
+        elseif cat == nil and setting(lines[line_i], dt) then
+            return true
+        elseif cat == nil and (I.pressed("back") or fresh("left")) then
+            return out_of(page)
+        elseif cat ~= nil and fresh("left") and not cat.bare then
+            host.shut()
+            return true
+        end
+        return host.old(dt)
     end
     local line = lines[line_i]
     local cars = host.cars
@@ -510,12 +740,13 @@ function wide.update(dt)
             local was = list[i]
             cars.choose()
             host.build()
-            local k = 1
-            for n, o in ipairs(host.list()) do
-                k = o == was and n or k
+            local head = was ~= nil and not was.fold and host.folds.head(was) or nil
+            if head ~= nil then
+                head.open, host.folds.last = true, was
             end
+            host.build()
             scroll = 0
-            host.pick(k)
+            host.pick(was ~= nil and (index(host.list(), was) or not was.fold and index(host.list(), host.folds.head(was))) or 1)
         else
             for _, way in ipairs({ "up", "down", "left", "right" }) do
                 if I.pressed(way) then
@@ -536,28 +767,35 @@ function wide.update(dt)
             return true
         end
         settle, moved = settle - dt, moved + dt
-        local enter = I.pressed("accept") or I.pressed("right") and not line.set
-        if own ~= nil and (cat ~= own or host.open_line() ~= line) and (settle <= 0 or enter) then
+        local enter = I.pressed("accept") or fresh("right") and not line.set
+        if own ~= nil and (cat ~= own or host.open_line() ~= line) and (settle <= 0 or enter or show) then
             host.open(own, line)
             host.to("line")
             local _, _, c, l, n, f = host.state()
             cat, list, i, filter = c, l, n, f
         end
-        if enter and own ~= nil then
+        if show and own ~= nil and cat == own and not own.bare and not own.steps then
+            host.filter(filter % 3 + 1)
+            scroll = 0
+        end
+        if on_cats or setting(line, dt) then
+            return true
+        elseif enter and line.action == "search" then
+            type_on(true)
+        elseif enter and own ~= nil then
             if #list > 0 then
-                host.to("spot")
-                host.pick(1)
+                enter_list(own, list)
             end
-        elseif I.pressed("back") then
-            return false
+        elseif I.pressed("back") or fresh("left") and not line.set then
+            on_cats = true
         elseif taps.sets and cars.on(own) then
             if cat ~= own then
                 host.open(own, line)
             end
             host.to("spot")
             cars.open(own)
-        elseif cars.on(own) and (I.pressed("extra") or I.pressed("map") or I.pressed("alt") and not host.touring()) then
-            return true -- they have no place
+        elseif cars.on(own) and (I.pressed("extra") or I.pressed("map")) or own ~= nil and (cars.on(own) or own.mixed) and I.pressed("alt") and not host.touring() then
+            return true -- no place, or a list of lists
         elseif taps.sets and host.folds.can(own) and cat == own then
             switch_sets(own, nil)
         elseif I.pressed("extra") and host.folds.on(own) then
@@ -571,8 +809,6 @@ function wide.update(dt)
             scroll = 0
         elseif I.pressed("map") and own ~= nil and host.can_map(own) then
             host.map(own, 1)
-        elseif line ~= nil and line.set ~= nil and (I.pressed("left") or I.pressed("right")) then
-            return hand_over(I.pressed("left") and "left" or "right", dt)
         elseif enter or I.pressed("extra") or I.pressed("alt") then -- left and right only move here
             return hand_over(enter and "accept" or I.pressed("extra") and "extra" or "alt", dt)
         end
@@ -581,40 +817,38 @@ function wide.update(dt)
     -- the entries
     local s = list[i]
     host.folds.keep(list, i)
-    local set = s ~= nil and not s.fold and host.folds.on(cat) and host.folds.head(s) or nil
-    if set ~= nil and I.pressed("back") then
-        set.open, host.folds.last = false, set
-        host.build()
+    if cat ~= nil then
+        last_spot[cat.id] = s
+    end
+    if cat ~= nil and cat == host.search.cat and (I.pressed("back") or s == nil or fresh("left")) then
+        clear()
+        type_on(false, true) -- what was typed is still there
         return true
     end
-    if cat == nil or I.pressed("back") or s == nil then
-        if cat ~= nil and cat == host.search.cat then
-            host.shut()
-        end
+    if cat == nil or I.pressed("back") or s == nil or fresh("left") then
         host.to("line")
-        wide.reset()
+        cell = nil
+        clear()
         return true
     end
-    lay(list, look_of(cat, list))
     if s.fold and not s.open and I.pressed("right") then
         s.open = true
         host.build()
         return true
     end
-    for _, way in ipairs({ "up", "down", "left", "right" }) do
-        if I.pressed(way) then
-            local k = step(list, i, way)
-            sure = nil
-            if k ~= nil then
-                host.pick(k)
-                host.missions.forget()
-            elseif way == "left" and (I.state.held.left or 0) == 0 and at[i].x == 0 then
-                host.to("line")
-            end
-            return true
+    if I.pressed("up") or I.pressed("down") then
+        local k = step(list, i, I.pressed("down") and 1 or -1)
+        sure = nil
+        if k ~= nil then
+            host.pick(k)
+            host.missions.forget()
+        elseif cat == host.search.cat and I.pressed("up") and fresh("up") then -- the field is above the first one
+            clear()
+            type_on(true, true)
         end
+        return true
     end
-    if cars.on(cat) then
+    if cars.on(cat) and not s.fold or cars.on(cat) and (taps.sets or I.pressed("extra") or I.pressed("map")) then
         if taps.sets then
             cars.open(cat)
             return true
@@ -626,7 +860,7 @@ function wide.update(dt)
         go_near(cat)
         return true
     end
-    if taps.sets and host.folds.can(cat) then
+    if taps.sets and host.folds.can(cat) and (s.head or not taps.next or places(s) == nil) then -- one button on a controller
         switch_sets(cat, s)
         return true
     end
@@ -634,8 +868,8 @@ function wide.update(dt)
         if I.pressed("show") then
             host.filter(filter % 3 + 1)
             scroll = 0
-        elseif I.pressed("map") and host.can_map(cat) then
-            host.map(cat, filter)
+        elseif I.pressed("map") and host.can_map(s.kind or cat) then
+            host.map(s.kind or cat, filter)
         elseif I.pressed("accept") and s.fold then
             s.open = not s.open
             host.build()
@@ -644,10 +878,12 @@ function wide.update(dt)
     end
     local all, here = places(s)
     if I.pressed("show") then
-        host.filter(filter % 3 + 1)
-        scroll = 0
-    elseif I.pressed("map") and host.can_map(cat) then
-        host.map(cat, filter)
+        if not cat.steps and cat ~= host.search.cat then
+            host.filter(filter % 3 + 1)
+            scroll = 0
+        end
+    elseif I.pressed("map") and host.can_map(cat.kinds and s.cat or cat) then
+        host.map(cat.kinds and s.cat or cat, filter)
     elseif all ~= nil and taps.next then
         place = place % #all + 1
         sure = nil
@@ -656,6 +892,10 @@ function wide.update(dt)
         host.build()
     elseif here.code ~= nil and taps.code then
         host.show_code(here)
+    elseif s.link ~= nil and M ~= nil and M.can_copy and taps.copy then
+        M.copy(s.link, function(ok)
+            wide.say(host.L(ok and "Link copied" or "The link could not be copied"))
+        end)
     elseif host.set.teleport == true and I.pressed("teleport") and not here.nowhere then
         if sure == here then
             sure = nil
@@ -669,8 +909,27 @@ function wide.update(dt)
             wide.say(host.L("Press again to teleport"))
         end
     elseif I.pressed("accept") and s.mission then
-        return true
-    elseif I.pressed("accept") and s.areas == nil and not s.nowhere then
+        if host.missions.way(s) then
+            if host.going(s) then
+                host.drop_target()
+                wide.say(host.L("Route removed"))
+            else
+                host.set_target(s)
+                wide.say(host.F("Route set to %s", s.name))
+            end
+        end
+    elseif I.pressed("accept") and s.what ~= nil and host.missed.way(s) ~= nil then
+        local to = host.missed.way(s)
+        if host.going(to) then
+            host.drop_target()
+            wide.say(host.L("Route removed"))
+        else
+            host.set_target(to)
+            wide.say(host.F("Route set to %s", host.linked.title(to.name)))
+        end
+    elseif I.pressed("accept") and s.areas ~= nil then
+        wide.say(host.L(host.area(s) and "Areas shown on the map, route to the closest one" or "Route removed"))
+    elseif I.pressed("accept") and not s.nowhere then
         if host.going(here) then
             host.drop_target()
             wide.say(host.L("Route removed"))
@@ -690,19 +949,25 @@ end
 
 -- What is to be seen ------------------------------------------------------------------------
 
-local home_page = nil
 local function hint(to, action, text, dim)
     table.insert(to, { key = host.Input.name(action), text = host.L(text), dim = dim, act = action })
 end
 
-local function value_of(s)
+local function value_of(s, cat)
     if s.head then
         return s.value or ""
+    elseif cat ~= nil and cat.steps then
+        return (host.missed.now(s))
     elseif s.mission then
         local chapter = s.chapter <= 5 and host.F("Chapter %d", s.chapter) or host.L("Any Chapter")
         return host.missions.open(s) and chapter or chapter .. ", " .. host.L("hidden")
-    elseif host.cars.on(s.cat) then
+    elseif host.cars.on(s.cat) and not (cat ~= nil and cat.mixed) then
         return host.cars.value(s)
+    end
+    if cat ~= nil and cat.mixed and not cat.kinds then
+        local far = s.nowhere and "" or host.where(s)
+        far = s.garment and (s.tag or "") or far
+        return host.L(s.cat.name) .. (far ~= "" and ", " or "") .. far
     end
     local far = s.nowhere and host.L(s.tag or "") or host.where(s)
     if s.shop and s.count ~= "" then
@@ -717,7 +982,7 @@ local function value_of(s)
 end
 
 local function icon_of(s)
-    return s.icon or s.cat.id
+    return s.icon or s.mission and "story" or s.cat.id
 end
 
 -- The right side for a line of the page.
@@ -728,6 +993,17 @@ local function about_line(l, cat)
         d.part = nil
     else
         d.counts = counts(l)
+    end
+    d.legend = l.legend and l or nil
+    if l.notes ~= nil then
+        d.notes = l.notes
+    elseif l.info ~= nil or l.about ~= nil then
+        d.notes = { { "i", false, l.info or l.about } }
+    elseif l.cat ~= nil and not l.set then
+        d.notes = { host.tracking(l.cat) } -- how its entries get their ticks: said here, once for all of them
+    end
+    if l.bar ~= nil then
+        d.counts = { none = host.L("Not needed for 100%"), gold = { text = host.F("Completionist: %s", host.F("%s of %s", tostring(l.bar.n), tostring(l.bar.of))), part = l.bar.n / math.max(1, l.bar.of) } }
     end
     return d
 end
@@ -754,25 +1030,25 @@ local near_of = {}
 -- The right side for an entry.
 local function about(s, cat)
     if s.fold then
-        local d = { name = s.name, icon = s.cat.id, tint = host.colour(s.cat.id), under = host.F("Card set, %d of %d found", s.n, s.all) }
+        local d = { name = host.L(s.name), icon = s.cat.id, tint = host.colour(s.cat.id), under = host.F(host.folds.say(s.cat, "Card set, %d of %d found"), s.n, s.all) }
         if s.n < s.all then
             local near = nil
             for _, o in ipairs(s.spots) do
                 if not host.found[o.id] then
                     o.far_now = host.distance(o)
-                    near = (near == nil or o.far_now < near.far_now) and o or near
+                    near = (near == nil or near.nowhere and not o.nowhere or o.far_now < near.far_now and near.nowhere == o.nowhere) and o or near
                 end
             end
-            d.text = host.F("%d missing", s.all - s.n) .. ". " .. host.F("The closest: %s, %s", near.name, host.where(near))
+            d.text = host.F("%d missing", s.all - s.n) .. (near.nowhere and "" or ". " .. host.F("The closest: %s, %s", near.name, host.where(near)))
         end
-        d.extra = host.L("100% needs any 15 of the 18 sets.")
+        d.extra = host.L(host.folds.about(s) or "")
         return d
     end
     local set = host.folds.set(s)
     local all, here = places(s)
     local found = host.linked.got(s.id, host.found)
     local d = { name = host.linked.title(s.name), icon = icon_of(s), tint = host.colour(s.cat.id) }
-    local under = { set or host.L(s.cat.name) }
+    local under = { host.L(set or s.cat.name) }
     if host.cars.on(s.cat) then
         under[1] = host.cars.kind_name(s)
     end
@@ -783,7 +1059,7 @@ local function about(s, cat)
     if all ~= nil then
         table.insert(under, host.F("place %d of %d", place, #all))
     end
-    if found or host.found[here.id] then
+    if found or host.found[here.id] and host.linked.loose[here.id] == nil then
         table.insert(under, host.L("Found"))
     end
     d.under = table.concat(under, ", ")
@@ -792,8 +1068,8 @@ local function about(s, cat)
         d.picture, d.pw, d.ph = host.picture(s.item or here.id)
         d.text = host.cars.on(s.cat) and (host.cars.about(s.id) or "") or host.clue(here.id)
     end
-    local note = host.L(here.note or "")
-    if set ~= nil then -- the line below the name has it
+    local note = host.L(s.what ~= nil and host.missed.text(s) or here.note or "")
+    if set ~= nil and s.cat.id == "card" then -- the line below the name has it
         note = string.gsub(note, "^[^:]+: [^.]+%.?%s*", "")
     end
     if host.vague(here) then
@@ -809,9 +1085,6 @@ local function about(s, cat)
     if here.left ~= nil and not found then
         note = note .. (note ~= "" and " " or "") .. host.L(here.left)
     end
-    if not found and not s.mission and host.recorded(s) then
-        note = note .. (note ~= "" and " " or "") .. host.L("The game ticks this one itself.")
-    end
     d.needs = not host.vague(here) and host.needs.of(here) or nil
     if d.needs ~= nil then
         d.text = string.gsub(d.text, "%s*Robbery: %a+;?", "")
@@ -823,6 +1096,10 @@ local function about(s, cat)
         end
     end
     d.extra = note
+    d.steps = s.mission and host.missions.about(s) or s.what ~= nil and host.missed.about(s) or nil
+    if s.what ~= nil and not s.mission then
+        d.notes, d.todo = host.missed.notes(s), host.missed.steps(s)
+    end
     if here.code ~= nil and host.revealed[here.id] then
         d.code = host.L(string.find(here.code, ",") and "Codes: " or "Code: ") .. here.code
     end
@@ -845,11 +1122,22 @@ local function about(s, cat)
     return d
 end
 
+local function both_tabs()
+    return { key = host.Input.name("tab_left") .. " " .. host.Input.name("tab_right"), text = host.L("Category"), act = "tab_right" }
+end
 -- The keys at the bottom: moving about on the left, what can be done with the entry on the right.
-local function keys(m, cat, s, line, filter)
+local function keys(m, cat, s, line)
     local left, right = {}, {}
     local entries = m.focus == "entries"
-    hint(left, "up", "Browse")
+    table.insert(left, both_tabs())
+    hint(left, "up", "Navigate")
+    if m.focus == "cats" then
+        hint(left, "accept", "Open")
+        hint(left, "alt", "Search")
+        hint(left, "back", "Close")
+        m.left, m.right = left, right
+        return
+    end
     local cars = host.cars.on(cat)
     if cars and host.cars.panel ~= nil then
         hint(left, "accept", "Choose")
@@ -863,13 +1151,10 @@ local function keys(m, cat, s, line, filter)
     if cat ~= nil and host.can_map(cat) and not cars then
         hint(left, "map", host.on_map(cat) and "Off the map" or "List on map", host.rolling()) -- the brake
     end
-    if cat ~= nil then
-        table.insert(left, { act = "show", key = host.Input.name("show"), text = cat.missions and host.L("To do") .. " / " .. host.L("Done") .. " / " .. host.L("All") or host.L("To find / Found / All") })
-    end
     if cars then
-        hint(left, "sets", "Categories and sorting")
-    elseif host.folds.can(cat) then
-        hint(left, "sets", host.folds.on(cat) and "All cards" or "By set")
+        hint(left, "sets", "Sort")
+    elseif host.folds.can(cat) and not (m.pad and entries and s ~= nil and not s.head and host.Input.name("sets") == host.Input.name("next") and places(s) ~= nil) then
+        hint(left, "sets", host.folds.say(cat, host.folds.on(cat) and "All cards" or "By set"))
     end
     if not entries then
         if line.cat ~= nil or line.page ~= nil then
@@ -877,18 +1162,22 @@ local function keys(m, cat, s, line, filter)
         end
         if host.touring() then
             hint(left, "alt", "Clear")
-        elseif cat ~= nil and not cat.areas and not cat.missions and not cat.fixed and not cars then
+        elseif cat ~= nil and not cat.areas and not cat.missions and not cat.fixed and not cat.mixed and not cars then
             hint(left, "alt", "Tour")
         end
     end
-    hint(left, "back", entries and s ~= nil and not s.fold and host.folds.on(cat) and "Close set" or entries and "Back to lists" or "Close")
+    hint(left, "back", "Back")
     if entries and s ~= nil and s.fold then
-        hint(right, "accept", s.open and "Close set" or "Open set")
+        hint(right, "accept", host.folds.say(cat, s.open and "Close set" or "Open set"))
     elseif entries and s ~= nil and not s.head then
         local all, here = places(s)
         local found = host.linked.got(s.id, host.found)
         if s.areas ~= nil then
-            hint(right, "accept", host.shaded(s) and "Hide areas" or "Show areas")
+            hint(right, "accept", host.going(s) and "Remove route" or "Set route")
+        elseif s.mission and host.missions.way(s) then
+            hint(right, "accept", host.going(s) and "Remove route" or "Set route")
+        elseif s.what ~= nil and host.missed.way(s) ~= nil then
+            hint(right, "accept", host.going(host.missed.way(s)) and "Remove route" or "Set route")
         elseif not s.mission and not s.garment and not cars then
             hint(right, "accept", host.going(here) and "Remove route" or "Set route", s.nowhere)
         end
@@ -896,13 +1185,16 @@ local function keys(m, cat, s, line, filter)
             hint(right, "reveal", host.missions.open(s) and "Hide" or host.missions.asked(s) and "Press again to reveal" or "Reveal this one")
         end
         if not s.shop and not s.garment then
-            hint(right, "alt", s.mission and (found and "Mark as not done" or "Mark as done") or found and "Mark as not found" or "Mark as found")
+            hint(right, "alt", s.mission and (found and "Mark as not done" or "Mark as done") or found and "Mark as not found" or "Mark as found", not s.mission and host.locked ~= nil and host.locked(s))
         end
         if all ~= nil then
             hint(right, "next", "Next place")
         end
         if here.code ~= nil then
             hint(right, "code", host.revealed[here.id] and "Hide the code" or "Show the code")
+        end
+        if s.link ~= nil and M ~= nil and M.can_copy then
+            hint(right, "copy", "Copy link")
         end
         if host.set.teleport == true and not here.nowhere and not cars then
             hint(right, "teleport", sure == here and "Press again to teleport" or "Teleport", host.rolling()) -- the accelerator
@@ -954,59 +1246,161 @@ function counts(l)
     return l.gold ~= nil and out or nil
 end
 
--- What Next: how far everything is, then the tabs and what is almost done.
-function home_page(m)
-    local columns = host.home.look()
-    local a, b = host.overall()
-    local hidden = host.set.story ~= true
-    m.home = { cards = { { name = host.L("100% Checklist"), part = a, note = host.L("As the game counts it.") },
-        { name = host.L("Completionist"), part = b, gold = true, note = host.L(hidden and "Without missions while they are hidden." or "Everything this mod can track.") } }, columns = {} }
-    for i, title in ipairs({ "All tabs", "Almost done for 100%", "Almost done for Completionist" }) do
-        local c = { title = host.L(title), rows = {} }
-        for n, o in ipairs(columns[i]) do
-            local on = host.home.col == i and host.home.row == n
-            if i == 1 then
-                c.rows[n] = { name = host.title(o.page), icon = host.page_icon(o.page), green = o.green, gold = o.gold, on = on }
-            else
-                local count = i == 2 and o.line.green or o.line.gold
-                c.rows[n] = { name = host.L(o.line.name), icon = host.icon(o.line), value = short(o.line, count), under = host.title(o.page), on = on }
-                c.rows[n][i == 2 and "green" or "gold"] = count.part
+-- The right side for a category.
+local function share(text, part)
+    return { text = host.F(text, string.format(part ~= nil and "%.1f%%" or "-", (part or 0) * 100)), part = part or 0 }
+end
+local function about_page(page)
+    local d = { name = host.title(page), icon = host.page_icon(page) }
+    local a, b
+    if page.next then
+        a, b = host.overall()
+        d.text = host.L(host.set.story ~= true and "Without missions while they are hidden." or "Everything this mod can track.")
+    else
+        a, b = host.parts(page)
+    end
+    if b ~= nil then
+        d.counts = { gold = share("Completionist: %s", b) }
+        if a ~= nil or page.next then
+            d.counts.green = share("For 100%%: %s", a)
+        else
+            d.counts.none = host.L("Not needed for 100%")
+        end
+    end
+    if page.about ~= nil then
+        d.notes = { { "i", false, page.about } }
+    end
+    return d
+end
+-- The names of all lists and how much room their counts take: the columns are as wide for one page as for the next.
+local names, names_lang = nil, nil
+local function all_names()
+    local lang = host.L("Everything")
+    if names == nil or names_lang ~= lang then
+        names, names_lang = { id = lang .. #host.PAGES }, lang
+        for _, page in ipairs(host.PAGES) do
+            for _, l in ipairs(page.tab and page.lines or {}) do
+                if l.gold ~= nil then
+                    table.insert(names, { host.L(l.short or l.name), short(l, l.gold) })
+                end
             end
         end
-        if #c.rows == 0 then
-            c.empty = host.L(i == 2 and "Nothing left that counts for 100%." or "Everything Is Done")
-        end
-        m.home.columns[i] = c
     end
-    m.home.note = hidden and host.L("Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings.") or nil
+    return names
+end
+
+-- The rows of the entries that can be seen.
+local function fill(m, cat, list, i, how, tall, all)
+    local cars = host.cars.on(cat)
+    m.entries, m.scroll = {}, { scroll, tall, all }
+    for k, o in ipairs(list) do
+        local a = at[k]
+        if a.y + a.h > scroll - 200 and a.y < scroll + HIGH - FROM_Y + 200 then -- a row more on both sides, so its pictures are there in time
+            local e = { nth = k, x = a.x, y = a.y - scroll, w = a.w, h = a.h, head = o.head, fold = o.fold, open = o.open, part = o.part, name = o.fold and host.L(o.name) or host.linked.title(o.name), value = o.fold and o.value or value_of(o, cat), step = o.head and o.step, near = o.near, late = cat.steps and not o.head and host.missed.late(o), icon = not o.fold and icon_of(o) or nil, on = k == i, found = host.linked.got(o.id, host.found), bright = cars }
+            if how ~= "rows" and not o.head then
+                e.picture, e.pw, e.ph = host.picture(o.item or o.id)
+            end
+            if not o.head then
+                e.tint = host.colour(o.cat.id)
+            end
+            if e.picture == nil and not o.head and not cars and not o.mission then
+                local first = facts_of(host.clue(o.id))
+                e.more = first ~= nil and not (o.cat.needs and host.needs.short(o) ~= nil) and first[1][2] or nil
+            end
+            table.insert(m.entries, e)
+        end
+    end
+end
+
+-- The search: what is typed on top, a controller's letters under it, then the matches. It takes the room of the lists and the entries.
+local SEEK, SEEK_ROWS = 94, 262 -- where the matches begin, and how much the letters take
+local TYPING = { "!", "Typing is experimental", "Other mods also react to the keys you press here. To avoid that, give their shortcuts keys that aren't letters, or search with a controller." }
+local function seek_page(m, cat, list, i)
+    local S, live = host.search, m.focus == "cats"
+    local field = live and S.here and S.field() or nil
+    m.seek = { text = field ~= nil and field.value or S.query, marked = field ~= nil and field.marked, typing = field ~= nil, top = SEEK, room = ROOM + LISTS }
+    if field ~= nil and S.letters then
+        m.focus = "typing"
+        m.seek.rows, m.seek.at, m.seek.col, m.seek.top = field.rows, field.row, field.col, SEEK + SEEK_ROWS
+    end
+    if live then
+        cat, list, i, scroll = S.cat, hits, 0, 0 -- the keys are on the field: no entry is picked
+    end
+    m.name, m.lines, m.bar, m.kind = host.L("Search"), {}, { 0, 1, 1 }, "tiles"
+    local s, letters = list[i], #string.gsub(m.seek.text, "%s", "")
+    if letters < 2 then
+        s = nil
+        m.seek.note = host.L("Type at least two letters.")
+    elseif #list > 0 then
+        m.seek.note = host.F("%d matches", S.matches)
+        local all = lay(list, "tiles", 0, false, m.seek.room)
+        local tall = HIGH - Y - m.seek.top - 10
+        scroll = s ~= nil and follow(at[i].y, at[i].y + at[i].h, scroll, tall, all) or 0
+        fill(m, cat, list, i, "tiles", tall, all)
+    elseif S.done then
+        m.seek.note = host.L("Nothing found.")
+    end
+    m.detail = s ~= nil and about(s, cat) or { name = host.L("Search"), icon = "search", text = host.L("Finds any spot by its name, or by the name of its list or group."),
+        notes = live and { TYPING } or nil }
     m.left, m.right = {}, {}
-    hint(m.left, "up", "Browse")
-    hint(m.left, "accept", "Open")
-    hint(m.left, "back", "Close")
+    if m.focus == "typing" then
+        hint(m.left, "accept", "Type")
+        hint(m.left, "alt", "Delete")
+        hint(m.left, "extra", "Go to the matches")
+        hint(m.left, "back", "Back")
+    elseif live then
+        hint(m.left, "up", "Navigate")
+        if m.pad then
+            hint(m.left, "accept", "Type")
+            if #list > 0 then
+                hint(m.left, "right", "Go to the matches")
+            end
+            hint(m.left, "back", "Close")
+        else
+            table.insert(m.left, { key = "Enter", text = host.L("Go to the matches"), act = "accept" })
+        end
+    else
+        keys(m, cat, s, { cat = "search" })
+    end
 end
 
 function wide.build()
     local page_i, line_i, cat, list, i, filter = host.state()
     local page = host.PAGES[page_i]
-    local m = { tabs = {}, page = host.title(page), C = colours(), cat = cat ~= nil and cat.id or nil, pad = host.Input.device() == "pad", prev = host.Input.name("tab_left"), next = host.Input.name("tab_right") }
-    if not page.first then
-        m.green, m.gold = host.parts(page)
+    local m = { cats = {}, page = host.title(page), C = colours(), cat = cat ~= nil and cat.id or nil, pad = host.Input.device() == "pad", names = all_names() }
+    local all_of = host.all() -- everything counts, in gold
+    local which = all_of and "gold" or "green"
+    local open_page = beside(0)
+    for n = 1, host.pages_n() do
+        local own = host.PAGES[n]
+        local one = { name = host.title(own), icon = host.page_icon(own), on = n == open_page and not on_search, gap = n > 1 and not own.tab and host.PAGES[n - 1].tab == true }
+        local green, gold = nil, nil
+        if not own.next then
+            green, gold = host.parts(own)
+        end
+        if gold ~= nil or green ~= nil then
+            one.gold = (all_of or green == nil)
+            one.part = one.gold and gold or green or 0
+        end
+        m.cats[n] = one
     end
-    for k = 1, host.pages_n() do
-        m.tabs[k] = { name = host.title(host.PAGES[k], true), icon = host.page_icon(host.PAGES[k]), on = k == page_i }
+    if page.next then
+        local green, gold = host.overall()
+        m.total = { part = all_of and gold or not all_of and green or 0, gold = all_of }
     end
-    m.focus = host.at() == "line" and "lists" or "entries"
+    m.search_on = on_search
+    m.focus = on_cats and "cats" or host.at() == "line" and "lists" or "entries"
     wide.focus = m.focus
     local ask = host.asking()
     if ask ~= nil then
-        m.ask = { title = host.L(ask.on and "Tick as found?" or "Remove this tick?"), name = ask.name, yes = { host.Input.name("accept"), host.L(ask.on and "Tick" or "Remove") }, no = { host.Input.name("back"), host.L("Cancel") } }
+        m.ask = { title = host.L(ask.title or ask.on and "Tick as found?" or "Remove this tick?"), name = ask.name, yes = { host.Input.name("accept"), host.L(ask.verb or ask.on and "Tick" or "Remove") }, no = { host.Input.name("back"), host.L("Cancel") } }
     end
     if toast ~= nil and toast_age < 3.5 then
         m.toast = toast
     end
     m.toast = host.said(line_i * 1000 + i) or m.toast
-    if page.first then
-        home_page(m)
+    if cat ~= nil and cat == host.search.cat or on_cats and on_search then
+        seek_page(m, cat, list, i)
         wide.model = m
         return m
     end
@@ -1014,26 +1408,37 @@ function wide.build()
         -- rows across, as the narrow menu has them
         m.plain, m.rows = true, {}
         local fold, inner = host.fold()
-        local set = page.binds and cat == nil
-        local all, now, room = #page.lines + inner, host.row(), math.floor((HIGH - LIST_Y - 4 - (set and NOTE_H + 8 or 0)) / SET_H)
+        local set = cell ~= nil
+        local all, now, room = #page.lines + inner, host.row(), math.floor((HIGH - LIST_Y - 4 - (set and NOTE_H + 40 or 0)) / SET_H)
         line_top = math.floor(follow(now - 1, now, line_top, room, all))
         for k = line_top + 1, math.min(all, line_top + room) do
             local inside = fold > 0 and k > fold and k <= fold + inner
             local l = not inside and page.lines[k <= fold and k or fold == 0 and k or k - inner] or nil
             local row = inside and host.inner_row(k - fold, k == now) or host.line_row(l, k == now)
             row.nth = k
+            row.bar = l ~= nil and l.bar ~= nil and l.bar.n / math.max(1, l.bar.of) or nil
+            if edit ~= nil and l == edit then
+                row.value = "<  " .. row.value .. "  >"
+            end
+            if on_cats and row.on then
+                row.on, row.open = false, true
+            end
             table.insert(m.rows, row)
         end
         m.bar = { line_top, room, all }
         local l = page.lines[line_i]
         local s = m.focus == "entries" and list[i] or nil
         m.detail = s ~= nil and not s.page and not s.head and s.cat ~= nil and about(s, cat) or l ~= nil and about_line(l, nil) or nil
+        if on_cats then
+            m.detail = about_page(page)
+        end
         m.left, m.right = {}, {}
-        hint(m.left, "up", "Browse")
+        table.insert(m.left, both_tabs())
+        hint(m.left, "up", "Navigate")
         if set then -- two columns, and what the picked one does below them
-            m.note, m.detail = m.detail ~= nil and m.detail.text or "", nil
+            m.note, m.detail = l ~= nil and not on_cats and about_line(l, nil).text or "", nil
             m.binds = {}
-            local all_binds, fit_binds = host.binds.count(), math.floor((HIGH - LIST_Y - NOTE_H - 8) / BIND_H)
+            local all_binds, fit_binds = host.binds.count(), math.floor((HIGH - LIST_Y - NOTE_H - 40) / BIND_H)
             local from = cell ~= nil and math.max(0, math.min(cell.row - math.ceil(fit_binds / 2), all_binds - fit_binds)) or 0
             m.binds_bar = { from * BIND_H, fit_binds * BIND_H, all_binds * BIND_H }
             for i = 1, math.min(fit_binds, all_binds) do
@@ -1062,20 +1467,24 @@ function wide.build()
                 for _, r in ipairs(m.rows) do
                     r.on = false
                 end
-            else
-                hint(m.left, "right", "Keybinds")
             end
         end
-        if set and cell ~= nil then
+        if on_cats then
+            hint(m.left, "accept", "Open")
+            hint(m.left, "alt", "Search")
+        elseif set and cell ~= nil then
             hint(m.left, "accept", "Change")
         elseif cat ~= nil and cat.bare then
             hint(m.left, "accept", "Show")
             hint(m.left, "left", "Move")
             hint(m.left, "extra", "Reset")
-        elseif l ~= nil and not (l.fixed and l.cat == nil) then
-            hint(m.left, "accept", l.set and "Change" or l.trophy and (l.done and "Not done" or "Done") or l.action and "Change" or "Open")
+        elseif edit ~= nil then
+            hint(m.left, "left", "Change")
+            hint(m.left, "accept", "Done")
+        elseif l ~= nil and (not (l.fixed and l.cat == nil) or l.page ~= nil or l.action ~= nil) then
+            hint(m.left, "accept", l.set and "Change" or l.trophy and (l.done and "Not done" or "Done") or l.action and (l.action == "reset" and "Reset" or l.action == "newest" and "Check for updates" or "Change") or "Open")
         end
-        hint(m.left, "back", (cat ~= nil or set and cell ~= nil) and "Back" or "Close")
+        hint(m.left, "back", on_cats and "Close" or "Back")
         wide.model = m
         return m
     end
@@ -1084,8 +1493,12 @@ function wide.build()
     local high, group, tall = 0, nil, HIGH - LIST_Y - 8
     local tops = {}
     for k, l in ipairs(page.lines) do
-        if l.group ~= nil and l.group ~= group then
-            group = l.group
+        local own = l.group
+        if page.next then -- all that is almost done, whatever part of its page it is in
+            own = not l.first and l.gold ~= nil and 3 or nil
+        end
+        if own ~= nil and own ~= group then
+            group = own
             tops[k] = high
             high = high + GROUP_H
         end
@@ -1098,18 +1511,33 @@ function wide.build()
     line_top = math.max(0, math.min(line_top, high - tall))
     for k, l in ipairs(page.lines) do
         if tops[k] ~= nil then
-            table.insert(m.lines, { head = host.L(GROUPS[l.group]), y = tops[k] - line_top, second = l.group ~= 1 })
+            local head = { head = host.L(GROUPS[page.next and 3 or l.group]), y = tops[k] - line_top, second = l.group == 2 }
+            if not page.next then
+                head.gold = all_of or l.group == 2
+                head.part = host.avg(page, head.gold and "gold" or "green", l.group)
+            elseif all_of then
+                head.second = true
+            else
+                head.second = false
+            end
+            table.insert(m.lines, head)
         end
         local y = l.top_at - line_top
         if y > -LIST_H and y < tall then
             local r = host.line_row(l, k == line_i)
             local check = host.counts.of(l)
-            local one = { nth = k, name = r.label, odd = check ~= nil and check.odd, icon = r.icon, tint = r.tint, on = r.on, y = y, map = l.cat ~= nil and host.shown(l.cat) }
-            if l.gold == nil then
+            local one = { nth = k, name = l.short ~= nil and host.L(l.short) or r.label, odd = check ~= nil and check.odd or l.info ~= nil and "i", icon = r.icon, tint = r.tint, on = r.on, y = y, map = l.cat ~= nil and host.shown(l.cat) }
+            if page.about ~= nil then -- clothes: their own count, for completionists only
+                one.count, one.gold, one.done = r.value, true, l.done
+                one.part = l.bar ~= nil and l.bar.n / math.max(1, l.bar.of) or nil
+            elseif l.gold == nil then
                 one.value = r.value
             else
-                one.gold = { short(l, l.gold), l.gold.part }
-                one.green = l.green ~= nil and { short(l, l.green), l.green.part } or nil
+                one.gold = all_of or l.green == nil
+                local c = one.gold and l.gold or l.green
+                one.count, one.part = short(l, c), c.part
+                one.done = c.known and c.part >= 0.9999
+                one.enough = one.gold and not one.done and l.green ~= nil and l.green.part >= 0.9999
             end
             table.insert(m.lines, one)
         end
@@ -1123,9 +1551,14 @@ function wide.build()
     -- the entries
     local s = nil
     local check = host.counts.of(line)
-    m.name, m.hint = host.L(line.name), host.mask(host.L(check ~= nil and line.own_hint or line.hint or ""))
+    m.name, m.map = host.L(line.name), line.cat ~= nil and host.shown(line.cat)
     m.odd = check ~= nil and check.odd
-    m.counts = counts(line)
+    if line.gold ~= nil then
+        local gold = all_of or line.green == nil
+        local c = gold and line.gold or line.green
+        local text = amount(line, c, line.units and line.units[gold and 2 or 1])
+        m.counts = { text = all_of and text or gold and host.L("Not needed for 100%") or host.F("For 100%%: %s", text), gold = all_of, none = not all_of and gold and text or nil }
+    end
     -- The list of a row that was only just picked opens a moment later. What belongs to the list and not to its entries
     -- is shown right away, or the buttons would come and go with every row.
     local own = cat
@@ -1133,21 +1566,21 @@ function wide.build()
         own = host.lists[line.cat]
         filter = own ~= nil and host.cars.on(own) and host.set.car_filter or filter
     end
-    if own ~= nil then
+    if own ~= nil and not own.steps then
         m.filter, m.filters = filter, own.missions and { host.L("To do"), host.L("Done"), host.L("All") } or { host.L("To find"), host.L("Found"), host.L("All") }
         m.show = host.Input.name("show")
-        m.switch = host.folds.can(own) and { host.L("By set"), host.L("All cards"), on = host.folds.on(own) and 1 or 2 } or nil
         m.cars = host.cars.on(own) and host.cars.model() or nil
         if m.cars ~= nil then
             m.cars.key, m.cars.pad = host.Input.name("sets"), m.pad
         end
     end
     if cat ~= nil then
-        local how = look_of(cat, list)
-        local all = lay(list, how)
+        local how = look_of(cat)
+        local all = lay(list, how, cat.steps and RAIL or 0, host.folds.on(cat))
         local cars = host.cars.on(cat)
         local tall = HIGH - FROM_Y - 10 - (cars and CARS_H or 0)
         s = list[i]
+        m.fold_c = (all_of or line.green == nil) and "gold" or "green"
         if s ~= nil and at[i] ~= nil then
             local top = at[i].y
             if i > 1 and list[i - 1].head then
@@ -1155,41 +1588,24 @@ function wide.build()
             end
             scroll = follow(top, at[i].y + at[i].h, scroll, tall, all)
         end
-        if cat == host.search.cat then
-            m.name, m.counts, m.odd = host.L("Search") .. ": " .. host.search.query, nil, nil
-        end
         m.kind = how
-        m.entries, m.scroll = {}, { scroll, tall, all }
-        for k, o in ipairs(list) do
-            local a = at[k]
-            if a.y + a.h > scroll - 200 and a.y < scroll + HIGH - FROM_Y + 200 then -- a row more on both sides, so its pictures are there in time
-                local e = { nth = k, x = a.x, y = a.y - scroll, w = a.w, h = a.h, head = o.head, fold = o.fold, open = o.open, part = o.part, name = host.linked.title(o.name), value = o.fold and o.value or value_of(o), icon = not o.fold and icon_of(o) or nil, on = k == i, found = host.linked.got(o.id, host.found), bright = cars }
-                if how ~= "rows" and how ~= "pairs" and not o.head then
-                    e.picture = host.picture(o.item or o.id)
-                end
-                if not o.head then
-                    e.tint = host.colour(o.cat.id)
-                end
-                if e.picture == nil and not o.head and not cars and not o.mission then
-                    local first = facts_of(host.clue(o.id))
-                    e.more = first ~= nil and not (o.cat.needs and host.needs.short(o) ~= nil) and first[1][2] or nil
-                end
-                table.insert(m.entries, e)
-            end
-        end
+        m.rail = cat.steps and #list > 0 and all or nil
+        fill(m, cat, list, i, how, tall, all)
         if #list == 0 then
             m.empty = host.L(filter == 1 and "All found." or "Nothing here yet.")
         end
     end
     if line.cat == nil and cat == nil then
-        m.empty = host.L(line.note and "Hidden to avoid spoilers." or "The game only keeps a count here.")
+        m.empty = host.L((line.note or line.value == "hidden") and "Hidden to avoid spoilers." or "The game only keeps a count here.")
     end
-    if m.focus == "entries" and s ~= nil and (s.fold or not s.head) then
+    if on_cats then
+        m.detail = about_page(page)
+    elseif m.focus == "entries" and s ~= nil and (s.fold or not s.head) then
         m.detail = about(s, cat)
     else
         m.detail = about_line(line, own)
     end
-    keys(m, own, s, line, filter)
+    keys(m, own, s, line)
     wide.model = m
     return m
 end
@@ -1198,6 +1614,12 @@ end
 
 local ui, k, fade = nil, 1, 1
 local cut, cuts, wraps, wrapped = {}, 0, {}, 0 -- what was measured before
+function wide.rest() -- the menu closed: what was measured and looked up goes, the open map needs the room
+    cut, cuts, wraps, wrapped = {}, 0, {}, 0
+    if host ~= nil then
+        host.search.rest()
+    end
+end
 local born, loaded, left_now = nil, {}, 0
 
 local function rect(x, y, w, h, c, round, alpha)
@@ -1324,13 +1746,22 @@ end
 local function percent(part)
     return math.floor(part * 100 + 0.0001) .. "%"
 end
--- A list, a tab of What Next: solid, with a ring inside while the keys are there.
+-- A row of any column. lit: the keys are on it, the only one in the menu. on: the open one of a column without the keys.
 local function box(x, y, w, h, C, on, lit)
     if lit then
-        rect(x, y, w, h, C.accent, 12)
-        rect(x + 3, y + 3, w - 6, h - 6, C.s2, 10)
+        picked(x, y, w, h, C, 10)
+    elseif on then
+        rect(x, y, w, h, C.accent, 10)
+        rect(x + 2, y + 2, w - 4, h - 4, C.open, 8)
     else
-        rect(x, y, w, h, on and C.s2 or C.s1, 12)
+        rect(x, y, w, h, C.s1, 10)
+    end
+end
+local BLACK = { 0, 0, 0, 0.25 }
+local function line_bar(x, y, w, h, part, c, C, lit)
+    rect(x, y, w, h, lit and BLACK or C.bar, h / 2)
+    if (part or 0) > 0 then
+        rect(x, y, math.max(h, w * math.min(1, part)), h, lit and C.ink or c, h / 2)
     end
 end
 -- The buttons of a controller. First the game's own pictures, from the sheet VISE makes of the player's game files: those
@@ -1449,6 +1880,13 @@ local function button(name, x, y, h, alpha)
     end
     return w
 end
+function wide.button_width(name, h) -- of all its buttons
+    local w = -8
+    for one in string.gmatch(name, "%S+") do
+        w = w + (one == "+" and 20 or button_width(one, h) + 8)
+    end
+    return w
+end
 -- For the cards on the map, in their own scale: x, y and h in pixels. Returns the width.
 function wide.button(name, x, y, h, scale)
     local was_ui, was_k, was_fade = ui, k, fade
@@ -1557,63 +1995,55 @@ local function scroller(x, y, h, s, C) -- s: where, room, all
     end
 end
 
-local PAGE_KEY = 40 -- the room for a key beside the tabs
-local names_of, names_w = nil, 0 -- the tabs measured last, and how much room their names need
-local function tabs_need(m)
-    local id = tostring(k)
-    for _, t in ipairs(m.tabs) do
-        id = id .. t.name
-    end
-    if id ~= names_of then
-        names_of, names_w = id, 0
-        for _, t in ipairs(m.tabs) do
-            t.need = width(t.name, 20, 1) + 14
-            names_w = names_w + t.need
+-- How wide the first two columns have to be for all their names.
+local needs_of, cats_w, lists_w = nil, 0, 0
+local function columns(m)
+    local id = k .. m.names.id .. #m.cats
+    if id ~= needs_of then
+        needs_of, cats_w, lists_w = id, 0, 0
+        for _, c in ipairs(m.cats) do
+            cats_w = math.max(cats_w, width(c.name, 18, 1) + 18 + 46 + 10)
+        end
+        for _, l in ipairs(m.names) do
+            lists_w = math.max(lists_w, width(l[1], 19, 1) + 16 + 44 + 12 + width(l[2], 19, 1) + 12)
         end
     end
-    return names_w + 5 * (#m.tabs - 1) + 2 * (PAGE_KEY + 16)
+    local more = WIDEST - BASE
+    local a = math.min(more, math.max(0, math.ceil(cats_w) - 250))
+    return 250 + a, 306 + math.min(more - a, math.max(0, math.ceil(lists_w) - 306))
 end
-local function head(m, C)
-    rect(X, Y, W, H, C.side, 16)
-    rect(X, Y, 32, TOP + 16, C.head, 16) -- the columns cover what is too long
-    rect(X + W - 32, Y, 32, TOP + 16, C.head2, 16)
-    shade(X + 16, Y, W - 32, TOP, C.head, C.head2)
-    for n, name in ipairs({ m.prev, m.next }) do
-        local x = n == 1 and X + 10 or X + W - 10 - PAGE_KEY
-        zone("key", x, Y + 12, PAGE_KEY, 40, n == 1 and "tab_left" or "tab_right")
-        if m.pad then
-            button(name, x + PAGE_KEY / 2 - button_width(name, 34) / 2, Y + 15, 34)
-        else
-            rect(x, Y + 12, PAGE_KEY, 40, C.shut, 10)
-            write(name, x + PAGE_KEY / 2, Y + 20, 18, C.text, 1, 1)
-        end
-    end
-    local room = W - 2 * (PAGE_KEY + 16) - 5 * (#m.tabs - 1)
-    local size, all = 20, 0
-    while true do -- smaller only where even the widest panel has no room for the names
+local function categories(m, C)
+    write(host.L("Everything"), X + 14, Y + 22 - 26 * 0.55, 26, C.text, 2, 0, CATS - 24)
+    local x, y, w = X + 10, Y + LIST_TOP, CATS - 18
+    local lit = m.search_on and m.focus == "cats"
+    box(x, y, w, 42, C, m.search_on, lit)
+    zone("search", x, y, w, 42)
+    icon("search", x + 12, y + 9, 24, lit and C.ink or C.accent)
+    write(host.L("Search"), x + 46, y + 9, 18, lit and C.ink or C.text, 1, 0, w - 54)
+    y = y + 46
+    local low, tall, gap, all = 42, 56, 4, 0 -- a little lower when there are many
+    while true do
         all = 0
-        for _, t in ipairs(m.tabs) do
-            t.need = width(t.name, size, 1) + 14
-            all = all + t.need
+        for _, c in ipairs(m.cats) do
+            all = all + (c.gap and 10 or 0) + (c.part ~= nil and tall or low) + gap
         end
-        if all <= room or size <= 15 then
+        if all <= HIGH - y or tall <= 44 then
             break
         end
-        size = size - 1
+        low, tall, gap = math.max(36, low - 1), tall - 1, 3
     end
-    local extra = math.max(0, room - all) / #m.tabs
-    local x = X + PAGE_KEY + 16
-    for n, t in ipairs(m.tabs) do
-        local w = t.need + extra
-        zone("tab", x, Y + 5, w, 54, n)
-        if t.on then
-            picked(x, Y + 5, w, 54, C, 10)
-        else
-            rect(x, Y + 5, w, 54, C.shut, 10)
+    for n, c in ipairs(m.cats) do
+        y = y + (c.gap and 10 or 0)
+        local h, lit = c.part ~= nil and tall or low, c.on and m.focus == "cats"
+        box(x, y, w, h, C, c.on, lit)
+        zone("tab", x, y, w, h, n)
+        local top = c.part ~= nil and y + (h - 40) / 2 or y + (h - 24) / 2
+        icon(c.icon, x + 12, top, 24, lit and C.ink or C.accent)
+        write(c.name, x + 46, top + 12 - 18 * 0.67, 18, lit and C.ink or C.text, 1, 0, w - 54)
+        if c.part ~= nil then
+            line_bar(x + 12, y + h - 14 + (56 - h) / 4, w - 24, 6, c.part, c.gold and C.gold or C.green, C, lit)
         end
-        icon(t.icon, x + w / 2 - 12, Y + 7, 24, t.on and C.ink or C.text)
-        write(t.name, x + w / 2, Y + 44 - size * 0.67, size, t.on and C.ink or C.text, 1, 1, w - 4)
-        x = x + w + 5
+        y = y + h + gap
     end
 end
 
@@ -1650,43 +2080,84 @@ local function hints(m, C)
 end
 
 -- The mark of a list whose two counts differ.
-local function odd(x, y, C)
-    rect(x, y, 22, 22, C.text, 11)
-    write("!", x + 11, y + 0.5, 16, C.side, 2, 1)
+local function odd(x, y, C, mark, c)
+    rect(x, y, 22, 22, c or C.text, 11)
+    write(mark or "!", x + 11, y + 0.5, 16, C.side, 2, 1)
+end
+
+-- What is typed, and the letters for a controller.
+local function seek(m, C)
+    local q = m.seek
+    local x, y, w = LIST_X + 12, Y + 10, q.room
+    local on = m.focus == "cats" or m.focus == "typing"
+    zone("find", x, y, w, 46)
+    box(x, y, w, 46, C, on, false)
+    icon("search", x + 12, y + 11, 24, C.accent)
+    local empty, from = q.text == "", x + 48
+    if q.marked and not empty then
+        rect(from - 4, y + 8, math.min(width(q.text, 22), w - 64) + 8, 30, C.accent, 5, 0.4)
+    end
+    local far = write(empty and host.L("A name, or part of it") or q.text, from, y + 23 - 22 * 0.67, 22, empty and C.soft or C.text, 0, 0, w - 64)
+    if q.typing and vise.perf.now_ms() % 1000 < 600 then
+        rect(from + (empty and 0 or far + 3), y + 10, 2, 26, C.accent)
+    end
+    write(q.note, x + 2, y + 54, 17, C.soft, 1, 0, q.room)
+    if q.rows == nil then
+        return
+    end
+    y = Y + SEEK
+    local gap = 5
+    local unit = (q.room - gap * 9) / 10
+    for r, row in ipairs(q.rows) do
+        for c, one in ipairs(row) do
+            local kx, kw = x + one.u0 * (unit + gap), one.u * unit + (one.u - 1) * gap
+            local lit, letter = r == q.at and c == q.col, #one.id == 1
+            box(kx, y, kw, 45, C, false, lit)
+            local size = letter and 21 or 18
+            write(letter and string.upper(one.text) or one.text, kx + kw / 2, y + 22.5 - size * 0.67, size, lit and C.ink or letter and C.text or C.soft, 1, 1, kw - 8)
+        end
+        y = y + 45 + gap
+    end
 end
 
 local function lists(m, C)
-    local x, w = X + 12, LEFT - 12 - 18
-    ui.push_clip_rect((X + 8) * k, LIST_Y * k, (LEFT - 14) * k, (HIGH - LIST_Y) * k)
+    local x, w = LIST_X + 8, LISTS - 16 - (m.bar[3] > m.bar[2] and 6 or 0)
+    ui.push_clip_rect((LIST_X + 4) * k, LIST_Y * k, (LISTS - 8) * k, (HIGH - LIST_Y) * k)
     for _, l in ipairs(m.lines) do
         local y = LIST_Y + l.y
         if l.head ~= nil then
-            write(l.head, x + 2, y + 1, 17, l.second and C.gold or C.green, 1, 0, w - 4)
+            local far = l.part ~= nil and write(percent(l.part), x + w - 4, y + 1, 17, l.gold and C.gold or C.green, 1, 2) + 10 or 0
+            write(l.head, x + 2, y + 1, 17, l.second and C.gold or C.green, 1, 0, w - 6 - far)
         else
-            box(x, y, w, 50, C, l.on, l.on and m.focus == "lists")
+            local lit = l.on and m.focus == "lists"
+            box(x, y, w, 42, C, l.on, lit)
             local from = math.max(y, LIST_Y)
-            zone("line", x, from, w, math.min(y + 50, HIGH) - from, l.nth)
-            icon(l.icon, x + 12, y + 13, 24, l.tint or C.accent)
-            local right, from = x + w - 12, x + 46
-            local top = l.gold ~= nil and y + 4 or y + 12
-            if l.gold ~= nil then
-                local same = l.green ~= nil and l.green[1] == l.gold[1]
-                right = right - write(l.gold[1], right, top + 1, 17, same and C.text or C.gold, 1, 2)
-                if l.green ~= nil and not same then
-                    right = right - 10
-                    right = right - write(l.green[1], right, top + 1, 17, C.green, 1, 2)
+            zone("line", x, from, w, math.min(y + 42, HIGH) - from, l.nth)
+            icon(l.icon, x + 10, y + 8, 24, lit and C.ink or l.tint or C.accent)
+            local right, c = x + w - 12, l.gold and C.gold or C.green
+            from = x + 44
+            if l.done then
+                icon("check", right - 22, y + 9, 22, lit and C.ink or C.good)
+                right = right - 22
+            elseif l.count ~= nil then
+                right = right - write(l.count, right, y + 7, 19, lit and C.ink or c, 1, 2)
+                if l.enough then
+                    icon("check", right - 23, y + 11, 18, lit and C.ink or C.green)
+                    right = right - 23
                 end
-                both(from, y + (l.green ~= nil and 32 or 36), w - 58, 5, 3, l.green and l.green[2], l.gold[2], C)
             else
-                right = right - write(l.value, right, top + 1, 17, C.soft, 0, 2, 130)
+                right = right - write(l.value, right, y + 8, 17, lit and C.ink or C.soft, 0, 2, 110)
             end
             if l.map then
-                icon("map", right - 28, top + 1, 22, C.good)
-                right = right - 28
+                icon("map", right - 26, y + 11, 20, lit and C.ink or C.good)
+                right = right - 26
             end
-            local named = write(l.name, from, top, 19, C.text, 1, 0, right - 8 - (l.odd and 28 or 0) - from)
+            local named = write(l.name, from, y + 7, 19, lit and C.ink or C.text, 1, 0, right - 8 - (l.odd and 28 or 0) - from)
             if l.odd then
-                odd(from + named + 6, top + 3, C)
+                odd(from + named + 6, y + 9, C, l.odd == "i" and "i" or "!", l.odd == "i" and C.soft or nil)
+            end
+            if l.part ~= nil then
+                line_bar(x + 8, y + 37, w - 16, 3, l.part, c, C, lit)
             end
         end
     end
@@ -1719,6 +2190,7 @@ local function cars_draw(m, C)
         return
     end
     y = y + 42 + 8
+    local ROOM = X + W - 14 - FROM_X -- over the details too
     w = (ROOM - 12) / 3
     for p, part in ipairs(m.parts) do
         write(part.title, FROM_X, y, 17, C.soft, 1, 0, ROOM)
@@ -1726,94 +2198,71 @@ local function cars_draw(m, C)
         for i, c in ipairs(part.cells) do
             local x, cy = FROM_X + (i - 1) % 3 * (w + 6), y + math.floor((i - 1) / 3) * 47
             zone("cell", x, cy, w, 42, p, i)
-            if c.active and not c.on then
-                box(x, cy, w, 42, C, true, true)
-            else
-                rect(x, cy, w, 42, c.on and C.accent or C.s1, 10)
-            end
+            box(x, cy, w, 42, C, c.on, c.active)
             local right = x + w - 12
             if c.arrow then
-                arrow(m.up, right - 18, cy + 12, 18, c.on and C.ink or C.accent)
+                arrow(m.up, right - 18, cy + 12, 18, c.active and C.ink or C.accent)
                 right = right - 24
             elseif c.value ~= nil then
-                right = right - write(c.value, right, cy + 11, 15, c.on and C.ink or C.soft, 0, 2) - 6
+                right = right - write(c.value, right, cy + 11, 15, c.active and C.ink or C.soft, 0, 2) - 6
             end
             local size = 16
             while size > 13 and width(c.name, size, 1) > right - x - 12 do
                 size = size - 1
             end
-            write(c.name, x + 12, cy + 21 - size * 0.68, size, c.on and C.ink or C.text, 1, 0, right - x - 12)
+            write(c.name, x + 12, cy + 21 - size * 0.68, size, c.active and C.ink or C.text, 1, 0, right - x - 12)
         end
         y = y + math.ceil(#part.cells / 3) * 47 + 6
     end
 end
 
 local function entries(m, C)
-    local all, pad = 0, 24
-    local side = m.filters ~= nil and key_width(m.show, m.pad, 30) + 8 or 0 -- the button that switches, before the three words
-    local size, mark = 26, m.odd and 32 or 0
-    if m.filters ~= nil then
-        for n = 1, 3 do
-            all = all + width(m.filters[n], 17, 1)
-        end
-        while pad > 14 and width(m.name, size, 1) > ROOM - all - pad * 3 - side - 14 - mark do
-            pad = pad - 2
-        end
-        all = all + pad * 3
+    local FROM_X, FROM_Y, ROOM = FROM_X, FROM_Y, ROOM
+    if m.seek ~= nil then -- over the lists too
+        FROM_X, FROM_Y, ROOM = LIST_X + 12, Y + m.seek.top, m.seek.room
+        m.name = ""
     end
-    local free = ROOM - all - side - (all > 0 and 14 or 0) - mark
-    while size > 18 and width(m.name, size, 1) > free do
+    local y, size, mark = Y + 8, 24, (m.odd and 32 or 0) + (m.map and 30 or 0)
+    while size > 18 and width(m.name, size, 1) > ROOM - mark do
         size = size - 1
     end
-    local y = Y + TOP + 10
-    local named = write(m.name, FROM_X, y + 17 - size * 0.66, size, C.text, 1, 0, free)
+    local named = write(m.name, FROM_X, y + 16 - size * 0.66, size, C.text, 2, 0, ROOM - mark) + 10
+    if m.map then
+        icon("map", FROM_X + named, y + 6, 22, C.good)
+        named = named + 30
+    end
     if m.odd then
-        odd(FROM_X + named + 10, y + 6, C)
+        odd(FROM_X + named, y + 6, C)
     end
-    for n, line in ipairs(lines_of(m.hint, 17, ROOM)) do
-        if n <= 2 then
-            write(line, FROM_X, y + 14 + n * 23, 17, C.soft)
-        end
-    end
-    local under = y + 62 + more
-    if m.counts ~= nil then
-        local c, size, x = m.counts, 17, FROM_X
-        local first, second = c.green ~= nil and c.green.text or c.none, c.gold.text
-        local room = ROOM - (m.switch ~= nil and width(m.switch[1], 15, 1) + width(m.switch[2], 15, 1) + 60 or 0)
-        while size > 12 and width(first, size, 1) + 20 + width(second, size, 1) > room do
-            size = size - 1
-        end
-        x = x + write(first, x, under, size, c.green ~= nil and C.green or C.soft, 1) + 20
-        write(second, x, under, size, C.gold, 1)
-    end
+    y = y + 38
+    local free = ROOM
     if m.filters ~= nil then
-        local x = FROM_X + ROOM
-        rect(x - all, y, all, 34, C.s1, 10)
-        key(m.show, x - all - side, y + 2, 30, C, m.pad, false)
+        local x, pad = FROM_X + ROOM, 18
+        local w = 0
+        for n = 1, 3 do
+            w = math.max(w, width(m.filters[n], 17, 1) + pad)
+        end
+        local all = w * 3
+        rect(x - all, y, all, 32, C.s1, 10)
+        local side = key_width(m.show, m.pad, 30) + 8
+        key(m.show, x - all - side, y + 1, 30, C, m.pad, false)
+        free = ROOM - all - side - 12
         for n = 3, 1, -1 do
-            local w = width(m.filters[n], 17, 1) + pad
             x = x - w
             if n == m.filter then
-                picked(x, y, w, 34, C, 10)
+                rect(x, y, w, 32, C.accent, 10)
+                rect(x + 2, y + 2, w - 4, 28, C.open, 8)
             else
-                zone("filter", x, y, w, 34, n)
+                zone("filter", x, y, w, 32, n)
             end
-            write(m.filters[n], x + pad / 2, y + 5, 17, n == m.filter and C.ink or C.text, 1)
+            write(m.filters[n], x + w / 2, y + 16 - 17 * 0.67, 17, n == m.filter and C.text or C.soft, 1, 1)
         end
     end
-    if m.switch ~= nil then
-        local x = FROM_X + ROOM
-        for n = 2, 1, -1 do
-            local w = width(m.switch[n], 15, 1) + 24
-            x = x - w
-            rect(x, under, w, 24, n == m.switch.on and C.accent or C.s1, 8)
-            if n ~= m.switch.on then
-                zone("key", x, under, w, 24, "sets")
-            end
-            write(m.switch[n], x + 12, under + 2, 15, n == m.switch.on and C.ink or C.text, 1)
-        end
+    if m.counts ~= nil then
+        local c, both_lines = m.counts, m.counts.none ~= nil
+        write(c.text, FROM_X, both_lines and y - 4 or y + 4, both_lines and 15 or 17, (c.none or c.soft) and C.soft or c.gold and C.gold or C.green, 1, 0, free)
+        write(c.none, FROM_X, y + 14, 17, C.gold, 1, 0, free)
     end
-    local FROM_Y = FROM_Y
     if m.cars ~= nil then
         cars_draw(m.cars, C)
         FROM_Y = FROM_Y + CARS_H
@@ -1829,64 +2278,64 @@ local function entries(m, C)
     end
     ui.push_clip_rect((FROM_X - 5) * k, (FROM_Y - 5) * k, (ROOM + 10) * k, (HIGH - FROM_Y + 4) * k)
     local how = KIND[m.kind]
+    if m.rail ~= nil then
+        rect(FROM_X + 13, FROM_Y + math.max(-5, 16 - m.scroll[1]), 2, math.max(0, math.min(m.rail - m.scroll[1], HIGH - FROM_Y) - math.max(-5, 16 - m.scroll[1])), C.s2)
+    end
     for _, e in ipairs(m.entries) do
         local x, y = FROM_X + e.x, FROM_Y + e.y
         local lit = e.on and m.focus == "entries"
-        local dim = e.found and not lit and not e.bright and 0.55 or 1
+        local dim = (e.found and not e.bright or e.late) and not lit and 0.55 or 1
         if not e.head or e.fold then
             if lit then
                 picked(x, y, e.w, e.h, C, 10)
             else
-                rect(x, y, e.w, e.h, e.on and C.s2 or C.s1, 10)
+                rect(x, y, e.w, e.h, e.fold and C.s2 or C.s1, 10)
             end
             local from = math.max(y, FROM_Y)
             zone("entry", x, from, e.w, math.min(y + e.h, HIGH) - from, e.nth)
         end
         if e.fold then
             local ink = lit and C.ink or C.text
-            icon(e.open and "fold" or "forth", x + 14, y + 10, 24, lit and C.ink or C.soft)
+            icon(e.open and "fold" or "forth", x + 12, y + 9, 22, lit and C.ink or C.soft)
             local right = x + e.w - 18
             if e.part >= 1 then
-                icon("check", right - 22, y + 11, 22, lit and C.ink or C.good)
+                icon("check", right - 22, y + 9, 22, lit and C.ink or C.good)
                 right = right - 32
             end
-            local w = write(e.value, right, y + 11, 17, lit and C.ink or C.soft, 0, 2)
-            write(e.name, x + 50, y + 8, 20, ink, 1, 0, right - w - 14 - (x + 50))
-            bar(x + 14, y + 42, e.w - 28, 5, e.part, lit and { bar = { C.ink[1], C.ink[2], C.ink[3], 0.25 }, accent = C.ink, good = C.ink } or { bar = C.bar, accent = C.gold, good = C.good }, e.part >= 1)
+            local w = write(e.value, right, y + 8, 17, lit and C.ink or C.soft, 0, 2)
+            write(e.name, x + 44, y + 6, 20, ink, 1, 0, right - w - 14 - (x + 44))
+            bar(x + 14, y + 38, e.w - 28, 4, e.part, lit and { bar = { C.ink[1], C.ink[2], C.ink[3], 0.25 }, accent = C.ink, good = C.ink } or { bar = C.bar, accent = m.fold_c == "green" and C.green or C.gold, good = C.good }, e.part >= 1)
+        elseif e.step then -- a step of the timeline: its dot, and the line down to the next one
+            local c = e.near and C.accent or C.soft
+            rect(FROM_X + 6, y + 9, 16, 16, c, 8)
+            local w = write(e.value, x + e.w - 8, y + 6, 17, c, 1, 2)
+            write(e.name, x + 2, y + 4, 20, C.text, 1, 0, e.w - w - 24)
         elseif e.head then
             write(host.capitals(e.name), x + 4, y + 6, 16, C.soft, 2, 0, e.w - 60)
             write(e.value, x + e.w - 8, y + 6, 16, C.soft, 0, 2)
-        elseif m.kind == "rows" or m.kind == "pairs" then
-            icon(e.icon, x + 12, y + 16, 24, lit and C.ink or e.tint or C.accent, dim)
-            local right = x + e.w - 12
+        else
+            local from = x + 46
+            if how.w > 0 then
+                local top = y + (e.h - how.h) / 2
+                local there = false
+                if e.picture ~= nil and y + e.h > FROM_Y - 160 and y < HIGH + 160 then
+                    local s = math.min(how.w / e.pw, how.h / e.ph)
+                    there = picture(e.picture, x + 4 + (how.w - e.pw * s) / 2, top + (how.h - e.ph * s) / 2, e.pw * s, e.ph * s, dim)
+                end
+                if not there then
+                    icon(e.icon, x + 4 + how.w / 2 - 18, top + how.h / 2 - 18, 36, lit and C.ink or e.tint or C.accent, dim)
+                end
+                from = x + 4 + how.w + 12
+            else
+                icon(e.icon, x + 12, y + 16, 24, lit and C.ink or e.tint or C.accent, dim)
+            end
+            local right, top = x + e.w - 12, y + e.h / 2 - 24
             if e.found then
-                icon("check", right - 22, y + 17, 22, lit and C.ink or C.good)
+                icon("check", right - 22, y + e.h / 2 - 11, 22, lit and C.ink or C.good)
                 right = right - 28
             end
-            local room = right - (x + 46)
-            if m.kind == "pairs" and width(e.name, 20, 1) > room and m.cat ~= nil then
-                tight[m.cat] = true -- one below the other from the next tick on
-            end
-            write(e.name, x + 46, y + 4, 20, lit and C.ink or C.text, 1, 0, room, dim)
-            write(e.more ~= nil and e.value .. (e.value ~= "" and ", " or "") .. e.more or e.value, x + 46, y + 29, 17, lit and C.ink or C.soft, 0, 0, room, dim)
-        else
-            local high = e.h - CAPTION
-            if y + e.h > FROM_Y - 160 and y < HIGH + 160 then
-                local there = picture(e.picture, x, y, e.w, high, dim)
-                if not there then
-                    icon(e.icon, x + e.w / 2 - 36, y + high / 2 - 36, 72, lit and C.ink or e.tint or C.accent, dim * 0.9)
-                end
-            end
-            if e.found then
-                rect(x + e.w - 40, y + 8, 32, 32, C.side, 16)
-                icon("check", x + e.w - 35, y + 13, 22, C.good)
-            end
-            local size, left = 18, m.kind == "cards" and 8 or 12
-            while size > 14 and width(e.name, size, 1) > e.w - left * 2 do
-                size = size - 1
-            end
-            write(e.name, x + left, y + high + 17 - size * 0.67, size, lit and C.ink or C.text, 1, 0, e.w - left * 2, dim)
-            write(e.value, x + left, y + high + 30, 16, lit and C.ink or C.soft, 0, 0, e.w - left * 2, dim)
+            write(e.name, from, top, 20, lit and C.ink or dim < 1 and C.soft or C.text, 1, 0, right - from)
+            write(e.more ~= nil and e.value .. (e.value ~= "" and ", " or "") .. e.more or e.value, from, top + 24, 17, lit and C.ink or C.soft, 0, 0, right - from)
         end
     end
     ui.pop_clip_rect()
@@ -1909,9 +2358,9 @@ local function needs_draw(n, x, y, w, C)
         rect(x + 6, y, w - 12, 46, C.mid, 10)
         icon(o.icon, x + 18, y + 11, 24, o.taken and C.good or C.accent)
         local room = w - 12 - 46 - 12
-        if o.taken ~= nil then
-            local word = host.L(o.taken and "Taken" or "Not taken")
-            local far = write(word, x + w - 18, y + 11, 17, o.taken and C.good or C.gold, 1, 2) + 12
+        if o.taken ~= nil or n.partly then
+            local word = host.L(o.taken and "Taken" or o.taken == false and "Not taken" or "Not known")
+            local far = write(word, x + w - 18, y + 11, 17, o.taken and C.good or o.taken == false and C.gold or C.soft, 1, 2) + 12
             if o.taken then
                 icon("check", x + w - 18 - far - 14, y + 12, 22, C.good)
                 far = far + 28
@@ -1965,12 +2414,55 @@ local function boxed(parts, x, y, w, bottom, C)
     end
     return y + high + 8
 end
+-- What one should know first: a mark, a heading in its colour, and the text. notes: { mark, heading, text, text }.
+local function notes_draw(notes, x, y, w, bottom, C)
+    for _, n in ipairs(notes) do
+        local sure = n[1] == "i"
+        local high, all = n[2] and 42 or 16, {}
+        for i = 3, #n do
+            all[i] = lines_of(host.L(n[i]), 18, w - 60)
+            high = high + #all[i] * 24 + (i > 3 and 6 or 0)
+        end
+        if y + high > bottom then
+            return y
+        end
+        rect(x, y, w, high, C.s1, 12)
+        if not sure then
+            rect(x, y + 10, 4, high - 20, C.gold, 2)
+        end
+        odd(x + 14, y + 9, C, n[1], sure and C.soft or C.gold)
+        local at = y + 7
+        if n[2] then
+            write(host.L(n[2]), x + 46, at, 19, C.gold, 1, 0, w - 60)
+            at = at + 26
+        end
+        for i = 3, #n do
+            at = at + (i > 3 and 6 or 0)
+            for _, line in ipairs(all[i]) do
+                write(line, x + 46, at, 18, C.text)
+                at = at + 24
+            end
+        end
+        y = y + high + 8
+    end
+    return y
+end
 -- How a list is counted, while it is picked on the left.
 local function explain(d, C)
     local c = d.check
-    local x, y, w = SIDE + 12, Y + TOP + 12, RIGHT - 24
+    local x, y, w = SIDE + 12, Y + 12, RIGHT - 24
     write(d.name, x, y, 31, C.text, 1, 0, w)
     y = y + 42
+    for n, line in ipairs(lines_of(d.text or "", 18, w)) do
+        if n <= 3 then
+            write(line, x, y, 18, C.soft)
+            y = y + 25
+        end
+    end
+    y = y + (d.text ~= nil and d.text ~= "" and 8 or 0)
+    if d.notes ~= nil then
+        y = notes_draw(d.notes, x, y, w, HIGH - 8, C) + 6
+    end
     write(host.L("How this list is counted"), x, y, 18, C.accent, 0, 0, w)
     y = y + 36
     local half = (w - 10) / 2
@@ -2006,11 +2498,103 @@ local function explain(d, C)
     end
 end
 
+-- Lines with a label on the left. Smaller letters where they do not fit.
+local function steps_draw(steps, x, y, w, bottom, C)
+    local left = 0
+    for _, s in ipairs(steps) do
+        left = math.max(left, width(host.L(s[1]), 17, 1))
+    end
+    left = left + 14
+    local size, high, room = 20, 0, w - 28 - left
+    while size == 20 or y + high > bottom and size > 15 do
+        size = size - 1
+        high = 16
+        for _, s in ipairs(steps) do
+            high = high + #lines_of(host.L(s[2]), size, s[1] == "" and w - 28 or room) * (size + 6) + 5
+        end
+    end
+    rect(x, y, w, math.min(high, bottom - y), C.s1, 12)
+    local at = y + 8
+    for _, s in ipairs(steps) do
+        local bare = s[1] == ""
+        for n, line in ipairs(lines_of(host.L(s[2]), size, bare and w - 28 or room)) do
+            if at + size + 6 > bottom then
+                return bottom
+            end
+            if n == 1 and not bare then
+                write(host.L(s[1]), x + 14, at + (size - 17) * 0.67, 17, C.accent, 1)
+            end
+            write(line, x + 14 + (bare and 0 or left), at, size, bare and C.soft or C.text)
+            at = at + size + 6
+        end
+        at = at + 5
+    end
+    return y + high + 8
+end
+-- What the signs and colours mean, with the version below it, and the button that looks for a newer one.
+local SIGNS = {
+    { "count", "green", "Green numbers and bars", "What the game needs for 100%." },
+    { "count", "gold", "Gold numbers and bars", "Everything there is: what 100% needs, and all the rest." },
+    { "check", "green", "Green check beside a gold number", "Enough for 100% already. Only completionists need the rest." },
+    { "check", "good", "Check at the end", "Found, or a list with nothing left." },
+    { "map", "good", "Map sign", "This list shows on the game's map right now." },
+    { "i", "soft", "Good to know", "The numbers are right, and something about them is explained." },
+    { "!", "text", "Look here", "The game and the mod count differently, or something can go wrong. Open it to read why." },
+    { "book", "soft", "Pale entries", "Found already, or no longer possible." },
+}
+local function legend_draw(d, C)
+    local l = d.legend
+    local x, y, w = SIDE + 12, Y + 12, RIGHT - 24
+    write(d.name, x, y, 28, C.text, 1, 0, w)
+    y = y + 44
+    local size, all = 17, HIGH -- smaller letters where a language needs more room
+    while size > 13 and y + all > HIGH - 8 - 78 - 4 do
+        size, all = size - 1, 0
+        for _, s in ipairs(SIGNS) do
+            all = all + 32 + math.min(2, #lines_of(host.L(s[4]), size, w - 72)) * (size + 4) + 5
+        end
+    end
+    for _, s in ipairs(SIGNS) do
+        local c = C[s[2]]
+        local lines = lines_of(host.L(s[4]), size, w - 72)
+        local high = 32 + math.min(2, #lines) * (size + 4)
+        rect(x, y, w, high, C.s1, 10)
+        local mid = y + high / 2
+        if s[1] == "count" then
+            write("7/10", x + 30, mid - 17, 17, c, 1, 1)
+            rect(x + 10, mid + 9, 40, 5, C.bar, 2.5)
+            rect(x + 10, mid + 9, 28, 5, c, 2.5)
+        elseif s[1] == "i" or s[1] == "!" then
+            odd(x + 19, mid - 11, C, s[1], c)
+        else
+            icon(s[1], x + 18, mid - 12, 24, c)
+        end
+        write(host.L(s[3]), x + 60, y + 4, 18, C.text, 1, 0, w - 72)
+        for n = 1, math.min(2, #lines) do
+            write(lines[n], x + 60, y + 26 + (n - 1) * (size + 4), size, C.soft)
+        end
+        y = y + high + 5
+    end
+    local high = 78
+    y = HIGH - 8 - high
+    rect(x, y, w, high, C.open, 10)
+    local far = write(host.F("Version %s", l.version), x + w - 14, y + 9, 18, C.gold, 1, 2) + 12
+    write("Leonida Collectibles", x + 14, y + 8, 19, C.text, 1, 0, w - 28 - far)
+    local at = x + 14
+    if l.action ~= nil and l.state == nil then
+        at = at + key(host.Input.name("accept"), at, y + 40, 28, C, host.Input.device() == "pad", false) + 10
+        zone("key", x, y, w, high, "accept")
+    end
+    write(host.L(l.state or l.action ~= nil and "Check for updates" or "Looking for updates needs the mouse add-on."), at, y + 43, 17, l.state ~= nil and C.accent or l.action ~= nil and C.text or C.soft, 0, 0, x + w - 14 - at)
+end
 local function detail(d, C)
+    if d.legend ~= nil then
+        return legend_draw(d, C)
+    end
     if d.check ~= nil then
         return explain(d, C)
     end
-    local x, y, w = SIDE + 12, Y + TOP + 12, RIGHT - 24
+    local x, y, w = SIDE + 12, Y + 12, RIGHT - 24
     local bottom = HIGH - 8
     if d.picture == nil then -- icon, name and the line below it in one box
         local names, room = {}, w - 14 - 56 - 14 - 12
@@ -2094,6 +2678,15 @@ local function detail(d, C)
     if d.needs ~= nil then
         y = needs_draw(d.needs, x, y, w, C)
     end
+    if d.notes ~= nil then
+        y = notes_draw(d.notes, x, y, w, bottom, C)
+    end
+    if d.steps ~= nil and #d.steps > 0 then
+        y = steps_draw(d.steps, x, y, w, bottom, C)
+    end
+    if d.todo ~= nil then
+        y = steps_draw(d.todo, x, y, w, bottom, C)
+    end
     if d.facts ~= nil then
         local half, col = (w - 8) / 2, 0
         for _, f in ipairs(d.facts) do
@@ -2150,42 +2743,40 @@ local function detail(d, C)
 end
 
 local function rows(m, C)
-    local wide_ones = m.binds == nil and SIDE - X - 36 or 560
-    shade(X, Y + TOP, m.binds == nil and SIDE - X or W, H - TOP - FOOT, C.mid1, C.mid, true)
+    local wide_ones = m.binds == nil and SIDE - LIST_X - 32 or SET_W + CATS - 250
     for n, r in ipairs(m.rows) do
-        local x, y, w = X + 12, LIST_Y + (n - 1) * SET_H, wide_ones
+        local x, y, w = LIST_X + 12, LIST_Y + (m.binds ~= nil and 30 or 0) + (n - 1) * SET_H, wide_ones
         local own = r.inside and 34 or 0
         zone("row", x + own, y, w - own, SET_H - 4, r.nth)
-        if r.on then
-            picked(x + own, y, w - own, SET_H - 4, C, 10)
-        else
-            rect(x + own, y, w - own, SET_H - 4, C.s1, 10)
-        end
+        box(x + own, y, w - own, SET_H - 4, C, r.open, r.on)
         if r.icon ~= nil then
             icon(r.icon, x + 12 + own, y + 10, 24, r.on and C.ink or r.tint or r.dim and C.soft or C.accent)
         end
         local right = x + w - 14
         local vw = 0
         if r.done and not r.on then
-            icon("check", right - 22, y + 11, 22, C.good)
+            icon("check", right - 22, y + (r.bar ~= nil and 5 or 11), 22, C.good)
             vw = 22
         else
-            vw = write(r.value, right, y + 9, 19, r.on and C.ink or r.set and C.accent or C.soft, r.set and 1 or 0, 2, 360)
+            vw = write(r.value, right, y + (r.bar ~= nil and 4 or 9), 19, r.on and C.ink or r.bar ~= nil and C.gold or r.set and C.accent or C.soft, r.set and 1 or 0, 2, m.binds ~= nil and 190 or 330)
         end
-        write(r.label, x + 46 + own, y + 8, 20, r.on and C.ink or r.dim and C.soft or C.text, 1, 0, right - vw - 16 - (x + 46 + own))
+        if r.bar ~= nil then
+            line_bar(x + 46, y + SET_H - 13, w - 60, 5, r.bar, C.gold, C, r.on)
+        end
+        write(r.label, x + 46 + own, y + (r.bar ~= nil and 3 or 8), 20, r.on and C.ink or r.dim and C.soft or C.text, 1, 0, right - vw - 16 - (x + 46 + own))
     end
     if m.bar[3] > m.bar[2] then
-        scroller(X + 12 + wide_ones + 6, LIST_Y, HIGH - LIST_Y - (m.binds == nil and 10 or 90), m.bar, C)
+        scroller(LIST_X + 12 + wide_ones + 6, LIST_Y, HIGH - LIST_Y - (m.binds == nil and 10 or 90), m.bar, C)
     end
     if m.binds == nil then
         return
     end
-    local x, right = X + 12 + 560 + 24, X + W - 14
-    local kx, px = right - 10 - 220 - 8 - 170, right - 10 - 220
-    write(host.L("General"), X + 12, LIST_Y - 38, 23, C.text, 1)
-    write(host.L("Keybinds"), x, LIST_Y - 38, 23, C.text, 1, 0, kx - x - 10)
-    write(host.L("Keyboard"), kx + 85, LIST_Y - 31, 17, C.soft, 0, 1, 170)
-    write(host.L("Controller"), px + 110, LIST_Y - 31, 17, C.soft, 0, 1, 220)
+    local LIST_Y = LIST_Y + 30
+    local x, right = LIST_X + 12 + wide_ones + 24, X + W - 16
+    local kx, px = right - 8 - 190 - 8 - 140, right - 8 - 190
+    write(host.L("Keybinds"), x, LIST_Y - 32, 21, C.text, 1, 0, kx - x - 10)
+    write(host.L("Keyboard"), kx + 70, LIST_Y - 28, 17, C.soft, 0, 1, 140)
+    write(host.L("Controller"), px + 95, LIST_Y - 28, 17, C.soft, 0, 1, 190)
     for n, b in ipairs(m.binds) do
         local y = LIST_Y + (n - 1) * BIND_H
         rect(x, y, right - x, BIND_H - 5, C.s1, 10)
@@ -2200,7 +2791,7 @@ local function rows(m, C)
         else
             write(b.when, x + 14, ty, size, C.soft, 0, 0, kx - x - 24)
         end
-        for _, c in ipairs({ { b.key, kx, 170 }, { b.pad, px, 220, true } }) do
+        for _, c in ipairs({ { b.key, kx, 140 }, { b.pad, px, 190, true } }) do
             local v, cx, cw = c[1], c[2], c[3]
             if v == nil then
                 write("-", cx + cw / 2, y + 22, 18, C.soft, 1, 1)
@@ -2210,7 +2801,10 @@ local function rows(m, C)
                     rect(cx, y + 12, cw, 45, C.gold, 10)
                 end
                 local edge = v.taken and 3 or 0
-                rect(cx + edge, y + 12 + edge, cw - edge * 2, 45 - edge * 2, v.on and C.accent or C.s2, 10 - edge)
+                rect(cx + edge, y + 12 + edge, cw - edge * 2, 45 - edge * 2, C.s2, 10 - edge)
+                if v.on then
+                    picked(cx + edge, y + 12 + edge, cw - edge * 2, 45 - edge * 2, C, 10 - edge)
+                end
                 local ink = v.on and C.ink or (v.off or v.taken) and C.soft or C.text
                 if c[4] and not v.off then
                     key(v.text, cx + cw / 2 - key_width(v.text, true, 34) / 2, y + 17, 34, C, true, v.on, v.taken and 0.45 or 1)
@@ -2223,116 +2817,17 @@ local function rows(m, C)
     if m.binds_bar[3] > m.binds_bar[2] then
         scroller(right + 4, LIST_Y, m.binds_bar[2] - 5, m.binds_bar, C)
     end
-    local lines = lines_of(m.note, 18, W - 26 - 28)
-    rect(X + 12, HIGH - NOTE_H - 6, W - 26, NOTE_H, C.s1, 12)
+    local lines = lines_of(m.note, 18, X + W - LIST_X - 28 - 28)
+    rect(LIST_X + 12, HIGH - NOTE_H - 6, X + W - LIST_X - 28, NOTE_H, C.s1, 12)
     for n, line in ipairs(lines) do
         if n <= 2 then
-            write(line, X + 26, HIGH - NOTE_H - 6 + (#lines > 1 and 7 or 20) + (n - 1) * 25, 18, C.text)
+            write(line, LIST_X + 26, HIGH - NOTE_H - 6 + (#lines > 1 and 7 or 20) + (n - 1) * 25, 18, C.text)
         end
     end
 end
 
-local function home_draw(h, C)
-    local gap = 14
-    local x, w = X + 14, (W - 28 - gap) / 2
-    for _, c in ipairs(h.cards) do
-        local ink = c.gold and C.gold or C.green
-        rect(x, Y + TOP + 12, w, 104, C.s1, 12)
-        write(c.name, x + 18, Y + TOP + 19, 24, C.text, 1, 0, w - 200)
-        write(c.note, x + 18, Y + TOP + 53, 17, C.soft, 0, 0, w - 200)
-        write(c.part ~= nil and string.format("%.1f%%", c.part * 100) or "-", x + w - 18, Y + TOP + 18, 44, ink, 1, 2)
-        both(x + 18, Y + TOP + 92, w - 36, 10, 0, not c.gold and (c.part or 0) or nil, c.gold and (c.part or 0) or nil, C)
-        x = x + w + gap
-    end
-    local top, most = Y + TOP + 126, 5
-    for _, c in ipairs(h.columns) do
-        most = math.max(most, #c.rows)
-    end
-    x, w = X + 14, (W - 28 - gap * 2) / 3
-    local step_h = math.min(98, math.floor((HIGH - (h.note ~= nil and 30 or 4) - top - 32) / most))
-    local high = step_h - 6
-    for i, c in ipairs(h.columns) do
-        write(c.title, x, top, 20, i == 2 and C.green or i == 3 and C.gold or C.text, 1, 0, w)
-        if c.empty ~= nil then
-            write(c.empty, x, top + 36, 18, C.soft, 0, 0, w)
-        end
-        for n, o in ipairs(c.rows) do
-            local y = top + 32 + (n - 1) * step_h
-            box(x, y, w, high, C, o.on, o.on)
-            zone("home", x, y, w, high, i, n)
-            icon(o.icon, x + 14, y + 10, 28, C.accent)
-            local right = x + w - 14
-            if o.under ~= nil then
-                right = right - write(o.value, right, y + 8, 20, o.green ~= nil and C.green or C.gold, 1, 2) - 14
-                write(o.name, x + 54, y + 6, 21, C.text, 1, 0, right - x - 54)
-                write(o.under, x + 54, y + 34, 16, C.soft, 0, 0, w - 68)
-                both(x + 14, y + high - 17, w - 28, 8, 0, o.green, o.gold, C)
-            else
-                if o.gold ~= nil then
-                    right = right - write(percent(o.gold), right, y + 8, 20, C.gold, 1, 2) - 14
-                end
-                if o.green ~= nil then
-                    right = right - write(percent(o.green), right, y + 8, 20, C.green, 1, 2) - 14
-                end
-                write(o.name, x + 54, y + 7, 21, C.text, 1, 0, right - x - 54)
-                both(x + 14, y + high - 29, w - 28, 8, 4, o.green, o.gold, C)
-            end
-        end
-        x = x + w + gap
-    end
-    if h.note ~= nil then
-        write(h.note, X + 14, HIGH - 26, 17, C.soft, 0, 0, W - 28)
-    end
-end
-
-local function draw(m)
-    local C = m.C
-    head(m, C)
-    if m.home ~= nil then
-        shade(X, Y + TOP, W, H - TOP - FOOT, C.side1, C.side, true)
-        home_draw(m.home, C)
-        hints(m, C)
-        return
-    end
-    if not m.plain then
-        shade(X, Y + TOP, LEFT, H - TOP - FOOT, C.side1, C.side, true)
-    end
-    if m.binds == nil then
-        shade(SIDE, Y + TOP, RIGHT, H - TOP - FOOT, C.side1, C.side, true)
-    end
-    if m.detail ~= nil then -- first: its picture goes before those of the entries
-        detail(m.detail, C)
-    end
-    if m.plain then
-        rows(m, C)
-    else
-        shade(MID, Y + TOP, SIDE - MID, H - TOP - FOOT, C.mid1, C.mid, true)
-    end
-    local w = (m.plain and SIDE - X or LEFT) - 24 - (m.plain and 10 or 6)
-    local big = 30
-    while big > 17 and width(host.capitals(m.page), big, 2) > w do
-        big = big - 1
-    end
-    write(host.capitals(m.page), X + 14, Y + TOP + 26 - big * 0.67, big, C.text, 2, 0, w)
-    local y = Y + TOP + 48
-    local names = { host.L("100% Checklist"), host.L("Completionist") }
-    local label = math.max(126, width(names[1], 18, 1), width(names[2], 18, 1)) + 10
-    for n, part in ipairs({ m.green or -1, m.gold or -1 }) do
-        if part >= 0 then
-            local c = n == 1 and C.green or C.gold
-            write(names[n], X + 14, y, 18, c, 1)
-            write(percent(part), X + 14 + w - 4, y, 18, c, 1, 2)
-            both(X + 14 + label, y + 8, w - label - 58, 10, 0, n == 1 and part or nil, n == 2 and part or nil, C)
-            y = y + 28
-        end
-    end
-    if not m.plain then
-        lists(m, C)
-        entries(m, C)
-        if m.bar ~= nil and m.bar[3] > m.bar[2] then
-            scroller(MID - 12, LIST_Y, HIGH - LIST_Y - 10, m.bar, C)
-        end
-    end
+-- What every page ends with: the keys, a message, a question.
+local function finish(m, C)
     hints(m, C)
     if m.toast ~= nil and m.ask == nil then
         local tw = math.min(640, width(m.toast, 19, 1))
@@ -2357,6 +2852,57 @@ local function draw(m)
             zone("key", from - 4, by + 118, at_x - 32 - from + 8, 42, n == 1 and "accept" or "back")
         end
     end
+end
+
+local function draw(m)
+    local C = m.C
+    rect(X, Y, W, H, C.side, 16)
+    rect(X, Y, CATS + 16, 32, C.cats1, 16) -- the round corners; the columns lie on what is too long
+    rect(SIDE - 16, Y, RIGHT + 16, 32, m.binds ~= nil and C.mid1 or C.side1, 16)
+    shade(X, Y + 16, CATS, HIGH - Y - 16, C.cats1, C.cats2, true)
+    if m.binds ~= nil then
+        rect(LIST_X, Y, SIDE - LIST_X, 16, C.mid1)
+        shade(LIST_X, Y + 16, X + W - LIST_X, HIGH - Y - 16, C.mid1, C.mid, true)
+    else
+        shade(SIDE, Y + 16, RIGHT, HIGH - Y - 16, C.side1, C.side, true)
+        if m.plain or m.seek ~= nil then
+            shade(LIST_X, Y, SIDE - LIST_X, HIGH - Y, C.mid1, C.mid, true)
+        else
+            shade(LIST_X, Y, LISTS, HIGH - Y, C.lists1, C.side, true)
+            shade(MID, Y, SIDE - MID, HIGH - Y, C.mid1, C.mid, true)
+            if m.cars ~= nil and m.cars.open then -- what can be picked lies over the details too
+                shade(SIDE, Y + 16, RIGHT, HIGH - Y - 16, C.mid1, C.mid, true)
+            end
+        end
+    end
+    if m.detail ~= nil and not (m.cars ~= nil and m.cars.open) then -- first: its picture goes before those of the entries
+        detail(m.detail, C)
+    end
+    categories(m, C)
+    local left, room = LIST_X + 12, (m.plain and SIDE - LIST_X or LISTS) - 24
+    if m.total ~= nil and m.seek == nil then
+        room = room - write(string.format("%.1f%%", (m.total.part or 0) * 100), left + room, Y + 9, 22, m.total.gold and C.gold or C.green, 1, 2) - 10
+    end
+    local big = 24
+    while big > 18 and width(m.page, big, 2) > room do
+        big = big - 1
+    end
+    if m.seek ~= nil then
+        seek(m, C)
+        entries(m, C)
+        return finish(m, C)
+    end
+    write(m.page, left, Y + 24 - big * 0.66, big, C.text, 2, 0, room)
+    if m.plain then
+        rows(m, C)
+    else
+        lists(m, C)
+        entries(m, C)
+        if m.bar[3] > m.bar[2] then
+            scroller(MID - 9, LIST_Y, HIGH - LIST_Y - 10, m.bar, C)
+        end
+    end
+    finish(m, C)
 end
 
 -- The pointer, and a light over what it is on: a white arrow with a black edge. The point that clicks is its tip.
@@ -2418,13 +2964,15 @@ function wide.frame()
     if ui.measure_text_px("A", 20 * k, 0) <= 0 then
         return -- it has no letters: soon the narrow menu
     end
-    W = math.max(1500, math.min(WIDEST, math.ceil(tabs_need(m))))
+    CATS, LISTS = columns(m)
+    W = BASE + CATS - 250 + LISTS - 306
+    k = math.min(k * (tonumber(host.set.scale) or 100) / 100, (w - EDGE_GAP) / W, (h - EDGE_GAP) / H) -- as large as asked for, never off the screen
     X = (w / k - W) / 2 -- in the middle, also on a wider screen
-    MID, SIDE = X + LEFT, X + W - RIGHT
-    FROM_X, ROOM = MID + 12, W - LEFT - RIGHT - 32
+    LIST_X, MID, SIDE = X + CATS, X + CATS + LISTS, X + W - RIGHT
+    FROM_X = MID + 12
+    BOARD = CATS + 12 + SET_W + CATS - 250 + 24
     Y = (h / k - H) / 2
-    more = m.hint ~= nil and #lines_of(m.hint, 17, ROOM) > 1 and 22 or 0
-    HIGH, LIST_Y, FROM_Y = Y + H - FOOT, Y + LIST_TOP, Y + FROM_TOP + more
+    HIGH, LIST_Y, FROM_Y = Y + H - FOOT, Y + LIST_TOP, Y + FROM_TOP
     local now = vise.perf.now_ms()
     born = born or now
     fade = math.min(1, (now - born) / 120)

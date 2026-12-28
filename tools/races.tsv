@@ -1,0 +1,41 @@
+# The game's 40 races: series, series code, name, x, y, z, code. Places: our own reading of the game's files. Names: game text, from GTA-VI-Save-Library (GPL-3.0). ?: the name is what was left over.
+Hit 'n' Run VC	0x5d32a699	Freeway Run	-2017.6	284.4	2.0	0xba1e9b50
+Hit 'n' Run VC	0x5d32a699	Mural Tour	-562.7	670.2	2.3	0xc84cb7ac
+Hit 'n' Run VC	0x5d32a699	Port Cruise	640.5	-1914.8	2.7	0x1cd960c4
+Hit 'n' Run VC	0x5d32a699	The Tunnel	-443.4	755.4	2.3	0x45ed32eb
+Hit 'n' Run VC	0x5d32a699	Little Cuba Run	-1246.1	374.1	1.0	0x62fc6d09
+Hit 'n' Run VC	0x5d32a699	Airport Run	-1685.3	-608.6	2.0	0x3cb1207f
+Hit 'n' Run VC	0x5d32a699	Beach Blast	1698.0	367.1	5.0	0x35dfe3cc
+Hit 'n' Run VC	0x5d32a699	Rialto Run	1996.9	1543.8	5.7	0xd88ca927
+Animal Crackers	0x3dd1f261	Log Jam	-1310.3	7021.6	27.6	0xa9710164
+Animal Crackers	0x3dd1f261	Landfill	-2427.4	1793.5	28.6	0xdc4de70d
+Animal Crackers	0x3dd1f261	Golf Tour	-6145.0	4509.2	14.7	0x063f3aef
+Animal Crackers	0x3dd1f261	Strip Mine	-2845.3	7422.1	71.2	0xf2f6f630
+Animal Crackers	0x3dd1f261	Red Canyon Run	-6049.3	4657.9	14.2	0x3a97b294
+Animal Crackers	0x3dd1f261	Wetlands Circuit	-5472.2	-1564.9	29.7	0x2df90ee6
+Animal Crackers	0x3dd1f261	Mountainside	-3137.5	6953.7	141.5	0x959544ac
+Animal Crackers	0x3dd1f261	Farm Tour	-3898.9	2831.6	33.4	0x520f3da1
+Gellhorn International Raceway	0xfeb8ff99	Long Loop	-6745.7	2182.7	20.2	0xe2b74c00
+Gellhorn International Raceway	0xfeb8ff99	Basic Loop	-6746.5	2183.1	20.2	0xcd8a21a6
+Gellhorn International Raceway	0xfeb8ff99	Short Loop	-6746.6	2181.3	20.2	0xbf54853b
+Gellhorn International Raceway	0xfeb8ff99	Intermediate Loop	-6747.0	2181.5	20.2	0x40500734
+Gellhorn International Raceway	0xfeb8ff99	Full Loop	-6746.5	2181.2	20.2	0xb9dffa52
+Gellhorn International Raceway	0xfeb8ff99	Long Loop CCW	-6745.7	2182.7	20.2	0xaad55c3d
+Gellhorn International Raceway	0xfeb8ff99	Basic Loop CCW	-6745.7	2182.7	20.2	0x968b33a9
+Gellhorn International Raceway	0xfeb8ff99	Short Loop CCW	-6745.7	2182.7	20.2	0x39ef7a77
+Gellhorn International Raceway	0xfeb8ff99	Intermediate Loop CCW	-6745.7	2182.7	20.2	0x2c40df1a
+Gellhorn International Raceway	0xfeb8ff99	Full Loop CCW	-6745.7	2182.7	20.2	0x1759b54c
+Gellhorn International Raceway	0xfeb8ff99	Rallycross Loop	-6952.4	2089.7	20.2	0x8a528867
+Thrillbilly Mud Club	0xf45d9cda	Big Mud	-4239.8	4356.4	59.1	0x3bc1fa0e
+Thrillbilly Mud Club	0xf45d9cda	Trash Dash	-4099.8	4361.7	66.8	0xff7f818a
+Thrillbilly Mud Club	0xf45d9cda	Dirt Slam	-4116.1	4476.9	56.7	0x1545ad16
+Thrillbilly Mud Club	0xf45d9cda	Sludge Rush	-4121.0	4473.7	56.0	0x933828f9
+Thrillbilly Mud Club	0xf45d9cda	Muck Scramble	-4115.2	4358.0	66.0	0x7a88f79b
+Thrillbilly Mud Club	0xf45d9cda	Hog Hustle	-4106.2	4482.6	55.2	0x4849131c
+Thrillbilly Mud Club	0xf45d9cda	Figure 8 Blitz	-3825.5	4991.8	18.2	0x138ed13e
+Thrillbilly Mud Club	0xf45d9cda	Skid Loop	-3932.3	5036.3	16.3	0xe9bf7da0
+Boone Speedway	0x688c41e4	Route 1?	-3133.0	-3430.2	9.1	0xf600aec8
+Boone Speedway	0x688c41e4	Route 2	-3133.8	-3431.6	9.2	0xbc6ebba5
+Ambrosia Raceway Park	0x0afacab5	Oval	-3014.3	4680.7	24.4	0xecd5c9f9
+Ambrosia Raceway Park	0x0afacab5	Figure 8?	-3021.3	4713.1	23.2	0xfc237a04
+Hit 'n' Run VC	0x5d32a699	Unnamed Race	-1326.3	-425.7	3.7	0xc85c8052

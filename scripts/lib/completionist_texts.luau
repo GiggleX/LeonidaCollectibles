@@ -44,6 +44,41 @@ function own.piece(id, group) -- the number in its group
     end
     return names[id]
 end
+-- Does this word fit? Numbers and short words only where a word begins: "3" is in "3 Hole", but not in "Jump 103".
+function texts.fits(text, word)
+    if #word >= 3 and string.find(word, "%D") ~= nil then
+        return string.find(text, word, 1, true) ~= nil
+    end
+    local at = string.find(text, word, 1, true)
+    while at ~= nil do
+        if at == 1 or string.find(string.sub(text, at - 1, at - 1), "%w") == nil then
+            return true
+        end
+        at = string.find(text, word, at + 1, true)
+    end
+    return false
+end
+local MOST = 12
+function own.pieces(typed, group) -- the clothes of a group with all these words in their names: a line each, number and name
+    local words, out, n = {}, {}, 0
+    for w in string.gmatch(typed, "%S+") do
+        words[#words + 1] = w
+    end
+    for name in string.gmatch(file("completionist_stores_names")[group] or "", "[^\n]+") do
+        n = n + 1
+        local low, all = string.gsub(string.lower(name), "%-", " "), true
+        for _, w in ipairs(words) do
+            all = all and texts.fits(low, w)
+        end
+        if all then
+            out[#out + 1] = n .. " " .. name
+            if #out >= MOST then
+                break
+            end
+        end
+    end
+    return table.concat(out, "\n")
+end
 function own.about(id, lang) -- the game's own words, taken out of the player's game by install.bat
     return file("completionist_about_" .. lang)[id]
 end

@@ -62,7 +62,7 @@ for sid, name in re.findall(r'^\{ "([^"]+)", "((?:[^"\\]|\\.)*)"', part, re.M):
     z = min(heights, key=lambda h: math.hypot(h[0] - x, h[1] - y))[2]   # the ground of the closest spot we know
     places.append(f'["{sid}"] = {{ {x:.1f}, {y:.1f}, {z:.1f} }},')
     lists.setdefault('variant', []).append(dict(id=sid, x=x, y=y, name=name, note='', row=row, d=0))
-(OUT / 'completionist_places.luau').write_text('-- Made by tools/build_cards.py: where the weapon variants are. x, y: Open GTA 6 Map (CC BY 4.0); z: about.\nreturn {\n' + '\n'.join(places) + '\n} :: { [string]: { number } }\n', encoding='utf-8', newline='\n')
+(OUT / 'completionist_places.luau').write_text('-- Made by tools/build_cards.py: where the weapon variants are. x, y: Open GTA 6 Map (CC BY 4.0); z: about.\nreturn { {\n' + '\n'.join(places) + '\n} :: { [string]: { number } } }\n', encoding='utf-8', newline='\n')
 print(len(places), 'variants with a place, without:', lost)
 for n, r in several: print('several places:', n, r)
 lua = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', ' ').replace('\r', '') + '"'

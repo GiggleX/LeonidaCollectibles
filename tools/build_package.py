@@ -3,8 +3,8 @@ import shutil, zipfile
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent; out = root / 'dist/LeonidaCollectibles'
 shutil.rmtree(out, ignore_errors=True); (out / 'installer').mkdir(parents=True)
-for f in ('install.bat', 'update.bat', 'uninstall.bat', 'README.txt', 'CREDITS.md'): shutil.copy(root / f, out / f)
-for f in ('install.ps1', 'pictures.cs', 'pictures.txt', 'texts.cs', 'texts.txt'): shutil.copy(root / 'installer' / f, out / 'installer' / f)
+for f in ('install.bat', 'update.bat', 'uninstall.bat', 'report.bat', 'README.txt', 'CREDITS.md'): shutil.copy(root / f, out / f)
+for f in ('install.ps1', 'find.ps1', 'vise.ps1', 'report.ps1', 'completionist_keys.luau', 'pictures.cs', 'pictures.txt', 'texts.cs', 'texts.txt'): shutil.copy(root / 'installer' / f, out / 'installer' / f)
 shutil.copy(root / 'LICENSE.txt', out); shutil.copytree(root / 'licenses', out / 'licenses')
 (out / 'scripts/completionist_game').mkdir(parents=True)
 for f in ('completionist.luau', 'completionist_map.luau'): shutil.copy(root / 'scripts' / f, out / 'scripts')
@@ -13,7 +13,12 @@ shutil.copy(root / 'scripts/completionist_game/row.png', out / 'scripts/completi
 OURS = {'completionist_art.png', 'row.png'}
 own = out / 'scripts/lib/completionist_own.luau'
 assert not own.exists(), 'completionist_own.luau is for one player only'
+assert not (out / 'scripts/lib/completionist_keys.luau').exists(), 'the keybind file is only copied by install.ps1, when there is none'
 assert not list((out / 'scripts/lib').glob('completionist_about_*')), "the game's own texts stay on the player's computer"
+import re
+said = (out / 'scripts/completionist.luau').read_text(encoding='utf-8')
+v = re.findall(r'name = "Leonida Collectibles", fixed = true, icon = "book", value = "(\d+\.\d+\.\d+)"', said)
+assert len(v) == 1 and f'version = "{v[0]}"' in said, 'update.bat could not tell the version'
 files = sorted(p for p in out.rglob('*') if p.is_file())
 odd = [p.name for p in files if p.suffix not in ('.luau', '.txt', '.md', '.bat', '.ps1', '.cs') and p.name not in OURS]
 assert not odd, odd

@@ -1,5 +1,5 @@
 --!nonstrict
--- The Vehicles list as a place to look things up: categories, orders, the panel to pick them in, and the game's own descriptions.
+-- The Vehicles list as a place to look things up: orders, the panel to pick them in, and the game's own descriptions.
 -- Only for the wide menu. The descriptions are taken out of the player's game by install.bat (completionist_about_<language>.luau);
 -- without them the menu leaves them out.
 local cars = { panel = nil }
@@ -30,7 +30,6 @@ local function whole(v, low, high, start)
 end
 function cars.load(saved, set)
     saved = type(saved) == "table" and saved or {}
-    set.car_kind = whole(saved.car_kind, 0, #KINDS.names, 0) -- 0: all vehicles
     set.car_order = whole(saved.car_order, 1, #cars.orders, 1)
     set.car_up = type(saved.car_up) ~= "boolean" and set.car_order <= 2 or saved.car_up == true -- the lowest first, or A to Z
     set.car_filter = whole(saved.car_filter, 1, 3, 3)
@@ -43,14 +42,12 @@ function cars.kind_name(s)
     return host.L(KINDS.names[cars.kind(s)])
 end
 
--- list: what the filter let through. The category stays, in the order that was picked.
+-- list: what the filter let through, in the order that was picked. completionist_folds puts it under the categories.
 function cars.rows(list, cat)
     local set = host.set
     local out = {}
-    for _, s in ipairs(list) do
-        if set.car_kind == 0 or cars.kind(s) == set.car_kind then
-            table.insert(out, s)
-        end
+    for i, s in ipairs(list) do
+        out[i] = s
     end
     host.by_name(out, cat)
     local rank, value, by, up = {}, {}, cars.orders[set.car_order].by, set.car_up
@@ -100,34 +97,22 @@ end
 
 -- The panel ---------------------------------------------------------------------------------
 
--- What can be picked: the categories that have a vehicle, then the orders.
-local function cells(cat)
-    local n, of, got, all = {}, {}, 0, 0
-    for _, s in ipairs(cat.spots) do
-        local k = cars.kind(s)
-        of[k] = (of[k] or 0) + 1
-        all = all + 1
-        if host.linked.got(s.id, host.found) then
-            n[k] = (n[k] or 0) + 1
-            got = got + 1
-        end
-    end
-    local kinds, orders = { { id = 0, name = "All vehicles", value = got .. "/" .. all } }, {}
-    for k, name in ipairs(KINDS.names) do
-        if of[k] ~= nil then
-            table.insert(kinds, { id = k, name = name, value = (n[k] or 0) .. "/" .. of[k] })
-        end
-    end
+-- What can be picked: under the categories or all in one list, then the orders.
+local function cells()
+    local orders = {}
     for k, o in ipairs(cars.orders) do
         orders[k] = { id = k, name = o.name }
     end
-    return { kinds, orders }
+    return { { { id = 1, name = "By type" }, { id = 0, name = "All" } }, orders }
+end
+local function by_type()
+    return host.set.vehicle_sets ~= false and 1 or 0
 end
 
 function cars.open(cat)
-    local p = { parts = cells(cat), part = 1, i = 1 }
+    local p = { parts = cells(), part = 1, i = 1 }
     for i, c in ipairs(p.parts[1]) do
-        if c.id == host.set.car_kind then
+        if c.id == by_type() then
             p.i = i
         end
     end
@@ -165,7 +150,7 @@ function cars.choose()
     local p, set = cars.panel, host.set
     local id = p.parts[p.part][p.i].id
     if p.part == 1 then
-        set.car_kind = id
+        set.vehicle_sets = id == 1
     elseif set.car_order == id then
         set.car_up = not set.car_up
     else
@@ -184,14 +169,14 @@ end
 function cars.model()
     local set, p, L = host.set, cars.panel, host.L
     local m = { up = set.car_up, open = p ~= nil,
-        kind = L("Category") .. ": " .. L(set.car_kind == 0 and "All vehicles" or KINDS.names[set.car_kind]),
+        kind = L("Show") .. ": " .. L(by_type() == 1 and "By type" or "All"),
         order = L("Sort") .. ": " .. L(cars.orders[set.car_order].name) }
     if p ~= nil then
         m.parts = {}
         for n, part in ipairs(p.parts) do
-            local out = { title = L(n == 1 and "Category" or "Sort by"), cells = {} }
+            local out = { title = L(n == 1 and "Show" or "Sort by"), cells = {} }
             for i, c in ipairs(part) do
-                local active = c.id == (n == 1 and set.car_kind or n == 2 and set.car_order)
+                local active = c.id == (n == 1 and by_type() or n == 2 and set.car_order)
                 out.cells[i] = { name = L(c.name), value = c.value, on = p.part == n and p.i == i, active = active, arrow = n == 2 and active }
             end
             m.parts[n] = out

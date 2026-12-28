@@ -84,29 +84,38 @@ end
 
 -- The marker the game has selected: 0 for none.
 -- The controller's buttons as the game sees them: one bit a button.
-local BITS = { [true] = 0x10, X = 0x80, LS = 0x200, RS = 0x400 }
+local BITS = { Y = 0x10, X = 0x80, LS = 0x200, RS = 0x400 } -- seen in the game. The others: what VISE says
 local function pad_down(bit)
     return math.floor(V.buttons / bit) % 2 == 1
 end
 
--- Hides and shows the lists: both sticks pressed in, or one of them.
-local function icons_down(with)
-    local pick = (with.keys or with.set).icons_pad
-    if pick == "sticks" then
-        return pad_down(BITS.LS) and pad_down(BITS.RS)
+-- Are the button, or both buttons, of this setting down? nil: it has none.
+local held_by, held_as = {}, {}
+local function pad_held(id, with)
+    local pick = (with.keys or with.set)[id]
+    if held_as[id] ~= pick or held_by[id] == nil then
+        held_as[id], held_by[id] = pick, with.buttons_of ~= nil and with.buttons_of(pick) or {}
     end
-    return BITS[pick] ~= nil and pad_down(BITS[pick])
+    if #held_by[id] == 0 then
+        return nil
+    end
+    for _, name in ipairs(held_by[id]) do
+        if not (BITS[name] ~= nil and pad_down(BITS[name]) or BITS[name] == nil and with.pad_down ~= nil and with.pad_down(name)) then
+            return false
+        end
+    end
+    return true
 end
 
 -- A short press of Y ticks, a long one turns the cards on and off. "short", "long" or nil.
 local HOLD = 0.6
 local pad_since, pad_ready = nil, false
 local function pad_press(now, with)
-    local bit = BITS[(with.keys or with.set).map_pad]
-    if bit == nil then
+    local down = pad_held("map_pad", with)
+    if down == nil then
         return nil
     end
-    if not pad_down(bit) then
+    if not down then
         local short = pad_since ~= nil and now - pad_since < HOLD
         pad_since, pad_ready = nil, true
         return short and "short" or nil
@@ -116,7 +125,7 @@ local function pad_press(now, with)
     end
     if pad_since == nil then
         pad_since = now
-        say_once("the controller's Y on the open map", "seen")
+        say_once("the controller's button for ticks on the open map", "seen")
     elseif now - pad_since >= HOLD then
         pad_since, pad_ready = nil, false
         return "long"
@@ -141,7 +150,8 @@ local function names_near(v, pins, w, h)
                 local long = dx * dx + dy * dy
                 local u = long > 0.001 and ((x - ax) * dx + (y - ay) * dy) / long or 0
                 u = math.max(0, math.min(1, u))
-                if (x - ax - u * dx) ^ 2 + (y - ay - u * dy) ^ 2 < near * near then
+                local far = (x - ax - u * dx) ^ 2 + (y - ay - u * dy) ^ 2
+                if far < near * near then
                     names[p.words] = true
                 end
             end
@@ -214,6 +224,8 @@ local function wardrobe(info, with)
         one.count, one.state = "?", L(with, "Could not be read")
     elseif info.all == 0 then
         one.count, one.state = "0/0", L(with, "Nothing here")
+    elseif not info.known and info.early then
+        one.state = L(with, "From chapter 2 on")
     elseif not info.known then
         one.state = string.format(L(with, "Play as %s once"), info.name)
     else
@@ -244,10 +256,27 @@ end
 local function tick_key(with, pad)
     local key = (with.keys or with.set).mark_key
     key = key ~= "off" and key or nil
-    if BITS[(with.keys or with.set).map_pad] ~= nil and with.button ~= nil and (pad or key == nil) then
+    if pad_held("map_pad", with) ~= nil and with.button ~= nil and (pad or key == nil) then
         return "Y", true
     end
-    return key, false
+    return key ~= nil and with.key_name ~= nil and with.key_name("mark_key") or key, false
+end
+
+-- The teleport of the card: only while it is turned on, and for a place that is known.
+local jump = nil -- the icon it was asked for
+local function can_jump(with, s)
+    return with.set.teleport == true and s ~= nil and s.nowhere ~= true and s.mission == nil and type(s.x) == "number"
+end
+local function more(with, p, pad)
+    if not can_jump(with, p.spot) then
+        return nil
+    end
+    local key = (with.keys or with.set).tele_key
+    local by = pad_held("tele_pad", with) ~= nil and with.button ~= nil and (pad or key == "off")
+    if not by and key == "off" then
+        return nil
+    end
+    return { id = "tele_pad", key = not by and (with.key_name ~= nil and with.key_name("tele_key") or key) or nil, pad = by, text = L(with, "Teleport"), wide = by and with.button_width(30, "tele_pad") or nil }
 end
 
 local function make(p, k, with, pad, picture)
@@ -274,7 +303,7 @@ local function make(p, k, with, pad, picture)
         local whole = clue
         local needs = with.needs ~= nil and with.vague(s) == false and with.needs(s) or nil
         if needs ~= nil then
-            d.needs, d.needed, d.open, d.rest = needs, L(with, "Needed to complete"), L(with, "Not taken"), L(with, "and %d more")
+            d.needs, d.needed, d.open, d.dark, d.rest = needs, L(with, "Needed to complete"), L(with, "Not taken"), L(with, "Not known"), L(with, "and %d more")
             clue = string.gsub(clue, "%s*Robbery: %a+;?", "")
         end
         local facts, rest = nil, clue
@@ -309,15 +338,26 @@ local function make(p, k, with, pad, picture)
         d.bars = with.count ~= nil and with.count(s) or nil
         local how = with.mark ~= nil and with.mark(s) or nil
         local key, on_pad = tick_key(with, pad)
-        if with.mark ~= nil and how == "auto" then
-            d.foot = { how = "auto", text = L(with, found and "The game ticked this one itself" or "The game ticks this one itself") }
+        if how == "none" then
+            d.foot = nil -- it counts for nothing: no tick
+        elseif with.mark ~= nil and how == "auto" then
+            d.foot = nil -- the menu says so once, at its list
         elseif with.mark ~= nil and key ~= nil then
-            d.foot = { how = asking == p and "ask" or "hand", key = key, pad = on_pad }
+            d.foot = { how = asking == p and "ask" or "hand", key = key, pad = on_pad, id = "map_pad" }
             if asking == p then
                 d.foot.text = L(with, found and "Press again: yes, take it away" or "Press again: yes, I found it")
             else
                 d.foot.text = L(with, found and "Take the tick away" or "Tick as found")
             end
+        end
+        local far = asking ~= p and more(with, p, pad) or nil
+        if far ~= nil and hover.to == s then
+            d.foot = { how = "auto", text = L(with, "Close the map: the teleport starts then") }
+        elseif far ~= nil and jump == p then
+            d.foot = { how = "ask", text = L(with, "Press again to teleport"), key = far.key, pad = far.pad, id = far.id }
+        elseif far ~= nil then
+            d.foot = d.foot or { how = "hand" }
+            d.foot.more = far
         end
     end
     local card = LOOK.make(d, k, with.C())
@@ -370,7 +410,7 @@ local function card_for(p, k, with, x, y)
     if picture ~= nil and not drawn[picture.file] and not there({ picture = picture.file }, x, y) then
         picture = nil -- not loaded yet: no room for it
     end
-    local asks, ready = asking == p, picture ~= nil
+    local asks, ready = asking == p and 1 or jump == p and 2 or p.spot ~= nil and hover.to == p.spot and 3 or 0, picture ~= nil
     for i, c in ipairs(kept) do
         if c.pin == p and c.k == k and c.asks == asks and c.pad == pad and c.ready == ready then
             return c
@@ -445,6 +485,7 @@ end
 local was_shut, stay = true, 0
 local icons_pad_was = true
 local key_was, told_at, icons_was, mark_was, told = false, -10, false, false, ""
+local jump_was = true
 function hover.frame(with)
     if hover.base == nil then
         return
@@ -455,10 +496,11 @@ function hover.frame(with)
     end
     local v = look(w, h)
     if v == nil then
-        over, card, asking, by_pad = nil, nil, nil, nil
+        over, card, asking, by_pad, jump = nil, nil, nil, nil, nil
+        hover.open = false
         kept = {} -- by the next time the map opens, distances and counts are others
         was_shut = true
-        mark_was = true
+        mark_was, jump_was = true, true
         icons(true, with) -- the minimap keeps them
         quiet(NONE, with)
         icons_was, icons_pad_was = true, true
@@ -467,6 +509,7 @@ function hover.frame(with)
         bits_was = nil
         return
     end
+    hover.open = true
     local now = vise.perf.now_ms() / 1000
     local k = h / 1080
     device(now, with)
@@ -486,7 +529,7 @@ function hover.frame(with)
     key_was = down
     local other = (with.keys or with.set).icons_key
     down = other ~= nil and other ~= "off" and vise.input.is_down(other)
-    local by_button = icons_down(with)
+    local by_button = pad_held("icons_pad", with) == true
     local switched = down and not icons_was or by_button and not icons_pad_was
     if by_button and not icons_pad_was then
         by_pad = true
@@ -503,7 +546,7 @@ function hover.frame(with)
         if with.set.icons == false and not switched and other ~= nil then -- off since last time: that is easy to forget
             told_at, stay = now, 4
             local named = with.icons_name ~= nil and with.icons_name() or nil
-            other = named or other
+            other = named or with.key_name ~= nil and other ~= "off" and with.key_name("icons_key") or other
             told = other ~= "off" and string.format(L(with, "Collectibles are off. Press %s to show them"), other) or L(with, "Collectibles are off in the mod's settings")
         end
     end
@@ -517,8 +560,8 @@ function hover.frame(with)
         vise.ui.draw_text_px(w / 2, h - 87 * k, text, 20 * k, 1, 1, 1, 1, 1, 1)
     end
     if not with.set.hover or hover.hidden then
-        over, card, asking = nil, nil, nil
-        mark_was = true
+        over, card, asking, jump = nil, nil, nil, nil
+        mark_was, jump_was = true, true
         quiet(NONE, with)
         return
     end
@@ -535,16 +578,35 @@ function hover.frame(with)
         by_pad = false
     end
     mark_was = down
+    local jump_key = (with.keys or with.set).tele_key
+    local jump_pad = pad_held("tele_pad", with) == true
+    down = jump_key ~= nil and jump_key ~= "off" and vise.input.is_down(jump_key)
+    local go = (down or jump_pad) and not jump_was and p ~= nil and can_jump(with, p.spot)
+    if go then
+        by_pad = jump_pad
+    end
+    jump_was = down or jump_pad
     if over ~= p then
-        asking = nil -- off the icon: no
-    elseif pressed and p ~= nil and p.spot ~= nil and with.mark ~= nil and with.mark(p.spot) ~= "auto" then
+        asking, jump = nil, nil -- off the icon: no
+    elseif go then
+        asking = nil
+        if hover.to == p.spot then
+            hover.to = nil -- once more: rather not
+        elseif jump == p then
+            jump, hover.to = nil, p.spot
+        else
+            jump = p
+        end
+    elseif pressed and p ~= nil and p.spot ~= nil and with.mark ~= nil and with.mark(p.spot) ~= "auto" and with.mark(p.spot) ~= "none" then
         if asking == p then
             asking = nil
             with.tick(p.spot, not with.found[p.spot.id])
             kept = {} -- the counts on them are old now
         else
-            asking = p
+            asking, jump = p, nil
         end
+    elseif pressed and p ~= nil and p.spot ~= nil and with.mark ~= nil and with.mark(p.spot) == "auto" then
+        told_at, stay, told = now, 0, L(with, "This one ticks itself")
     end
     if p == nil then
         over, card = nil, nil
@@ -557,7 +619,7 @@ function hover.frame(with)
             log(string.format("card %.0f: %s, cursor %.3f %.3f", shown, tostring(p.name), v.x, v.y))
         end
     end
-    card = card_for(p, k, with, v.x * w, v.y * h)
+    card = card_for(p, k * (tonumber(with.set.scale) or 100) / 100, with, v.x * w, v.y * h)
     draw(card, v.x * w, v.y * h, w, h, with)
 end
 

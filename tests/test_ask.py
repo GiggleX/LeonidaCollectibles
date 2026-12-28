@@ -4,7 +4,7 @@ import re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8'); code = src[src.index('function parts.ask('):src.index('parts.told_own = {')]
+src = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); code = src[src.index('function parts.ask('):src.index('parts.told_own = {')]
 code = re.sub(r'(\w+): (string|boolean|number|\(\) -> \(\))(?=[,)])', r'\1', code); code = re.sub(r'\): boolean', ')', code).replace('a.age += dt', 'a.age = a.age + dt').replace('Input.state.held.accept or 0', 'Input.held_for')
 def run(steps):
     now, ticked = {}, []; inp = T(pressed=lambda a: a in now['p']); g = dict(parts=T(), Input=inp); Lua(g).run(code, 'ask'); P = g['parts']

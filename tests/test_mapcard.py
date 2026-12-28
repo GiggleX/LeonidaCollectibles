@@ -30,7 +30,8 @@ CASES = dict(
     store_done=D(name='Binco', cat='shoes', list='Shoe Stores', found=True, shop=(info('Lucia', 90, 90, 0), info('Jason', 0, 0, 0))),
     long=D(name='The very long name of a place that nobody could have thought of when this was made, not even here', cat='gym', list='Collectibles', note=LONG, bars=('Things with a rather long name for a bar', (70, 100), (1000, 1250)), left='And something about what is left there, that is also a little too long for a single line of it.'))
 class Card(World):
-    def __init__(w, case, lang='en', theme='vice', size=(1920, 1080), pad=False, press=0, cursor=(0.0, 0.0)):
+    def __init__(w, case, lang='en', theme='vice', size=(1920, 1080), pad=False, press=0, cursor=(0.0, 0.0), jump=False, names=None):
+        w.names = {'map_pad': 'Y', 'tele_pad': 'X', 'key mark_key': 'Y', 'key tele_key': 'T', **(names or {})}
         super().__init__(cursor=cursor); c = CASES[case]; m = w.m = Menu(theme); w.case = c; w.pad = pad; w.size = tuple(map(float, size)); m.device = 'pad' if pad else 'key'
         for n in ('draw_rect', 'draw_rect_gradient', 'draw_text_px', 'draw_image', 'push_clip_rect', 'pop_clip_rect', 'measure_text_px'): w.ui.set(n, m.vise.get('ui').get(n))
         words = load('completionist_lang_' + lang) if lang != 'en' else None; L = lambda t: (words and words.get(t)) or t; w.L = L
@@ -38,11 +39,11 @@ class Card(World):
         if 'shop' in c: s.set('shop', True); w.with_.set('clothes', lambda s, who: c['shop'][who == 'J'])
         if 'pic' in c: World.cards['completionist_pictures'].set('x-test', (next((p.stem for p in Path(ARGS[1]).glob('*.jpg') if W.PIC and f'{p.stem} {c["pic"]}' in W.PIC.values()), 'none') if len(ARGS) > 1 else 'none') + ' ' + c['pic'])
         elif World.cards['completionist_pictures'].get('x-test'): World.cards['completionist_pictures'].set('x-test', None)
-        w.pins.set(7, T(spot=s, cat=cat, name=c['name'], x=500.0, y=-300.0, words='w')); f = lambda v: v and T(text='%d/%d' % v, part=v[0] / v[1]); b = c.get('bars')
+        w.pins.set(7, T(spot=s, cat=cat, name=c['name'], x=500.0, y=-300.0, words='w')); b = c.get('bars'); v = b and (b[1] if c.get('off') and b[1] else b[2]); f = lambda v=v, b=b: T(name=L(b[0]), text='%d/%d' % v, part=v[0] / v[1], gold=not (c.get('off') and b[1]), done=v[0] == v[1], enough=bool(b[1]) and not c.get('off') and b[1][0] == b[1][1] and v[0] < v[1])
         if c.get('found'): w.found.set('x-test', True)
         def tick(s, on): w.calls.append(on); w.found.set('x-test', True if on else None)
-        w.set.set('mark_key', 'Y'); w.set.set('map_pad', True); wide = m.wide
-        for k, v in dict(C=wide.get('colours'), icon=wide.get('icon'), facts=wide.get('facts'), L=L, button=lambda x, y, h, k: one(wide.get('button')('Y', x, y, h, k)), where=lambda s: '743 m W', count=lambda s: b and T(name=L(b[0]), green=f(b[1]), gold=f(b[2])), needs=lambda s: needs(c['needs'], L) if 'needs' in c else None, neutral=lambda i: c['note'] if i == 'x-test' and c.get('note') else None, mark=lambda s: c.get('how') or ('hand' if w.found.get('x-test') else None), tick=tick, colour=lambda i: T([255.0, 196.0, 60.0])).items(): w.with_.set(k, v)
+        w.set.set('mark_key', 'Y'); w.set.set('map_pad', True); s.d.update(x=1.0, y=2.0, z=3.0); w.set.d.update(teleport=jump, tele_key='T', tele_pad='X'); wide = m.wide
+        for k, v in dict(C=wide.get('colours'), icon=wide.get('icon'), facts=wide.get('facts'), L=L, button=lambda x, y, h, k, i=None: one(wide.get('button')(w.names[i or 'map_pad'], x, y, h, k)), button_width=lambda h, i: one(wide.get('button_width')(w.names[i], h)), buttons_of=lambda v: T([]) if v in (None, False, 'off') else T(['Y' if v is True else v]), pad_down=lambda n: False, key_name=lambda i: w.names['key ' + i], where=lambda s: '743 m W', count=lambda s: b and f(), needs=lambda s: needs(c['needs'], L) if 'needs' in c else None, neutral=lambda i: c['note'] if i == 'x-test' and c.get('note') else None, mark=lambda s: c.get('how') or ('hand' if w.found.get('x-test') else None), tick=tick, colour=lambda i: T([255.0, 196.0, 60.0])).items(): w.with_.set(k, v)
         w.ops = []; w.go(0.05)
         for _ in range(press): w.key()
     def key(w): w.keys = {'Y'}; w.go(0.05); w.keys = set(); w.go(0.05)
@@ -63,11 +64,20 @@ class Card(World):
             assert x >= x0 - .5 and y >= y0 - .5 and x + q <= x0 + ww + .5 and y + h <= y0 + hh + .5, ('outside', n, a[:4])
         return hh / k
     page_html = Menu.page_html
+def test_teleport_beside():   # right of the tick, on the same line where it fits, never over the edge
+    for lang in ('en', 'de', 'es', 'pt', 'ro'):
+        for case in ('hand', 'found', 'bank'):
+            for pad in (False, True):
+                for names in ({}, {'key mark_key': 'Page Down', 'key tele_key': 'Caps Lock', 'map_pad': 'RT', 'tele_pad': 'View'}):
+                    w = Card(case, lang, pad=pad, jump=True, names=names); w.check(); at = {a[2]: a for n, a in w.ops if n == 'draw_text_px'}; t = at.get(w.L('Teleport')); assert t, (lang, case, pad, list(at)); mine = [a for x, a in at.items() if a is not t and abs(a[1] - t[1]) < 8]; assert all(a[0] < t[0] for a in mine)
+                    if lang == 'en' and not names: assert mine
+                    if not pad: assert w.names['key tele_key'] in at and (case == 'bank' or w.names['key mark_key'] in at)
+    assert 'Teleport' not in Card('hand').texts()
 def test_every_kind():
     n = 0
     for case in CASES:
         for lang, theme, size in [(l, 'vice', (1920, 1080)) for l in ('en', 'de', 'es', 'pt', 'ro')] + [('en', t, (2560, 1440)) for t in ('paper', 'tide')] + [('de', 'vice', s) for s in ((1280, 720), (3440, 1440), (3840, 2160))]:
-            for pad, press in ((False, 0), (True, 1)): w = Card(case, lang, theme, size, pad, press); high = w.check(); assert high < 640, (case, lang, high); n += 1
+            for pad, press in ((False, 0), (True, 1)): w = Card(case, lang, theme, size, pad, 0 if CASES[case].get('how') == 'auto' else press); high = w.check(); assert high < 640, (case, lang, high); n += 1
     print(f'     {n} cards fit')
 def test_the_line():   # under an upright picture, as far from it as from the name; none under a filled one or without a picture
     def lines(c): return [a for n, a in Card(c).ops if n == 'draw_rect_gradient' and a[12] == 0]
@@ -77,11 +87,16 @@ def test_the_line():   # under an upright picture, as far from it as from the na
     for other in CASES:
         if other != 'card': assert not lines(other), other
 def test_parts():
-    t = Card('bank').texts(); assert {'Security', 'High', 'Take value', '$135,000 - $205,000', '5/22', 'The game ticks this one itself', 'Bank Jobs, 743 m W'} <= set(t) and not any('Security:' in x for x in t), t
+    t = Card('bank').texts(); assert {'Security', 'High', 'Take value', '$135,000 - $205,000', '5/22', 'Bank Jobs, 743 m W'} <= set(t) and not any('Security:' in x or 'itself' in x for x in t), t; assert 'This one ticks itself' in Card('bank', press=1).texts()
     t = Card('gang').texts(); assert any('Gang: San4San' in x for x in t) and 'Low' in t
     t = Card('found').texts(); assert 'Flamingos, found, 743 m W' in t and 'Take the tick away' in t; t = Card('card').texts(); assert 'ED Comics Universe' in t and '30/36' in t
     t = Card('vault').texts(); assert {'Needed to complete', '1 of 3 taken', 'Cash drawer', 'Vault', 'High'} <= set(t) and t.count('Not taken') == 2 and not any('Robbery' in x for x in t), t
     t = Card('op').texts(); assert '1 of 3 taken' in t and 'Safe (?)' in t and not any('Key valuables' in x for x in t), t; t = Card('op_new').texts(); assert 'and 2 more' in t and 'Not taken' not in t and any(x.startswith("The mod can't see") for x in t); assert any('clear yet' in x for x in Card('stickup').texts())
+def test_bar():   # one bar and number in the colour of the mode, full with a check
+    t = Card('hand').texts(); assert '70/125' in t and '70/100' not in t; CASES['off'] = dict(CASES['hand'], off=True); CASES['full'] = dict(CASES['off'], bars=('Flamingos', (100, 100), (100, 125))); CASES['near_full'] = dict(CASES['hand'], bars=('Flamingos', (100, 100), (100, 125)))
+    t = Card('off').texts(); assert '70/100' in t and '70/125' not in t; n = {}
+    for c in ('off', 'full', 'near_full', 'hand'): w = Card(c); w.check(); n[c] = len([a for q, a in w.ops if q == 'draw_image' or q == 'draw_text_px'])
+    assert n['full'] == n['off'] + 1 and n['near_full'] == n['hand'] + 1, n; [CASES.pop(c) for c in ('off', 'full', 'near_full')]
 def test_store():
     t = Card('store').texts(); assert t.count('Missing') == 2 and '41/90' in t and 'Other kinds' in t and str(7 + 4) in t and t.count('Swimwear') == 1, t   # 5 kinds: all of them
     t = Card('store_few').texts(); assert 'Has it all' in t and any(x.startswith('2Hype') for x in t) and 'Tops' not in t; t = Card('store_new').texts(); assert 'Play as Lucia once' in t and '?/90' in t and 'Could not be read' in t

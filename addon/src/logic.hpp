@@ -7,18 +7,24 @@
 
 namespace addon {
 
-inline constexpr std::string_view kVersion = "1.0.0";
+inline constexpr std::string_view kVersion = "1.1.0";
 inline constexpr int kProtocol = 1;
 inline constexpr std::string_view kGameBuild = "1.0.2.1";
 // The script asks for the mouse on every tick. Without a fresh request the mouse goes back to the game, so a script
 // that stopped, failed or was removed can never keep it.
 inline constexpr std::uint64_t kMouseExpiryMs = 500;
+// So long may the mouse move without the launcher reading any of it before its raw input counts as stopped.
+inline constexpr std::uint64_t kRawSilentMs = 100;
+inline constexpr std::size_t kMostLink = 300;
 inline constexpr std::uint64_t kUpdateEveryMs = 30u * 60u * 1000u;
 
 inline bool fresh(std::uint64_t now, std::uint64_t asked) noexcept
 {
     return asked != 0 && now >= asked && now - asked < kMouseExpiryMs;
 }
+
+inline constexpr std::uint64_t kCheckGapMs = 10u * 1000u; // between two checks the player asks for
+inline constexpr std::uint64_t kCheckGiveUpMs = 15u * 1000u; // then the answer is "no", whatever Windows is still waiting for
 
 // How long until the next look for an update. last: when the last one started, 0 for never.
 inline std::uint64_t until_next_check(std::uint64_t now, std::uint64_t last) noexcept
@@ -67,7 +73,44 @@ struct Pointer {
         x = clamp(x + static_cast<float>(dx) / static_cast<float>(width));
         y = clamp(y + static_cast<float>(dy) / static_cast<float>(height));
     }
+    void set(long at_x, long at_y, long width, long height) noexcept
+    {
+        x = y = 0.f;
+        move(at_x, at_y, width, height);
+    }
     static float clamp(float v) noexcept { return v < 0.f ? 0.f : v > 1.f ? 1.f : v; }
+};
+
+// Every movement can arrive twice: from the Windows hook, and from the raw input the launcher reads. The launcher's is the
+// better one, but it can stop reading at any time (its own cursor is showing, or another mod took the raw input over).
+struct Movement {
+    bool raw = false; // the launcher is reading
+    long held_x = 0, held_y = 0; // from the hook, while it is open whether the launcher reads the same movement
+    std::uint64_t held_since = 0;
+    // Once per tick, with what came in since the last one. moved: Windows says the mouse moved, whatever the numbers are.
+    // dx and dy hold the hook's movement and get the one to use.
+    void choose(std::uint64_t now, bool moved, bool raw_came, long raw_x, long raw_y, long& dx, long& dy) noexcept
+    {
+        if (raw_came) {
+            *this = {};
+            raw = true;
+            dx = raw_x;
+            dy = raw_y;
+            return;
+        }
+        if (!raw)
+            return;
+        if (moved && !held_since)
+            held_since = now;
+        held_x += dx;
+        held_y += dy;
+        dx = dy = 0;
+        if (held_since && now - held_since >= kRawSilentMs) {
+            dx = held_x;
+            dy = held_y;
+            *this = {};
+        }
+    }
 };
 
 // The payload of leonida_collectibles:pointer. Built from whole numbers, because printf writes 0,5 in some languages.
@@ -106,6 +149,39 @@ inline std::string_view version_in(std::string_view answer) noexcept
         digit = c != '.';
     }
     return digit ? tag : std::string_view{};
+}
+
+// The link in the payload of leonida_collectibles:copy_link, {"url":"https://..."}. Returns its length, 0 when it is not a
+// plain https address of at most kMostLink characters: letters, digits and the signs an address may have, nothing else.
+inline std::size_t link_in(std::string_view payload, char (&out)[kMostLink + 1]) noexcept
+{
+    constexpr std::string_view key = "\"url\"", start = "https://", signs = "-._~/?#&=+%,:;!*()";
+    const auto letter = [](char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'); };
+    std::size_t at = payload.find(key), n = 0;
+    if (at == std::string_view::npos)
+        return 0;
+    at += key.size();
+    while (at < payload.size() && (payload[at] == ' ' || payload[at] == ':'))
+        ++at;
+    if (at >= payload.size() || payload[at] != '"')
+        return 0;
+    for (++at; at < payload.size() && payload[at] != '"'; ++at) {
+        if (payload[at] == '\\' && (++at >= payload.size() || payload[at] != '/')) // JSON may write / as \/
+            return 0;
+        if (n >= kMostLink || (!letter(payload[at]) && signs.find(payload[at]) == std::string_view::npos))
+            return 0;
+        out[n++] = payload[at];
+    }
+    out[n] = '\0';
+    const std::string_view link(out, n);
+    if (at >= payload.size() || link.substr(0, start.size()) != start)
+        return 0;
+    const std::string_view host = link.substr(start.size(), link.find_first_of("/?#", start.size()) - start.size());
+    for (const char c : host)
+        if (!letter(c) && c != '.' && c != '-')
+            return 0;
+    const std::size_t point = host.find('.');
+    return point != std::string_view::npos && point != 0 && host.back() != '.' ? n : 0;
 }
 
 } // namespace addon

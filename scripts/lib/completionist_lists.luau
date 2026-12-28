@@ -768,7 +768,7 @@ return {
 { "r-nuestra_senora_lujuriosa", -2780.2, -6905.7, -11.8, "Nuestra Señora Lujuriosa", note = "Shiny Doubloon, Ceremonial Bowl, Golden Llama, Golden Statuette, Ceremonial Knife, Jade-Lobe Tankard." },
 { "r-nuestra_senora_de_la_noche", -2636.3, -7160.0, -44.8, "Nuestra Señora de la Noche", note = "Stained Doubloon, Antique Candlestick, Purple Gemstone, Pewter Gauntlet, Serpentine Statue, Dragon Pipe, Ivory Saint." },
 { "r-nuestra_senora_de_la_etica_laxa", -3246.8, -7503.8, -10.0, "Nuestra Señora de la Ética Laxa", note = "Battered Doubloon, Golden Chalice, Golden Pendant, Ancient Snuff Box, Ceremonial Spoon." },
-{ "r-nuestra_senora_del_ocio", -493.8, -5277.9, -28.3, "Nuestra Señora del Ocio", note = "The coins are on the Exploration page." },
+{ "r-nuestra_senora_del_ocio", -493.8, -5277.9, -28.3, "Nuestra Señora del Ocio", note = "The coins are on the Nature & Sea page." },
 { "r-urca_de_cinco_torres", -2578.4, -6807.7, -6.8, "Urca de Cinco Torres", note = "Rusty Doubloon, Golden Glove, Jade-Eye Cup, Ancient Ceremonial Mask, Sacred Necklace, Ceremonial Plate." },
 { "r-urca_de_santa_sierra", -1872.5, -7023.1, -14.7, "Urca de Santa Sierra", note = "Worn Doubloon, Ornate Pocket Watch, Dividing Compass, Santa Sierra Bell, Brass Spyglass, Silver Hip Flask." },
 } },

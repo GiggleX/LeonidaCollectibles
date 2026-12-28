@@ -1,0 +1,710 @@
+# list, id, name, group, set in the game (standouts only)
+standout	k-255b1ccd	1776 Phantom	Trucks	Patriot
+standout	k-dce8433f	Acid Youga	Vans	Fine Art
+standout	k-37446ba	Allegiance Dorado	SUVs	Patriot
+standout	k-d0a2e0e5	Alpha Bison	Pickups	
+standout	k-568917c0	Ambergris Torlan	Watercraft	Blinged Up
+standout	k-b28a4ecb	Anarchist Dominator	Muscle Cars	Ripped & Shredded
+standout	k-2a62bcd3	Apocalypse Stallion	Muscle Cars	
+standout	k-770c2153	Atlantic Volatus	Aircraft	Ultra-Luxe
+standout	k-45e00fa	Avalanche Supervolito	Aircraft	Ultra-Luxe
+standout	k-8c15816f	Azalea Street Blazer	Bikes	Girlypop
+standout	k-3f707695	Bareback Cypher	Coupes	Street Racer
+standout	k-d4e77e1f	Battler Picador	Muscle Cars	
+standout	k-10c74479	Beer Buggy Bandito	Off-Road Vehicles	Patriot
+standout	k-421c7c91	Beer Monster Marshall	Off-Road Vehicles	Patriot
+standout	k-36e73a73	Beer Nuts Yosemite	Pickups	Leonida Man
+standout	k-1e6617ad	Berserker Sanchez	Bikes	Leonida Man
+standout	k-537ee853	Big Cat Furia	Supercars	Leonida Man
+standout	k-21de78c4	Big Game Airboat	Watercraft	
+standout	k-e48c701	Big Shot Baller-STD	SUVs	Blinged Up
+standout	k-10ae2625	Black Dragon Mallard	Aircraft	Leonida Man
+standout	k-5ba71c65	Black Dragon Maverick	Aircraft	Leonida Man
+standout	k-13bbf564	Black Moth Kamacho	SUVs	All-Terrain
+standout	k-632f5612	Black Widow Emerus	Supercars	Street Racer
+standout	k-2ef0fa20	Blazin' Phoenix	Muscle Cars	Ripped & Shredded
+standout	k-7b889598	Blazing Mallard	Aircraft	Hot Rods
+standout	k-b8530947	Blood Fever Sovereign	Bikes	Hot Rods
+standout	k-a1613b42	Blue Drake Penumbra	Coupes	
+standout	k-c5c83d4d	Blue Silk Walton	Pickups	Donks
+standout	k-45cac0f8	Bogskimmer Sea Sparrow	Aircraft	
+standout	k-cb3a9fd8	Booty Bang Cavalcade	SUVs	Clout Chaser
+standout	k-e4a8586c	Booty Bang Nimbus	Aircraft	Clout Chaser
+standout	k-18cb956	Booty FCR 1000	Bikes	Blinged Up
+standout	k-534c361a	Brimstone Golfer	Utility Vehicles	Hot Rods
+standout	k-4ebcb975	Broken Oak Bobcat	Muscle Cars	Hot Rods
+standout	k-2f6c8b92	Bubblegum Growler	Sports Cars	Girlypop
+standout	k-e95c6021	Bullion Gauntlet	Muscle Cars	Ripped & Shredded
+standout	k-9129d639	Burning Cypher	Coupes	
+standout	k-4c11961c	Burnished Alvino	Bikes	Race Bikes
+standout	k-56cefbb3	Buttermilk Comet Retro	Sports Cars	Blinged Up
+standout	k-6d2f22dc	Camo Caddy	Utility Vehicles	
+standout	k-ca7bc3d0	Candyman Scorcher	Bikes	Pedal Power
+standout	k-3f82b740	Celebration Caddy	Utility Vehicles	Leonida Man
+standout	k-d7c5bf8c	Cellerica Caddy	Utility Vehicles	Leonida Man
+standout	k-46f03f68	Cellerica Shamal	Aircraft	Ultra-Luxe
+standout	k-bf432176	Chameleon Elegy	Coupes	Street Racer
+standout	k-a6678999	Cherry Popper Boxville	Vans	
+standout	k-8a5430cf	Cheshire Rebel	Pickups	
+standout	k-7b053f0a	Chrome Street Blazer	Bikes	All-Terrain
+standout	k-f13a3748	Citrus Ganado	Muscle Cars	Ripped & Shredded
+standout	k-5146cde3	Cold Case L35P	Watercraft	
+standout	k-9fbb8d0f	Cotton Candy Devanity	Muscle Cars	Girlypop
+standout	k-c67f51f8	Cousin Carlo's Akane	Coupes	
+standout	k-46d98aa4	Cultist Nightblade	Bikes	Chopper
+standout	k-eb5090fa	DIY Chavos	Sedans	Leonida Man
+standout	k-9d2d2556	Dante's Vitello	Supercars	Ultra-Luxe
+standout	k-f55db7a2	Darkling Dominator	Muscle Cars	
+standout	k-837e43b6	Diamond Jubilee	SUVs	Ultra-Luxe
+standout	k-8f842006	Dirt Rocket Zombie Bobber	Bikes	All-Terrain
+standout	k-7ec36336	Dogfight FCR	Bikes	Retro
+standout	k-94d3020	Dolce Vita RSX	Supercars	Ultra-Luxe
+standout	k-9bf8f077	Donk Boomazoom	Bikes	Leonida Man
+standout	k-16238411	Donk Caddy	Utility Vehicles	Leonida Man
+standout	k-c83e9fc3	Donk Verus	Bikes	Leonida Man
+standout	k-d8fb92df	Dot Matrix Dibnah	Watercraft	Fine Art
+standout	k-61b99994	Double T	Bikes	Race Bikes
+standout	k-3f2a0cf3	Dr Sheehan's Airboat	Watercraft	
+standout	k-eb73d48f	Dragonfly Volatus	Aircraft	Ultra-Luxe
+standout	k-c1642d0e	Drifter Elegy	Coupes	Street Racer
+standout	k-fef736ed	DriveShaft Banshee	Sports Cars	
+standout	k-70df9e28	DriveShaft Devanity	Muscle Cars	
+standout	k-faba755b	DriveShaft Gauntlet	Muscle Cars	
+standout	k-298d53dc	DriveShaft Hustler	Coupes	
+standout	k-312775e1	DriveShaft Journey	Vans	
+standout	k-6f1efbd7	DriveShaft Marshall	Off-Road Vehicles	
+standout	k-2f046a07	DriveShaft Sovereign	Bikes	
+standout	k-8749544a	DriveShaft Youga	Vans	
+standout	k-fd08fdf5	Emerald Zombie Bobber	Bikes	Chopper
+standout	k-6e42f79b	Emilio's Lectro	Bikes	Race Bikes
+standout	k-230ecc8d	Enforcer Coquette	Sports Cars	
+standout	k-38db3490	Erotic Journey	Vans	Leonida Man
+standout	k-9789190a	Fatstaks Dubsta	SUVs	Ultra-Luxe
+standout	k-ae2f6d34	Finns Reclaimer	Pickups	Leonida Man
+standout	k-c4513279	Flamingo Bobcat	Pickups	Leonida Man
+standout	k-bd5f6b7	Flipside Enduro	Bikes	All-Terrain
+standout	k-f8b13f4b	Flower Child Woodland	Sedans	Fine Art
+standout	k-ddac988	Freddie's Dubsta	SUVs	Blinged Up
+standout	k-a01e3b91	Fruit Outlet Walton	Pickups	
+standout	k-b7c942f8	GILF Windsor	Coupes	Girlypop
+standout	k-d693412e	Gator Shack Bison	Pickups	
+standout	k-f3939953	Getaway Grouse	Sedans	
+standout	k-e1a4f886	Ghost Cruiser	Bikes	Pedal Power
+standout	k-80255e69	Gilded Dubsta	SUVs	Blinged Up
+standout	k-cd3a5d4b	Glacier Erode	Bikes	Pedal Power
+standout	k-735ec08d	Glamor Caddy	Utility Vehicles	Blinged Up
+standout	k-fd0d78a2	Glitterbomb APOC	Coupes	Girlypop
+standout	k-55d2367e	Gold Rush Tempesta	Supercars	Blinged Up
+standout	k-a8afbecf	Gold Scarab Windsor	Coupes	Blinged Up
+standout	k-619d1f5c	Gravekeeper Walton	Pickups	
+standout	k-46dfa44f	Hellraiser Avarus	Bikes	Chopper
+standout	k-7e7c4236	Henshaw Rhode	Watercraft	Patriot
+standout	k-92772724	Honeycomb Emerus	Supercars	Ultra-Luxe
+standout	k-37b4d614	Hornet Growler	Sports Cars	Street Racer
+standout	k-c60d5f39	Hung Carbon RS	Bikes	Fine Art
+standout	k-af71f266	Immortal BMX	Bikes	Pedal Power
+standout	k-44a4c13	Independence Boomazoom	Bikes	Patriot
+standout	k-816baf4	Jackals Caracara	Pickups	Clout Chaser
+standout	k-b360851	Jackals Sanchez	Bikes	Clout Chaser
+standout	k-36d6adbb	Kinetic Dominator	Muscle Cars	Street Racer
+standout	k-65ef5216	King of Swing Youga	Vans	Fine Art
+standout	k-7f3252b7	Kowaachobee Airboat	Watercraft	
+standout	k-3cb4ba66	Kyle's Mallard	Aircraft	Retro
+standout	k-63a09d9a	Lacewing Maverick	Aircraft	
+standout	k-74fc6096	Lagoon Schafter	Sedans	Street Racer
+standout	k-2202e671	Lipgloss Vitello	Supercars	Girlypop
+standout	k-712b218c	Love Fist Shamal	Aircraft	Throwback
+standout	k-1cbc0434	Love Fist Youga	Vans	Throwback
+standout	k-ecd7e0d	Lowrider Boomazoom	Bikes	Leonida Man
+standout	k-c46acf92	Lowrider Caddy	Utility Vehicles	Leonida Man
+standout	k-1e5f29dd	Lustrous Toros	SUVs	Blinged Up
+standout	k-a1fa81f9	Meteor Duster	Aircraft	Retro
+standout	k-ec6dd54a	Millionaire BMX	Bikes	Pedal Power
+standout	k-e3229ce3	Mojito Tempesta	Supercars	Street Racer
+standout	k-c7833a34	Monster Futo	Coupes	Leonida Man
+standout	k-50883601	Mosaic Dibnah	Watercraft	Ultra-Luxe
+standout	k-abdc7b7b	Muckspreader Bandito	Off-Road Vehicles	All-Terrain
+standout	k-fff5c79a	Mud Crasher Rancher	Pickups	Mudder
+standout	k-7bad172a	Murica Dominator	Muscle Cars	
+standout	k-62f893b	Narcos Cavalcade	SUVs	Clout Chaser
+standout	k-b852dc90	Naughty Boy Airboat	Watercraft	
+standout	k-99f63944	Nightlight Schafter	Sports Cars	
+standout	k-c2f60698	Nugget Boomazoom	Bikes	Blinged Up
+standout	k-9cfd1970	Ocean Pearl CB69	Watercraft	Girlypop
+standout	k-1e4e69fa	Old Glory Caracara	Pickups	Patriot
+standout	k-a5fc669a	Oubliette Coquette	Muscle Cars	Retro
+standout	k-69139f3	Oxygen Zombie Bobber	Bikes	Hot Rods
+standout	k-7ff6b297	Pacific Manchez	Bikes	Race Bikes
+standout	k-f47383d1	Party Girl Penumbra	Coupes	Girlypop
+standout	k-e5f6cd18	Partytime Caddy	Utility Vehicles	Leonida Man
+standout	k-ba8c8e0e	Peacock Sovereign	Bikes	Retro
+standout	k-2ed87c6a	Peppermint Stanier	Sedans	Donks
+standout	k-ee05b1a1	Pharaoh Sanchez	Bikes	Race Bikes
+standout	k-18032f0f	Pink Champagne Caddy	Utility Vehicles	Girlypop
+standout	k-c6b07af5	Pink Licorice Astron	SUVs	Girlypop
+standout	k-314067ea	Pink Sunset Baller	SUVs	Blinged Up
+standout	k-d915651a	Pop Art Cypher	Coupes	Fine Art
+standout	k-a5e975a	Preacher's Moocher	Vans	Leonida Man
+standout	k-1f2c2272	Princess Jubilee	SUVs	Girlypop
+standout	k-b18f7182	Punk Putter Caddy	Utility Vehicles	Leonida Man
+standout	k-b1315f87	Pussycat Mammatus	Aircraft	Girlypop
+standout	k-403b6182	Queen Bee Paragon	Coupes	Blinged Up
+standout	k-19d2340d	Rainbow Ripple L20S	Watercraft	Clout Chaser
+standout	k-72c66294	Rampant Stallion	Muscle Cars	Hot Rods
+standout	k-19fdb62c	Raul's Tempesta	Supercars	Ultra-Luxe
+standout	k-51f511dc	Red Apple Orchard Rancher	Pickups	
+standout	k-82271314	Red Queen Dubsta	SUVs	Blinged Up
+standout	k-5695c09	Revenant Gauntlet	Muscle Cars	Ripped & Shredded
+standout	k-b637068f	Revolutionary Azure	Watercraft	Patriot
+standout	k-e911179b	Rocket Slamvan	Muscle Cars	Hot Rods
+standout	k-4e34a0d5	Royal Ruby Emerus	Supercars	Ultra-Luxe
+standout	k-e45b9e4d	Royal Sanchez	Bikes	Race Bikes
+standout	k-aa87c1c9	Rudolph Tao	Watercraft	Leonida Man
+standout	k-c55a915d	Sandblasted Cliffhanger	Bikes	All-Terrain
+standout	k-c80b936b	Seafoam Picador	Muscle Cars	Lowriders
+standout	k-6d686ade	Seashell Boomazoom	Bikes	Girlypop
+standout	k-418215c2	Seaspray Emerus	Supercars	
+standout	k-8e6abbbe	She's All That Blista	Coupes	Girlypop
+standout	k-6a8f503d	Shining Sea Squalo	Watercraft	Patriot
+standout	k-aa2412b9	Shrimp and Save Shifter	Vans	
+standout	k-c7f161b9	Silver Bullet Mallard	Aircraft	Retro
+standout	k-8765a4a1	Smush! Ganado	Muscle Cars	
+standout	k-d50f585e	Soaring Phoenix	Muscle Cars	Ripped & Shredded
+standout	k-79cbf7c9	Spec Ops Boomazoom	Bikes	
+standout	k-b5185308	Speedy Boomazoom	Bikes	Leonida Man
+standout	k-669d46bc	Springtime Sungrazer	Sedans	Retro
+standout	k-38dbf713	Status RSX	Supercars	
+standout	k-ff57b260	Stolen Valor 300-H	Aircraft	Retro
+standout	k-c9ff270b	Street Art Squalo	Watercraft	Fine Art
+standout	k-b5e2a933	Sunrise Emperor	Sedans	Lowriders
+standout	k-7a73e6ea	Sunset Sanchez	Bikes	Mudder
+standout	k-4a48c34c	Survivor Riata	SUVs	All-Terrain
+standout	k-53f706eb	Swampy Sal's Caddy	Utility Vehicles	
+standout	k-37a43daf	Sweet Land Caddy	Utility Vehicles	Patriot
+standout	k-867e1133	Tactical Caddy	Utility Vehicles	All-Terrain
+standout	k-fb625129	Tap-Tap Walton	Pickups	Fine Art
+standout	k-65ac24f1	Thicc Esskey	Bikes	All-Terrain
+standout	k-c1c1e7e8	Third Eye Youga	Vans	Fine Art
+standout	k-25047c34	Thirsty Grouse	Sedans	
+standout	k-f6a84189	Tormentor Street Blazer	Bikes	Mudder
+standout	k-5c1e5464	Trash Rebel	Pickups	
+standout	k-490c0408	Trippin' Picador	Muscle Cars	Fine Art
+standout	k-526c57b9	Turbo Ruiner	Coupes	Hot Rods
+standout	k-77b518f2	Twinstripe Vigero	Muscle Cars	Street Racer
+standout	k-1a685b97	Valiant Tempesta	Supercars	
+standout	k-fbc312fd	Vapid Dominator Buggy	Off-Road Vehicles	Mudder
+standout	k-c1c2b33a	Venomous Marshall	Off-Road Vehicles	Mudder
+standout	k-fdc63d86	Venturas BLVD Elegy	Coupes	Street Racer
+standout	k-fd3ce15	Vice Vinyl Coquette	Sports Cars	Street Racer
+standout	k-b7ef1a57	Westbound Azure	Watercraft	Leonida Man
+standout	k-99b081e	Will O' The Wisp Airboat	Watercraft	
+standout	k-3fdae70e	Yesteryear Boomazoom	Bikes	Leonida Man
+standout	s-ahol-blista	Ahol Blista	Coupes	Fine Art
+standout	s-andrew-nodes-thrax	Andrew Node's Thrax	Supercars	Ultra-Luxe
+standout	s-applesauce-bobcat	Applesauce Bobcat	Other	
+standout	s-audacity-sanchez	AudaCity Sanchez	Bikes	
+standout	s-audacity-sandking	AudaCity Sandking	Pickups	Leonida Man
+standout	s-axanthic-transgressor	Axanthic Transgressor	Other	
+standout	s-beach-candy-bobcat	Beach Candy Bobcat	Pickups	Girlypop
+standout	s-beast-chino	Beast Chino	Muscle Cars	Retro
+standout	s-blood-moon-bandito	Blood Moon Bandito	Off-Road Vehicles	All-Terrain
+standout	s-bloodbath-phoenix	Bloodbath Phoenix	Muscle Cars	Ripped & Shredded
+standout	s-bloodless-jugular	Bloodless Jugular	Sedans	Street Racer
+standout	s-born-free-deviant	Born Free Deviant	Muscle Cars	Patriot
+standout	s-bourbon-windsor	Bourbon Windsor	Coupes	Donks
+standout	s-brets-rebel	Bret's Rebel	Pickups	
+standout	s-bugstars-burrito	Bugstars Burrito	Vans	Throwback
+standout	s-busted-cheater-rebel	Busted Cheater Rebel	Pickups	Leonida Man
+standout	s-caliente-picador	Caliente Picador	Muscle Cars	Hot Rods
+standout	s-cereza-manana	Cereza Manana	Muscle Cars	Lowriders
+standout	s-charred-toros	Charred Toros	SUVs	Donks
+standout	s-cheetah-1010	Cheetah 1010	Supercars	
+standout	s-cherry-bomb-chino	Cherry Bomb Chino	Muscle Cars	Ripped & Shredded
+standout	s-circles-of-hell-youga	Circles of Hell Youga	Vans	Fine Art
+standout	s-class-act-comet	Class Act Comet	Sports Cars	
+standout	s-copperheads-gauntlet	Copperheads Gauntlet	Muscle Cars	Clout Chaser
+standout	s-cuban-hermes	Cuban Hermes	Muscle Cars	Throwback
+standout	s-cultivator-sandking	Cultivator Sandking	Pickups	All-Terrain
+standout	s-dwnplys-schutzen	DWNPLY's Schutzen	Coupes	Clout Chaser
+standout	s-devils-rope-gauntlet	Devil's Rope Gauntlet	Muscle Cars	Ripped & Shredded
+standout	s-dragon-gate-furia	Dragon Gate Furia	Supercars	Ultra-Luxe
+standout	s-elven-queen-youga	Elven Queen Youga	Vans	Fine Art
+standout	s-emancipator-stallion	Emancipator Stallion	Muscle Cars	
+standout	s-endurance-mamba-gt	Endurance Mamba GT	Sports Cars	Retro
+standout	s-final-chapter-avarus	Final Chapter Avarus	Bikes	
+standout	s-firebug-dominator	Firebug Dominator	Muscle Cars	Ripped & Shredded
+standout	s-flower-powered-rancher	Flower Powered Rancher	Pickups	Fine Art
+standout	s-gentrifier-comet	Gentrifier Comet	Sports Cars	Ultra-Luxe
+standout	s-ghosts-exposed-parkland	Ghosts Exposed Parkland	Sedans	Leonida Man
+standout	s-gold-rope-infernus	Gold Rope Infernus	Supercars	Blinged Up
+standout	s-gradys-slamvan	Grady's Slamvan	Muscle Cars	Retro
+standout	s-gunrunner-kamacho	Gunrunner Kamacho	SUVs	All-Terrain
+standout	s-highwayman-sanchez	Highwayman Sanchez	Bikes	
+standout	s-holdout-sungrazer	Holdout Sungrazer	Sedans	
+standout	s-interdimensional-youga	Interdimensional Youga	Vans	Fine Art
+standout	s-kds-sfb-1000	KD's SFB 1000	Bikes	Race Bikes
+standout	s-love-buggy-outlaw	Love Buggy Outlaw	Off-Road Vehicles	Mudder
+standout	s-magma-cliffhanger	Magma Cliffhanger	Bikes	Retro
+standout	s-malibu-zombie-bobber	Malibu Zombie Bobber	Bikes	Throwback
+standout	s-marthas-vamos	Martha's Vamos	Muscle Cars	Ripped & Shredded
+standout	s-memorial-sanchez	Memorial Sanchez	Bikes	
+standout	s-midnight-sun-avarus	Midnight Sun Avarus	Bikes	
+standout	s-midsummer-erode	Midsummer Erode	Bikes	Pedal Power
+standout	s-monarch-avarus	Monarch Avarus	Bikes	
+standout	s-moses-sultan	Moses' Sultan	Sports Cars	Street Racer
+standout	s-mountain-yosemite	Mountain Yosemite	Muscle Cars	All-Terrain
+standout	s-myways-manchez	MyWays Manchez	Bikes	Leonida Man
+standout	s-nancys-crawler	Nancy's Crawler	SUVs	All-Terrain
+standout	s-obsidian-sovereign	Obsidian Sovereign	Bikes	
+standout	s-pink-gin-tulip	Pink Gin Tulip	Muscle Cars	Donks
+standout	s-pixel-elegy	Pixel Elegy	Coupes	Street Racer
+standout	s-preziosa-cheetah	Preziosa Cheetah	Supercars	
+standout	s-purple-drank-emerus	Purple Drank Emerus	Supercars	Ultra-Luxe
+standout	s-rauls-coquette-classic	Raul's Coquette Classic	Muscle Cars	Retro
+standout	s-red-hot-hustler	Red Hot Hustler	Coupes	Hot Rods
+standout	s-revival-kit-car	Revival Kit Car	Sports Cars	Retro
+standout	s-sals-chino	Sal's Chino	Muscle Cars	Retro
+standout	s-searing-zombie-bobber	Searing Zombie Bobber	Bikes	Chopper
+standout	s-sludge-wraith-injection	Sludge Wraith Injection	Off-Road Vehicles	All-Terrain
+standout	s-smokescreen-carbon-rs	Smokescreen Carbon RS	Bikes	Race Bikes
+standout	s-smuggler-caracara	Smuggler Caracara	Pickups	All-Terrain
+standout	s-spiderweb-coquette	Spiderweb Coquette	Muscle Cars	Retro
+standout	s-splattered-vitello	Splattered Vitello	Supercars	Fine Art
+standout	s-teniente-manana	Teniente Manana	Muscle Cars	Lowriders
+standout	s-tropic-dawn-youga	Tropic Dawn Youga	Vans	Fine Art
+standout	s-tropical-manchez	Tropical Manchez	Bikes	Race Bikes
+standout	s-truth-justice-caracara	Truth & Justice Caracara	Pickups	Patriot
+standout	s-truther-burrito	Truther Burrito	Vans	Leonida Man
+standout	s-tsunami-zorrusso	Tsunami Zorrusso	Supercars	Street Racer
+standout	s-typhoon-squalo	Typhoon Squalo	Watercraft	Ultra-Luxe
+standout	s-vanessas-growler	Vanessa's Growler	Sports Cars	Girlypop
+standout	s-verdant-buccaneer	Verdant Buccaneer	Muscle Cars	Lowriders
+standout	s-yagos-elegy	Yago's Elegy	Coupes	Street Racer
+weapon	g-autorifle_battle_default	AdB FRA	Assault Rifles	
+weapon	g-heavy_combatmg_default	AdB M350	Machine Guns	
+weapon	g-smg_assault_default	AdB PD-90	SMGs	
+weapon	g-melee_bat_metal	Aluminum Bat	Melee	
+weapon	g-launched_speargun_default	Arras Bullhead	Launchers	
+weapon	g-special_flaregun_default	Arras Flasher	Other	
+weapon	g-smg_heavy_default	BZI Vatra	SMGs	
+weapon	g-melee_bat_default	Baseball Bat	Melee	
+weapon	g-melee_baton_default	Baton	Melee	
+weapon	g-melee_knuckle_default	Brass Knuckles	Melee	
+weapon	g-melee_knife_fixed	Bushcraft Knife	Melee	
+weapon	g-special_stungun_default	Coil Shocker	Other	
+weapon	g-melee_crowbar_01a	Crowbar	Melee	
+weapon	g-smg_tactical_default	Deever Tech DSG	SMGs	
+weapon	g-launched_grenade_default	Deever Tech GLR40	Launchers	
+weapon	g-melee_knife_diver	Diving Knife	Melee	
+weapon	g-pistol_service_default	Duke 1922	Pistols	
+weapon	g-autorifle_carbine_default	Duke 556	Assault Rifles	
+weapon	g-revolver_magnum_default	Duke Mustang .357	Revolvers	
+weapon	g-melee_knife_edc	EDC Knife	Melee	
+weapon	g-sniper_heavy_default	Fairview FF-50	Sniper Rifles	
+weapon	g-sniper_service_default	Fairview FF-SR	Sniper Rifles	
+weapon	g-pistol_fiftycal_default	Fairview Kalinga .50	Pistols	
+weapon	g-thrown_flashbang_default	Flash Grenade	Explosives	
+weapon	g-shotgun_pumpaction_short	Fortune & Son Gorse 425	Shotguns	
+weapon	g-sniper_country_default	Fortune & Son Laird 350	Sniper Rifles	
+weapon	g-shotgun_pumpaction_default	Fortune & Son Moreland 850	Shotguns	
+weapon	g-thrown_grenade_default	Frag Grenade	Explosives	
+weapon	g-shotgun_semiauto_default	Girardi AZ1200	Shotguns	
+weapon	g-pistol_military_burst	Girardi ES18	Pistols	
+weapon	g-pistol_military_default	Girardi ES9	Pistols	
+weapon	g-shotgun_combat_default	Girardi Super400	Shotguns	
+weapon	g-shotgun_semiauto_short	Girardi Verro	Shotguns	
+weapon	g-shotgun_assault_default	Goodwin Comshot 12	Shotguns	
+weapon	g-heavy_gpmg_default	Goodwin LMG 6	Machine Guns	
+weapon	g-launched_rpg_default	Hauners H-AT	Launchers	
+weapon	g-revolver_civilian_default	Hawk & Little .38	Revolvers	
+weapon	g-tacrifle_carbine_default	Hawk & Little Mediator	Tactical Rifles	
+weapon	g-revolver_long_default	Hawk & Little Morgan	Revolvers	
+weapon	g-launched_compactgl_default	Hillinger Boomer	Launchers	
+weapon	g-autorifle_bullpup_default	Hillinger Heathen	Assault Rifles	
+weapon	g-tacrifle_marksman_default	Hillinger M306	Tactical Rifles	
+weapon	g-tacrifle_marksman_adv	Hillinger M306 TMR	Tactical Rifles	
+weapon	g-melee_knife_default	Hunting Knife	Melee	
+weapon	g-pistol_polymer_default	Klose K17	Pistols	
+weapon	g-pistol_polymer_auto	Klose K17 MCD	Pistols	
+weapon	g-autorifle_assault_short	Kozlov Hind	Assault Rifles	
+weapon	g-shotgun_auto_default	Kozlov KVGA-12	Shotguns	
+weapon	g-autorifle_assault_default	Kozlov KZ-59	Assault Rifles	
+weapon	g-melee_machete_default	Machete	Melee	
+weapon	g-shotgun_double_default	Mason & Keen Longshot	Shotguns	
+weapon	g-shotgun_double_short	Mason & Keen Shortstraw	Shotguns	
+weapon	g-thrown_molotov_default	Molotov	Explosives	
+weapon	g-melee_poolcue_default	Pool Cue	Melee	
+weapon	g-pistol_tactical_default	Schlamm DRX	Pistols	
+weapon	g-smg_combatpdw_default	Schlamm DW-9	SMGs	
+weapon	g-revolver_heavy_default	Scorpio Akulus	Revolvers	
+weapon	g-pistol_civilian_default	Scorpio Nipper .38	Pistols	
+weapon	g-shotgun_sbs_default	Shrewsbury Drifter	Shotguns	
+weapon	g-shotgun_sbs_short	Shrewsbury Hobo	Shotguns	
+weapon	g-sniper_hunter_default	Shrewsbury SM-69	Sniper Rifles	
+weapon	g-sniper_hunter_adv	Shrewsbury SMS-01	Sniper Rifles	
+weapon	g-melee_sledgehammer_01a	Sledgehammer	Melee	
+weapon	g-thrown_bomb_default	Sticky Bomb	Explosives	
+weapon	g-autorifle_special_default	Vom Feuer VF-G1	Assault Rifles	
+weapon	g-smg_compact_default	Vom Feuer VF5	SMGs	
+weapon	g-smg_compact_short	Vom Feuer VF5C	SMGs	
+weapon	g-smg_micro_default	Wortham W-10	SMGs	
+weapon	g-tacrifle_hunting_default	Wortham W-14	Tactical Rifles	
+weapon	g-tacrifle_sporting_default	Wortham W-22	Tactical Rifles	
+weapon	g-revolver_compact_default	Wortham WCR1	Revolvers	
+weapon	g-smg_machine_default	Zhang Wu Type 9	SMGs	
+variant	k-b1ac303b	Assassin Nipper .38	Pistols	
+variant	k-8be3aa44	Backdoor Hobo	Shotguns	
+variant	k-65761b58	Bae-Luxe's Bat	Melee	
+variant	k-9b775a81	Bae-Luxe's W-10	SMGs	
+variant	k-6dbbea37	Basher Gorse 425	Shotguns	
+variant	k-9d09b5d0	Black Eagle Import Kalinga .50	Pistols	
+variant	k-d6856f41	Black Eagle Import M306 TMR	Tactical Rifles	
+variant	k-5a297b68	Brainwasher 1922	Pistols	
+variant	k-da248785	Brian's 1922	Pistols	
+variant	k-4024a027	Bruiser Super400	Shotguns	
+variant	k-db02c2bc	Buntosaurus Bat	Melee	
+variant	k-a9d4522f	CPD Moreland 850	Shotguns	
+variant	k-818f19bc	Caminos Signature K17	Pistols	
+variant	k-6267136c	Candy Suxxx Bat	Melee	
+variant	k-24708d4a	Cargo H&L .38	Revolvers	
+variant	k-38065d83	Chromium W-10	SMGs	
+variant	k-7ac01354	Chronic Vatra	SMGs	
+variant	k-2f1c94e7	Clunker 556	Assault Rifles	
+variant	k-d127a8df	Cockroach Xtreme 556	Assault Rifles	
+variant	k-62dd0d81	Cold War 556	Assault Rifles	
+variant	k-f7d3f9b2	Conspiracist Type 9	SMGs	
+variant	k-51d3a2e9	Convict Kalinga .50	Pistols	
+variant	k-5e50e4e2	Copperheads W-14	Tactical Rifles	
+variant	k-56d31b70	Couch Potato Mustang .357	Revolvers	
+variant	k-9da186b7	Crabshack VF5	SMGs	
+variant	k-d1f59b29	Cruel Huntsman's SM-69	Sniper Rifles	
+variant	k-b8c92e0f	Cursed Knife	Melee	
+variant	k-520e3438	DWNPLY's K17	Pistols	
+variant	k-80cdcb78	Darknite Drifter	Shotguns	
+variant	k-53371ed1	Dazzler DW-9	SMGs	
+variant	k-a8151ff9	Deadringer 1922	Pistols	
+variant	k-11a1b24a	Dirty Drifter	Shotguns	
+variant	k-d6587a06	Donnie's H&L .38	Revolvers	
+variant	k-50f88a6e	Donnie's Knife	Melee	
+variant	k-c40f3ec4	Double Cross Vatra	SMGs	
+variant	k-ec0bdc6a	Drug Mule KZ-59	Assault Rifles	
+variant	k-9e7557a0	Dumpster K17 MCD	Pistols	
+variant	k-599a84fe	Duval Signature ES9	Pistols	
+variant	k-4e1ccd51	EJ's K17	Pistols	
+variant	k-bfab262	Eris Fresh DSG	SMGs	
+variant	k-2679e44	Explorer's Knife	Melee	
+variant	k-73196453	FIB SM-69	Sniper Rifles	
+variant	k-79e5735b	Final Chapter KVGA-12	Shotguns	
+variant	k-e6e3a4e2	Final Chapter Shortstraw	Shotguns	
+variant	k-369e5c7	Fincredible Laird 350	Sniper Rifles	
+variant	k-1d0118bb	Firebreak SM-69	Sniper Rifles	
+variant	k-9c1bf672	Francisco's LMG 6	Machine Guns	
+variant	k-879291fc	Furry DW-9	SMGs	
+variant	k-e292b5	GRX 556	Assault Rifles	
+variant	k-64572c77	Gil's Kalinga .50	Pistols	
+variant	k-e2d331af	Guardia Brothers FRA	Assault Rifles	
+variant	k-6856d78e	Guardia Brothers VF5	SMGs	
+variant	k-9ba43839	Gun Nut SMS-01	Sniper Rifles	
+variant	k-a0bb0fa6	Gutterball Moreland 850	Shotguns	
+variant	k-ec552a26	Hellspawn Comshot 12	Shotguns	
+variant	k-1fff4d15	Honky Tonk Mustang .357	Revolvers	
+variant	k-d6f81ae	Hostile Super400	Shotguns	
+variant	k-50b817d4	Hunter's Laird 350	Sniper Rifles	
+variant	k-f80bfc1e	IAA SMS-01	Sniper Rifles	
+variant	k-e96513dc	Internal Affairs FF-SR	Sniper Rifles	
+variant	k-3761eb13	Iron & Oak WCR1	Revolvers	
+variant	k-811509a3	Island Poacher FF-50	Sniper Rifles	
+variant	k-e7a27cdf	Jack Sheepe H&L .38	Revolvers	
+variant	k-f2abae5d	Killtelligence SM-69	Sniper Rifles	
+variant	k-cfe4614a	Kingfishers Akulus	Revolvers	
+variant	k-639ca278	Kingfishers Laird 350	Sniper Rifles	
+variant	k-cb1ac53	Kingfishers W-22	Tactical Rifles	
+variant	k-4cd636ac	Kingpin Heathen	Assault Rifles	
+variant	k-60daf863	Kolt & Associates 556	Assault Rifles	
+variant	k-2734929a	Kolt & Associates Vatra	SMGs	
+variant	k-c487db86	La Polilla Negra KZ-59	Assault Rifles	
+variant	k-9f65abb0	La Polilla Negra VF-G1	Assault Rifles	
+variant	k-dae3171d	Little Cuba Hind	Assault Rifles	
+variant	k-555e2464	Little Friend W-10	SMGs	
+variant	k-f71dd6de	Low Point Nipper .38	Pistols	
+variant	k-b45b016e	Lyle's H&L .38	Revolvers	
+variant	k-3a6bbcfc	Mahi Nipper .38	Pistols	
+variant	k-d7979f08	Marabunta Grande Hobo	Shotguns	
+variant	k-6ff3db61	Marabunta Grande KZ-59	Assault Rifles	
+variant	k-ffb3151d	Marabunta Grande Type 9	SMGs	
+variant	k-17f9fed	Martha's 1922	Pistols	
+variant	k-dcc553c	Mercenary LMG 6	Machine Guns	
+variant	k-e0fb4976	Midlife Crisis VF5	SMGs	
+variant	k-9d587f85	Mister Mangrove Laird 350	Sniper Rifles	
+variant	k-95ce7b6c	Money Bag 1922	Pistols	
+variant	k-7334a196	Moneymaker W-10	SMGs	
+variant	k-95587c52	Monty's 1922	Pistols	
+variant	k-616263a	Mossy Mediator	Tactical Rifles	
+variant	k-4c727943	Neon Sunset Type 9	SMGs	
+variant	k-619a96e0	Nightmare KZ-59	Assault Rifles	
+variant	k-64c5a615	Nite Raptor K17	Pistols	
+variant	k-fe7650ac	Nitepower AZ1200	Shotguns	
+variant	k-97e22c2f	PTT Youngin$ K17	Pistols	
+variant	k-2c65966e	Pete's KZ-59	Assault Rifles	
+variant	k-21c5830f	Pocketblast DSG	SMGs	
+variant	k-f823d5f4	Quarter Mile ES9	Pistols	
+variant	k-70c4d65d	Raul's 1922	Pistols	
+variant	k-2d4b3165	Raul's CQB 556	Assault Rifles	
+variant	k-8af6ecb7	Raul's Heist 556	Assault Rifles	
+variant	k-dbcadd80	Redneck W-22	Tactical Rifles	
+variant	k-dd6a1fb3	Ride Free H&L .38	Revolvers	
+variant	k-20f85842	Rogue Alpha DRX	Pistols	
+variant	k-71500633	Roxy's W-10	SMGs	
+variant	k-e60b1c1f	Russo's 1922	Pistols	
+variant	k-1eac0ce3	San4San Gorse 425	Shotguns	
+variant	k-c8db537a	San4San K17	Pistols	
+variant	k-e4e24e72	San4San KZ-59	Assault Rifles	
+variant	k-26f10c5	Sand Storm ES9	Pistols	
+variant	k-e2e00556	Scrapper VF5C	SMGs	
+variant	k-6980d289	Shack Attack W-14	Tactical Rifles	
+variant	k-8d73e454	Shark Knife	Melee	
+variant	k-f1652289	Smuggler Gorse 425	Shotguns	
+variant	k-6e8770ba	Soldier's Combat Knife	Melee	
+variant	k-a9f3c6b	Spangled Vatra	SMGs	
+variant	k-5f754aa1	Star Spangled 556	Assault Rifles	
+variant	k-eb9aede	Stoner K17 MCD	Pistols	
+variant	k-4b9fc780	Swamp Bait Akulus	Revolvers	
+variant	k-83c4ecc5	Tallaloko Knife	Melee	
+variant	k-ab657cd9	The Guardian ES18	Pistols	
+variant	k-fa45f3cf	The Patriarch DRX	Pistols	
+variant	k-94be96	The Silver 1922	Pistols	
+variant	k-92ac39dc	Throttler Verro	Shotguns	
+variant	k-e467d276	Turnt Nipper .38	Pistols	
+variant	k-b042ca80	Twin's Laird 350	Sniper Rifles	
+variant	k-71ce2f14	Tyrone's W-10	SMGs	
+variant	k-a634a68b	Unpacked Comshot 12	Shotguns	
+variant	k-1cdb2cbb	Vice City Heathen	Assault Rifles	
+variant	k-fc3c459d	Watcher Pro Moreland 850	Shotguns	
+variant	k-d93f5080	Woodhatch Longshot	Shotguns	
+variant	k-4b76ed28	Zodiac Nipper .38	Pistols	
+animal	a-alligator_rare_albino	Albino American Alligator	Reptiles & Amphibians	
+animal	a-caiman_spectacled_rare_albino	Albino Spectacled Caiman	Reptiles & Amphibians	
+animal	a-dog_poi_discoufohp	Alien Frenchie	Dogs	
+animal	a-goat_alpine	Alpine Goat	Farm Animals	
+animal	a-alligator_american	American Alligator	Reptiles & Amphibians	
+animal	a-anhinga	American Anhinga	Birds	
+animal	a-owl_barn	American Barn Owl	Birds	
+animal	a-bear_americanblack	American Black Bear	Wild Mammals	
+animal	a-frog_americanbull	American Bullfrog	Reptiles & Amphibians	
+animal	a-crocodile_american	American Crocodile	Reptiles & Amphibians	
+animal	a-crow_american	American Crow	Birds	
+animal	a-flamingo	American Flamingo	Birds	
+animal	a-dog_americanfoxhound	American Foxhound	Dogs	
+animal	a-finch_americangold	American Goldfinch	Birds	
+animal	a-duck_pekin	American Pekin Duck	Birds	
+animal	a-dog_pitbullterrier	American Pit Bull Terrier	Dogs	
+animal	a-horse	American Quarter Horse	Farm Animals	
+animal	a-robin_american	American Robin	Birds	
+animal	a-cat_americanshorthair	American Shorthair	Cats	
+animal	a-ibis_americanwhite	American White Ibis	Birds	
+animal	a-pelican_americanwhite	American White Pelican	Birds	
+animal	a-pig_americanyorkshire	American Yorkshire Pig	Farm Animals	
+animal	a-grouper_atlanticgoliath	Atlantic Goliath Grouper	Sea Life	
+animal	a-stingray_atlantic	Atlantic Stingray	Sea Life	
+animal	a-dog_australianshepherd	Australian Shepherd	Dogs	
+animal	a-cat_poi_baby	Baby Bonnet Cat	Cats	
+animal	a-eagle_bald	Bald Eagle	Birds	
+animal	a-cat_balinese	Balinese	Cats	
+animal	a-dog_belgianmalinois	Belgian Malinois	Dogs	
+animal	a-cat_bengal	Bengal	Cats	
+animal	a-tiger	Bengal Tiger	Wild Mammals	
+animal	a-bat_bigbrown	Big Brown Bat	Wild Mammals	
+animal	a-fox_gray_rare_black	Black Fox	Wild Mammals	
+animal	a-vulture_black	Black Vulture	Birds	
+animal	a-chickadee_carolina	Black-Capped Chickadee	Birds	
+animal	a-shark_blacktip	Blacktip Shark	Sea Life	
+animal	a-iguana_green_rare_blue	Blue Axanthic Iguana	Reptiles & Amphibians	
+animal	a-jay_floridablue	Blue Jay	Birds	
+animal	a-crab_blueland	Blue Land Crab	Sea Life	
+animal	a-parrot_blueyellowmacaw	Blue-and-Yellow Macaw	Birds	
+animal	a-dog_poi_badgroom	Bob-cut Maltese	Dogs	
+animal	a-cat_bombay	Bombay	Cats	
+animal	a-dog_bordercollie	Border Collie	Dogs	
+animal	a-dolphin_bottlenose	Bottlenose Dolphin	Sea Life	
+animal	a-turtle_floridabox	Box Turtle	Reptiles & Amphibians	
+animal	a-dog_boxer	Boxer	Dogs	
+animal	a-rat_brown	Brown Rat	Wild Mammals	
+animal	a-shark_bull	Bull Shark	Sea Life	
+animal	a-snake_pythonburmese	Burmese Python	Reptiles & Amphibians	
+animal	a-cat_calico	Calico	Cats	
+animal	a-goose_canada	Canada Goose	Birds	
+animal	a-toad_cane	Cane Toad	Reptiles & Amphibians	
+animal	a-dog_poi_doodled	Cartoon Labrador	Dogs	
+animal	a-tern_caspian	Caspian Tern	Birds	
+animal	a-dog_catahoulacur	Catahoula Cur	Dogs	
+animal	a-dog_chihuahua	Chihuahua	Dogs	
+animal	a-loon_common	Common Loon	Birds	
+animal	a-snakes_corn	Corn Snake	Reptiles & Amphibians	
+animal	a-cat_creamlonghair	Cream Longhair	Cats	
+animal	a-caracara_crested	Crested Caracara	Birds	
+animal	a-chicken_cubalaya	Cubalaya Chicken	Farm Animals	
+animal	a-dog_poi_salon	Diva Poodle	Dogs	
+animal	a-dog_dobermanpinscher	Doberman Pinscher	Dogs	
+animal	a-dolphin	Dolphins	Sea Life	
+animal	a-cormorant_doublecrested	Double-Crested Cormorant	Birds	
+animal	a-pelican_easternbrown	Eastern Brown Pelican	Birds	
+animal	a-snake_easterncoral	Eastern Coral Snake	Reptiles & Amphibians	
+animal	a-rabbit_easterncottontail	Eastern Cottontail Rabbit	Wild Mammals	
+animal	a-snake_easterndiamondbackrattle	Eastern Diamondback Rattlesnake	Reptiles & Amphibians	
+animal	a-squirrel_easterngray	Eastern Gray Squirrel	Wild Mammals	
+animal	a-owl_greathorned	Eastern Great Horned Owl	Birds	
+animal	a-skunk_easternspotted	Eastern Spotted Skunk	Wild Mammals	
+animal	a-dog_poi_discohh	Festive Poodle	Dogs	
+animal	a-dog_frenchbulldog	French Bulldog	Dogs	
+animal	a-dog_germanshepherd	German Shepherd	Dogs	
+animal	a-dog_poi_discodho	Gertrude	Dogs	
+animal	a-ray_giantoceanicmanta	Giant Oceanic Manta Ray	Sea Life	
+animal	a-cat_gingertabby	Ginger Tabby	Cats	
+animal	a-dog_carolina	Gloriana Dog	Dogs	
+animal	a-opossum_virginia	Gloriana Opossum	Wild Mammals	
+animal	a-ibis_glossy	Glossy Ibis	Birds	
+animal	a-eagle_golden	Golden Eagle	Birds	
+animal	a-fox_americanred_rare_golden	Golden Fox	Wild Mammals	
+animal	a-tortoise_gopher	Gopher Tortoise	Reptiles & Amphibians	
+animal	a-fox_gray	Gray Fox	Wild Mammals	
+animal	a-heron_greatblue	Great Blue Heron	Birds	
+animal	a-egret_great	Great Egret	Birds	
+animal	a-shark_greathammerhead	Great Hammerhead Shark	Sea Life	
+animal	a-iguana_green	Green Iguana	Reptiles & Amphibians	
+animal	a-turtle_greensea	Green Sea Turtle	Reptiles & Amphibians	
+animal	a-frog_greentree	Green Tree Frog	Reptiles & Amphibians	
+animal	a-turtle_rare_gulfcoast	Gulf Coast Box Turtle	Reptiles & Amphibians	
+animal	a-sheep_gulfcoast	Gulf Coast Sheep	Farm Animals	
+animal	a-seagull_americanherring	Herring Gull	Birds	
+animal	a-cattle_holstein	Holstein Cattle	Farm Animals	
+animal	a-finch_house	House Finch	Birds	
+animal	a-mouse_house	House Mouse	Wild Mammals	
+animal	a-sparrow_house	House Sparrow	Birds	
+animal	a-whale_humpback	Humpback Whale	Sea Life	
+animal	a-peafowl_indian	Indian Peacock	Birds	
+animal	a-crab_mutated	Karkinos	Sea Life	
+animal	a-killdeer	Killdeer	Birds	
+animal	a-carp_koi	Koi	Sea Life	
+animal	a-dog_labradorretriever	Labrador Retriever	Dogs	
+animal	a-seagull_laughing	Laughing Gull	Birds	
+animal	a-chicken_leghorn	Leghorn Chicken	Farm Animals	
+animal	a-bobcat_florida_rare_black	Leonida Black Bobcat	Wild Mammals	
+animal	a-panther_florida_rare_black	Leonida Black Panther	Wild Mammals	
+animal	a-bobcat_florida	Leonida Bobcat	Wild Mammals	
+animal	a-snake_cottonmouth	Leonida Cottonmouth Snake	Reptiles & Amphibians	
+animal	a-snake_kingflorida	Leonida Kingsnake	Reptiles & Amphibians	
+animal	a-panther_florida	Leonida Panther	Wild Mammals	
+animal	a-crab_stone	Leonida Stone Crab	Sea Life	
+animal	a-turkey_wild	Leonida Wild Turkey	Birds	
+animal	a-turkey_wild_male_rare_white	Leonida Wild White Tom	Birds	
+animal	a-cat_mackereltabby	Mackerel Tabby	Cats	
+animal	a-frigatebird_magnificent	Magnificent Frigatebird	Birds	
+animal	a-dog_maltese	Maltese Dog	Dogs	
+animal	a-manatee	Manatee	Sea Life	
+animal	a-rabbit_marsh	Marsh Rabbit	Wild Mammals	
+animal	a-parakeet_monk	Monk Parakeet	Birds	
+animal	a-jellyfish_moon	Moon Jellyfish	Sea Life	
+animal	a-duck_mottled	Mottled Duck	Birds	
+animal	a-crocodile_american_mutated	Mutated American Crocodile	Reptiles & Amphibians	
+animal	a-seagull_americanherring_mutated	Mutated American Herring Gull	Birds	
+animal	a-pelican_easternbrown_mutated	Mutated Eastern Brown Pelican	Birds	
+animal	a-duck_mottled_mutated	Mutated Mottled Duck	Birds	
+animal	a-oriole_baltimore	New World Oriole	Birds	
+animal	a-monitor_nile	Nile Monitor	Reptiles & Amphibians	
+animal	a-armadillo_ninebanded	Nine-Banded Armadillo	Wild Mammals	
+animal	a-otter_river	North American River Otter	Wild Mammals	
+animal	a-raccoon_northern_rare_albino	Northern Albino Raccoon	Wild Mammals	
+animal	a-coyote_rare_black	Northern Black Coyote	Wild Mammals	
+animal	a-cardinal_northern	Northern Cardinal	Birds	
+animal	a-coyote	Northern Coyote	Wild Mammals	
+animal	a-gannet_northern	Northern Gannet	Birds	
+animal	a-mockingbird_northern	Northern Mockingbird	Birds	
+animal	a-raccoon_northern	Northern Raccoon	Wild Mammals	
+animal	a-coyote_rare_northernsilver	Northern Silver Coyote	Wild Mammals	
+animal	a-shark_nurse	Nurse Shark	Sea Life	
+animal	a-nutria	Nutria	Wild Mammals	
+animal	a-orca	Orca	Sea Life	
+animal	a-oriole_orchard	Orchard Oriole	Birds	
+animal	a-cat_poi_discocp	Patriot Cat	Cats	
+animal	a-falcon_americanperegrine	Peregrine Falcon	Birds	
+animal	a-cat_persian	Persian	Cats	
+animal	a-deer_whitetailed_male_rare_piebald	Piebald Whitetail Buck	Wild Mammals	
+animal	a-polarbear	Polar Bear	Wild Mammals	
+animal	a-dog_poi_policedressup	Police Poodle	Dogs	
+animal	a-pig_poi_dress	Pretty Pig	Farm Animals	
+animal	a-gallinule_purple	Purple Gallinule	Birds	
+animal	a-dog_poi_rainbow	Rainbow Poodle	Dogs	
+animal	a-fox_americanred	Red Fox	Wild Mammals	
+animal	a-cat_redtabby	Red Tabby	Cats	
+animal	a-woodpecker_redbellied	Red-Bellied Woodpecker	Birds	
+animal	a-woodpecker_redcockaded	Red-Cockaded Woodpecker	Birds	
+animal	a-parrot_amazonredcrowned	Red-Crowned Parrot	Birds	
+animal	a-hawk_redshouldered	Red-Shouldered Hawk	Birds	
+animal	a-hawk_redtailed	Red-Tailed Hawk	Birds	
+animal	a-macaque_rhesus	Rhesus Macaque	Wild Mammals	
+animal	a-dog_poi_cowboy	Ride 'em Chihuahua	Dogs	
+animal	a-pigeon_rock	Rock Pigeon	Birds	
+animal	a-spoonbill_roseate	Roseate Spoonbill	Birds	
+animal	a-dog_rottweiler	Rottweiler	Dogs	
+animal	a-muskrat_roundtailed	Round-Tailed Muskrat	Wild Mammals	
+animal	a-cat_russianblue	Russian Blue	Cats	
+animal	a-sanderling	Sanderling	Birds	
+animal	a-parrot_scarletmacaw	Scarlet Macaw	Birds	
+animal	a-jay_scrub	Scrub Jay	Birds	
+animal	a-dolphin_shortbeakedcommon	Short-Beaked Common Dolphin	Sea Life	
+animal	a-turtle_snapping	Snapping Turtle	Reptiles & Amphibians	
+animal	a-raccoon_poi_leonida	Snowbird Raccoon	Wild Mammals	
+animal	a-turtle_softshell	Softshell Turtle	Reptiles & Amphibians	
+animal	a-rabbit_rare_whiteblack	Soot-Spotted Cottontail Rabbit	Wild Mammals	
+animal	a-frog_southernleopard	Southern Leopard Frog	Reptiles & Amphibians	
+animal	a-toad_southern	Southern Toad	Reptiles & Amphibians	
+animal	a-caiman_spectacled	Spectacled Caiman	Reptiles & Amphibians	
+animal	a-oriole_spotbreasted	Spot-Breasted Oriole	Birds	
+animal	a-ray_spottedeagle	Spotted Eagle Ray	Sea Life	
+animal	a-sandpiper_spotted	Spotted Sandpiper	Birds	
+animal	a-boar_rare_spotted	Spotted Wild Boar	Wild Mammals	
+animal	a-dog_poodle	Standard Poodle	Dogs	
+animal	a-raccoon_poi_patriotic	Star-Spangled Raccoon	Wild Mammals	
+animal	a-cat_stripedtabby	Striped Tabby	Cats	
+animal	a-shark_tiger	Tiger Shark	Sea Life	
+animal	a-heron_tricolored	Tricolored Heron	Birds	
+animal	a-swan_trumpeter	Trumpeter Swan	Birds	
+animal	a-vulture_turkey	Turkey Vulture	Birds	
+animal	a-bear_black_legendary	Unique Black Bear	Wild Mammals	
+animal	a-deer_legendary	Unique Buck	Wild Mammals	
+animal	a-coyote_legendary	Unique Coyote	Wild Mammals	
+animal	a-crocodile_legendary	Unique Crocodile	Reptiles & Amphibians	
+animal	a-alligator_golf_course_legendary	Unique Golf Course Alligator	Reptiles & Amphibians	
+animal	a-panther_legendary	Unique Panther	Wild Mammals	
+animal	a-alligator_legendary	Unique Swamp Alligator	Reptiles & Amphibians	
+animal	a-fox_legendary	Unique White Fox	Wild Mammals	
+animal	a-boar_legendary	Unique Wild Boar	Wild Mammals	
+animal	a-chimpanzee_western	Western Chimpanzee	Wild Mammals	
+animal	a-osprey_western	Western Osprey	Birds	
+animal	a-otter_river_rare_white	White River Otter	Wild Mammals	
+animal	a-monkey_capuchin	White-Headed Capuchin	Wild Mammals	
+animal	a-deer_whitetailed	Whitetail Deer	Wild Mammals	
+animal	a-crane_whooping	Whooping Crane	Birds	
+animal	a-boar_wild	Wild Boar	Wild Mammals	
+animal	a-stork_wood	Wood Stork	Birds	
+animal	a-cockatoo_yellowcrested	Yellow-Crested Cockatoo	Birds	
+animal	a-damselfish_yellowtail	Yellowtail Damselfish	Sea Life	
+animal	a-dog_yorkshireterrier	Yorkshire Terrier	Dogs	
+animal	a-tuna_atlanticbluefin	Atlantic Bluefin Tuna	Sea Life	
+animal	a-sailfish_atlantic	Atlantic Sailfish	Sea Life	
+animal	a-cat_blotchedtabby	Blotched Tabby	Cats	
+animal	a-cat_mainecoon	Bullworth Longhair	Cats	
+animal	a-cat_chocolatelonghair	Chocolate Longhair	Cats	
+animal	a-dodo	Dodo	Birds	
+animal	a-frankenfish_standard	Frankenfish	Sea Life	
+animal	a-cat_gingerlonghair	Ginger Longhair	Cats	
+animal	a-group_cat	House Cat	Cats	
+animal	a-crab_secrearo	Karkinos	Sea Life	
+animal	a-duck_rare_colorful	Mosaic Mottled Duck	Birds	
+animal	a-swordfish_northatlantic	North Atlantic Swordfish	Sea Life	
+animal	a-jellyfish_manowar	Portuguese Man O' War	Sea Life	
+animal	a-cat_ragdoll	Ragdoll	Cats	
+animal	a-whale_sperm	Sperm Whale	Sea Life	
+animal	a-iguana_green_rare_red	Super Red Iguana	Reptiles & Amphibians	
+animal	a-cat_feral	Tabby	Cats	
+animal	a-alligator_twoheaded	Two-Headed Gator	Reptiles & Amphibians	

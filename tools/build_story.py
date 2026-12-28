@@ -20,5 +20,10 @@ for title, chapter in re.findall(r'^\s*\{0x[0-9A-F]+u, "((?:[^"\\]|\\.)+)", "[^"
     seen.add(k)
     if k in codes: rows.append('    { %s, %s, %s },' % (chapter, json.dumps(title, ensure_ascii=False), ', '.join('0x' + h for h in codes[k])))
     else: none.append(title)
-out.write_text('--!nonstrict\n-- The story\'s missions in order: chapter, name, codes (one of them done: the mission is done). Made by tools/build_story.py.\n-- Order: VISE (MIT). Codes: Save Garage by NotHGM (GPL-3.0).\nreturn {\n' + '\n'.join(rows) + '\n}\n', encoding='utf-8', newline='\n')
+# Left out by the lists above, found later: after which one, and the number their ticks are saved under. Titles and codes: Save Garage.
+LATER = [("Coming Home", 1, "Donnie's Drop", '0x0094c57a, 0xeab842ac, 0x063d968f', 93), ("Girls' Trip", 2, 'Moses', '0x6b92d0ba', 94), ('Play Nurse', 2, 'Daily Driver', '0xbcb712d0', 95),
+         ('Bricked Up', 3, 'South Leonida Real Estate', '0x02a29f45', 96), ('Another Life', 4, 'Lawyer Up', '0x41183694', 97)]
+for after, chapter, title, code, number in LATER:
+    at = next(i for i, r in enumerate(rows) if f'"{after}"' in r); rows.insert(at + 1, f'    {{ {chapter}, "{title}", {code}, id = {number} }},')
+out.write_text('--!nonstrict\n-- The story\'s missions in order: chapter, name, codes (one of them done: the mission is done). Made by tools/build_story.py.\n-- id: a mission added later. Ticks are saved under the number, so the others keep theirs.\n-- Order: VISE (MIT). Codes: Save Garage by NotHGM (GPL-3.0).\nreturn {\n' + '\n'.join(rows) + '\n}\n', encoding='utf-8', newline='\n')
 print(len(rows), 'missions, without a code:', none)

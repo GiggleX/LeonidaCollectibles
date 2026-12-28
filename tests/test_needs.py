@@ -4,7 +4,7 @@ import re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-main = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8'); a = main.index('function parts.lacks('); src = main[a:main.index('\nend\n', a) + 4].replace('(v: any): { string }', '(v)')
+main = (HERE.parent / 'scripts/completionist.luau').read_text(encoding='utf-8').replace('\t', '    '); a = main.index('function parts.lacks('); src = main[a:main.index('\nend\n', a) + 4].replace('(v: any): { string }', '(v)')
 names = re.findall(r'"([a-z]+\.[a-z_]+)"', src); assert len(names) == 24 and len(set(names)) == 24
 def pcall(f, *a):
     try: r = f(*a); return [True] + (r if isinstance(r, list) else [r])

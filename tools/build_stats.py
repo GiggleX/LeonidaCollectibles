@@ -44,7 +44,8 @@ for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*
     if k not in base or k not in kind or odd(base[k], kind[k]): left.append(m[2]); continue
     rows[m[1]] = shown(base[k])
 out = ['--!nonstrict', "-- The game's own numbers of each vehicle: speed, acceleration, asphalt handling, off-road handling, strength (of 100), then its off-road and street rating.",
-    '-- Made by tools/build_stats.py from the game (build 1.0.2.1). Standouts (k-) have the numbers of the model they are built on.', 'return {']
-out += [f'    ["{k}"] = {{ {", ".join(map(str, v))} }},' for k, v in rows.items()] + ['}']
+    '-- Made by tools/build_stats.py from the game (build 1.0.2.1). Standouts (k-) have the numbers of the model they are built on.', '-- Vehicles with the same numbers share one row: less memory.', 'local r = {']
+same = list(dict.fromkeys(tuple(v) for v in rows.values())); out += [f'    {{ {", ".join(map(str, v))} }},' for v in same] + ['}', 'return {']
+out += [f'    ["{k}"] = r[{same.index(tuple(v)) + 1}],' for k, v in rows.items()] + ['}']
 (lib / 'completionist_stats.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
 print(len(rows) - plain, 'of', len(rows) - plain + len(left), 'standouts; without:', left); print(len(base), 'models,', plain, 'of', plain + len(none), 'vehicles with numbers; without:', none)

@@ -39,3 +39,11 @@ m, on, frame = world(); on['open'] = True
 m.get('show')('first', None); m.get('show')(long, T(title='t'))
 assert [one(m.get('foot')(n)) for n in (4, 4, 5, 4)] == [long, long, None, None]
 print('ok   notice')
+
+# pictures: said once when none can be drawn, never after one was there, nothing while there is no screen
+def hint(draws, n=400, step=16.0, size=(1920.0, 1080.0)):
+    m, _, _ = world(); ui = T(viewport_size=lambda: list(size), draw_image=lambda *a: draws()); return [i for i in range(n) if one(m.get('no_pictures')(ui, i * step)) is True]
+assert len(hint(lambda: False)) == 1 and hint(lambda: False)[0] * 16 >= 5000
+assert hint(lambda: False, n=100, step=100.0) == [] and hint(lambda: True) == [] and hint(lambda: False, size=(0.0, 0.0)) == []
+late = iter([False] * 200 + [True] + [False] * 900); assert hint(lambda: next(late), n=1000) == []
+print('ok   pictures')

@@ -4,44 +4,58 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_wide import LIB, T, base, load, one, vals
 fmt = base()['string'].get('format')
-def world(cats, read=(), ticked=(), gangs=0):
+def world(cats, read=(), ticked=(), gangs=0, odd=()):
     w = T(); found = T(); m = load('completionist_counts')
     for id_, (n, all_, more) in cats.items():
         spots = [T(id=f'{id_}-{i}', names=T([1]), **more.get('spot', {})) for i in range(all_)]; [found.set(s.get('id'), True) for s in spots[:n]]
         w.set(id_, T(id=id_, spots=T(spots), found=n, total=all_, **{k: v for k, v in more.items() if k != 'spot'}))
-    m.get('use')(T(lists=w, found=found, ticked=T(**{t: True for t in ticked}), linked=load('completionist_linked'), L=lambda s: s, F=lambda f, *a: fmt(f, *a), read=lambda i: i in read, key=lambda: 'Space', gangs=lambda: gangs))
+    m.get('use')(T(lists=w, found=found, ticked=T(**{t: True for t in ticked}), linked=load('completionist_linked'), L=lambda s: s, F=lambda f, *a: fmt(f, *a), read=lambda i: i in read, recorded=lambda s: s.get('key') is not None, odd=lambda i: T([i]) if i in odd else None, key=lambda: 'Space', gangs=lambda: gangs))
     def ask(name, cat, raw=None, **k):
         m.get('tick')(5); c = one(m.get('of')(T(name=name, cat=cat, raw=raw, **k))); return c and {a: b for a, b in c.d.items()}
     return ask, w
 def test_totals():
-    ask, _ = world({'flamingo': (67, 125, dict(live=T([1]), seen=70))}, read=['flamingo']); c = ask('Flamingos', 'flamingo', 70, pct='x', of=100)
+    ask, _ = world({'meteorite': (67, 125, dict(live=T([1]), seen=70))}, read=['meteorite']); c = ask('Meteorites', 'meteorite', 70, pct='x', of=100)
     assert (c['game'], c['mod'], c['line'], c['odd']) == ('70', '67', '3 ticks are missing', True) and 'only gives a total' in c['why'] and 'Space' in c['todo'], c
-    ask, _ = world({'flamingo': (70, 125, dict(live=T([1]), seen=70))}, read=['flamingo']); c = ask('Flamingos', 'flamingo', 70, pct='x', of=100); assert c['same'] and not c.get('odd') and "doesn't say which" in c['why']
-    ask, _ = world({'race': (0, 17, {})}); c = ask('Races Won', 'race', 13, pct='x', of=30); assert c['line'] == '13 ticks are missing' and "doesn't tick itself" in c['why']
+    ask, _ = world({'meteorite': (70, 125, dict(live=T([1]), seen=70))}, read=['meteorite']); c = ask('Meteorites', 'meteorite', 70, pct='x', of=100); assert c['same'] and not c.get('odd') and "doesn't say which" in c['why']
+    ask, w = world({'race': (10, 40, {})}, read=['race']); c = ask('Races Won', 'race', 13, pct='x', of=30); assert c['line'] == '3 ticks are missing' and "isn't known" in c['why']
+    ask, w = world({'race': (10, 40, {})}, read=['race'], odd=['race']); c = ask('Races Won', 'race', 13, pct='x', of=30); assert 'only ticks these while' in c['why'] and 'Space' in c['todo']
+def test_codes():   # lists whose codes are used
+    ask, _ = world({'flamingo': (72, 125, dict(live=T([1]), seen=72, spot=dict(key=1)))}, read=['flamingo']); c = ask('Flamingos', 'flamingo', 72, pct='x', of=100); assert c['same'] and 'for each one' in c['why'], c
+    ask, _ = world({'meteorite': (2, 311, dict(live=T([1]), seen=3, proof=True))}, read=['meteorite']); c = ask('Meteorites', 'meteorite'); assert "can't read 309 of these" in c['why'], c
+    ask, _ = world({'meteorite': (2, 311, dict(live=T([1]), seen=3, proof=True, spot=dict(key=1)))}, read=['meteorite']); assert "isn't known" in ask('Meteorites', 'meteorite')['why']
+    ask, _ = world({'scoop': (3, 309, {}), 'garage': (3, 21, {})}); c = ask('SCOOP Containers', 'scoop'); assert c['line'] == 'New ones tick themselves' and 'from before' in c['why'] and 'Space' in c['todo'], c
+    assert ask('Garages', 'garage')['line'] == 'You tick this list yourself'
+    ask, _ = world({'wyman': (4, 15, {}), 'garage': (3, 21, dict(sure=True, spot=dict(key=1))), 'dive': (6, 8, dict(sure=True))}, read=['wyman', 'garage', 'dive']); c = ask('Garages', 'garage'); assert (c['game'], c['mod'], c['same']) == ('3', '3', True) and 'one by one' in c['why'] and ask("Kenton's Dive Sites", 'dive')['game'] == '6'
+    ask, _ = world({'wyman': (3, 15, dict(parts=10))}, read=['wyman']); c = ask("Wyman's Cars", 'wyman'); assert (c['game'], c['mod'], c['line']) == ('10', '3', 'Some of these tick themselves') and 'places of a car' in c['why'] and not c.get('same'), c   # its places by car, the ticks only once a car is complete
+    ask, _ = world({'garage': (5, 21, dict(sure=True, spot=dict(key=1)))}, read=['garage'], ticked=['garage-1', 'garage-2']); c = ask('Garages', 'garage'); assert (c['game'], c['mod'], c['line']) == ('3', '5', 'Some ticks are yours') and c['why'].startswith('2 of the ticks'), c
 def test_proved():
-    ask, w = world({'animal': (62, 226, {}), 'fish': (5, 35, {})}, read=['animal', 'fish']); c = ask('Animals', 'animal', 67, stat=T()); assert 'kinds of fish you caught: 5' in c['why'], c
+    ask, w = world({'animal': (62, 226, {}), 'fish': (5, 35, {})}, read=['animal', 'fish']); c = ask('Animals', 'animal', 67, stat=T()); assert c['same'] and not c.get('odd') and '62 animals and 5 fish' in c['why'], c
     w.get('fish').set('found', 4); c = ask('Animals', 'animal', 67, stat=T()); assert c['why'] == "The cause isn't known yet."
     ask, _ = world({'gang': (20, 39, {})}, read=['gang'], gangs=1); assert '1 of yours' in ask('Gang Operations', 'gang', 21, stat=T())['why']
     ask, _ = world({'gang': (20, 39, {})}, read=['gang'], gangs=0); assert ask('Gang Operations', 'gang', 21, stat=T())['why'] == "The cause isn't known yet."
-    ask, _ = world({'variant': (56, 130, {})}, read=['variant']); c = ask('Weapon Variants', 'variant', 20, stat=T()); assert c['line'] == '36 ticks too many' and 'you carry' in c['why']
+    ask, _ = world({'variant': (56, 130, {})}, read=['variant']); c = ask('Weapon Variants', 'variant'); assert (c['game'], c['mod'], c['line']) == ('56', '56', 'Both counts match') and 'Collections' in c['why'] and not c.get('odd') and not c.get('todo'), c
     ask, _ = world({'vehicle': (192, 282, {})}, read=['vehicle']); assert ask('Vehicles', 'vehicle', 195, stat=T())['why'] == "The cause isn't known yet."
     ask, _ = world({'weapon': (3, 9, {})}, read=['weapon'], ticked=['weapon-1']); assert 'made by hand' in ask('Weapons', 'weapon', 2, stat=T())['why']
     ask, w = world({'standout': (8, 10, {})}, read=['standout']); assert "isn't known" in ask('Standout Vehicles', 'standout', 9, stat=T())['why']
     w.get('standout').get('spots').get(10).set('names', None); assert "can't tell 1 of" in ask('Standout Vehicles', 'standout', 9, stat=T())['why']
+def test_stickups():
+    ask, w = world({'stickup': (7, 91, dict(sure=True)), 'drivethru': (2, 16, dict(sure=True))}, read=['stickup', 'drivethru']); c = ask('Stick Ups', 'stickup', 9, pct='x', of=50); assert 'you robbed 2' in c['why'] and c['odd'], c
+    assert ask('Stick Ups', 'stickup', 7, pct='x', of=50)['same'] and 'you robbed' not in ask('Stick Ups', 'stickup', 11, pct='x', of=50)['why']
+    c = ask('Drive-Throughs', 'drivethru'); assert (c['game'], c['same']) == ('2', True) and not c.get('todo')
 def test_units():
     m3 = T([1, 2, 3]); ask, w = world({'drone': (4, 14, dict(spot=dict(marks=m3)))}, read=['drone']); w.get('drone').get('spots').get(5).set('marks_n', 2); c = ask('Drone Trials', 'drone', 14, stat=T()); assert c['same'] and c['mod'] == '14', c
-    ask, w = world({'sit': (5, 10, {})}, read=['sit']); w.get('sit').get('spots').get(6).set('left', 'Jason still has to.'); assert ask('Meditation Spots', 'sit', 11, stat=T())['same']
+    ask, w = world({'sit': (5, 10, {})}, read=['sit']); [w.get('sit').get('spots').get(i).set('both', True) for i in (1, 2, 3, 4, 5, 6)]; w.get('sit').get('spots').get(6).set('left', 'Jason still has to.'); assert ask('Meditation Spots', 'sit', 11, stat=T())['same']; w.get('sit').get('spots').get(6).set('left', None); w.get('sit').get('spots').get(5).set('both', None); assert ask('Meditation Spots', 'sit', 9, stat=T())['same']   # one of the five counts once
     ask, _ = world({'card': (269, 480, {})}, read=['card']); c = ask('Trading Cards', 'card', 0, pct='x', of=15); assert vals(c['units']) == ['sets', 'cards'] and not c.get('odd')
     ask, _ = world({n: (1, 9, {}) for n in ('jump', 'base', 'bridge', 'knife')}, read=['jump', 'base', 'bridge', 'knife']); assert ask('Stunts', None, 4, sum=T(['jump', 'base', 'bridge', 'knife']), stat=T())['same']
 def test_none():
     ask, w = world({'egg': (0, 68, {}), 'art': (39, 112, {})}, read=['art']); c = ask('Secrets', 'egg'); assert (c['game'], c['line']) == ('No count', 'You tick this list yourself') and not c.get('odd')
-    assert ask('Ahol Street Art', 'art')['line'] == 'These tick themselves'; w.get('art').set('waiting', True); assert ask('Ahol Street Art', 'art')['mod'] == 'Not read yet'
+    assert ask('Ahol Street Art', 'art')['game'] == '39'; w.get('art').set('waiting', True); assert ask('Ahol Street Art', 'art')['mod'] == 'Not read yet'
     c = ask('Marked Bills', None, 52000, money=True); assert (c['game'], c['mod'], c['line']) == ('$52k', 'No list', 'Only a total')
     ask, _ = world({'hoop': (3, 100, dict(live=T([1])))}, read=['hoop']); c = ask('Hoops', 'hoop', None, stat=T()); assert c['game'] == 'Not read yet' and not c.get('odd')
     assert ask('Change', None, set=T()) is None
 def test_words():   # every text is in the table of translations
     s = (LIB / 'completionist_counts.luau').read_text(encoding='utf-8'); have = {l.split('\t')[0] for l in (LIB.parents[1] / 'tools/new_words.tsv').read_text(encoding='utf-8').split('\n')}
-    said = [x for x in re.findall(r'"((?:[^"\\]|\\.)*)"', re.sub(r'--[^\n]*', '', s)) if ' ' in x or x in ('opponents', 'tables')]; missing = [x for x in said if x not in have and x not in ('Fishing Spots', 'Magazines & Books', 'Vaults Hit')]; assert not missing, missing
+    said = [x for x in re.findall(r'"((?:[^"\\]|\\.)*)"', re.sub(r'--[^\n]*', '', s)) if ' ' in x or x in ('decks', 'animals')]; missing = [x for x in said if x not in have and x not in ('Fishing Spots', 'Magazines & Books', 'Vaults Hit')]; assert not missing, missing
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_') and callable(f): f(); print('ok  ', n)

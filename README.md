@@ -2,7 +2,7 @@
 
 ![Leonida Collectibles, a single-player mod for GTA VI: icons on the game's own map, cards with pictures and clues, automatic tracking](docs/project-image.jpg)
 
-Every collectible of GTA VI on the game's own map, with pictures and clues, ticked off as you find them: 53 lists with more than 4,000 entries. The menu shows what you still need for 100%, and what is left if you want everything.
+Every collectible of GTA VI on the game's own map, with pictures and clues, ticked off as you find them: 57 lists with more than 4,000 entries. The menu shows what you still need for 100%, and what is left if you want everything.
 
 A single-player mod for the PC version, built on [CompletionistVI](https://github.com/bigFloofster/CompletionistVI) by bigFloofster.
 
@@ -24,6 +24,8 @@ A single-player mod for the PC version, built on [CompletionistVI](https://githu
 
 ## What it does
 
+The pictures on this page are from version 1.1. In 1.2 the menu is laid out differently: the categories are on the left, with their lists and entries next to them.
+
 ### Icons and cards on the game's own map
 
 Each list has its own icon on the map, and what you still need also shows on the minimap when you get close. Point at an icon to see its picture, its clue and how far along you are.
@@ -43,51 +45,53 @@ Press **F3**, or **R3 + D-pad down**. **What Next** opens first and shows what i
 
 ![The What Next page: overall progress for 100% and for everything, and the lists closest to done](docs/menu-what-next.jpg)
 
-**Green is what the game wants for 100%. Gold is everything the mod knows.** Lists that don't count for 100% only have the gold bar.
+**Gold is everything the mod knows. Green is what the game wants for 100%.** Since 1.2 the menu shows one of the two at a time. Completionist Mode in the settings picks which: on, everything counts and the bars are gold. Off, they are green, and **Hide Extras** takes away the lists that 100% doesn't need.
 
 ![The Collectibles page: lists on the left, trading cards by set in the middle, the picked card with its clue on the right](docs/menu-collectibles.jpg)
 
 - **Pictures, clues and distances** for what you pick, and what else you still need close to it.
 - **Routes and tours.** Set a route to an entry, jump to the nearest one, or follow a tour through a list.
-- **Trading cards by set**, or all in one list, closest first.
+- **Search** is the first row of the menu. It looks through all lists, the missables and every piece of clothing.
+- **Groups** for trading cards, vehicles, weapons, animals and watches. They open and close, or show as one list.
 
 <details>
-<summary><b>More pages: Discovery, Jobs, Missables, Clothing</b></summary>
+<summary><b>More pages: Vehicles & Weapons, Crime, Missables, Clothing</b></summary>
 
-**Discovery:** vehicles, weapons, animals, fish, standout vehicles and weapon variants. Look up any vehicle with its picture and the game's own ratings, and sort them by speed or strength, for example.
+**Vehicles & Weapons:** vehicles, standout vehicles, weapons and weapon variants. Look up any vehicle with its picture and the game's own ratings, and sort them by speed or strength, for example. Animals and fish are under **Nature & Sea**. In 1.1 all of them were on one page, Discovery.
 
-![The Discovery page with the standout vehicles as pictures](docs/menu-discovery.jpg)
+![The standout vehicles as pictures, on the Discovery page of version 1.1](docs/menu-discovery.jpg)
 
-**Jobs:** what each place needs before it counts as completed, and what you have already taken there.
+**Crime:** what each place needs before it counts as completed, and what you have already taken there. In 1.1 this page was called Jobs.
 
-![The Jobs page with a gang operation: three of four things are taken](docs/menu-jobs.jpg)
+![A gang operation on the Jobs page of version 1.1: three of four things are taken](docs/menu-jobs.jpg)
 
-**Missables:** what you can miss for good, by chapter, with a warning before it closes. Later chapters stay hidden until you reach them.
+**Missables:** 118 things you can miss for good, by chapter, with steps and a warning before each one closes. The **Timeline** shows what you can do now, and before which mission each thing is gone. Later chapters stay hidden until you reach them.
 
-![The Missables page with chapter 1 open](docs/menu-missables.jpg)
+![The Missables page of version 1.1 with chapter 1 open](docs/menu-missables.jpg)
 
-**Clothing:** the stores and every piece, for Lucia and Jason.
+**Clothing:** the stores and every piece, for Lucia and Jason, from chapter 2 on.
 
-![The Clothing page with a store and what is still missing there](docs/menu-clothing.jpg)
+![The Clothing page of version 1.1 with a store and what is still missing there](docs/menu-clothing.jpg)
 
 </details>
 
 ### Also in it
 
 - **No story spoilers by default.** Missions are hidden and not tracked until you turn on **Story & Tasks** in the settings. Even then, missions you haven't done keep their names hidden until you reveal them.
+- **Mission details**, for the missions you can see: where they start, who plays, how they start, the time of day and tips.
 - **Automatic ticks** wherever the game records what you found. [See which lists that covers](#what-ticks-itself-and-what-doesnt).
 - **Ticks for each savegame.** Load another save and its own ticks come back.
-- **Keyboard and controller**, with shortcuts you can change and the right button pictures.
-- **Five languages:** English, Spanish, Romanian, German and Brazilian Portuguese. The mod follows the game's language, or the one you pick. Anything not translated shows in English.
+- **Keyboard and controller**, with the right button pictures. Pick any key or button you like for each action.
+- **Five languages:** English, Spanish, Romanian, German and Brazilian Portuguese. The mod follows the game's language, or the one you pick. Anything not translated shows in English, such as the texts of missions, missables and challenges.
 - **Teleport** to an entry, if you want it. It's off, and out of sight, until you turn it on in the settings.
-- **All 55 trophies**, search, a history of your sessions and six colour themes.
+- **All 55 trophies**, a history of your sessions, six colour themes, and a menu size of 75, 100 or 125%.
 
 ## What you need
 
 | | |
 |---|---|
 | Game | GTA VI, version **1.0.2.1** |
-| Script extender | **[VISE](https://github.com/letilav0/VISE) 1.0.1 or newer**, installed in your mod loader. **1.1.0 is recommended**, because this version was only tested on it |
+| Script extender | **[VISE](https://github.com/letilav0/VISE) 1.0.1 or newer** in your mod loader. If it is missing, [the installer can add it](#no-vise-yet). **1.1.0 is recommended**, because this version was only tested on it |
 | System | Windows 10 or 11, and about 60 MB of space |
 
 **Which mod loader?** The mod needs VISE, not one particular loader. It has only been proven to work on **Vodka-continued with game version 1.0.2.1**. The installer accepts any mod loader folder that has `vise_core.dll` and a `scripts` folder in it, but other loaders are untested. ViceHook does not replace VISE.
@@ -96,15 +100,18 @@ Press **F3**, or **R3 + D-pad down**. **What Next** opens first and shows what i
 
 ## Install
 
-1. Install VISE in your mod loader if you don't have it yet, and start the game once to check that it works.
-2. Close the game.
-3. Download **LeonidaCollectibles.zip** from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest).
-4. Unzip it anywhere and double-click `install.bat`.
-5. Start the game and press **F3**, or **R3 + D-pad down** on a controller.
+1. Close the game.
+2. Download **LeonidaCollectibles.zip** from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest).
+3. Unzip it anywhere and double-click `install.bat`.
+4. Start the game and press **F3**, or **R3 + D-pad down** on a controller.
 
-The installer looks for your mod loader and your game, and asks for the folder if it can't find one. If VISE is missing, it says so and changes nothing. If your VISE lacks something the mod needs, the mod tells you when the game starts. It has only been tried on one PC so far, so please [report it](#report-a-problem) if it doesn't work on yours.
+The installer looks for your mod loader and your game, and asks for the folder if it can't find one. If it finds several mod loaders, it asks which one you play with. If your VISE lacks something the mod needs, the mod tells you when the game starts. It has only been tried on one PC so far, so please [report it](#report-a-problem) if it doesn't work on yours.
 
 **Where do the pictures come from?** The zip contains no pictures from the game. The installer takes them, and the descriptions of the vehicles, out of your own copy, and only reads the game's files. Please don't share a folder that has them in it.
+
+### No VISE yet?
+
+**This part is experimental.** If your mod loader has no VISE, `install.bat` offers to install it, and asks before it does anything. It downloads the newest version from [VISE's own page](https://github.com/letilav0/VISE/releases), checks the download and runs VISE's own installer. This was only tried in test folders so far, and there are many mod loaders. If it doesn't work with yours, install VISE yourself and run `install.bat` again.
 
 <!-- add-on: start -->
 ## Optional: mouse and update notice
@@ -113,12 +120,15 @@ The mod works fully with keyboard and controller. If you also want one of these,
 
 - **Mouse in the F3 menu:** point, click and scroll. The camera stays still while the menu is open.
 - **Update notice:** a message in the game when a new version is out.
+- **Copy a link:** some missables have a link to a guide. One key copies it, so that you can paste it into your browser.
 
 **Install:** install the mod first. Then download **Optional-Mouse-Addon** from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest), close the game, unzip it and run its `install.bat`. It needs VISE **1.1.0** or newer. Its `uninstall.bat` takes it out again.
 
-**Does it go online?** Only to ask GitHub for the number of the newest version, when the game starts and every 30 minutes. It sends no data about you, though GitHub sees your IP address, as with any website. It downloads and installs nothing. A switch in the mod's settings turns this off, and then it doesn't go online at all.
+**Have the add-on from 1.1 already?** Get the new one, 1.1.0, for copying links. `update.bat` only updates the mod, so install the add-on again yourself.
 
-**Your antivirus may flag it.** It's a new, unsigned file that reads the mouse and goes online, and some programs are wary of that. If yours blocks it, leave it out. The mod loses nothing but these two extras. You can read the [source](addon) and build the file yourself.
+**Does it go online?** Only to ask GitHub for the number of the newest version, when the game starts and every 30 minutes. It sends no data about you, though GitHub sees your IP address, as with any website. It downloads and installs nothing. A switch in the mod's settings turns this off. Then it only goes online when you press the button that looks for a newer version.
+
+**Your antivirus may flag it.** It's a new, unsigned file that reads the mouse, copies links and goes online, and some programs are wary of that. If yours blocks it, leave it out. The mod loses nothing but these three extras. The add-on never reads your clipboard. You can read the [source](addon) and build the file yourself.
 
 The add-on has the same licence as the mod and uses the VISE SDK (MIT).
 <!-- add-on: end -->
@@ -130,19 +140,21 @@ The add-on has the same licence as the mod and uses the VISE SDK (MIT).
 | | Keyboard | Xbox | PlayStation |
 |---|---|---|---|
 | Move | Arrow keys | D-pad | D-pad |
-| Previous / next page | Q / E | LB / RB | L1 / R1 |
+| Another category | Q / E | LB / RB | L1 / R1 |
 | Open a list, set a route | Enter | A | Cross |
 | Tick or untick an entry, start a tour on a list | Space | X | Square |
 | Go to the nearest one | F | Y | Triangle |
 | Put a list on the map, or take it off | M | LT | L2 |
 | To find / Found / All | V | View | Share |
+| Search, in the first column | Space | X | Square |
 | Next place, if an entry has several | N | RS | R3 |
-| Trading cards: by set or all. Vehicles: category and sorting | G | RS | R3 |
+| Groups, or all in one list. Vehicles: category and sorting | G | RS | R3 |
 | Reveal a hidden mission (press twice) | R | RS | R3 |
 | Show a safe code | C | LS | L3 |
+| Copy the link to a guide (needs the add-on) | L | RS | R3 |
 | Back, close | Backspace | B | Circle |
 
-The bottom of the menu always shows what the buttons do at that moment. You can change them under **Settings > Keybinds**, except moving, opening, back and the page buttons. If two clash, the lower one is marked and stays off until you pick another. LT and RT only work in a vehicle while it stands still.
+The bottom of the menu always shows what the buttons do at that moment. You can change them under **Settings > Keybinds**, except moving, opening, back and the category buttons: pick an action, then press the key or button you want. F4, F5, F6 and F8 to F11 can't be used. If two clash, the lower one is marked and stays off until you pick another. LT and RT only work in a vehicle while it stands still.
 
 ### On the open map
 
@@ -152,16 +164,20 @@ The bottom of the menu always shows what the buttons do at that moment. You can 
 | Cards on and off | H | Hold Y |
 | The mod's icons on and off | J | Both sticks pressed in (L3 + R3) |
 
+With **Teleport** on in the settings, T or X on a card takes you there: press it twice, then close the map.
+
 If a card says "The game ticks this one itself", there is nothing for you to do.
 
 ### Good to know
 
 - **Nearest one without the menu:** press **R3 + D-pad up**. Press it again for the next one.
 - **Installed the mod late in the game?** Most lists pick up what you found before. [Some don't](#found-before-you-installed-the-mod).
+- **Does F3 clash with something else?** You can also change every key before you start the game, in `scripts\lib\completionist_keys.luau` in your mod loader's folder. Updates leave that file alone.
+- **What does that sign mean?** The **Menu Guide**, the first entry of the settings, explains the colours and signs.
 - **A round "!" next to a list** means that the game's count and the ticks differ. Pick the list to see both numbers, and what you can do.
 - **Want to search for yourself?** **Hint Area** in the settings shows a circle of 5 to 150 m instead of the exact spot.
 - **Missables warnings** come when something is about to close. **Missables: Warning** in the settings sets how early, or turns them off. While missions are hidden, the warning doesn't name them.
-- **Prefer the old, narrow menu?** It's still there under **Settings > Menu Layout**. **Menu Pages** hides pages you don't need and changes their order.
+- **Menu Pages** in the settings hides pages you don't need and changes their order. **Reset Settings** puts everything back to default and leaves your ticks alone.
 
 ## What ticks itself, and what doesn't
 
@@ -169,38 +185,41 @@ The mod can only tick what the game records. For some things the game remembers 
 
 | How it works | Lists |
 |---|---|
-| **Ticks itself** | Trading cards¹, gold doubloons¹, Ocio wreck, hoops, WAiNK locations, underwater finds, street art, magazines, No Flusher tags, 1010 murals, gang operations, drug labs, Kitty Litter labs, all stunts, meditation spots, race challenges, drone trials, shooting ranges¹, luxury watches³, playlists³, vehicles, standout vehicles², weapons, weapon variants, animals, fish, Bret's decks |
-| **Only when the numbers agree** | Bank jobs, payday loan jobs, smash 'n' grabs. The game remembers that you robbed a place, but only counts it once you took everything |
-| **Only while you play with the mod** | Flamingos, meteorites, gym memberships. When the game's count goes up, the mod ticks the closest one near you |
-| **By hand, with the game's own total** | Stick ups, races won, pool, mini golf, video games |
-| **By hand** | Books and comics, secrets and easter eggs, safes, SCOOP containers, book swaps, towable ATMs, garages, Kenton's dive sites, Wyman's cars, Kirk's effigies |
-| **Some of each** | Missables: 37 of the 94 tick themselves, 2 more only while you play with the mod, and the rest you tick by hand |
+| **Ticks itself** | Trading cards, flamingos, hoops, gold doubloons¹, WAiNK locations and the other posters, street art, playlists², luxury watches², styles, magazines and books³, underwater finds, all stunts, race challenges, drone trials, meditation spots, gang operations, banks, vaults, payday loans, smash 'n' grabs, stick ups, drive-throughs, book swaps, garages, vehicles, standout vehicles, weapons, weapon variants, animals, fish |
+| **Ticks itself while the numbers add up** | Races, challenges, video games, pool, mini golf, messages in a bottle, meteorites. If the single ones don't add up to the game's own total, the mod doesn't guess. The menu says so, and you tick them by hand. For meteorites, it then ticks the closest one when the total goes up |
+| **Once complete** | Kenton's dive sites, when you have all treasures of a wreck. Wyman's cars, when you have all places of a car |
+| **Some of each** | Missables: 78 of the 118. Gym memberships: 8 of the 10. Shooting ranges: the 12 with medals. Meteorites: 297 of the 311 can be told apart. SCOOP containers: when you open them |
+| **By hand** | Safes, towable ATMs, arcade machines, Kirk's effigies, secrets and easter eggs, 40 missables |
 | **Ticks itself, for each character** | Clothing. You can't tick it by hand |
 
-¹ Except for two cards, one doubloon and four shooting ranges.<br>
-² Except for 15 that the mod can't tell apart for sure. They only tick while you play with the mod, and Bret's Rebel is always ticked by hand.<br>
-³ A watch or playlist that you can find in several places counts once.
+¹ While you play. For the ones from before, see below.<br>
+² A watch or playlist that you can find in several places counts once.<br>
+³ By title. One that lies in several places counts once.
 
 ### Found before you installed the mod
 
-**Flamingos, meteorites, gym memberships and up to 15 standout vehicles** you already found still show as open, because the mod can't tell which ones they were. The game's own total next to them is right. Tick those by hand.
+Nearly everything in the first three rows also ticks what you found before. The exceptions:
 
-Lists that need a tick by hand start empty too.
+- **Gold doubloons:** in the save we tried, the game counted six, but didn't say which. If the game's total is higher than your ticks, tick the missing ones by hand.
+- **SCOOP containers** you opened before only tick if the game still has them in its list. Look through the rest yourself.
+- **Lists that need a tick by hand** start empty.
 
 ### What to expect
 
-- **Flamingos** tick at the closest spot when the game counts a new one. If the wrong one is ticked, correct it by hand and please report it.
-- **Jobs:** what has to be taken comes from guides, and what you have taken comes from your save. Where guides disagree, the entry says "not certain". For stick ups, most cards show whether you have robbed the store, but you tick them by hand, because it isn't clear yet when one counts.
-- **Missables:** 23 of the 94 are marked "Not certain", and countdowns can be approximate, because the story isn't played in a strict order. Don't rely on the page alone for something you really want.
+- **You can't tick everything by hand any more.** Entries that surely tick themselves are locked, because a wrong tick would hide what is still missing. If you want to tick them anyway, turn on **Manual Ticks** in the settings.
+- **Wrong ticks can go away.** While Manual Ticks is off, the mod compares the ticks you made by hand with the game, after loading and every few minutes. If the game says twice that you don't have something, that tick goes. The mod keeps a copy of your ticks first, and `vise.log` names each one.
+- **Missables:** 26 of the 78 that tick themselves say "Ticked, but not certain", because nobody has seen that work in the game yet. If one is wrong, take the tick away and the mod won't set it again. 51 entries are marked as uncertain in what they say, and countdowns can be approximate, because the story isn't played in a strict order. Don't rely on the page alone for something you really want.
+- **Not seen in the game yet:** messages in a bottle, pool and mini golf should tick themselves, but nobody has watched them do it.
+- **Jobs:** what has to be taken comes from guides, and what you have taken comes from your save. Where guides disagree, the entry says "not certain".
 - **Clothing:** the game only shows the wardrobe of the character you are playing. The other one shows "?" until you have played them once with the mod. A store leaves the map once both own everything it sells.
 - **Savegames:** ticks made by hand are kept for each manual save. The autosave is one shared slot, so use manual saves if you have several playthroughs. The mod never writes to your savegames.
 
 ## Known issues and limits
 
-- **Starting a new game can keep old ticks.** Ticks that the mod keeps itself can carry over from your earlier game: Wyman's Cars, missables, everything you ticked by hand, and things ticked because you were close, such as flamingos. What the game records itself starts fresh. Until the next update fixes this, let the new game save once, then untick them by hand in the F3 menu. If you do it before that save, your earlier game can lose those ticks too.
+- **An empty black box** can show next to the icon under the cursor on the map while the mod's cards are on. It only looks wrong. **H**, or holding **Y** on a controller, turns the cards off.
+- **Homestead can leave the mouse unable to turn the camera.** After you open and close Homestead, press **F6** once to fix it. F6 is the mouse lock of Vodka Continued, and Homestead can leave it off. This was seen with Homestead 0.5.0. It seems to come from Homestead itself, not from this mod, and has been reported to its author.
+- **Typing in the search** with a keyboard is experimental. Other mods also react to the keys you type.
 - The stats of standout vehicles say **TBD**. The real numbers come in a later version.
-- Which bank has the eighth vault isn't certain. **Vaults Hit** lists two candidates and says so.
-- Meteorites are probable spots from the map data, not confirmed ones.
 - Some entries have no known place, such as ordinary vehicles and weapons, the Assassin Nipper .38 and the Revolutionary Azure. They have no icon on the map.
 - Spanish and Romanian are less complete than the other languages.
 
@@ -208,9 +227,11 @@ Lists that need a tick by hand start empty too.
 
 **Update:** close the game and double-click `update.bat`. It gets the newest version from this page's releases, checks the download and installs it. Your ticks and settings stay. It only goes online when you run it.
 
+**Two menus on one key?** `install.bat` and `update.bat` look for other copies of this mod and offer to move them to `completionist_backup`. Nothing is deleted.
+
 **Coming from 1.0.0?** That version has no `update.bat` yet. Download the new zip and run its `install.bat` once.
 
-**Uninstall:** double-click `uninstall.bat`. It removes only this mod's files. Your ticks stay in `scripts\.data\completionist.json`.
+**Uninstall:** double-click `uninstall.bat`. It removes only this mod's files. Your ticks stay in `scripts\.data\completionist.json`, and your keys in `scripts\lib\completionist_keys.luau`.
 
 **Back to CompletionistVI:** your old version is in `completionist_backup` in your mod loader's folder. Uninstall this mod, then copy the files from there back into `scripts`.
 
@@ -219,9 +240,10 @@ Lists that need a tick by hand start empty too.
 ## Report a problem
 
 1. Open the menu, go to **Settings** and choose **Report a Problem**. This adds details to `vise.log`.
-2. [Open an issue](https://github.com/GiggleX/LeonidaCollectibles/issues) with that file, your mod loader, your VISE version and what you were doing.
+2. Close the game and double-click `report.bat` in the folder you installed the mod from. It puts your newest save, `vise.log` and the mod's own files into one zip.
+3. [Open an issue](https://github.com/GiggleX/LeonidaCollectibles/issues) and say what is wrong, which mod loader and VISE version you use, and what you were doing. Add the zip if you like.
 
-Look through `vise.log` before you post it, because it can contain folder names from your PC.
+**Issues on GitHub are public,** and so is every file you add. Whoever has your save can probably play on from it. `report.bat` explains each file and lets you leave it out. It sends nothing itself, and a report without the zip helps too.
 
 ## Build it yourself
 
@@ -236,18 +258,20 @@ This is not Save Garage, not an official version of it, and not made, checked or
 | Part | By | Licence |
 |---|---|---|
 | The mod this one is built on: [CompletionistVI](https://github.com/bigFloofster/CompletionistVI) 1.6.0 | bigFloofster | MIT |
-| Codes of the items, robberies, races, vehicles and animals; how the game marks what was taken at a job; names of the clothes, watches and optional tasks: [Save Garage](https://github.com/NotHGM/save-garage) | NotHGM | GPL-3.0 with additional terms |
+| Codes of the items, robberies, races, vehicles and animals; how the game marks what was taken at a gang operation, bank or store; names of the clothes, watches and optional tasks: [Save Garage](https://github.com/NotHGM/save-garage) | NotHGM | GPL-3.0 with additional terms |
 | Reading the map's camera, and the names the game uses for race challenges, shooting ranges and drone races: [Leonida-Map-Tracker](https://github.com/dimouch-design/Leonida-Map-Tracker) | LeonidaInteractiveMap contributors | MIT |
 | Clues, many places, the sets of the standout vehicles, which banks have a vault, and the names of the playlists, shortened, safe codes masked: [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) | fbritoferreira | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Places of the doubloons, as in Save Garage's map: [GTAVIMap](https://jeanropke.github.io/GTAVIMap/) | jeanropke | its data may be reused, subject to the rights of the game's owners |
+| Codes of the treasures, books, book swaps, messages in a bottle, races, challenges, pool, mini golf, video games and 15 standout vehicles; names of the races and challenges; which book has which code: [GTA-VI-Save-Library](https://github.com/whiteshark-1975/GTA-VI-Save-Library) | whiteshark-1975 | GPL-3.0 |
+| Places of the doubloons, two of the books and the Backroom Weed Front, as in Save Garage's map: [GTAVIMap](https://jeanropke.github.io/GTAVIMap/) | jeanropke | its data may be reused, subject to the rights of the game's owners |
 | Which animal has which picture, the order of the story, and how teleport waits for the place to load: [VISE](https://github.com/letilav0/VISE) | letilav0 | MIT |
 | Starting point of the missables page: [GTA 6 all missables guide](https://www.reddit.com/r/grandtheftauto/comments/1ytprkb/gta_6_all_missables_guide/) on Reddit, written anew and added to. That guide credits its upgrade route to Gatabud on YouTube | the author of that post | list of facts, no text taken over |
+| Some of the places in VISE and CompletionistVI trace back to it: [gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes) | shyncf-source | "Shared for modding research", credit welcome |
 | Reading the game's picture file: [bcpack-rs](https://github.com/Ahmet-Dedeler/bcpack-rs); silicon-rans | Ahmet Dedeler; Microsoft | MIT |
 
-The places of the hoops and the sets of the standout vehicles were read from the game's own files. Which of the game's pictures belongs to which entry was first worked out by comparing them with the gallery of LootGoblin Tracker by [Matotoru](https://github.com/Matotoru). None of its pictures, texts or places are in here.
+The places of the flamingos and meteorites with their codes, the places of the hoops, the messages in a bottle, the races and 12 arcade machines, and the sets of the standout vehicles were read from the game's own files. Which of the game's pictures belongs to which entry was first worked out by comparing them with the gallery of LootGoblin Tracker by [Matotoru](https://github.com/Matotoru). None of its pictures, texts or places are in here.
 
 Leonida Collectibles as a whole is under the **GNU General Public License, version 3** ([LICENSE.txt](LICENSE.txt)). You may share and change it under the same licence, with `LICENSE.txt`, [CREDITS.md](CREDITS.md) and the `licenses` folder kept with it. It comes with no warranty.
 
-What gang operations need was put together from several players' guides: facts only, no text taken over.
+What gang operations need, where and how missions start, and the later missables were put together from several players' guides and gta.wiki: facts only, no text taken over.
 
 The pictures and descriptions the installer takes out of your game, and the game shown in the screenshots, are © Rockstar Games. This mod is not made or endorsed by Rockstar Games or Take-Two Interactive.

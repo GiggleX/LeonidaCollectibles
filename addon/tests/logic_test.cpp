@@ -27,6 +27,19 @@ int main()
     p.move(192, -108, 1920, 1080);
     assert(p.x > .599f && p.x < .601f && p.y > .399f && p.y < .401f);
     p.move(-99999, 99999, 1920, 1080);
+    // the movement: the launcher's while it reads, the hook's when it stops
+    Movement m;
+    const auto step = [&m](std::uint64_t now, bool came, long raw, long hook) { long y = 0; m.choose(now, hook != 0, came, raw, 0, hook, y); return hook; };
+    assert(step(1000, false, 0, 5) == 5); // never read: the hook at once
+    assert(step(1010, true, 7, 5) == 7 && step(1020, true, 7, 0) == 7);
+    assert(step(5000, false, 0, 5) == 0 && step(5010, true, 6, 0) == 6); // a tick late is not twice
+    assert(step(6000, false, 0, 5) == 0 && step(6050, false, 0, 5) == 0 && step(6100, false, 0, 5) == 15); // stopped: nothing is lost
+    assert(step(6110, false, 0, 5) == 5 && step(6120, true, 3, 5) == 3); // and back
+    long none = 0; // Windows tells of moves but not how far
+    m.choose(6130, true, false, 0, 0, none, none);
+    assert(m.raw);
+    m.choose(6230, true, false, 0, 0, none, none);
+    assert(!m.raw && none == 0);
     char text[160];
     write_pointer(text, sizeof(text), p, 3, -120, true);
     assert(std::string(text) == R"({"x":0.00000,"y":1.00000,"buttons":3,"wheel":-120,"moved":true})");
@@ -37,5 +50,15 @@ int main()
     for (const char* bad : {"", "{}", R"({"tag_name":null})", R"({"tag_name":"v"})", R"({"tag_name":"1..2"})", R"({"tag_name":"1.2."})",
                             R"({"tag_name":"1.2-beta"})", R"({"tag_name":"1.2\"})", R"({"tag_name":"1)", R"({"tag_name":"123456789012345678901"})", R"({"tag_name")"})
         assert(version_in(bad).empty());
+    // the link
+    char link[kMostLink + 1];
+    assert(link_in(R"({"url":"https://www.reddit.com/r/GTA6/comments/1yjlyh0/a_b/"})", link) == 51 && std::string(link) == "https://www.reddit.com/r/GTA6/comments/1yjlyh0/a_b/");
+    assert(link_in(R"({"url": "https:\/\/a.b\/c?d=1&e=%20#f"})", link) && std::string(link) == "https://a.b/c?d=1&e=%20#f");
+    assert(link_in("{\"url\":\"https://a.b/" + std::string(kMostLink - 12, 'x') + "\"}", link) == kMostLink);
+    assert(!link_in("{\"url\":\"https://a.b/" + std::string(kMostLink - 11, 'x') + "\"}", link));
+    for (const char* bad : {"", "{}", R"({"url":1})", R"({"url":""})", R"({"url":"http://a.b"})", R"({"url":"https://"})", R"({"url":"https://a"})", R"({"url":"https://.b"})",
+                            R"({"url":"https://a.b@c.d/"})", R"({"url":"https://a.b:8/"})", R"({"url":"https://a.b/ x"})", R"({"url":"https://a.b/\nx"})", R"({"url":"https://a.b/\u0041"})",
+                            R"({"url":"https://a.b/é"})", R"({"url":"https://a.b/)", R"({"url":"https://a.b/\)", R"({"url":"calc.exe"})", R"({"url":"https://a.b/$x"})"})
+        assert(!link_in(bad, link));
     std::puts("ok");
 }

@@ -70,6 +70,17 @@ def fits(code, sid):
     return not car or bool(car & words(name_of[sid]))
 can = {c: {i for i in mine + unknown if fits(c, i)} for codes, mine in sets.values() for c in codes}
 code_of, why = {}, {}
+# A named recipe with the same preset as the code (standout_named.tsv, made by read_presets.py), and a model whose name only one vehicle left for the code has
+tsv = lambda f: [l.split('\t') for l in (HERE / f).read_text(encoding='utf-8').splitlines() if l[0] != '#']
+base = {int(c, 16): m for c, m in tsv('standout_base.tsv')}
+sure = {int(c, 16): (next(i for i, n in name_of.items() if n == name), 'named recipe', f'Save Garage has it by name, with the preset {p} of the code') for c, name, p in tsv('standout_named.tsv')}
+for c, v in can.items():
+    hit = [i for i in v if base.get(c) in words(name_of[i])]
+    if c not in model and c not in sure and len(hit) == 1: model[c] = base[c]; sure[c] = (hit[0], 'model', 'the only vehicle of this model')
+for c, (sid, rule, how) in sure.items():
+    if c not in can: continue
+    code_of[sid] = c; why[sid] = (rule, how, len(can[c])); del can[c]
+    for v in can.values(): v.discard(sid)
 def settle():
     """One step: a code with one vehicle left, a vehicle with one code left, or as many codes as vehicles among themselves."""
     for c, v in can.items():
@@ -81,11 +92,18 @@ def settle():
         if sum(bool(w) and w <= v for w in can.values()) == len(v):
             for c in can:
                 if not can[c] <= v and can[c] & v: can[c] -= v; return settle()
+# The game's own preset names say which vehicle these are (GTA-VI-Save-Library, GPL-3.0: "vehiclepreset_rebel_excon_hunting_preset1" and so on; each hashes to its code)
+NAMED = {0xec0dafbb: 's-applesauce-bobcat', 0x0f51f064: 's-brets-rebel', 0x5cc52481: 's-class-act-comet', 0x3bc3e9f7: 's-emancipator-stallion', 0xac584927: 's-holdout-sungrazer', 0xa15322a7: 's-obsidian-sovereign'}
+for c, sid in NAMED.items():
+    code_of[sid] = c; why[sid] = ('named', "the game's own preset name", 1); can.pop(c, None)
+    for v in can.values(): v.discard(sid)
 while step := settle():
     code_of[step[1]] = step[0]; why[step[1]] = ('set and model', step[2], len(can[step[0]])); del can[step[0]]
     for v in can.values(): v.discard(step[1])
+# The recipe of this name has a preset that the game's file keeps with another number than the code left over for it
+DOUBT = {'s-emancipator-stallion'}
 # Elimination alone is no proof: neither a set on the map nor a model speaks for it. That one is left fully by hand, not in a group of one
-alone = [sid for sid, c in code_of.items() if sid in unknown and c not in model]
+alone = [sid for sid, c in code_of.items() if c not in NAMED and c not in model and (sid in unknown or sid in DOUBT)]
 for sid in alone: del code_of[sid]; why[sid] = ('open', 'by elimination alone: no set on the map, no model', '')
 for name, sid, p, k in adds['standout']:
     if sid in code_of: k.append(code_of[sid])

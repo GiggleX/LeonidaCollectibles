@@ -7,7 +7,7 @@ SRC = (HERE.parent / 'scripts/lib/completionist_saves.luau').read_text(encoding=
 BASE = 0x140000000
 class Game:
     def __init__(g, disk=None, file=None):
-        g.disk = disk if disk is not None else {}; g.file = file if file is not None else {}; g.n = 0; g.writes = 0; g.name = None; g.pending = False; g.logs = []; g.boot()
+        g.disk = disk if disk is not None else {}; g.file = file if file is not None else {}; g.n = 0; g.writes = 0; g.name = None; g.pending = False; g.logs = []; g.at = None; g.boot()
     def boot(g):
         g.ticked, g.unsure = T(), T(); [g.ticked.set(i, True) for i in g.file.get('ticked', [])]; g.writes = 0; g.name = None
         def read(at, n):
@@ -24,13 +24,13 @@ class Game:
             g.ticked.d.clear(); g.unsure.d.clear()
             for i in (g.file.get('ticked', []) if t is None else t.d): g.ticked.set(i, True)
         def keep(k, t): g.file[k] = [t.d[i + 1] for i in range(t.n())]; return True
-        G = dict(vise=T(memory=T(read=read), native=T(call=native)), pcall=pcall, tonumber=lambda v, b=None: v if isinstance(v, (int, float)) else int(v, b or (16 if v[:2] == '0x' else 10)), tostring=show,
+        G = dict(vise=T(memory=T(read=read), native=T(call=native)), pcall=pcall, tonumber=lambda v, b=None: v if isinstance(v, (int, float)) else float(v) if '.' in v else int(v, b or (16 if v[:2] == '0x' else 10)), tostring=show,
                  buffer=T(readstring=lambda b, o, n: b[int(o):int(o) + int(n)].decode('latin1')), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)),
                  math=T(max=max, floor=math.floor), string=T(match=match, sub=lambda s, i, j: s[int(i) - 1:int(j)], byte=lambda s, i: ord(s[int(i) - 1]), format=lambda f, *a: f % a),
                  table=T(insert=lambda t, v: t.set(t.n() + 1, v), concat=lambda t: ''.join(t.d[i + 1] for i in range(t.n()))))
         G['string'].set('len', len)
         g.m = Lua(G).run(SRC, 'saves')[0]
-        g.m.get('use')(T(log=g.logs.append, keep_lines=keep, get=lambda k: T(g.file.get(k, [])), ticks=lambda: g.ticked, unsure=lambda: g.unsure, sure=lambda: g.unsure.d.clear(), load=load))
+        g.m.get('use')(T(log=g.logs.append, keep_lines=keep, get=lambda k: T(g.file.get(k, [])), ticks=lambda: g.ticked, unsure=lambda: g.unsure, sure=lambda: g.unsure.d.clear(), load=load, progress=lambda: g.at))
     def go(g, sec=12, fell=False):
         for _ in range(sec * 2): g.m.get('look')(0.5, BASE, fell)
     def load(g, slot, seen=True):
@@ -53,6 +53,25 @@ def test_counted_tick_goes_with_an_unsaved_game():
     g = Game(old(0)); g.load(0); g.auto('x'); g.load(0); assert g.has() == [], g.logs; g.auto('y'); g.save(0); g.load(0); assert g.has() == ['y']
 def test_same_slot_without_the_load_signal(): g = Game(old(0)); g.load(0); g.save(0); g.auto('x'); g.m.get('look')(0.5, BASE, True); g.go(3); assert g.has() == []
 def test_other_slot_without_the_load_signal(): g = Game(old(0, 1)); g.load(0); g.hand('a'); g.load(1, seen=False); assert g.has() == []
+def test_new_game():   # nothing is loaded, the name of the old save stays, only the progress starts again
+    for late in (0.0, None):
+        g = Game(old(0)); g.at = 53.7; g.load(0); g.hand('a'); g.save(0); g.auto('x'); g.at = late; g.go(); assert g.has() == [], g.logs
+        g.hand('n'); g.auto('m'); assert g.has() == ['m', 'n']; g.at = 0.4; g.go(); assert g.has() == ['m', 'n'], g.logs
+        g.save(15); g.hand('o'); g.at = 53.7; g.load(0); assert g.has() == ['a'], g.logs; g.at = 0.4; g.load(15); assert g.has() == ['m', 'n', 'o'], g.logs
+        g.boot(); g.load(15); assert g.has() == ['m', 'n', 'o']; g.at = 53.7; g.load(0); assert g.has() == ['a']
+def test_new_game_from_the_autosave():   # its slot is written over by the new game
+    g = Game(old(15)); g.at = 30.0; g.load(15); g.hand('a'); g.save(15); g.at = 0.0; g.go(); assert g.has() == []; g.save(15); assert g.has() == []; g.at = 0.0; g.load(15); assert g.has() == [], g.logs
+def test_new_game_before_an_update_of_the_mod():   # ticks from 1.1 have no progress next to them
+    g = Game(old(0)); g.load(0); g.hand('a'); g.save(0); assert 'save_at' not in g.file or not g.file['save_at']; g.boot(); g.at = 40.0; g.load(0); assert g.has() == ['a']; g.at = 0.0; g.go(); assert g.has() == [], g.logs
+    g = Game(old(0)); g.load(0); g.hand('a'); g.save(0); g.boot(); g.at = 0.0; g.load(0); assert g.has() == [], g.logs
+def test_saved_without_the_mod():   # another playthrough went into the slot; further on in the same one is fine
+    g = Game(old(0)); g.at = 50.0; g.load(0); g.hand('a'); g.save(0); g.boot(); g.at = 51.0; g.load(0); assert g.has() == ['a']; g.boot(); g.at = 20.0; g.load(0); assert g.has() == [], g.logs; g.hand('b'); g.boot(); g.load(0); assert g.has() == ['b']
+def test_a_reading_that_is_missing_or_late():
+    g = Game(old(0)); g.at = 50.0; g.load(0); g.hand('a'); g.save(0); g.auto('x'); g.at = None; g.go(1); g.at = 50.0; g.go(); assert g.has() == ['a', 'x'], g.logs
+    g.save(0); g.boot(); g.at = 0.0; g.load(0); assert g.has() == []; g.at = 50.0; g.go(); assert g.has() == ['a', 'x'], g.logs
+def test_shared_ticks_and_a_new_game(): g = Game(old(0), {'ticked': ['s']}); g.at = 0.0; g.load(0); assert g.has() == [], g.logs
+def test_ticks_of_empty_slots():
+    g = Game(old(0, 15), {'save_ids': ['a'], 'saves': ['0|x|1', '1|?|1', '15|?|1']}); g.load(0); assert g.file['saves'] == ['0|x|1', '15|?|1'], g.file; g.load(1); assert g.has() == []
 def test_shared_ticks_carry_over(): g = Game(old(0, 1), {'ticked': ['s']}); g.load(0); assert g.has() == ['s']; g.hand('s', False); g.load(1); assert g.has() == ['s']; g.load(0); assert g.has() == []
 def test_nothing_known_keeps_the_shared_list(): g = Game(); g.go(); g.hand('a'); assert g.file == {'ticked': ['a']}; g.boot(); assert g.has() == ['a']
 def test_whole_list_made_anew():   # seen in a log: 1, 2, 3 (empty), 0 and 15 all looked changed after one autosave

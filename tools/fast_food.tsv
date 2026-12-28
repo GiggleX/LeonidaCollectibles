@@ -1,0 +1,25 @@
+# Fast food places: spot, the game's code for the place (Save Garage by NotHGM, GPL-3.0), matched by name. Hank's Waffles is robbed in the story: it only has the statistic.
+r--1210--1217	0xe94367ce
+r--4257-7163	0xd6237945
+r--5250-3516	0x4cb2501f
+r--4412-241	0x1a6ee210
+r--620-4849	0x973c2c49
+r--20-4206	0xb6f080e3
+r--1396-6434	0x09a89abc
+r--1339-539	0x677722e1
+r--2320-159	0xd4764cc9
+r--1626--493	0xc6160d96
+r--1281--809	0x40133175
+r--1656--2370	0x3ab1ff72
+r--1770--2504	0x6376511e
+r--2354--3257	0x69f05d99
+r--3087-4308	0x3f25a897
+r--1384-2882	0x91475d35
+r--1305-2537	0xb2d46cfc
+r-1642-276	0xb11f8471
+r--6190-4528	0x04ceda3c	story
+r-1721-188	0xfea7bb55
+r--2005--5333	0xbc291d78
+# Two convenience stores without a robbery code in that list: the code of their name on the map (for the other 106 stores both are the same).
+r-1942-1311	0xeb2dff92
+r--6538-3603	0x2ed3e69d

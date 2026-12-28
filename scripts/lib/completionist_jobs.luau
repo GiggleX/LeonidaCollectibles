@@ -72,7 +72,7 @@ function jobs.look(s, mark, robbed)
                 known = true
             end
         end
-    elseif mark[1] == "robbed" and s.cat.id ~= "stickup" then
+    elseif mark[1] == "robbed" and s.cat.id ~= "stickup" and s.cat.id ~= "drivethru" then
         now = host.flags(mark[2]) or 0
         now = has(now, HIT) and now or 0
         if robbed >= 1 and nothing(now) then
@@ -87,15 +87,7 @@ end
 -- Taken (true), not taken (false), or not known (nil), for each of the things.
 local function marks(s, things)
     local out, now = {}, state[s.id]
-    if host.found[s.id] then
-        for i, o in ipairs(things) do
-            if o.kind == "b" then
-                out[i] = type(now) == "number" and now > 0 and has(now, VAULT) or nil -- only by its own mark
-            elseif not o.unsure then
-                out[i] = true
-            end
-        end
-    elseif type(now) == "number" and now >= 0 then
+    if type(now) == "number" and now >= 0 then
         for i, o in ipairs(things) do
             local bit = KINDS[o.kind][4]
             if has(now, ALL) and o.kind ~= "b" then
@@ -109,16 +101,49 @@ local function marks(s, things)
     elseif type(now) == "string" and known then
         local odd = string.find(now, "X", 1, true) ~= nil -- something is taken that has no known name
         for i, o in ipairs(things) do
-            local n = 0
-            for _, other in ipairs(things) do
-                n = n + (other.kind == o.kind and 1 or 0)
+            local n, nth, alike = 0, 0, true
+            for j, other in ipairs(things) do
+                if other.kind == o.kind then
+                    n = n + 1
+                    nth = nth + (j <= i and 1 or 0)
+                    alike = alike and other.name == o.name and other.unsure == o.unsure
+                end
             end
             local _, got = string.gsub(now, string.upper(o.kind), "")
             if got >= n then
                 out[i] = true
-            elseif got == 0 and not odd then
+            elseif alike and nth <= got then
+                out[i] = true -- one of two safes: which one makes no difference
+            elseif (got == 0 or alike) and not odd then
                 out[i] = false
-            end -- else: one of two safes, and nothing says which
+            end -- else: one of two weapons, and nothing says which
+        end
+        if odd then -- as many without a known name as there are things left: it is these
+            local _, n = string.gsub(now, "X", "")
+            local left, sure = {}, true
+            for i, o in ipairs(things) do
+                if out[i] == nil then
+                    table.insert(left, i)
+                    sure = sure and not o.unsure
+                end
+            end
+            if sure and n == #left then
+                for _, i in ipairs(left) do
+                    out[i] = true
+                end
+            end
+        end
+    end
+    if host.found[s.id] then -- it counts as completed: everything that is needed for that was taken. A vault only has its own mark
+        for i, o in ipairs(things) do
+            if o.kind == "b" then
+                out[i] = type(now) == "number" and now > 0 and out[i] or nil
+                if out[i] == nil and type(now) == "number" and now > 0 then
+                    out[i] = false
+                end
+            elseif not o.unsure then
+                out[i] = true
+            end
         end
     end
     return out
@@ -128,7 +153,7 @@ end
 function jobs.of(s)
     if s.cat == nil then
         return nil
-    elseif s.cat.id == "stickup" then
+    elseif s.cat.id == "stickup" or s.cat.id == "drivethru" then
         return { rows = {}, note = host.L("It isn't clear yet what the game wants from a store. To be safe, take the register and the safe, if there is one.") }
     end
     local text = s.cat.needs and items_of(s) or nil
@@ -155,18 +180,25 @@ function jobs.of(s)
         local what = host.L(k[3])
         out.rows[i] = { icon = k[1], name = o.name ~= "" and o.name or host.L(k[2] or k[3]), kind = o.unsure and not taken[i] and what .. ", " .. host.L("not certain") or what,
             taken = taken[i], unsure = o.unsure }
-        if o.unsure and taken[i] == false then
-            out.rows[i].taken = nil
-        end
+        out.partly = out.partly or taken[i] ~= nil -- something is known: the others say that they are not
     end
     if host.found[s.id] then
         out.head, out.done, out.got = host.F("%d of %d taken", got, all), true, got -- the game counts it, whatever a vault says
     elseif open or all == 0 then
         out.head = #things == 1 and host.L("1 thing") or host.F("%d things", #things)
         out.note = host.L("The mod can't see which of these you have already taken.")
+        local now = state[s.id]
+        if type(now) == "string" and string.find(now, "X", 1, true) ~= nil and all > 0 then -- the game says how many
+            local _, n = string.gsub(now, "[A-Z]", "")
+            out.got = math.min(n, all)
+            out.head, out.note = host.F("%d of %d taken", out.got, all), host.L("The game doesn't say which ones.")
+        end
     else
         out.head, out.done = host.F("%d of %d taken", got, all), got >= all and not maybe
         out.got = got
+    end
+    if maybe and out.note == nil then
+        out.note = host.L("The sources disagree on whether the things marked as not certain are needed.")
     end
     return out
 end

@@ -25,7 +25,7 @@ def test_mask():
     m, found = world(True); assert one(m.get('mask')('After Swamped.')).startswith('After Story mission ') and one(m.get('neutral')('k-9c1bf672')) is None
 def test_missables():
     from test_missables import World
-    w = World(later=True); m, _ = world(False); w.m.get('use')(T(set=w.set, found=w.found, log=w.logs.append, task=lambda i: False, notify=lambda t, h: w.said.append((h, t)), read=lambda b, q, o: 1 if b == 'highestmedal' and o in w.done else 0, mask=m.get('mask'), name=m.get('name')))
+    w = World(later=True); m, _ = world(False); w.m.get('use')(T(set=w.set, found=w.found, log=w.logs.append, task=lambda i: False, F=lambda f, *a: re.sub(r'%[ds]', lambda m, i=iter(a): str(next(i)), f), notify=lambda t, h, s=None: w.said.append((h, t)), read=lambda b, q, o: 1 if b == 'highestmedal' and o in w.done else 0, mask=m.get('mask'), name=m.get('name')))
     before = [x[1] for x in w.lines()]; w.set.set('story', False); w.until('Building a Life'); said = w.go(200); after = [x[1] for x in w.lines()]
     story = [x[1] for x in w.story] + re.findall(r'\{ \d, "([^"]+)"', (LIB / 'completionist_tasks.luau').read_text(encoding='utf-8')); names = [n for n in story if ' ' in n and n not in ('Ocean Beach', 'Island Dreams')]
     assert said and all(t.startswith('Something ') for _, t in said), said; assert after[1:] != before[1:]

@@ -3,16 +3,15 @@ def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('missions = require("completionist_missions") }', 'missions = require("completionist_missions"),\n    wide = require("completionist_wide"), home = require("completionist_home"), counts = require("completionist_counts"), teleport = require("completionist_teleport"), folds = require("completionist_folds"), cars = require("completionist_vehicles"), stats = require("completionist_stats"), art = require("completionist_art") }')
+    put('missions = require("completionist_missions") }', 'missions = require("completionist_missions"),\n    wide = require("completionist_wide"), counts = require("completionist_counts"), teleport = require("completionist_teleport"), folds = require("completionist_folds"), cars = require("completionist_vehicles"), stats = require("completionist_stats"), art = require("completionist_art") }')
     # settings
-    put('    { id = "go_on", name = "Auto Next Destination"', '''    { id = "wide", name = "Menu Layout", start = true, choices = { { true, "Wide", "Lists, entries and details side by side." }, { false, "Narrow", "The small menu at the left side." } } },
-    { id = "sort", name = "Sort Lists", start = "near", hint = "The order of the entries in a list. By group: sets and decks, where a list has them.",
+    put('    { id = "go_on", name = "Auto Next Destination"', '''    { id = "sort", name = "Sort Lists", start = "near", hint = "The order of the entries in a list. By group: sets and decks, where a list has them.",
         choices = { { "near", "Closest" }, { "name", "Name" }, { "group", "Group" } } },
     { id = "teleport", name = "Teleport", start = false, choices = { { false, "Off", "No teleport anywhere in this menu." },
         { true, "On", "A key in the lists takes you to the picked entry at once. Not during missions." } } },
     { id = "go_on", name = "Auto Next Destination"''')
     put('    table.remove(SETTINGS, 3) -- no keyboard\n', '''    for i = #SETTINGS, 1, -1 do -- what the PS5 version can not do
-        if SETTINGS[i].id == "wide" or SETTINGS[i].id == "teleport" then
+        if SETTINGS[i].id == "teleport" then
             table.remove(SETTINGS, i)
         end
     end
@@ -26,7 +25,7 @@ def main_script(x, once):
         '''local XBOX_NAMES = { accept = "A", back = "B", alt = "X", extra = "Y", tab_left = "LB", tab_right = "RB",
     map = "LT", show = "View", next = "RS", sets = "RS", reveal = "RS", code = "LS", teleport = "RT" }
 -- The wide menu's own keys. Their controller buttons are read further down, with the others.
-parts.more_keys = { sets = "G", map = "M", show = "V", next = "N", reveal = "R", code = "C", teleport = "T" }
+parts.more_keys = { sets = "G", map = "M", show = "V", next = "N", reveal = "R", code = "C", copy = "L", teleport = "T" }
 for action, key in pairs(parts.more_keys) do
     Input.bind(action, { key }, {}, key, "")
 end''')
@@ -95,9 +94,11 @@ end
     put('function screen.update(_self: any, dt: number): boolean\n', '-- Asks, then ticks a spot or takes its tick away. all: the parts of a thing that has several.\nfunction parts.tick(s: any, all: any)\n'
         + ''.join(lines).replace('not found[s.id]', 'not parts.linked.got(s.id, found)', 1).replace('parts.ask(s.name', 'parts.ask(if all ~= nil then parts.linked.title(s.name) else s.name', 1).replace('parts.tick_all or { s }', 'all or { s }').replace('        parts.tick_all = nil\n', '')
         + 'end\n\nfunction screen.update(_self: any, dt: number): boolean\n')
-    put('    set.row_back = 1\n', '    set.row_back = 1\n    set.card_sets = not (type(saved) == "table" and saved.card_sets == false) -- trading cards under their sets\n    parts.cars.load(saved, set)\n')
+    put('    set.row_back = 1\n', '    set.row_back = 1\n    set.card_sets = not (type(saved) == "table" and saved.card_sets == false) -- trading cards under their sets\n    set.waink_sets = not (type(saved) == "table" and saved.waink_sets == false)\n    parts.cars.load(saved, set)\n')
     # lists that fold: only the wide menu shows their headings
-    put('    parts.sort.list(list, open_cat, parts.how, L)\n', '''    parts.sort.list(list, open_cat, parts.how, L)
+    put('    parts.sort.list(list, open_cat, parts.how, L)\n', '''    if not cars then
+        parts.sort.list(list, open_cat, parts.how, L)
+    end
     if cars then
         parts.cars.rows(list, open_cat)
     elseif parts.folds.on(open_cat) and parts.wide_there() then
@@ -114,7 +115,7 @@ end
 
 local function build_list()
 ''')
-    put('local function build_list()\n', 'local function build_list()\n    local cars = parts.is_cars()\n    local filter = if cars then set.car_filter else filter -- the vehicles have their own\n    parts.folds.off.card = set.card_sets == false or nil\n')
+    put('local function build_list()\n', 'local function build_list()\n    local cars = parts.is_cars()\n    local filter = if cars then set.car_filter else filter -- the vehicles have their own\n    parts.folds.off.card, parts.folds.off.waink = set.card_sets == false or nil, set.waink_sets == false or nil\n')
     put('or not (list[spot_i] :: any).head then', 'or not (list[spot_i] :: any).head or (list[spot_i] :: any).fold then')
     # no names of hidden missions
     put('parts.with = { set = set, found = found,', 'parts.with = { set = set, found = found, mask = parts.missions.mask, neutral = parts.missions.neutral,')
@@ -123,7 +124,7 @@ local function build_list()
     # the wide menu itself
     put('-- The pad shortcut is read through the game\'s own controls first, so every pad\n', HOOK + '-- The pad shortcut is read through the game\'s own controls first, so every pad\n')
     put('        parts.safe("menu text", parts.free.frame)\n', '        parts.safe("menu text", parts.free.frame)\n        parts.safe("wide menu", parts.wide.frame)\n')
-    put('    UI.tick(dt)\n    if not PS5 and', '    if screen.is_open then\n        parts.roll(dt)\n    end\n    UI.tick(dt)\n    parts.counts.tick(dt)\n    parts.wide.tick(dt)\n    if vise.native.available() then\n        parts.safe("teleport", parts.teleport.tick, dt)\n    end\n    if not PS5 and')
+    put('    UI.tick(dt)\n    if not PS5 and', '    if screen.is_open then\n        parts.roll(dt)\n    end\n    UI.tick(dt)\n    parts.counts.tick(dt)\n    parts.wide.tick(dt)\n    if parts.new_words then -- the rest of this tick can wait\n        parts.new_words = nil\n        return\n    end\n    if vise.native.available() then\n        parts.safe("teleport", parts.teleport.tick, dt)\n    end\n    if not PS5 and')
     put('vise.on_unload(function()\n', 'vise.on_unload(function()\n    pcall(parts.teleport.stop) -- nobody stays frozen\n')
     return x
 
@@ -132,21 +133,21 @@ do
     local update, draw, opened = screen.update, screen.draw, screen._opened
     local seen: { [string]: any } = {} -- the pictures by spot
     local wide: any = parts.wide
-    local with: any = { set = set, art = parts.art, linked = parts.linked, Input = Input, missions = parts.missions, search = parts.search, PAGES = PAGES, lists = by_id,
+    local with: any = { set = set, art = parts.art, linked = parts.linked, Input = Input, missions = parts.missions, missed = parts.missed, search = parts.search, PAGES = PAGES, lists = by_id,
         found = found, ticked = ticked, counts = parts.counts, read = parts.is_read, key = function(): string
             return Input.name("alt")
         end, gangs = function(): number
             return #parts.other_gangs()
         end, stats = parts.stats, revealed = revealed, C = C, L = L, F = F, mask = parts.missions.mask, folds = parts.folds, capitals = capitals, distance = distance, where = where, vague = vague, nearest = nearest,
-        can_map = can_map, on_map = on_map, by_set = function(on: boolean)
-            set.card_sets = on
+        can_map = can_map, on_map = on_map, by_set = function(on: boolean, cat: any)
+            set[cat.id .. "_sets"] = on
             parts.keep_settings()
         end, going = going, set_target = set_target, drop_target = drop_target, build = build_list, mark = function(s: any): string? -- it is only made further down
             return parts.mark(s)
         end, recorded = function(s: any): boolean
             return parts.recorded(s)
         end, icon = line_icon,
-        ready = parts.hover.ready, line_row = parts.line_row, inner_row = parts.inner_row, fold = parts.fold, row = parts.row, tick = parts.tick, home = parts.home,
+        ready = parts.hover.ready, line_row = parts.line_row, inner_row = parts.inner_row, fold = parts.fold, row = parts.row, tick = parts.tick,
         rolling = function(): boolean
             return Input.device() == "pad" and parts.rolling == true
         end,
@@ -209,8 +210,16 @@ do
         shown = function(id: string): boolean
             return shade_index("list-" .. id) ~= nil
         end,
-        shaded = function(s: any): boolean
-            return shade_index(s.id) ~= nil
+        area = function(s: any): boolean -- an animal: its places on the map, and a route to the closest one. False: both taken away
+            if going(s) then
+                drop_target()
+                unshade(s.id)
+                return false
+            end
+            shade(s.id, s.name, s.areas, s.cat)
+            distance(s) -- its place is the closest one now
+            set_target(s)
+            return true
         end,
         touring = function(): boolean
             return target ~= nil or tour ~= nil or looked_for() ~= nil
@@ -264,7 +273,7 @@ do
     parts.cars.use({ set = set, found = found, linked = parts.linked, L = L, keep = parts.keep_settings, by_name = function(rows: any, cat: any)
         parts.sort.list(rows, cat, "name", L)
     end })
-    parts.home.use(with)
+    with.odd = parts.proof.odd
     parts.counts.use(with)
     wide.use(with)
     next_page.first = true
@@ -281,6 +290,9 @@ do
         return parts.safe("wide keys", wide.update, dt) ~= false
     end
     function screen.draw(self: any, top: boolean)
+        if parts.new_words then -- all words are new: drawing them too is too much for one tick
+            return
+        end
         if parts.search.typing or not wide.on() or parts.off["wide keys"] or parts.off["wide page"] then
             draw(self, top)
         else

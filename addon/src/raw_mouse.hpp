@@ -25,6 +25,7 @@ inline std::atomic<std::uint32_t> g_saw{0};
 struct Slot { void** place; void* original; void* hook; };
 inline Slot g_slots[8];
 inline int g_slot_count = 0;
+inline bool g_looked = false; // once is enough, also when nothing was found
 
 // A button that is down already was pressed in the game, so its release belongs to the game too.
 inline std::uint32_t buttons_down() noexcept
@@ -119,8 +120,9 @@ inline void walk(BYTE* base, DWORD image, DWORD names_at, DWORD slots_at) noexce
 // Once per game start. Returns how many places were found.
 inline int install(bool (*wanted)()) noexcept
 {
-    if (g_slot_count)
+    if (g_looked)
         return g_slot_count;
+    g_looked = true;
     g_wanted = wanted;
     g_saw = buttons_down();
     auto* base = reinterpret_cast<BYTE*>(GetModuleHandleW(nullptr));
@@ -148,6 +150,7 @@ inline void uninstall() noexcept
         if (*g_slots[i].place == g_slots[i].hook)
             write_slot(g_slots[i].place, g_slots[i].original);
     g_slot_count = 0;
+    g_looked = false;
 }
 
 } // namespace addon::raw

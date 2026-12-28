@@ -37,7 +37,7 @@ def fields(text):
                 if n and k: is_[n[1]][k].append(i)
     return is_
 def test_one_thing_each():
-    f = fields((FOLDER / 'completionist.luau').read_text(encoding='utf-8')); assert len(f) > 80, len(f)
+    f = fields((FOLDER / 'completionist.luau').read_text(encoding='utf-8').replace('\t', '    ')); assert len(f) > 80, len(f)
     bad = {n: dict(k) for n, k in f.items() if len(k) > 1 or len(k.get('function', ())) > 1 or 'module' in k and len(k['module']) > 1}
     assert not bad, bad; print('     ', len(f), 'fields')
 if __name__ == '__main__':

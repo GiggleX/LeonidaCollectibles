@@ -5,6 +5,7 @@ local STORY = require("completionist_story")
 local TASKS = require("completionist_tasks")
 local TEXT = require("completionist_mission_text")
 local NEUTRAL = require("completionist_neutral")
+local DETAILS = require("completionist_details")
 
 local host = nil
 local shown = {} -- the ones the player asked for, until the game is closed
@@ -14,20 +15,29 @@ local names = {} -- the names to look for in other texts, the longest first
 local words = {} -- the names of one word: only a mission after one of these
 local BEFORE = { "mission ", "After ", "after ", "Before ", "before ", "During ", "during ", "with ", "do " }
 
-local function list(id, name, one, rows)
+local starts = {} -- by id: the place where it starts is known
+local function list(id, name, one, rows, details)
     local cat = { id = id, name = name, one = one, spots = {}, found = 0, total = #rows, placed = false, fixed = true, missions = true, waiting = true }
+    local number = 0 -- ticks are saved under it, so a mission added later has one of its own
     for i, r in ipairs(rows) do
+        number = number + (r.id == nil and 1 or 0)
         local owners = {}
         for k = 3, #r do
             table.insert(owners, r[k])
         end
-        cat.spots[i] = { id = id .. "-" .. i, cat = cat, mission = true, nth = i, chapter = r[1], real = r[2], owners = owners, name = "", note = "",
-            x = 0, y = 0, z = 0, dist = 0, nowhere = true, icon = "story", tag = "" }
+        cat.spots[i] = { id = id .. "-" .. (r.id or number), cat = cat, mission = true, nth = i, chapter = r[1], real = r[2], owners = owners, name = "", note = "",
+            x = 0, y = 0, z = 0, dist = 0, nowhere = true, tag = "" } -- 15 fields: from 17 on Luau keeps room for 32
+        local more = details(r[2])
+        local at = more ~= nil and more.at
+        if at then
+            starts[cat.spots[i].id] = true
+            cat.spots[i].x, cat.spots[i].y, cat.spots[i].z = at[1], at[2], at[3]
+        end
     end
     return cat
 end
 
-local missions = { story = list("mission", "Story Missions", "Mission", STORY), tasks = list("task", "Optional Tasks", "Task", TASKS) }
+local missions = { story = list("mission", "Story Missions", "Mission", STORY, DETAILS.story), tasks = list("task", "Optional Tasks", "Task", TASKS, DETAILS.task) }
 missions.cats = { missions.story, missions.tasks }
 local by_name = {}
 for _, cat in ipairs(missions.cats) do
@@ -187,6 +197,41 @@ function missions.mask(text)
         end
     end
     return text
+end
+
+-- What is known about one, as lines: { label, text }. nil while its name is hidden.
+function missions.about(s)
+    local m = (s.cat == missions.story and DETAILS.story or DETAILS.task)(s.real)
+    if m == nil or not missions.open(s) then
+        return nil
+    end
+    local out = {}
+    local function line(label, text)
+        if text ~= nil then
+            table.insert(out, { label, missions.mask(text) })
+        end
+    end
+    line("Where", m.place)
+    line("Plays", m.who)
+    line("For", m.by)
+    if m.after ~= nil then
+        local all = {}
+        for i, n in ipairs(m.after) do
+            all[i] = missions.name(n)
+        end
+        table.insert(out, { "After", table.concat(all, ", ") })
+    end
+    line("Start", m.how)
+    line("Time", m.time)
+    line("Tip", m.tip)
+    if m.unsure then
+        table.insert(out, { "", "Sources disagree on some of this." })
+    end
+    return out
+end
+-- Can a route be set to where it starts?
+function missions.way(s)
+    return missions.open(s) and not host.found[s.id] and starts[s.id] == true
 end
 
 local function dress(s, cat)

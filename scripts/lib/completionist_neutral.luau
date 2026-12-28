@@ -5,7 +5,7 @@ return {
     ["c--4109--3776"] = "Easiest to grab when the story takes you there.",
     ["g--1201-3728"] = "Opens later in the story.",
     ["g--3018-3953"] = "The Final Chapter use Irons Building Supply as a club house and hub for their cocaine distribution network. Opens later in the story. Security: High. Take value: $9,400 - $24,600",
-    ["s8335543e"] = "Only if the first meditation was missed.",
+    ["s8335543e"] = "For Jason alone, so it counts once.",
     ["golf--4510-3830"] = "A member reports that the mini golf closes at some point.",
     ["book--2354--5533"] = "In the bedroom. Only there early on: take it soon.",
     ["book--2349--5526"] = "On the dining table. Only there early on: take it soon.",

@@ -2,6 +2,108 @@
 
 Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your ticks or settings.
 
+## 1.2.0
+
+Far more ticks itself now, also what you found before you had the mod. The F3 menu has a new layout with a search, and ticks no longer carry over into a new game.
+
+**To update:** close the game and run `update.bat` if you have 1.1.0, or the new `install.bat` from any version. Your ticks and settings stay.
+
+### New: the menu
+
+- Laid out anew: categories, their lists and the entries stand side by side. D-pad or stick go through all three, LB and RB (Q and E) change the category from anywhere. New categories: Crime, Vehicles & Weapons, Nature & Sea, and Misc. New colours for all themes. The old narrow menu is gone.
+- Completionist Mode (Settings, on at first): counts and bars are gold and count everything there is. Off, they are green and only show what 100% needs, and Hide Extras takes away the lists that 100% doesn't need, also on the map and the minimap. Missables, Clothing and Trophies are always gold.
+- Vehicles, Standout Vehicles, Weapons, Weapon Variants, Animals, Luxury Watches and WAiNK Locations lie in groups that open and close, or show as one list.
+- Search is the first row of the menu: type, and the matches follow each letter. It looks through all lists, the missables and every piece of clothing. With a keyboard it is experimental: other mods also react to the keys you type, and the menu says so.
+- UI Scale (75, 100 or 125 %) for the menu and the cards on the map, and Reset Settings. Resetting asks first and leaves your ticks alone.
+- Menu Guide, the first entry of the settings: what the colours and signs mean, which version this is, and a button that looks for a newer one (with the mouse add-on).
+- The filter (to find, found, all) also works from the left column.
+
+### New: keybinds
+
+- Press any key or button you like for every action of the mod, also for the one that opens the menu. All hints and the cards on the map show the keys you picked. A setting is picked first and changed then, so the D-pad no longer changes one by accident.
+- A file for the keybinds, `scripts/lib/completionist_keys.luau`, for changing them before the game starts. Updates leave it alone.
+- F5, F6 and F8 to F11 can't be picked, as VODKA uses them itself. A shortcut that was on one goes back to its first key, with a message.
+- With Teleport on, the cards on the map have a key for it too (T, or X): press it twice, then close the map.
+
+### New: what ticks itself, also from before you had the mod
+
+- Flamingos and most meteorites, one by one, and every standout vehicle. In 1.1 flamingos only ticked while you played, and 15 standouts could not be told apart.
+- Banks, payday loans, smash 'n' grabs, stick ups, garages, book swaps, and 8 of the 10 gym memberships. Kenton's dive sites and Wyman's cars tick once they are complete.
+- Magazines & Books, by title: the game's 27. A title that lies in several places counts once.
+- Races: all 40 with their names, at the place where they start. The 17 meeting places are gone, and ticks by hand on those are not used any more.
+- New lists: Challenges (all 80, in 8 groups) and Messages in a Bottle (6, with approximate places).
+- Video Games, Pool and Mini Golf. Only the 7 pool tables and 2 courses the game counts are in the count.
+- Races, challenges, video games, pool, mini golf and bottles only tick while the single ones add up to the game's own total. If they don't, the menu says so and leaves them to you.
+- SCOOP containers tick when you open them (game version 1.0.2.1), and those from before if the game still has them in its list. Look through the rest yourself.
+- 39 more missables. 26 of them come from records nobody has seen working yet: they say so, and a tick you take away stays away.
+- Meditation Spots count like the game: Learn to Meditate (Jason alone) and Ascent once, all others once for each of the two.
+
+### New: ticks and the game agree
+
+- Manual Ticks (Settings, off at first): entries that surely tick themselves can't be ticked by hand any more, and say why. Turn it on to tick everything by hand.
+- While it is off, ticks made by hand are compared with the game after loading and every few minutes, where the game can answer for that very entry. A tick goes when the game says no twice. A copy of the ticks is kept first, and `vise.log` names each one.
+- How a list ticks itself is explained once, at the list, and lists without a total in the game show how many the game says you have.
+
+### New: missables, missions and clothing
+
+- 24 more missables, 118 in all, and 62 corrected. Numbered steps where it takes several, a warning that says what is uncertain, and a link to the guide for glitches (with the mouse add-on, a key copies it).
+- Missables has a Timeline: what you can do now, and before which mission each thing is gone. Messages say what the thing is, for whom and what to do, and when something that can be missed has just opened. A setting takes the page and its messages away.
+- Story missions and Optional Tasks say where they start, who plays, how they start, time of day and tips, with a route to the start. Nothing of it shows while a mission's name is hidden. (English only for now.)
+- Clothing is tracked from chapter 2 on, as clothes of chapter 1 may be lost.
+
+### New: the map
+
+- The cards count like the menu: one number and one bar, gold or green, with a check once the list is full. They have the new colours too.
+- "Also near this place" only names lists that are on the map. The message at the start no longer counts the icons.
+
+### New: install and help
+
+- `install.bat` can install VISE where it is missing (experimental). It asks first and uses VISE's own release and installer.
+- `report.bat` puts your newest save, `vise.log` and the mod's own files into one zip for a bug report. It explains every file and what becomes public first, lets you leave files out, and sends nothing.
+- A message when VISE's settings keep pictures from showing (`frame_gen_compat` in `vise.ini`), with what to change.
+
+### New: the optional mouse add-on, 1.1.0
+
+- It copies a guide's link to the clipboard. It takes only https links and never reads the clipboard.
+- The mouse in the menu also works when another mod has switched off the mouse lock of VODKA Continued.
+- `update.bat` doesn't update the add-on: download it below and run its own `install.bat`.
+
+### Changed lists
+
+- Misc: Arcade Machines, SCOOP Containers, both kinds of safes, Towable ATMs, Drive-Throughs and Secrets. They help you find the way and count for nothing.
+- Stick Ups has exactly the 91 stores of the game's own list: Tropik Haze (clothes) and a burger stall are gone, Marbles in Key Lento is new. The 16 drive-throughs have their own list under Misc and keep their ticks.
+- Gang Operations: the Backroom Weed Front is in, the Illegal Goods Store, which the game doesn't count, is out. An operation shows how many things you have taken, even when the game doesn't say which ones.
+- Styles only lists the 45 style magazines. The watches the game adds to its total stay in Luxury Watches.
+- Fleeca - Ocean Beach is the eighth bank with a vault. Arcade Machines has 12 more places. Five story missions that were missing are in.
+
+### Fixed
+
+- A new game or another save no longer starts with the ticks of the one before, for everything the mod ticks itself (Wyman's Cars, Missables, ticks by hand). They come back when you load the old save. This was the known issue of 1.1.0.
+- Two menus on one key: `install.bat` and `update.bat` look for other copies of this mod, whatever their name, and offer to move them to `completionist_backup`. The mod says so when it runs twice. With several mod loaders, `install.bat` asks which one you play with.
+- `install.bat` reads the game's folder from the VODKA launcher's settings, and `update.bat` finds more mod loaders.
+- The Mutated Strawberry ticks when Lucia ate it, not only Jason.
+- "Last chance" and "Closing soon" count only the missions that lead to the closing one, and warn before the last one you start yourself.
+- "Needed to complete" says for every item if it is taken, not taken, or not known.
+- Optional Tasks shows the game's own number, also past the 100 it asks for. At least 273 different ones are known; the game shows no total.
+- Fish Species and Animals: the button sets a route to the closest place and shows the areas on the map. Fish no longer make the Animals count look wrong.
+- Standard weapons say where they are sold.
+- '67 Transgressor, Swamp Blaster and Streamer 216-C tick themselves.
+- With the mouse add-on, Escape and VISE's own menu close this menu and give the mouse back.
+
+### Known issues
+
+- An empty black box can show next to the icon under the cursor on the map while the mod's cards are on. It only looks wrong. H (or holding Y on a controller) turns the cards off.
+- Homestead and the mouse: after you open and close Homestead, the mouse may no longer turn the camera. Press F6 once (the mouse lock of VODKA Continued). It seems to come from Homestead itself, not from this mod, and was reported to its author.
+- The ratings of standout vehicles still say TBD.
+- The texts of missions, missables and challenges are in English only.
+- Safes, Towable ATMs, Secrets, Arcade Machines, Kirk's Effigies and 40 of the 118 missables can't be read from the game: tick them by hand.
+
+### Not seen in the game yet
+
+- Built from the game's own data and tried without the game, but nobody has watched them tick while playing: messages in a bottle, pool, mini golf, the 26 missables marked as not certain, and Ascent among the meditation spots.
+- A tick being taken away because the game says no, and VISE being installed by `install.bat`, were only tried in test folders.
+- The mod was tried with one player's saves on Vodka-continued with VISE 1.1.0.
+
 ## 1.1.0
 
 The F3 menu is new from the ground up, the map cards show more, and jobs tell you what you still have to take.

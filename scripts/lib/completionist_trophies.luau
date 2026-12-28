@@ -91,10 +91,12 @@ function trophies.use(menu: any)
 end
 
 -- Sets with every card found.
+local set_of = {}
 local function sets(): number
     local all: { [string]: boolean } = {}
     for _, s in ipairs(host.cards) do
-        local name = string.match(s.note or "", "^Set: ([^.]+)")
+        local name = set_of[s] or string.match(s.note or "", "^Set: ([^.]+)")
+        set_of[s] = name
         if name ~= nil then
             all[name] = all[name] ~= false and host.found[s.id] == true
         end

@@ -1,5 +1,5 @@
 -- Made by tools/build_cards.py: where the weapon variants are. x, y: Open GTA 6 Map (CC BY 4.0); z: about.
-return {
+return { {
 ["k-8be3aa44"] = { -1135.9, 1321.2, 4.6 },
 ["k-65761b58"] = { -692.4, 1025.3, 2.6 },
 ["k-9b775a81"] = { -905.2, 930.3, 3.5 },
@@ -127,4 +127,4 @@ return {
 ["k-fc3c459d"] = { -2029.0, 2814.5, 20.8 },
 ["k-d93f5080"] = { -6755.7, -102.2, 7.5 },
 ["k-4b76ed28"] = { 1797.8, 607.5, 4.2 },
-} :: { [string]: { number } }
+} :: { [string]: { number } } }

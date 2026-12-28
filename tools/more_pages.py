@@ -21,6 +21,27 @@ def main_script(x, once):
         '    parts.linked.once(list)\n    table.sort(list, function(a: Spot, b: Spot)\n        return if a.dist == b.dist then a.name < b.name else a.dist < b.dist')
     # the pages
     put('local function read_line(l: any)\n', 'local function read_one(l: any)\n')
+    # Tasks: the game's own number, also past the 100, and how many of the named ones are done
+    put('    if n == nil or of == nil then\n        l.value = if pct ~= nil', """    if l.cat == "task" and n ~= nil and cat ~= nil then
+        l.value = string.format("%d/%d", n, of)
+        l.own_hint = l.own_hint or l.hint
+        l.hint = L(l.own_hint) .. " " .. F("The list has %d with a name, %d of them done.", cat.total, cat.found) .. " " .. L("At least 273 different ones are known. The game does not show a total.")
+    elseif n == nil or of == nil then
+        l.value = if pct ~= nil""")
+    put('local revealed: { [string]: boolean } = {} -- codes', """parts.sold = (function()
+    local by: { [string]: any } = {}
+    for _, s in ipairs(by_id.weapon.spots) do
+        by[s.id] = s
+    end
+    for _, r in ipairs(require("completionist_sold") :: any) do
+        for id in string.gmatch(r[2], "%S+") do
+            if by[id] ~= nil then
+                by[id].note = r[1]
+            end
+        end
+    end
+end)()
+local revealed: { [string]: boolean } = {} -- codes""")
     put('    l.n = if real and of ~= nil and not l.money then n else nil -- for "since last time"\n', '    l.n = if real and of ~= nil and not l.money then n else nil -- for "since last time"\n    l.raw, l.share = if real then n else nil, pct\n')
     put('-- The first page: what still counts for 100%, the closest to done first.\n', '''local function read_line(l: any)
     read_one(l)
@@ -33,7 +54,6 @@ end
     put('    table.insert(PAGES, 1, next_page)\n', '''    parts.unlisted = { name = "", lines = { { name = "Trading Cards", cat = "card", hint = "Every single card." }, { name = "Gold Doubloons", cat = "doubloon", hint = "Most of them are under water." } } } :: any
     table.insert(PAGES, 1, next_page)
 ''')
-    put('        if page.name == "Extras" then\n            table.insert(page.lines, 2, { name = "Search"', '        if page.name == "Places" then\n            table.insert(page.lines, 2, { name = "Search"')
     put('    table.insert(PAGES, parts.trophies.page)\n', '')
     put('    table.insert(PAGES, parts.sessions)\n    table.insert(PAGES, { name = "Map", lines = map })\n    table.insert(PAGES, { name = "Icon Colours", lines = parts.colour_lines })\n', '''    table.insert(PAGES, parts.trophies.page)
     -- These have no tab: a line in the settings leads there.
@@ -54,7 +74,7 @@ end
 ''')
     put('table.insert(ups, { by = n - was, name = t.line.name })', 'table.insert(ups, { by = n - was, name = t.line.since or t.line.name })')
     put('if page ~= next_page and page.name ~= "More" and', 'if page ~= next_page and page.sub ~= true and')
-    put('Exploration = "explore", Activities', 'Places = "explore", Jobs = "safe", Collectibles = "card", Activities')
+    put('Exploration = "explore", Activities', 'Crime = "gang", ["Vehicles & Weapons"] = "vehicle", ["Nature & Sea"] = "animal", Collectibles = "card", Activities')
     put('["What Next"] = "nextup"', '["What Next"] = "race"')
     put('    parts.clothes.fill()\n    parts.session.use(', '''    parts.clothes.fill()
     function parts.is_read(id: string): boolean
@@ -73,13 +93,13 @@ end
     # the missions
     put('for _, cat in ipairs(parts.clothes.lists) do\n    by_id[cat.id] = cat\n', 'for _, cat in ipairs(parts.missions.cats) do\n    by_id[cat.id] = cat\n    PINS.names[cat.id] = L(cat.name)\nend\nfor _, cat in ipairs(parts.clothes.lists) do\n    by_id[cat.id] = cat\n')
     put('        elseif open_cat.wear ~= nil then\n            parts.clothes.rows(', '        elseif open_cat.missions then\n            parts.missions.rows(open_cat, filter, list)\n        elseif open_cat.wear ~= nil then\n            parts.clothes.rows(')
-    put('    parts.missed.use({ set = set, found = found, log = log, task = function', '''    parts.missions.use({ found = found, set = set, F = F, task = function(id: number): boolean
+    put('    parts.missed.use({ set = set, found = found, log = log, F = F, spot = parts.spot_of, task = function', '''    parts.missions.use({ found = found, set = set, F = F, task = function(id: number): boolean
         local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", id)
         return ok and type(flags) == "number" and bit32.band(flags, 0x80) ~= 0
     end, read = function(base: any, qualifier: any, owner: any): number
         return math.max(parts.mark_value({ base, hash(qualifier), hash(owner), 1 }), stat(base, qualifier, owner) or 0)
     end })
-    parts.missed.use({ set = set, found = found, log = log, name = parts.missions.name, mask = parts.missions.mask, task = function''')
+    parts.missed.use({ set = set, found = found, log = log, F = F, spot = parts.spot_of, name = parts.missions.name, mask = parts.missions.mask, task = function''')
     put('    parts.story_age += 1\n    if parts.story_age >= 10 then\n', '''    parts.story_age += 1
     if parts.story_age == 9 or parts.story_age > 10 then -- the missions in a tick of their own, but for the first time
         parts.safe("missions", parts.missions.look)
@@ -163,25 +183,25 @@ local function sort_next()
     put('elseif cat ~= nil and not cat.areas and cat ~= near_cat then', 'elseif cat ~= nil and not cat.areas and not cat.missions and cat ~= near_cat then')
     return x
 
-PAGES = [   # what is on which page. +: 100% needs it, -: it does not, *: only its kinds
+PAGES = [   # what is on which page. +: 100% needs it, -: it does not
     ("Story & Tasks", "+Story +Optional Tasks"),
-    ("Jobs", "+Gang Operations +Bank Jobs +Payday Loan Jobs +Smash 'n' Grabs +Stick Ups +Vaults Hit +Narcotics Fenced +Jewelry Fenced +Marked Bills +Vehicles Fenced"),
-    ("Activities", "+Races Won +Race Challenges +Shooting Ranges +Video Games +Pool +Mini Golf +Hoops +Drone Trials +Bret's Decks +Stunts +Challenges *Stunt Jumps *Base Jumps *Under the Bridge *Knife Flights"),
-    ("Discovery", "+Vehicles +Weapons +Animals -Standout Vehicles -Weapon Variants -Fish Species"),
-    ("Collectibles", "+Card Sets +Kenton's Treasures +Magazines & Books +Styles +Flamingos +Playlists +WAiNK Locations -Luxury Watches -Books & Comics -Ahol Street Art -1010 Murals -No Flusher Tags -Meteorites -Ocio Wreck -Kirk's Effigies -SCOOP Containers -Wyman's Cars"),
-    ("Places", ".Closest To You +Underwater Finds +Meditation Spots -Secrets & Easter Eggs -Kitty Litter Labs -Drug Labs -Safes With a Code -Other Safes -Garages -Gym Memberships -Fishing Spots -Kenton's Dive Sites -Towable ATMs -Book Swaps"),
+    ("Crime", "+Gang Operations +Bank Jobs +Payday Loan Jobs +Smash 'n' Grabs +Stick Ups +Vaults Hit +Narcotics Fenced +Jewelry Fenced +Marked Bills +Vehicles Fenced -Drug Labs -Kitty Litter Labs"),
+    ("Activities", "+Races Won +Race Challenges +Drone Trials +Stunts +Shooting Ranges +Video Games +Pool +Mini Golf +Hoops +Challenges +Meditation Spots -Gym Memberships"),
+    ("Vehicles & Weapons", "+Vehicles +Weapons -Standout Vehicles -Weapon Variants -Wyman's Cars -Garages"),
+    ("Nature & Sea", "+Animals +Bret's Decks +Underwater Finds +Kenton's Treasures -Fish Species -Fishing Spots -Kenton's Dive Sites -Ocio Wreck -Messages in a Bottle -Meteorites -Kirk's Effigies"),
+    ("Collectibles", "+Card Sets +Magazines & Books +Styles +Flamingos +Playlists +WAiNK Locations -Luxury Watches -Book Swaps -Ahol Street Art -1010 Murals -No Flusher Tags"),
+    ("Misc", "*Arcade Machines *SCOOP Containers *Safes With a Code *Other Safes *Towable ATMs *Drive-Throughs *Secrets & Easter Eggs"),   # *: counts for nothing
 ]
 def lines(x, once):
     x = once(x, 'hint = "Opens after Credit Check in chapter 3."', 'hint = "Opens later in the story."')   # no mission names
     x = once(x, '{ name = "Story", pct = "story", hint', '{ name = "Story", pct = "story", cat = "mission", hint')
-    x = once(x, 'stat = { "sidetaskscompleted" }, hint = "Side tasks from friends and strangers." }', 'stat = { "sidetaskscompleted" }, cat = "task", hint = "Side tasks from friends and strangers. The game wants any 100; the list has the ones with a name." }')
+    x = once(x, 'stat = { "sidetaskscompleted" }, hint = "Side tasks from friends and strangers." }', 'stat = { "sidetaskscompleted" }, cat = "task", hint = "Side tasks from friends and strangers. The game counts every kind, also deliveries, labs and meditations without a name. It wants any 100; its own percentage is full at 102." }')
     x = once(x, 'pct = "musicmixsets", cat = "playlist", hint = "Unique playlists to pick up." }',
         'pct = "musicmixsets", of = 2, cat = "playlist", hint = "The Sniper of La Perle: scan all 4 posters. The Vault Radio: scan any 1 of the 3 posters in The Vault nightclub." }')
     x = once(x, '{ name = "Vaults Hit", ', '{ name = "Vaults Hit", same = true, ')
-    x = once(x, '{ name = "Magazines & Books", ', '{ name = "Magazines & Books", same = true, ')
-    x = once(x, 'hint = "Read magazines, books and comics. Books are on the Extras page."', 'hint = "Read magazines, books and comics. The books have a list of their own."')
+    x = once(x, 'hint = "Read magazines, books and comics. Books are on the Extras page."', 'hint = "The 27 magazines, books and comics. For 100% the game wants any 30 of these and the 7 book swaps."')
     x = once(x, 'hint = "None of this page counts for 100%. Tick it yourself."', 'hint = "Tick these yourself."')
-    x = once(x, 'page = "Stunts", hint = "Jumps, flights and base jumps. Open for the lists."', 'sum = { "jump", "base", "bridge", "knife" }, hint = "Any 300 of the 397 below."')
+    x = once(x, 'page = "Stunts", hint = "Jumps, flights and base jumps. Open for the lists."', 'sum = { "jump", "base", "bridge", "knife" }, cat = "stunt", hint = "Any 300 of the 397, of four kinds."')
     head, rest = x[:x.index('return {')], x[x.index('return {'):]; more = rest[rest.index('{ name = "More", lines = {'):]
     all_ = {}
     for l in re.findall(r'^        (\{ name = "(?:[^"]+)".*\}),$', rest, re.M): all_[re.match(r'\{ name = "([^"]+)"', l)[1]] = l
@@ -189,15 +209,29 @@ def lines(x, once):
         assert k in more; all_[k] = once(all_[k], '{ name', '{ more = true, name')   # a session counts them, "since last time" does not
     all_['Card Sets'] = once(all_['Card Sets'], '"Card Sets",', '"Trading Cards", since = "Card Sets", units = { "sets", "cards" },').replace('Complete sets of trading cards.', 'Every single card.')
     all_["Kenton's Treasures"] = once(all_["Kenton's Treasures"], '"Kenton\'s Treasures",', '"Gold Doubloons", since = "Kenton\'s Treasures", units = { "sets", "doubloons" },').replace('Complete treasure sets for Kenton.', 'Most of them are under water.')
+    all_['Secrets & Easter Eggs'] = once(all_['Secrets & Easter Eggs'], '"Secrets & Easter Eggs",', '"Secrets & Easter Eggs", short = "Secrets",')
+    all_['WAiNK Locations'] = once(all_['WAiNK Locations'], '"WAiNK Locations",', '"WAiNK Locations", short = "WAiNK",')
+    all_['Video Games'] = once(once(all_['Video Games'], 'cat = "arcade"', 'cat = "videogame"'), 'Play each arcade game.', 'Play each arcade game once.')
+    all_['Arcade Machines'] = '{ more = true, name = "Arcade Machines", cat = "arcade", hint = "Only to find the way: where the arcade games are. What counts is under Video Games." }'
+    all_['Challenges'] = once(once(all_['Challenges'], 'hint = ', 'cat = "challenge", hint = '), 'The game keeps no list of these that the mod can read. Pause the game: Progress, Challenges.', 'Any 70 of the 80, in 8 groups.')
+    all_['Pool'] = once(all_['Pool'], 'Beat different opponents.', 'Beat 5 of the 7 opponents. Each has a table of their own.')
+    all_['Races Won'] = once(all_['Races Won'], 'Win different races.', 'Win any 30 of the 40 races.')
+    all_['Mini Golf'] = once(all_['Mini Golf'], 'Finish each course.', 'Finish both courses.')
+    all_['Shooting Ranges'] = once(all_['Shooting Ranges'], 'Three gold medals at most ranges.', 'All 42 gold medals, at 12 ranges.')
+    all_['Weapon Variants'] = once(all_['Weapon Variants'], 'stat = { "kitscollected", "weapon" }, ', '')   # that total is not the number under Collections, Variants: 20 there, 56 here (checked by a player)
+    all_['Drive-Throughs'] = '{ more = true, name = "Drive-Throughs", cat = "drivethru", hint = "Fast food places with a drive-through. You can rob them, but they are not on the game\'s Stick Ups list." }'
+    all_['Messages in a Bottle'] = '{ name = "Messages in a Bottle", cat = "bottle", hint = "Bottles washed up on the shore. The places are approximate." }'
+    all_['Magazines & Books'] = once(once(all_['Magazines & Books'], '"Magazines & Books",', '"Magazines & Books", units = { "titles and book swaps", "titles" },'), 'cat = "style"', 'cat = "book"')
+    all_['Styles'] = once(once(all_['Styles'], '"Styles",', '"Styles", units = { "styles and watches", "magazines" },'), 'Style magazines show new looks.', 'Style magazines show new looks. For 100% the game adds your watches; they have a list of their own.')
     out, used = ['return {'], set()
     for page, what in PAGES:
         out.append(f'    {{ name = "{page}", tab = true, lines = {{')
-        for mark, name in re.findall(r'([-+*.])(.+?)(?= [-+*.][A-Z0-9]|$)', what):
-            l = all_[name]; used.add(name); g = {'.': 'first = true', '+': 'group = 1', '-': 'group = 2', '*': 'group = 3, kind = true'}[mark]
+        for mark, name in re.findall(r'([-+*])(.+?)(?= [-+*][A-Z0-9]|$)', what):
+            l = all_[name]; used.add(name); g = {'+': 'group = 1', '-': 'group = 2', '*': 'misc = true'}[mark]
             assert ('pct = ' in l) == (mark == '+'), name
             out.append('        ' + l.replace('{ ', '{ ' + g + ', ', 1) + ',')
         out.append('    } },')
-    left = set(all_) - used; assert left == {'All Stunts', 'Trading Cards', 'Gold Doubloons'}, left
+    left = set(all_) - used; assert left == {'Closest To You', 'Stunt Jumps', 'Base Jumps', 'Under the Bridge', 'Knife Flights', 'All Stunts', 'Trading Cards', 'Gold Doubloons', 'Books & Comics'}, left
     return head + '\n'.join(out) + '\n} :: { any }\n'
 
 def trophies(x, once):   # story trophies and hints without what the story gives away, while it is hidden

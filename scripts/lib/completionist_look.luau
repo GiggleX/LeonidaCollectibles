@@ -46,7 +46,7 @@ local cells: { [string]: number } = {}
 for i, name in ipairs(ART.names) do
     cells[name] = i - 1
 end
-cells.vault = cells.safe -- the same picture
+cells.vault, cells.videogame, cells.challenge, cells.drivethru = cells.safe, cells.arcade, cells.activities, cells.stickup -- the same pictures
 
 local function picture(): any
     return Draw.picture("lib/completionist_art.png", "completionist_art")

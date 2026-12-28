@@ -1,0 +1,81 @@
+# The game's 80 challenges: group, title (game text), set, goal, a note in our own words. Codes: GTA-VI-Save-Library (GPL-3.0), recomputed from their names.
+Combat	Speed Kills	0xf5d004cf	0x624b005d	Three enemies killed within 30 seconds.
+Combat	Melee Combat	0xf5d004cf	0x726a4cf5	Five enemies down in a row with melee weapons, without dying.
+Combat	Explosive Combat	0xf5d004cf	0x5f886578	One explosive that hits three enemies.
+Combat	Headshots	0xf5d004cf	0xa6abcdba	Four headshots during one combat focus.
+Combat	Drive-Bys	0xf5d004cf	0xb929673a	Five drive-by kills within a minute, staying in the vehicle.
+Combat	Stealth Sniping	0xf5d004cf	0x43854504	Seven kills with a scoped sniper rifle before anyone notices you. Dying or an arrest starts it over.
+Combat	Incendiary	0xf5d004cf	0xb2e700a1	Fire that hits five enemies within 15 seconds.
+Combat	Revolver Headshots	0xf5d004cf	0xf8dcbde9	Six headshots from one revolver load, without switching weapons.
+Combat	Long-Range Sniping	0xf5d004cf	0xb64b6fce	Three kills within 10 seconds with a scoped sniper rifle, from 91.5 meters.
+Combat	High Explosive	0xf5d004cf	0x64931d58	Explosives that hit eight enemies within 20 seconds, while you take no damage.
+Criminal	Mugging	0x073d2400	0x9cc2329b	Rob five people on the street.
+Criminal	Stick Ups	0x073d2400	0x341ae274	Three stores robbed in one day, without dying or an arrest.
+Criminal	Carjacking	0x073d2400	0xf3b67054	Three carjacked vehicles brought to a Pay 'n' Spray in one day, without dying or an arrest.
+Criminal	Mugging Spree	0x073d2400	0x0066eb23	$500 in cash taken from people on the street in one day, without dying or an arrest.
+Criminal	Cop Car Theft	0x073d2400	0x80d469b2	Five minutes with a wanted level in a stolen police vehicle.
+Criminal	Cop Weapon Theft	0x073d2400	0x0a14d084	A weapon out of the trunk of five different police vehicles, without dying or an arrest.
+Criminal	Stick Up Spree	0x073d2400	0x91cbb130	Two stores in each of the five counties within 20 minutes, without dying or an arrest.
+Criminal	Cop Tow	0x073d2400	0x87336139	A police vehicle with someone inside, towed for 1.6 kilometers without a stop.
+Criminal	Carjacking Spree	0x073d2400	0x1ff400b2	Stolen vehicles of ten manufacturers registered or resprayed at a Pay 'n' Spray within 30 minutes, without dying or an arrest.
+Criminal	Carjacking Pro	0x073d2400	0x78548c10	$100,000 from stolen vehicles in one day, at any fence or Pay 'n' Spray, without dying or an arrest.
+Exploration	WAiNK Locations	0x8d42de3f	0x8244cf1e	Any four landmarks, curiosities or sculptures scanned with WAiNK.
+Exploration	Skyscrapers	0x8d42de3f	0x51084c2d	The top of the five tallest skyscrapers in Vice-Dale County.
+Exploration	Collectible Cards	0x8d42de3f	0x8de0c3a5	Three trading cards in each of the five counties.
+Exploration	Encyclopedia	0x8d42de3f	0x0147271e	100 animals, vehicles and weapons discovered in all.
+Exploration	Underwater Discoveries	0x8d42de3f	0xe64060c8	Any 25 of the unusual sights on the ocean floor.
+Exploration	Rail Tour	0x8d42de3f	0xb16dd145	A train ride of 1.6 kilometers in each of the five counties in one day, without skipping.
+Exploration	Underwater Treasures	0x8d42de3f	0x8def09a8	85 underwater treasures.
+Exploration	Black Hole Wrecks	0x8d42de3f	0x50c27cf9	All 11 wrecks of the ocean black hole.
+Exploration	Road Trip	0x8d42de3f	0xc9a86291	Every city and town in one day, leaving the vehicle only to refuel.
+Exploration	Helipad Flyovers	0x8d42de3f	0x9c598532	All 41 helipads of Vice City and Vice Beach flown over within 10 minutes, at 30.5 meters or lower.
+Fitness	Gym Member	0xb246908b	0xd5dae49d	A membership at any gym.
+Fitness	Foot Travel	0xb246908b	0x59608f0f	8 kilometers on foot in one day.
+Fitness	Pro Cyclist	0xb246908b	0xe81c5dc9	24 kilometers on a bicycle in one day.
+Fitness	Pro Swimmer	0xb246908b	0x6083a6d9	4.9 kilometers of swimming in one day.
+Fitness	Balanced Workout	0xb246908b	0x070eb8fb	Every type of gym equipment used in one day.
+Fitness	Strength Regime	0xb246908b	0xd23b086d	Strength level 4 kept for five days in a row, with Jason and Lucia at the same time.
+Fitness	Cardio Regime	0xb246908b	0x9bdb2031	Cardio level 4 kept for five days in a row, with Jason and Lucia at the same time.
+Fitness	Waning Sands Run	0xb246908b	0x7ff7fb02	On foot from the gate of The Tip pier to Waning Sands within 13 minutes, taking no damage.
+Fitness	Tequesta Swim	0xb246908b	0xa793efe7	A swim from Tequesta Retreat to Starfish Island within 15 minutes.
+Fitness	Southwind Cycle	0xb246908b	0xfa52daca	By bicycle from Williams Guest House in Grayson to Chicky's Tiki Bar in Southwind within 22 minutes, without falling off.
+Shopping	Vehicle Modder	0x10ee1f26	0xc58c59c7	Five parts changed on your vehicle at a mod shop.
+Shopping	Grocery Shopper	0x10ee1f26	0x941836cd	More than $250 spent at convenience or liquor stores in one day.
+Shopping	Well Armed	0x10ee1f26	0x393bf588	Three sidearms and three longarms bought at Ammu-Nation.
+Shopping	Well Groomed	0x10ee1f26	0x550fb604	More than $1,000 spent on hair, at any barber or salon.
+Shopping	Stylishly Armed	0x10ee1f26	0x3bdf17a0	Cosmetic upgrades for five sidearms and five longarms, bought at Ammu-Nation.
+Shopping	Well Dressed	0x10ee1f26	0x170d6062	More than $5,000 spent on clothes.
+Shopping	Custom Ride	0x10ee1f26	0x7a352a80	More than $20,000 spent in one visit to a mod shop.
+Shopping	Heavily Armed	0x10ee1f26	0x74a66fa1	More than $50,000 spent at Ammu-Nation.
+Shopping	Serious Modder	0x10ee1f26	0x2903af4e	More than $125,000 spent at mod shops.
+Shopping	Nest Egg	0x10ee1f26	0xdc60d2e9	$1,500,000 in your BuckMe checking account.
+Sports	Basketball Rookie	0xc7cd04f0	0xa3649639	One basket at three different hoops in one day.
+Sports	Golf Rookie	0xc7cd04f0	0x1e06cdf5	18 holes at King Gator or Frontier Adventure Golf within 30 minutes, at 3 under par or better.
+Sports	Basketball Streak	0xc7cd04f0	0x2364960b	Ten baskets in a row within two minutes.
+Sports	Pool Streak	0xc7cd04f0	0xc553eeb4	Pool won at three different places in one day, without a loss or quitting.
+Sports	Basketball Tour	0xc7cd04f0	0x9f75f7b8	One basket in every county.
+Sports	Golf Pro	0xc7cd04f0	0x839ce7f5	18 holes at both King Gator and Frontier Adventure Golf in one day, at par or better.
+Sports	Triple Bank	0xc7cd04f0	0xbb624e8f	A ball potted after the cue ball touched three rails.
+Sports	Basketball Pro	0xc7cd04f0	0xd63524c0	A basket at all 100 hoops.
+Sports	8-Ball Break	0xc7cd04f0	0x2bc7eeb2	A game of pool won by sinking the 8-ball on the break.
+Sports	Double Hole in One	0xc7cd04f0	0x0075d078	Two holes in one in a row in the same game, at King Gator or Frontier Adventure Golf.
+Survival	Alligator Kills	0xafab26e8	0x2621d002	Three wild alligators killed.
+Survival	Big Fish	0xafab26e8	0x42a0430b	A fish of 9.1 kilograms or more.
+Survival	Marksman	0xafab26e8	0xdb113ef9	A medal at both shooting ranges in one day.
+Survival	Catch of the Day	0xafab26e8	0x52484a84	Three fish with each type of lure in one day.
+Survival	Zoologist	0xafab26e8	0x1862fa69	20 different kinds of animals studied.
+Survival	Angler	0xafab26e8	0x54ba88c9	Four different kinds of fish caught within six minutes.
+Survival	Pro Marksman	0xafab26e8	0x0588acf9	Gold in the Master challenge of three different range events in a row, without failing or quitting.
+Survival	Hunting Spree	0xafab26e8	0x1d8a2302	A boar, a rattlesnake and a panther killed within 15 minutes, taking no damage from enemies or animals.
+Survival	Pro Angler	0xafab26e8	0x5559283c	Every kind of fish caught.
+Survival	Legendary Hunter	0xafab26e8	0x64f04359	All 8 unique animals killed.
+Vehicle	Vehicle Discovery	0xfa3d2fd7	0x450d7231	Six different vehicles examined or discovered.
+Vehicle	Wheelie	0xfa3d2fd7	0x7c793100	A wheelie over 0.4 kilometers.
+Vehicle	Winning Streak	0xfa3d2fd7	0x9ca97a70	Three races won: one in a muscle car, one in a sports car, one in a supercar.
+Vehicle	Throttled	0xfa3d2fd7	0x93abfedb	Faster than 161 km/h for 3.2 kilometers, in any motor vehicle.
+Vehicle	Drawbridge Jump	0xfa3d2fd7	0x7229b536	Three jumps of more than 31 meters over a drawbridge, without leaving the vehicle.
+Vehicle	Top Speed	0xfa3d2fd7	0x3421d80f	282 km/h in a car, a truck or on a motorcycle.
+Vehicle	Train Landing	0xfa3d2fd7	0xc923cbcc	A flying airplane set down on a moving train, in one piece.
+Vehicle	Oceanarium Jump	0xfa3d2fd7	0x572fd17e	Jump out of an aircraft at 0.8 kilometers or higher, and land by parachute in the orca or dolphin tank of the Vice City Oceanarium.
+Vehicle	Rally Winner	0xfa3d2fd7	0x4f076ffa	Three wins in a row in one day at Thrillbilly Mud Club, Gellhorn International Raceway and Boone Speedway, without quitting or a restart.
+Vehicle	Train Jump	0xfa3d2fd7	0x02cabaef	Two motorcycle jumps of 23 meters or more onto a moving train within 20 minutes.

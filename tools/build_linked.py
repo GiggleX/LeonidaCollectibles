@@ -1,20 +1,32 @@
 """Writes scripts/lib/completionist_linked.luau from tools/linked.tsv: codes and names, and the spots that are one and the same thing. usage: build_linked.py"""
-import collections, json, re
+import collections, json, re, sys
 from pathlib import Path
-here = Path(__file__).resolve().parent; lib = here.parent / 'scripts/lib'
+here = Path(__file__).resolve().parent; sys.path.insert(0, str(here)); from build_proof import POOL; lib = here.parent / 'scripts/lib'
 rows = [l.split('\t') for l in (here / 'linked.tsv').read_text(encoding='utf-8').splitlines() if l and l[0] != '#']
 known = set(re.findall(r'^\{ "((?:watch|playlist)-[^"]+)"', (lib / 'completionist_activities.luau').read_text(encoding='utf-8'), re.M))
 assert {r[0] for r in rows} == known and len(rows) == len(known), {r[0] for r in rows} ^ known
 same = collections.defaultdict(list)
 for spot, code, name, _ in rows: same['vault' if name.startswith('The Vault Radio') else int(code, 16)].append(spot)   # any one of the Vault's three posters is enough
 assert len([1 for r in {(r[1], r[0][:5]) for r in rows} if r[1] == 'watch']) == 34
+books = collections.defaultdict(list)   # the same magazine, book or comic at several places
+for i, n in re.findall(r'(?m)^\{ "(book-[^"]+)", [^"]*"([^"]+)"', (lib / 'completionist_activities.luau').read_text(encoding='utf-8')): books[n].append(i)
+assert len(books) == 27
+CODES = [l.split('\t') for l in (Path(__file__).resolve().parent / 'book_codes.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#' and l[:4] != 'code']; assert {c[2] for c in CODES} == set(books)
+BILLBOARDS = ('k2b73a5e4', 'k1889000f', 'k998181d6', 'k3d39c970')   # Peewees, from the WAiNK locations
+ACT = (lib / 'completionist_activities.luau').read_text(encoding='utf-8')
+LOOSE = {i: 'This range has no medals, so it does not count.' for i in ('range--5968-4545', 'range--2321-1246', 'range--2301-1241', 'range--2397-1396')}
+LOOSE['golf--4510-3830'] = 'Only a golf challenge: this course does not count.'
+LOOSE |= {i: 'No opponent plays at this table, so it does not count.' for i in re.findall(r'(?m)^\{ "(pool-[^"]+)"', ACT) if i not in POOL}
+assert len(LOOSE) == 15 and all('"%s"' % i in ACT for i in LOOSE)
 notes = {'The Sniper': 'Scan all 4 posters of this playlist.', 'The Vault R': 'Scan any 1 of the 3 posters in The Vault nightclub.'}
 q = lambda s: json.dumps(s, ensure_ascii=False)
-out = ['--!nonstrict', '-- Spots that are one and the same thing: the same watch at several places, or posters of which one is enough. Made by tools/build_linked.py.',
+out = ['--!nonstrict', '-- Spots that are one and the same thing: the same watch at several places, or posters of which one is enough, or a book. Made by tools/build_linked.py.',
     '-- One found, all found; counted once. Names of the watches: game text, from Save Garage by NotHGM (GPL-3.0); playlists: Open GTA 6 Map (CC BY 4.0).', 'local linked = {', '    codes = {']
 out += [f'        [{q(s)}] = {code},' for s, code, _, _ in rows] + ['    },', '    names = {'] + [f'        [{q(s)}] = {q(n)},' for s, _, n, _ in rows] + ['    },', '    notes = {']
-out += [f'        [{q(s)}] = {q(t)},' for s, _, n, _ in rows for k, t in notes.items() if n.startswith(k)] + ['    },', '    groups = {']
-out += ['        { ' + ', '.join(q(s) for s in g) + ' },' for g in [*same.values(), ['vault-6f955edd', 'vault-1566072a']] if len(g) > 1] + ['    },', '    -- One thing in several parts: found once every part is.', '    whole = {', '        { ' + ', '.join(q(r[0]) for r in rows if r[2].startswith('The Sniper')) + ' },', '    },', '}', '''
+out += [f'        [{q(s)}] = {q(t)},' for s, _, n, _ in rows for k, t in notes.items() if n.startswith(k)]
+out += [f'        [{q(s)}] = "Only there once you have seen the Snapmatic post.",' for s in BILLBOARDS] + ['    },', '    groups = {']
+out += ['        { ' + ', '.join(q(s) for s in g) + ' },' for g in [*same.values(), *books.values()] if len(g) > 1] + ['    },', '    -- One thing in several parts: found once every part is.', '    whole = {', '        { ' + ', '.join(q(r[0]) for r in rows if r[2].startswith('The Sniper')) + ' },', '    },',
+    '    -- On the map, but the game counts nothing here: nothing to tick, and out of the way once the ones to find are asked for.', '    loose = {'] + [f'        [{q(i)}] = {q(n)},' for i, n in LOOSE.items()] + ['    },', '    -- Each magazine, book and comic: the game\'s code, one of its places, and whether only what is left over pairs the two.', '    titles = {'] + [f'        {{ 0x{c}, {q(books[t][0])}{", true" if b == "rest" else ""}{", issues = { " + ", ".join("0x" + x for x in more[0].split()) + " }" if more else ""} }},' for c, _, t, b, *more in CODES] + ['    },', '}', '''
 local of, extra, parts = {}, {}, {}
 linked.special = {} -- the ones linked.counts has to be asked about; the others count once they are found
 for k, groups in ipairs({ linked.groups, linked.whole }) do
@@ -26,6 +38,9 @@ for k, groups in ipairs({ linked.groups, linked.whole }) do
             linked.special[id] = extra[id] or parts[id]
         end
     end
+end
+for id in pairs(linked.loose) do
+    extra[id], linked.special[id] = true, true
 end
 
 -- Not the first of its group: it is on the map, but it counts for nothing.
@@ -81,6 +96,28 @@ function linked.spread(found)
             end
         end
     end
+    for id in pairs(linked.loose) do -- never among those to find; linked.got still says no
+        found[id] = true
+    end
+end
+
+-- Marks the titles the game says yes to; true: one is new. ask(code, issues): its answer. Those paired by what was left over only count once all of them are found.
+function linked.read(ask, found)
+    local fresh, rest, whole = false, {}, true
+    for _, t in ipairs(linked.titles) do
+        local yes = ask(t[1], t.issues)
+        if t[3] then
+            whole = whole and yes
+            table.insert(rest, t[2])
+        elseif yes and not found[t[2]] then
+            found[t[2]], fresh = true, true
+        end
+    end
+    for _, id in ipairs(whole and rest or {}) do
+        fresh = fresh or not found[id]
+        found[id] = true
+    end
+    return fresh
 end
 
 -- A list to look through shows a group once: at its closest place. Changes the list.
