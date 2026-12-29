@@ -5,11 +5,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_wide import LIB, T, base, load, one, vals
 fmt = base()['string'].get('format')
 def world(cats, read=(), ticked=(), gangs=0, odd=()):
-    w = T(); found = T(); m = load('completionist_counts')
+    w = T(); found = T(); m = load('leonidacollectibles_counts')
     for id_, (n, all_, more) in cats.items():
         spots = [T(id=f'{id_}-{i}', names=T([1]), **more.get('spot', {})) for i in range(all_)]; [found.set(s.get('id'), True) for s in spots[:n]]
         w.set(id_, T(id=id_, spots=T(spots), found=n, total=all_, **{k: v for k, v in more.items() if k != 'spot'}))
-    m.get('use')(T(lists=w, found=found, ticked=T(**{t: True for t in ticked}), linked=load('completionist_linked'), L=lambda s: s, F=lambda f, *a: fmt(f, *a), read=lambda i: i in read, recorded=lambda s: s.get('key') is not None, odd=lambda i: T([i]) if i in odd else None, key=lambda: 'Space', gangs=lambda: gangs))
+    m.get('use')(T(lists=w, found=found, ticked=T(**{t: True for t in ticked}), linked=load('leonidacollectibles_linked'), L=lambda s: s, F=lambda f, *a: fmt(f, *a), read=lambda i: i in read, recorded=lambda s: s.get('key') is not None, odd=lambda i: T([i]) if i in odd else None, key=lambda: 'Space', gangs=lambda: gangs))
     def ask(name, cat, raw=None, **k):
         m.get('tick')(5); c = one(m.get('of')(T(name=name, cat=cat, raw=raw, **k))); return c and {a: b for a, b in c.d.items()}
     return ask, w
@@ -54,7 +54,7 @@ def test_none():
     ask, _ = world({'hoop': (3, 100, dict(live=T([1])))}, read=['hoop']); c = ask('Hoops', 'hoop', None, stat=T()); assert c['game'] == 'Not read yet' and not c.get('odd')
     assert ask('Change', None, set=T()) is None
 def test_words():   # every text is in the table of translations
-    s = (LIB / 'completionist_counts.luau').read_text(encoding='utf-8'); have = {l.split('\t')[0] for l in (LIB.parents[1] / 'tools/new_words.tsv').read_text(encoding='utf-8').split('\n')}
+    s = (LIB / 'leonidacollectibles_counts.luau').read_text(encoding='utf-8'); have = {l.split('\t')[0] for l in (LIB.parents[1] / 'tools/new_words.tsv').read_text(encoding='utf-8').split('\n')}
     said = [x for x in re.findall(r'"((?:[^"\\]|\\.)*)"', re.sub(r'--[^\n]*', '', s)) if ' ' in x or x in ('decks', 'animals')]; missing = [x for x in said if x not in have and x not in ('Fishing Spots', 'Magazines & Books', 'Vaults Hit')]; assert not missing, missing
 if __name__ == '__main__':
     for n, f in list(globals().items()):

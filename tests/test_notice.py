@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-src = (HERE.parent / 'scripts/lib/completionist_notice.luau').read_text(encoding='utf-8')
+src = (HERE.parent / 'scripts/lib/leonidacollectibles_notice.luau').read_text(encoding='utf-8')
+IMAGE = [None]   # what leonidacollectibles_layer's image() does
 def world():
     on = dict(open=False, hidden=False); out = []
     def remove(t, i): 
@@ -13,7 +14,7 @@ def world():
         for k, x in enumerate(v): t.set(k + 1, x)
         t.set(n, None)
     def insert(t, x): t.set(t.n() + 1, x)
-    g = dict(math=T(min=min, max=max), table=T(insert=insert, remove=remove), tostring=str, ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)))
+    g = dict(math=T(min=min, max=max), table=T(insert=insert, remove=remove), tostring=str, require=lambda n: T(image=lambda *a: IMAGE[0](*a)), ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)))
     m = Lua(g).run(src, 'notice'); m = m[0] if isinstance(m, list) else m
     m.set('open', lambda: on['open']); m.set('hidden', lambda: on['hidden'])
     def text(s, x, y, o):
@@ -42,7 +43,7 @@ print('ok   notice')
 
 # pictures: said once when none can be drawn, never after one was there, nothing while there is no screen
 def hint(draws, n=400, step=16.0, size=(1920.0, 1080.0)):
-    m, _, _ = world(); ui = T(viewport_size=lambda: list(size), draw_image=lambda *a: draws()); return [i for i in range(n) if one(m.get('no_pictures')(ui, i * step)) is True]
+    m, _, _ = world(); IMAGE[0] = lambda *a: draws(); ui = T(viewport_size=lambda: list(size)); return [i for i in range(n) if one(m.get('no_pictures')(ui, i * step)) is True]
 assert len(hint(lambda: False)) == 1 and hint(lambda: False)[0] * 16 >= 5000
 assert hint(lambda: False, n=100, step=100.0) == [] and hint(lambda: True) == [] and hint(lambda: False, size=(0.0, 0.0)) == []
 late = iter([False] * 200 + [True] + [False] * 900); assert hint(lambda: next(late), n=1000) == []

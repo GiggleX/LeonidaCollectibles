@@ -1,6 +1,7 @@
 // g++ -std=c++20 tests/logic_test.cpp -o /tmp/logic_test && /tmp/logic_test
 #undef NDEBUG
 #include "../src/logic.hpp"
+#include "../src/orders.hpp"
 #include <cassert>
 #include <cstdio>
 #include <string>
@@ -60,5 +61,27 @@ int main()
                             R"({"url":"https://a.b@c.d/"})", R"({"url":"https://a.b:8/"})", R"({"url":"https://a.b/ x"})", R"({"url":"https://a.b/\nx"})", R"({"url":"https://a.b/\u0041"})",
                             R"({"url":"https://a.b/é"})", R"({"url":"https://a.b/)", R"({"url":"https://a.b/\)", R"({"url":"calc.exe"})", R"({"url":"https://a.b/$x"})"})
         assert(!link_in(bad, link));
+    // the orders inside the drawings
+    {
+        using namespace addon::layer;
+        std::string_view file;
+        assert(read("Hello", file) == Order::none && read("@leonida_begin", file) == Order::begin && read("@leonida_end", file) == Order::end);
+        assert(read("@leonida_layer", file) == Order::ask_layer && read("@leonida_size", file) == Order::size && read("@leonida_x", file) == Order::unknown);
+        assert(read("@leonida_image|lib/a b.PNG", file) == Order::image && file == "lib/a b.PNG");
+        assert(read("@leonida_have|a.jpeg", file) == Order::ask_have && file == "a.jpeg");
+        for (const char* bad : {"", "a", ".png", "/a.png", "../a.png", "a/../b.png", "c:/a.png", "a\\b.png", "a.exe", "a.png\n", "a.png|"})
+            assert(read("@leonida_image|" + std::string(bad), file) == Order::unknown);
+        Box b;
+        b.add({5, 5, 5, 9});
+        assert(b.empty());
+        b.add({5, 5, 10, 9});
+        b.add({1, 6, 2, 20});
+        assert(b.l == 1 && b.t == 5 && b.r == 10 && b.b == 20 && b.cut({20, 0, 30, 30}).empty());
+        Area a;
+        assert(a.fit(100, 300) && a.w == 128 && a.h == 384 && !a.fit(128, 384) && a.fit(129, 1) && a.w == 256 && a.h == 384);
+        for (int i = 0; i < 89; ++i) assert(!a.fit(100, 100));
+        assert(a.fit(100, 100) && a.w == 128 && a.h == 128);
+        assert(every(24) == 1 && every(60) == 1 && every(75) == 1 && every(120) == 2 && every(144) == 2 && every(165) == 3 && every(240) == 4);
+    }
     std::puts("ok");
 }

@@ -5,10 +5,10 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.argv 
 from test_wide import T, load, one, vals, base, LIB
 TAKEN, LABEL, SLOTS = 0x0e3a164e, 0x6112a557, (0x1a4b1e08, 0x28c1baf5, 0x76fb5767, 0x8544f3fa)
 WEAPON, CAR, WATCH, SAFE, ODD = 0x15c91700, 0x06986915, 0x6a3946ae, 0xc8134591, 0x12345678
-data = (LIB / 'completionist_data.luau').read_text(encoding='utf-8')
+data = (LIB / 'leonidacollectibles_data.luau').read_text(encoding='utf-8')
 def world():
     w = T(); w.s, w.f, w.found = {}, {}, T(); fmt = base()['string'].get('format'); w.lists = {i: T(id=i) for i in ('gang', 'bank', 'payday', 'smash', 'stickup')}
-    w.j = load('completionist_jobs'); q = T(); q.d.update(w.lists)
+    w.j = load('leonidacollectibles_jobs'); q = T(); q.d.update(w.lists)
     w.j.get('use')(T(lists=q, found=w.found, L=lambda t: t, F=lambda f, *a: fmt(f, *a), language=lambda: 'en', stat=lambda b, o, s: float(w.s.get((int(o), SLOTS.index(int(s)) if int(s) in SLOTS else -1), (0, 0))[int(b) == TAKEN]), flags=lambda p: w.f.get(int(p))))
     def ask(id_, cat, robbed=0): s = T(id=id_, cat=w.lists[cat]); w.j.get('look')(s, T(['ganglocationcleared', 0.0, 7.0, 1.0] if cat == 'gang' else ['robbed', 7.0, 9.0, 1.0]), float(robbed)); return s, one(w.j.get('of')(s)), one(w.j.get('short')(s))
     w.ask = ask; return w

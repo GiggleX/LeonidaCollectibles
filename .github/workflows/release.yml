@@ -34,13 +34,8 @@ jobs:
           # Several at once, each with its own log. xargs stops the step if one of them fails.
           ls tests/test_*.py | xargs -P 4 -I{} sh -c 'python3 -X utf8 -I {} > "$RUNNER_TEMP/$(basename {}).log" 2>&1 && echo "ok {}" || { echo "FAILED {}"; cat "$RUNNER_TEMP/$(basename {}).log"; exit 1; }'
 
-      - name: Build the zip
-        run: |
-          python3 -X utf8 -I tools/build_package.py
-          mkdir -p dist/upload
-          cp dist/LeonidaCollectibles.zip dist/upload/
-
-      # The optional add-on: built from addon/ with the source of the VISE version it is made for.
+      # The add-on in the package is a program. It is built again from addon/ with the source of the VISE version it is made for,
+      # and has to be exactly the file in the repository.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: letilav0/VISE
@@ -48,15 +43,21 @@ jobs:
           path: dist/vise
           persist-credentials: false
 
-      - name: Build the add-on
+      - name: Check the add-on
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q g++-mingw-w64-x86-64-posix
           g++ -std=c++20 -Wall -Wextra addon/tests/logic_test.cpp -o dist/logic_test
           dist/logic_test
           sh addon/build.sh "$PWD/dist/vise"
-          sh addon/package.sh
-          cp addon/out/Optional-Mouse-Addon-*.zip dist/upload/
+          sha256sum addon/leonida_collectibles_addon.asi addon/out/leonida_collectibles_addon.asi
+          cmp addon/leonida_collectibles_addon.asi addon/out/leonida_collectibles_addon.asi
+
+      - name: Build the zip
+        run: |
+          python3 -X utf8 -I tools/build_package.py
+          mkdir -p dist/upload
+          cp dist/LeonidaCollectibles.zip dist/upload/
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

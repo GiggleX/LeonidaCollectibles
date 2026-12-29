@@ -3,7 +3,7 @@ import math, struct, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-SRC = (HERE.parent / 'scripts/lib/completionist_world.luau').read_text(encoding='utf-8')
+SRC = (HERE.parent / 'scripts/lib/leonidacollectibles_world.luau').read_text(encoding='utf-8')
 BASE, ROWS = 0x140000000, 0x30000000; A, B = 0x30c4edff75b22870, 0x37a9bc8371c02112
 class Game:
     def __init__(g, base=BASE, head=None, readable=True):
@@ -35,7 +35,7 @@ def test_not_the_list():
         g = Game(head=head); g.go(); assert g.reads == 1 and len(g.logs) == 1 and 'by hand' in g.logs[0], (head, g.logs)
 def test_other_build(): g = Game(base=None); g.go(); assert g.reads == 0 and g.logs == []
 def test_codes():   # every garage has its place, and every wreck and car its codes
-    import re; w = Game().m; lib = HERE.parent / 'scripts/lib'; ids = lambda f, i: re.findall(r'^\{ "([^"]+)"', (lib / f'completionist_{f}.luau').read_text(encoding='utf-8').split(f'{{ id = "{i}"')[1].split('\n} }')[0], re.M)
+    import re; w = Game().m; lib = HERE.parent / 'scripts/lib'; ids = lambda f, i: re.findall(r'^\{ "([^"]+)"', (lib / f'leonidacollectibles_{f}.luau').read_text(encoding='utf-8').split(f'{{ id = "{i}"')[1].split('\n} }')[0], re.M)
     g = ids('more', 'garage'); assert len(g) == 21 and {w.get('places').get(i) for i in g} >= {0xdb6118b4} and len({w.get('places').get(i) for i in g} - {None}) == 21
     n = [len(re.findall(i + r'"\] = "([^"]+)"', SRC)[0].split()) for i in ids('lists', 'dive')]; assert sorted(n) == [4, 5, 5, 6, 6, 6, 6, 7], n
     codes = re.findall(r'\b[0-9a-f]{8}\b', SRC.split('local whole = {')[1].split('\n}')[0]); assert len(codes) == len(set(codes)) == 60

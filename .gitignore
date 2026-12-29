@@ -1,5 +1,5 @@
 # Pictures the installer takes out of the game: never in this repository.
-scripts/completionist_game/*.jpg
+scripts/leonidacollectibles_game/*.jpg
 
 # Ticks and settings of a player
 .data/
@@ -12,5 +12,5 @@ addon/out/
 __pycache__/
 
 # Codes of one player only
-completionist_own.luau
+leonidacollectibles_own.luau
 tools/store_data/

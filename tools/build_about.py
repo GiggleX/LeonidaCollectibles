@@ -1,5 +1,5 @@
 """Which of the game's own descriptions belongs to which vehicle, and the vehicle's category in the game.
-usage: build_about.py <game folder> <Save Garage engine folder>. Only reads. Writes scripts/lib/completionist_kinds.luau (categories) and
+usage: build_about.py <game folder> <Save Garage engine folder>. Only reads. Writes scripts/lib/leonidacollectibles_kinds.luau (categories) and
 installer/texts.txt (the list's id and the key of its description). The texts themselves are not written anywhere: the installer takes them
 out of the player's own game. A vehicle's description has the key of its name with "_desc" behind it."""
 import ast, re, struct, sys, zlib
@@ -59,7 +59,7 @@ KINDS = ['Coupes', 'Muscle Cars', 'Off-Road Vehicles', 'Pickups', 'Sedans', 'Spo
 FULL = {'Sports': 'Sports Cars', 'Utility': 'Utility Vehicles', 'Emergency': 'Emergency Vehicles', 'Military': 'Military Vehicles', 'Industrial': 'Industrial Vehicles', 'Other land vehicles': 'Other'}
 named = {}
 for k, s in T.items(): named.setdefault(s.replace("Wyman '64", "'64"), set()).add(k)
-part = (lib / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]
+part = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]
 about, kinds, none, seen = [], [], [], {}
 for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', part, re.M):
     hit = {by[int(k, 16)] for k in re.findall('0x[0-9a-f]+', m[3]) if int(k, 16) in by}; assert len(hit) == 1, (m[2], hit); c = hit.pop()
@@ -67,6 +67,6 @@ for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*
     d = {k for k in [with_desc(c[2])] if k in T} or {k for k in map(with_desc, named.get(m[2], ())) if k in T}
     if len(d) == 1: about.append((m[1], d.pop()))
     else: none.append(m[2])
-(lib / 'completionist_kinds.luau').write_text('\n'.join(['--!nonstrict', "-- The game's own category of each vehicle. Made by tools/build_about.py.", 'local kinds = {}', 'kinds.names = { ' + ', '.join(f'"{k}"' for k in KINDS) + ' }', 'kinds.of = {'] + [f'["{i}"] = {k},' for i, k in kinds] + ['}', 'return kinds', '']), encoding='utf-8', newline='\n')
+(lib / 'leonidacollectibles_kinds.luau').write_text('\n'.join(['--!nonstrict', "-- The game's own category of each vehicle. Made by tools/build_about.py.", 'local kinds = {}', 'kinds.names = { ' + ', '.join(f'"{k}"' for k in KINDS) + ' }', 'kinds.of = {'] + [f'["{i}"] = {k},' for i, k in kinds] + ['}', 'return kinds', '']), encoding='utf-8', newline='\n')
 (root / 'installer/texts.txt').write_text(''.join(f'{i} {k:08x}\n' for i, k in about), encoding='utf-8', newline='\n')
 print(len(kinds), 'vehicles,', len(about), 'with a description; none:', ', '.join(none)); print(seen)

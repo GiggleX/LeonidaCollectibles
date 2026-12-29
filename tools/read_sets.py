@@ -7,7 +7,7 @@ import collections, importlib.util, json, os, re, struct, sys, zlib
 from pathlib import Path
 game, vise, lib, rows_file = map(Path, sys.argv[1:5]); HERE = Path(__file__).resolve().parent; path = game / 'pack/story000/story000.rpf'; size = os.path.getsize(path); STEP = 32 << 20
 spec = importlib.util.spec_from_file_location('rpf', vise / 'tools/rpf9_meta_inspect.py'); rpf = importlib.util.module_from_spec(spec); spec.loader.exec_module(rpf)
-part = (lib / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0]
+part = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0]
 base = {int(k, 16): m[1].replace('\\"', '"') for m in re.finditer(r'^\{ "[^"]+",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', part, re.M) for k in re.findall('0x[0-9a-f]+', m[2])}
 PLAIN = str.maketrans({'\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"'})
 words = lambda s: set(re.sub(r"[^a-z0-9 ]", ' ', s.translate(PLAIN).lower().replace("'", '')).split())

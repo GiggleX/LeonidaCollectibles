@@ -1,13 +1,18 @@
 // The launchers read the mouse as raw input, which a Windows mouse hook does not hold back (seen in game with VODKA
 // Continued 1.1.0). This sits between the launcher's .exe and that one Windows function, in the .exe's own import
-// table only, as VISE's ViceHook does for keys. While the menu has the mouse, movement is counted for the pointer and
+// table, as VISE's ViceHook does for keys. The same goes for the DLLs right beside the .exe: Tequila's native version reads
+// the mouse in tequila_native.dll.
+// TrueKeys, which is also a part of Darner's native version (darner_native.dll), looks the function up itself and keeps its
+// address in a variable (GET_RAW in its public source). An import table says nothing about that, so the variable is changed. While the menu has the mouse, movement is counted for the pointer and
 // movement, presses and wheel are taken out.
 #pragma once
 #include <windows.h>
 #include <delayimp.h>
+#include <psapi.h>
 
 #include <atomic>
 #include <cstring>
+#include <utility>
 
 #include "logic.hpp"
 
@@ -19,13 +24,15 @@ using BufferFn = UINT(WINAPI*)(PRAWINPUT, PUINT, UINT);
 inline std::atomic<long> g_dx{0}, g_dy{0};
 inline std::atomic<unsigned long> g_count{0};
 inline bool (*g_wanted)() = nullptr; // whether the menu has the mouse right now
-inline std::atomic<DataFn> g_data{nullptr};
-inline std::atomic<BufferFn> g_buffer{nullptr};
+inline std::atomic<bool> g_seen{false}; // whether movement ever came through here while the menu had the mouse
 inline std::atomic<std::uint32_t> g_saw{0};
-struct Slot { void** place; void* original; void* hook; };
-inline Slot g_slots[8];
+// Every place has a function of its own that goes on to what was there. One for all could go round in a circle: another mod's
+// function in one place can call on through a second place.
+struct Slot { void** place; std::atomic<void*> original; void* hook; };
+inline constexpr int kSlots = 16;
+inline Slot g_slots[kSlots];
 inline int g_slot_count = 0;
-inline bool g_looked = false; // once is enough, also when nothing was found
+inline int g_looks = 0;
 
 // A button that is down already was pressed in the game, so its release belongs to the game too.
 inline std::uint32_t buttons_down() noexcept
@@ -49,6 +56,7 @@ inline void look_at(RAWINPUT* in) noexcept
         g_dx.fetch_add(m.lLastX);
         g_dy.fetch_add(m.lLastY);
         g_count.fetch_add(1);
+        g_seen = true;
     }
     std::uint32_t saw = g_saw.load();
     m.usButtonFlags = static_cast<USHORT>(filter_raw_buttons(wanted, m.usButtonFlags, saw));
@@ -59,35 +67,88 @@ inline void look_at(RAWINPUT* in) noexcept
     }
 }
 
-inline UINT WINAPI on_data(HRAWINPUT handle, UINT command, LPVOID data, PUINT size, UINT header)
+// One place can lead to another one, and so here twice in one call: only the outer one looks at what came.
+inline const DWORD g_tls = TlsAlloc();
+struct Inside {
+    DWORD error = GetLastError(); // the caller may ask for it, and TlsGetValue changes it
+    bool outer = g_tls == TLS_OUT_OF_INDEXES || !TlsGetValue(g_tls);
+    Inside() noexcept
+    {
+        if (outer && g_tls != TLS_OUT_OF_INDEXES)
+            TlsSetValue(g_tls, this);
+        SetLastError(error);
+    }
+    ~Inside()
+    {
+        if (outer && g_tls != TLS_OUT_OF_INDEXES)
+            TlsSetValue(g_tls, nullptr);
+        SetLastError(error);
+    }
+    Inside(const Inside&) = delete;
+    Inside& operator=(const Inside&) = delete;
+};
+
+template <int I> UINT WINAPI on_data(HRAWINPUT handle, UINT command, LPVOID data, PUINT size, UINT header)
 {
-    const UINT got = g_data.load()(handle, command, data, size, header);
-    if (data && command == RID_INPUT && got != static_cast<UINT>(-1) && got >= offsetof(RAWINPUT, data) + sizeof(RAWMOUSE))
+    Inside in;
+    const UINT got = reinterpret_cast<DataFn>(g_slots[I].original.load())(handle, command, data, size, header);
+    in.error = GetLastError();
+    if (in.outer && data && command == RID_INPUT && got != static_cast<UINT>(-1) && got >= offsetof(RAWINPUT, data) + sizeof(RAWMOUSE))
         look_at(static_cast<RAWINPUT*>(data));
     return got;
 }
 
-inline UINT WINAPI on_buffer(PRAWINPUT data, PUINT size, UINT header)
+template <int I> UINT WINAPI on_buffer(PRAWINPUT data, PUINT size, UINT header)
 {
-    const UINT count = g_buffer.load()(data, size, header);
-    if (!data || count == static_cast<UINT>(-1))
+    Inside in;
+    const UINT count = reinterpret_cast<BufferFn>(g_slots[I].original.load())(data, size, header);
+    in.error = GetLastError();
+    if (!in.outer || !data || count == static_cast<UINT>(-1))
         return count;
-    auto* in = data;
-    for (UINT i = 0; i < count && in->header.dwSize >= sizeof(RAWINPUTHEADER); ++i) {
-        look_at(in);
-        in = reinterpret_cast<RAWINPUT*>(reinterpret_cast<BYTE*>(in) + ((in->header.dwSize + 7u) & ~7u));
+    auto* one = data;
+    for (UINT i = 0; i < count && one->header.dwSize >= sizeof(RAWINPUTHEADER); ++i) {
+        look_at(one);
+        one = reinterpret_cast<RAWINPUT*>(reinterpret_cast<BYTE*>(one) + ((one->header.dwSize + 7u) & ~7u));
     }
     return count;
 }
 
-inline bool write_slot(void** place, void* value) noexcept
+struct Hooks { void* data[kSlots]; void* buffer[kSlots]; };
+template <int... I> Hooks make_hooks(std::integer_sequence<int, I...>) noexcept
 {
+    return {{reinterpret_cast<void*>(&on_data<I>)...}, {reinterpret_cast<void*>(&on_buffer<I>)...}};
+}
+inline const Hooks g_hooks = make_hooks(std::make_integer_sequence<int, kSlots>{});
+
+inline bool ours(const void* f) noexcept
+{
+    for (int i = 0; i < kSlots; ++i)
+        if (f == g_hooks.data[i] || f == g_hooks.buffer[i])
+            return true;
+    return false;
+}
+
+// Puts one of ours in the place, if now is still there.
+inline void take(void** place, void* now, bool buffer) noexcept
+{
+    int i = 0;
+    while (i < g_slot_count && g_slots[i].place != place) // one that was taken before and has been written again since
+        ++i;
+    if (!now || ours(now) || i >= kSlots)
+        return;
+    void* const hook = buffer ? g_hooks.buffer[i] : g_hooks.data[i];
     DWORD old = 0, ignored = 0;
     if (!VirtualProtect(place, sizeof(void*), PAGE_READWRITE, &old))
-        return false;
-    InterlockedExchangePointer(place, value);
+        return;
+    g_slots[i].original = now; // before anyone can come through
+    const bool done = InterlockedCompareExchangePointer(place, hook, now) == now;
     VirtualProtect(place, sizeof(void*), old, &ignored);
-    return true;
+    if (!done)
+        return;
+    g_slots[i].place = place;
+    g_slots[i].hook = hook;
+    if (i == g_slot_count)
+        ++g_slot_count;
 }
 
 inline void walk(BYTE* base, DWORD image, DWORD names_at, DWORD slots_at) noexcept
@@ -97,41 +158,32 @@ inline void walk(BYTE* base, DWORD image, DWORD names_at, DWORD slots_at) noexce
     auto* name = reinterpret_cast<const IMAGE_THUNK_DATA*>(base + names_at);
     auto* slot = reinterpret_cast<IMAGE_THUNK_DATA*>(base + slots_at);
     for (; name->u1.AddressOfData; ++name, ++slot) {
-        if (IMAGE_SNAP_BY_ORDINAL(name->u1.Ordinal) || name->u1.AddressOfData + 32 >= image || g_slot_count >= 8)
+        if (IMAGE_SNAP_BY_ORDINAL(name->u1.Ordinal) || name->u1.AddressOfData + 32 >= image)
             continue;
         const char* text = reinterpret_cast<const char*>(base + name->u1.AddressOfData + 2);
         void** place = reinterpret_cast<void**>(&slot->u1.Function);
-        void* now = *place;
-        void* hook = nullptr;
-        if (!std::strcmp(text, "GetRawInputData")) {
-            hook = reinterpret_cast<void*>(&on_data);
-            if (now && now != hook)
-                g_data = reinterpret_cast<DataFn>(now);
-        } else if (!std::strcmp(text, "GetRawInputBuffer")) {
-            hook = reinterpret_cast<void*>(&on_buffer);
-            if (now && now != hook)
-                g_buffer = reinterpret_cast<BufferFn>(now);
-        }
-        if (hook && now && now != hook && write_slot(place, hook))
-            g_slots[g_slot_count++] = {place, now, hook};
+        if (!std::strcmp(text, "GetRawInputData"))
+            take(place, *place, false);
+        else if (!std::strcmp(text, "GetRawInputBuffer"))
+            take(place, *place, true);
     }
 }
 
-// Once per game start. Returns how many places were found.
-inline int install(bool (*wanted)()) noexcept
+inline const IMAGE_NT_HEADERS* headers(const BYTE* base) noexcept
 {
-    if (g_looked)
-        return g_slot_count;
-    g_looked = true;
-    g_wanted = wanted;
-    g_saw = buttons_down();
-    auto* base = reinterpret_cast<BYTE*>(GetModuleHandleW(nullptr));
     auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
     if (!base || dos->e_magic != IMAGE_DOS_SIGNATURE)
-        return 0;
+        return nullptr;
     auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS*>(base + dos->e_lfanew);
-    if (nt->Signature != IMAGE_NT_SIGNATURE)
-        return 0;
+    return nt->Signature == IMAGE_NT_SIGNATURE ? nt : nullptr;
+}
+
+// The import tables of one module.
+inline void look_into(BYTE* base) noexcept
+{
+    const auto* nt = headers(base);
+    if (!nt)
+        return;
     const DWORD image = nt->OptionalHeader.SizeOfImage;
     const auto& dirs = nt->OptionalHeader.DataDirectory;
     if (const DWORD at = dirs[IMAGE_DIRECTORY_ENTRY_IMPORT].VirtualAddress; at && at < image)
@@ -141,16 +193,124 @@ inline int install(bool (*wanted)()) noexcept
         for (auto* d = reinterpret_cast<const ImgDelayDescr*>(base + at); d->rvaDLLName; ++d)
             if (d->grAttrs & 1)
                 walk(base, image, d->rvaINT, d->rvaIAT);
+}
+
+// Addresses that the module looked up itself and keeps, in the data it can write to.
+inline void look_at_kept(BYTE* base) noexcept
+{
+    const auto* nt = headers(base);
+    const HMODULE user = GetModuleHandleW(L"user32.dll"), win = GetModuleHandleW(L"win32u.dll");
+    const auto find = [](HMODULE m, const char* name) { return m ? reinterpret_cast<void*>(GetProcAddress(m, name)) : nullptr; };
+    void* const data[] = {find(user, "GetRawInputData"), find(win, "NtUserGetRawInputData")};
+    void* const buffer[] = {find(user, "GetRawInputBuffer"), find(win, "NtUserGetRawInputBuffer")};
+    if (!nt)
+        return;
+    const auto* s = IMAGE_FIRST_SECTION(nt);
+    for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++s) {
+        const DWORD image = nt->OptionalHeader.SizeOfImage;
+        if (!(s->Characteristics & IMAGE_SCN_MEM_WRITE) || (s->Characteristics & IMAGE_SCN_MEM_EXECUTE) || s->VirtualAddress >= image)
+            continue;
+        BYTE* at = base + s->VirtualAddress;
+        BYTE* const end = at + (s->Misc.VirtualSize < image - s->VirtualAddress ? s->Misc.VirtualSize : image - s->VirtualAddress);
+        while (at < end) {
+            MEMORY_BASIC_INFORMATION info{};
+            if (!VirtualQuery(at, &info, sizeof(info)))
+                return;
+            BYTE* stop = static_cast<BYTE*>(info.BaseAddress) + info.RegionSize;
+            if (stop > end)
+                stop = end;
+            const bool plain = info.State == MEM_COMMIT && (info.Protect == PAGE_READWRITE || info.Protect == PAGE_WRITECOPY);
+            // Read as from another process: that fails instead of crashing if the launcher locks the page meanwhile.
+            void* part[1024];
+            for (SIZE_T got = 0; plain && at < stop; at += sizeof(part)) {
+                const SIZE_T most = static_cast<SIZE_T>(stop - at) < sizeof(part) ? static_cast<SIZE_T>(stop - at) : sizeof(part);
+                if (!ReadProcessMemory(GetCurrentProcess(), at, part, most, &got))
+                    continue;
+                for (SIZE_T n = 0; n < got / sizeof(void*); ++n)
+                    if (void* const now = part[n]; now) {
+                        if (now == data[0] || now == data[1])
+                            take(reinterpret_cast<void**>(at) + n, now, false);
+                        else if (now == buffer[0] || now == buffer[1])
+                            take(reinterpret_cast<void**>(at) + n, now, true);
+                    }
+            }
+            at = stop;
+        }
+    }
+}
+
+// Only the launcher's own files are searched for kept addresses. A mod can keep one for something else than calling it.
+inline bool of_a_mod(const wchar_t* path) noexcept
+{
+    const wchar_t *name = wcsrchr(path, L'\\'), *end = wcsrchr(path, L'.');
+    name = name ? name + 1 : path;
+    return !_wcsnicmp(name, L"vise", 4) || !_wcsnicmp(name, L"vicehook", 8) || !_wcsnicmp(name, L"xinput", 6) || (end && !_wcsicmp(end, L".asi"));
+}
+// TrueKeys on its own takes the name of this file of the game, which need not lie beside the launcher.
+inline bool of_truekeys(const wchar_t* path) noexcept
+{
+    const wchar_t* name = wcsrchr(path, L'\\');
+    return !_wcsicmp(name ? name + 1 : path, L"amd_fidelityfx_loader_xbox.dll");
+}
+
+inline bool same_folder(const wchar_t* a, const wchar_t* b) noexcept
+{
+    const wchar_t *x = wcsrchr(a, L'\\'), *y = wcsrchr(b, L'\\');
+    return x && y && x - a == y - b && !_wcsnicmp(a, b, static_cast<std::size_t>(x - a));
+}
+
+// Always on the same thread. Looks again each time the menu opens until movement has come through here once: a launcher can
+// load a file or look the function up later. Returns how many places were found.
+inline int install(bool (*wanted)()) noexcept
+{
+    if (g_seen.load() || g_looks >= 20)
+        return g_slot_count;
+    if (g_looks++ == 0) {
+        g_wanted = wanted;
+        g_saw = buttons_down();
+    }
+    const HMODULE exe = GetModuleHandleW(nullptr);
+    HMODULE self = nullptr;
+    GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, reinterpret_cast<LPCWSTR>(&g_slots), &self);
+    look_into(reinterpret_cast<BYTE*>(exe));
+    look_at_kept(reinterpret_cast<BYTE*>(exe));
+    static wchar_t home[1024], path[1024];
+    static HMODULE all[1024];
+    const DWORD n = GetModuleFileNameW(exe, home, 1024);
+    DWORD bytes = 0;
+    if (!n || n >= 1024 || !K32EnumProcessModules(GetCurrentProcess(), all, sizeof(all), &bytes))
+        return g_slot_count;
+    const DWORD count = (bytes < sizeof(all) ? bytes : static_cast<DWORD>(sizeof(all))) / sizeof(HMODULE);
+    for (DWORD i = 0; i < count; ++i) {
+        HMODULE held = nullptr; // so that it stays while we look
+        if (all[i] == exe || all[i] == self || !GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast<LPCWSTR>(all[i]), &held))
+            continue;
+        const int before = g_slot_count;
+        const DWORD m = GetModuleFileNameW(held, path, 1024);
+        if (m && m < 1024) {
+            const bool beside = same_folder(home, path);
+            if (beside)
+                look_into(reinterpret_cast<BYTE*>(held));
+            if ((beside && !of_a_mod(path)) || of_truekeys(path))
+                look_at_kept(reinterpret_cast<BYTE*>(held));
+        }
+        if (g_slot_count == before) // one with our function in it is never let go
+            FreeLibrary(held);
+    }
     return g_slot_count;
 }
 
 inline void uninstall() noexcept
 {
-    for (int i = 0; i < g_slot_count; ++i)
-        if (*g_slots[i].place == g_slots[i].hook)
-            write_slot(g_slots[i].place, g_slots[i].original);
-    g_slot_count = 0;
-    g_looked = false;
+    for (int i = 0; i < g_slot_count; ++i) {
+        DWORD old = 0, ignored = 0;
+        if (!VirtualProtect(g_slots[i].place, sizeof(void*), PAGE_READWRITE, &old))
+            continue;
+        InterlockedCompareExchangePointer(g_slots[i].place, g_slots[i].original.load(), g_slots[i].hook);
+        VirtualProtect(g_slots[i].place, sizeof(void*), old, &ignored);
+    }
+    g_slot_count = g_looks = 0; // the originals stay: a thread can still be on its way through
+    g_seen = false;
 }
 
 } // namespace addon::raw

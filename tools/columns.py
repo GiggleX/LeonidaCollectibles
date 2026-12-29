@@ -1,9 +1,9 @@
-"""For build_mod.py: the menu's three columns: Completionist Mode, Hide Extras, the first page's lines and the stunts as one list (completionist_extras)."""
+"""For build_mod.py: the menu's three columns: Completionist Mode, Hide Extras, the first page's lines and the stunts as one list (leonidacollectibles_extras)."""
 def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('wide = require("completionist_wide"),', 'wide = require("completionist_wide"), extras = require("completionist_extras"),')
+    put('wide = require("leonidacollectibles_wide"),', 'wide = require("leonidacollectibles_wide"), extras = require("leonidacollectibles_extras"),')
     put('    { id = "story", name = "Story & Tasks"', '''    { id = "complete", name = "Completionist Mode", start = true, hint = "Counts everything there is, in gold. Off: only what 100% needs, in green.", choices = { { true, "On" }, { false, "Off" } } },
     { id = "hide_extras", name = "Hide Extras", start = false, hint = "Hides the lists that 100% doesn't need. Only works with Completionist Mode off.", choices = { { false, "Off" }, { true, "On" } } },
     { id = "story", name = "Story & Tasks"''')
@@ -74,7 +74,7 @@ end
 
 
 def search_file(x, once):
-    """completionist_search: lists and groups among the matches, a type finds its entries, the look is the wide menu's."""
+    """leonidacollectibles_search: lists and groups among the matches, a type finds its entries, the look is the wide menu's."""
     for a, b in (
 ('local best: { { any } }','local groups: { any } = {} -- lists and groups with such a name, at most MOST of them\nlocal MOST = 3\nlocal best: { { any } }'),
 ('    name ..= " " .. kind\n','''    name ..= " " .. kind
@@ -157,7 +157,7 @@ end
 ("    return string.lower(s)\n", '    return (string.gsub(string.lower(s), "%-", " ")) -- "T-Shirt" is found with a space as well\n'),
 # only where a word begins, for numbers and short words; the clothes and the missables are looked through as well
 ('        if string.find(text, w, 1, true) == nil then\n', '        if not TEXTS.fits(text, w) then\n'),
-('local Draw, Input = UI.draw, UI.input\n', 'local TEXTS: any = require("completionist_texts")\nlocal Draw, Input = UI.draw, UI.input\n'),
+('local Draw, Input = UI.draw, UI.input\n', 'local TEXTS: any = require("leonidacollectibles_texts")\nlocal Draw, Input = UI.draw, UI.input\n'),
 ('local groups: { any } = {} --', 'local wear = 0 -- the next group of clothes to look at, 0: none\nlocal by_note = 0 -- how many only match with the note about them\nlocal groups: { any } = {} --'),
 ('    best, ranks, seen_all = { {}, {} }, { {}, {} }, 0\n', '    best, ranks, seen_all, by_note, wear = { {}, {} }, { {}, {} }, 0, 0, 0\n'),
 ('-- The next few spots. The matches', """-- A match: with those to find or with the found ones, the best first.

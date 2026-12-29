@@ -7,7 +7,7 @@ import test_wide as W
 class World:   # the controller, what the game says about it, and a menu that reads both like VISE's kit
     def __init__(w):
         w.pad, w.game, w.keys, w.calls, w.steps, w.log = set(), set(), set(), [], [], []; tab = base()['table']; tab.set('clone', copy)
-        w.b = load('completionist_buttons', table=tab, vise=T(joaat=lambda n: n, input=T(pad_is_down=lambda n: n in w.pad, pad_axis=lambda n: 0.0, is_down=lambda k: k in w.keys)))
+        w.b = load('leonidacollectibles_buttons', table=tab, vise=T(joaat=lambda n: n, input=T(pad_is_down=lambda n: n in w.pad, pad_axis=lambda n: 0.0, is_down=lambda k: k in w.keys)))
         w.s = T(held=T(), next_repeat=T(), pressed=T(), device='pad'); w.r = T()
         for a in ('up', 'down', 'left', 'right', 'accept', 'back'): w.r.set(a, lambda a=a: a in w.game)
         w.r.set('show', lambda: 'show' in w.game); names = lambda *a: T(list(a))

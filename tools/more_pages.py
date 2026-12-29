@@ -1,11 +1,11 @@
-"""For build_mod.py: linked spots, the 100% Checklist and Completionist pages, missions (completionist_linked, _whole, _missions)."""
+"""For build_mod.py: linked spots, the 100% Checklist and Completionist pages, missions (leonidacollectibles_linked, _whole, _missions)."""
 import re
 
 def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('pages = require("completionist_pages") }', 'pages = require("completionist_pages"),\n    linked = require("completionist_linked"), whole = require("completionist_whole"), missions = require("completionist_missions") }')
+    put('pages = require("leonidacollectibles_pages") }', 'pages = require("leonidacollectibles_pages"),\n    linked = require("leonidacollectibles_linked"), whole = require("leonidacollectibles_whole"), missions = require("leonidacollectibles_missions") }')
     # linked spots
     put('key = s.key or parts.codes[s[1]], stat = s.stat', 'key = s.key or parts.linked.codes[s[1]] or parts.codes[s[1]], stat = s.stat')
     put('burnt = s.burnt, note = s.note })', 'burnt = s.burnt, note = s.note or parts.linked.notes[s[1]] })')
@@ -33,7 +33,7 @@ def main_script(x, once):
     for _, s in ipairs(by_id.weapon.spots) do
         by[s.id] = s
     end
-    for _, r in ipairs(require("completionist_sold") :: any) do
+    for _, r in ipairs(require("leonidacollectibles_sold") :: any) do
         for id in string.gmatch(r[2], "%S+") do
             if by[id] ~= nil then
                 by[id].note = r[1]

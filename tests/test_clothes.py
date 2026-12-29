@@ -31,8 +31,8 @@ class Game:
             return g.wear[int(i)]
         G['vise'] = T(wardrobe=T(count=lambda: len(g.wear), get=get))
         G['require'] = lambda n: one(Lua(G).run((LIB / (n + '.luau')).read_text(encoding='utf-8'), n))
-        g.data = G['require']('completionist_stores'); g.hashes = [g.data.get('hashes').get(i + 1) for i in range(g.data.get('groups').n())]; g.who = [g.data.get('groups').get(i + 1).get(1) for i in range(len(g.hashes))]
-        g.c = G['require']('completionist_clothes'); g.c.get('use')(T(log=g.logs.append, found=g.found, slot=lambda: g.slot, early=lambda: g.early, distance=lambda s: abs(s.get('x')) + abs(s.get('y')),
+        g.data = G['require']('leonidacollectibles_stores'); g.hashes = [g.data.get('hashes').get(i + 1) for i in range(g.data.get('groups').n())]; g.who = [g.data.get('groups').get(i + 1).get(1) for i in range(len(g.hashes))]
+        g.c = G['require']('leonidacollectibles_clothes'); g.c.get('use')(T(log=g.logs.append, found=g.found, slot=lambda: g.slot, early=lambda: g.early, distance=lambda s: abs(s.get('x')) + abs(s.get('y')),
             offered=lambda h: h in g.offers, keep=lambda k, v: g.file.__setitem__(k, v) or True, get=lambda k: g.file.get(k)))
     def go(g, n=420):
         for _ in range(n): g.c.get('tick')(.03, True)
@@ -104,7 +104,7 @@ def test_real_save():
 # --- the pages of the menu
 NAMES = ['What Next', 'Stunts', 'Missables', 'Clothing', 'Settings']
 def pages(saved=None, names=NAMES):
-    G = base(); m = one(Lua(G).run((LIB / 'completionist_pages.luau').read_text(encoding='utf-8'), 'pages')); lst = T([T(name=n) for n in names]); kept = []
+    G = base(); m = one(Lua(G).run((LIB / 'leonidacollectibles_pages.luau').read_text(encoding='utf-8'), 'pages')); lst = T([T(name=n) for n in names]); kept = []
     m.get('use')(lst, saved, kept.append); return m, (lambda: [lst.get(i).get('name') for i in range(1, m.get('n') + 1)]), kept, lst
 def test_pages():
     m, seen, kept, lst = pages(); assert seen() == NAMES; assert one(m.get('toggle')('Stunts')) is True; assert seen() == ['What Next', 'Missables', 'Clothing', 'Settings'] and lst.n() == 5 and lst.get(5).get('name') == 'Stunts'
@@ -125,11 +125,11 @@ def test_story_page():
     m.get('show_story')(True, False); assert m.get('missables') is False; m.get('show_story')(True); assert m.get('missables') is True
     m.get('show_story')(True); assert set(seen()) == set(names) and lst.n() == 4; m.get('show_story')(False); assert 'Story & Tasks' not in seen()
 def test_pages_without_a_tab():
-    G = base(); m = one(Lua(G).run((LIB / 'completionist_pages.luau').read_text(encoding='utf-8'), 'pages')); lst = T([T(name='A'), T(name='Map', sub=True), T(name='Settings')]); m.get('use')(lst, None, lambda t: None)
+    G = base(); m = one(Lua(G).run((LIB / 'leonidacollectibles_pages.luau').read_text(encoding='utf-8'), 'pages')); lst = T([T(name='A'), T(name='Map', sub=True), T(name='Settings')]); m.get('use')(lst, None, lambda t: None)
     assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['A', 'Settings', 'Map'] and m.get('n') == 2; m.get('toggle')('A'); assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['Settings', 'A', 'Map']
 def test_page_texts():
     assert 'L(parts.pages.title(PAGES[page_i].name))' in whole(LIB.parent).replace('\t', '    ')
-    for f in LIB.glob('completionist_lang_*.luau'):
+    for f in LIB.glob('leonidacollectibles_lang_*.luau'):
         x = f.read_text(encoding='utf-8'); assert all(x.count(w) == 1 for w in ('["100% Checklist"] =', '["Exploration"] =', '["%d more were found before, and')) and 'Extras page' not in x, f.name
 if __name__ == '__main__':
     for n, f in list(globals().items()):

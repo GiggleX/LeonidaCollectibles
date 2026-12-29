@@ -1,4 +1,4 @@
-"""For build_mod.py, the very last step on completionist.luau: the mod starts over many ticks.
+"""For build_mod.py, the very last step on leonidacollectibles.luau: the mod starts over many ticks.
 VISE stops a script that does more than 120,000 steps in one go, and the whole start used to be one go. Now the file only defines
 the function `start`; the first tick calls it, and it lets go of the tick at every STAGE. What VISE only takes while a script loads
 (on_tick and on_hud) stands at the end of the file and passes on to what `start` made."""

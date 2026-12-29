@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.argv 
 from test_wide import T, load, one, vals, D
 class World:
     def __init__(w):
-        w.k, w.p, w.set, w.said = set(), set(), {}, []; w.b = load('completionist_binds'); w.l = w.b.get('listen'); L = lambda t: t
+        w.k, w.p, w.set, w.said = set(), set(), {}, []; w.b = load('leonidacollectibles_binds'); w.l = w.b.get('listen'); L = lambda t: t
         w.l.get('use')(T(key=lambda n: n in w.k, pad=lambda n: n in w.p, L=L, F=lambda f, *a: f % tuple(a), say=w.said.append, pick=w.set.__setitem__, name=lambda i, v: one(w.l.get('label')(i, v))))
     def start(w, id_, menu=False): w.set, w.said = {}, []; w.said = []; w.l.get('use')(T(key=lambda n: n in w.k, pad=lambda n: n in w.p, L=lambda t: t, F=lambda f, *a: f % tuple(a), say=w.said.append, pick=w.set.__setitem__, name=lambda i, v: one(w.l.get('label')(i, v)))); w.l.get('start')(id_, menu)
     def go(w, k=(), p=(), n=2):
@@ -47,9 +47,9 @@ def test_file():
     new, again = f(seen=now, open_menu='F7', tick_button='LT'); assert new == {} and again == dict(key='F7', map_pad='LT')   # said that before: the menu's own choice stays
     new, _ = f(seen=now, open_menu='F12'); assert new == dict(key='F12')
     assert f()[0] == {} and not bad(); assert f(open_menu='off', nope='X', tick=5.0)[0] == {} and len(bad()) == 3
-    r = w.l.get('file')(False, 'module completionist_keys not found', names, None, menu); assert not bad() and not vals(r[0]); r = w.l.get('file')(False, 'lib/completionist_keys.luau:12: Expected }', names, D(now), menu); assert bad() == ['line 12'] and r[1].get('key') == 'F7'
+    r = w.l.get('file')(False, 'module leonidacollectibles_keys not found', names, None, menu); assert not bad() and not vals(r[0]); r = w.l.get('file')(False, 'lib/leonidacollectibles_keys.luau:12: Expected }', names, D(now), menu); assert bad() == ['line 12'] and r[1].get('key') == 'F7'
 def test_template():   # every line of the file that comes with the mod can be used, and says what the mod starts with
-    text = (HERE.parent / 'installer/completionist_keys.luau').read_text(encoding='utf-8'); w = World(); names = one(w.b.get('names')()); lines = dict(re.findall(r'(?m)^    -- (\w+) = "([^"]+)",', text)); assert set(lines) == set(names.d), set(lines) ^ set(names.d)
+    text = (HERE.parent / 'installer/leonidacollectibles_keys.luau').read_text(encoding='utf-8'); w = World(); names = one(w.b.get('names')()); lines = dict(re.findall(r'(?m)^    -- (\w+) = "([^"]+)",', text)); assert set(lines) == set(names.d), set(lines) ^ set(names.d)
     now = w.l.get('file')(True, D(lines), names, None, w.b.get('in_menu'))[1].d; assert not vals(w.l.get('trouble')) and '\nreturn {\n' in text
     start = {}; s = whole(HERE.parent / 'scripts'); [start.__setitem__(i, v.strip('"')) for i, v in re.findall(r'id = "(\w+)", name = "[^"]+", start = ("[^"]*"|true)', s)]; L = T(); L.set(1, T(id='icons_pad')); w.b.get('add')(L); [start.__setitem__(x.get('id'), x.get('start')) for x in vals(L) if x.get('start')]
     assert all(('true' if v is True else v) == start[i] for i, v in now.items()), {i: (v, start[i]) for i, v in now.items() if ('true' if v is True else v) != start[i]}

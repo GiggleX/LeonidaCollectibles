@@ -8,10 +8,10 @@ LIB = HERE.parent / 'scripts/lib'
 def one(r): return r[0] if isinstance(r, list) else r
 G = dict(ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), table=T(insert=lambda t, v: t.set(t.n() + 1, v)))
 load = lambda n: one(Lua(dict(G)).run((LIB / (n + '.luau')).read_text(encoding='utf-8').replace('} :: any', '}'), n))
-added = load('completionist_added')
+added = load('leonidacollectibles_added')
 def seq(t): return [t.get(i) for i in range(1, t.n() + 1)]
 def make(rows, known=()):
-    m = load('completionist_sets'); L = T()
+    m = load('leonidacollectibles_sets'); L = T()
     for c, s, u in rows: L.set(L.n() + 1, T(codes=arr(c), spots=arr(s), maybe=arr(u)))
     k = T()
     for c in known: k.set(c, True)
@@ -49,11 +49,11 @@ def test_the_real_lists():
         codes += seq(g.get('codes')); places += seq(g.get('spots')); assert g.get('codes').n() >= g.get('spots').n()
         for i in seq(g.get('spots')) + seq(g.get('maybe')): assert i in spots and spots[i].get('keys') is None, i
     assert len(codes) == len(set(codes)) and len(places) == len(set(places)); mine = {c for t in spots.values() if t.get('keys') for c in seq(t.get('keys'))}; assert not mine & set(codes)
-    lists = (LIB / 'completionist_lists.luau').read_text(encoding='utf-8'); assert not [c for c in codes if '%x' % c in lists]
+    lists = (LIB / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8'); assert not [c for c in codes if '%x' % c in lists]
 def start(own):
-    """The part of completionist.luau that puts the added entries and your own codes into the lists, run for real."""
+    """The part of leonidacollectibles.luau that puts the added entries and your own codes into the lists, run for real."""
     main = whole(LIB.parent).replace('\t', '    '); cut = lambda a, b: main[main.index(a):main.index(b, main.index(a))]
-    fn = cut('function parts.added.all_keys(', '\nlocal cats').replace('(id: string, own: any): any', '(id, own)'); src = fn + '\n' + cut('-- lib/completionist_own.luau, if', 'for id, at in pairs(parts.added.places)')
+    fn = cut('function parts.added.all_keys(', '\nlocal cats').replace('(id: string, own: any): any', '(id, own)'); src = fn + '\n' + cut('-- lib/leonidacollectibles_own.luau, if', 'for id, at in pairs(parts.added.places)')
     got = {}; lists = T(); known = {}
     for name in ('standout', 'flamingo'): c = T(id=name, spots=T()); c.get('spots').set(1, T(**{'keys': arr([7])})); c.get('spots').get(1).set(1, 'k-old'); lists.set(lists.n() + 1, c); got[name] = c.get('spots')
     def need(n):
@@ -66,7 +66,7 @@ def start(own):
         c = T()
         for k, v in t.d.items(): c.set(k, v)
         return c
-    parts = T(added=load('completionist_added'), codes=T(), sets=T(use=lambda l, k: known.update(k.d)))
+    parts = T(added=load('leonidacollectibles_added'), codes=T(), sets=T(use=lambda l, k: known.update(k.d)))
     g = dict(G, parts=parts, all_data=lists, require=need, pcall=pcall, type=lambda v: 'table' if isinstance(v, T) else 'string')
     g['table'] = T(insert=lambda t, v: t.set(t.n() + 1, v), remove=lambda t, i: None, clone=clone); Lua(g).run(src, 'start')
     return {s.get(1): (seq(s.get('keys')) if s.get('keys') else []) for s in seq(got['standout'])}, parts.get('codes').d, known
@@ -96,7 +96,7 @@ def test_the_count_of_the_page():
             o.set('v', have[i.get(4)]); return True
         parts = T(); Lua(dict(G, parts=parts, buffer=buf, id_buf=T(), out_buf=T(), STORY='S', vise=T(joaat=lambda s: s, native=T(call=call)), pcall=lambda f, *a: [True, f(*a)])).run(src, 'studied'); return one(parts.get('studied')())
     assert run({'vehicles': 352, 0x2b12592f: 195}) == 157 and run({'vehicles': 352}) is None and run({'vehicles': 1, 0x2b12592f: 2}) is None
-    assert 'n = parts.studied() or n' in main and 'of = 281' in (LIB / 'completionist_lines.luau').read_text(encoding='utf-8')
+    assert 'n = parts.studied() or n' in main and 'of = 281' in (LIB / 'leonidacollectibles_lines.luau').read_text(encoding='utf-8')
 def test_the_menu_says_so():
     main = whole(LIB.parent).replace('\t', '    '); a = main.index('function parts.untold('); src = main[a:main.index('\n-- line.part', a)].replace('(l: any, cat: any, n: number?)', '(l, cat, n)')
     parts, found = T(), T(); parts.set('linked', T(counts=lambda i, f: f.get(i) is True)); Lua(dict(G, parts=parts, found=found, F=lambda t, n: t % n)).run(src, 'untold'); f = parts.get('untold')

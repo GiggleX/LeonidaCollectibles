@@ -1,0 +1,16 @@
+name: Suggest a feature
+description: An idea for a new feature or an improvement. No files or logs needed.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to have?
+      description: Describe the feature or improvement, and what you would use it for.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Further details
+      description: Optional, for example a screenshot or a similar feature in another mod.

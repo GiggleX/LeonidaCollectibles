@@ -53,11 +53,11 @@ class World:
                  math=T(floor=math.floor, sqrt=math.sqrt, abs=abs, min=min, max=max), table=T(insert=lambda t, v: t.set(t.n() + 1, v), clear=lambda t: t.d.clear(), remove=remove, concat=lambda t, j='': j.join(t.d[i + 1] for i in range(t.n()))),
                  ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]))
         def cards(n): return Lua(g).run((LIB / f'{n}.luau').read_text(encoding='utf-8').replace(' :: { [string]: string }', ''), n)[0]
-        mine = {}; g['require'] = lambda n: (mine.get(n) or mine.setdefault(n, cards(n))) if n in ('completionist_mapcard', 'completionist_mapview', 'completionist_texts') else w.cards.setdefault(n, None) or w.cards.__setitem__(n, cards(n)) or w.cards[n]
-        w.pad = False; w.loads = True; g['require']('completionist_pictures').set('f--6414-4039', 'one 640 320')
-        w.h = Lua(g).run((LIB / 'completionist_hover.luau').read_text(encoding='utf-8'), 'hover')[0]
-        w.other = g['require']('completionist_mapview') if events else None
-        w.long = g['require']('completionist_texts')
+        mine = {}; g['require'] = lambda n: (mine.get(n) or mine.setdefault(n, cards(n))) if n in ('leonidacollectibles_layer', 'leonidacollectibles_mapcard', 'leonidacollectibles_mapview', 'leonidacollectibles_texts') else w.cards.setdefault(n, None) or w.cards.__setitem__(n, cards(n)) or w.cards[n]
+        w.pad = False; w.loads = True; g['require']('leonidacollectibles_pictures').set('f--6414-4039', 'one 640 320')
+        w.h = Lua(g).run((LIB / 'leonidacollectibles_hover.luau').read_text(encoding='utf-8'), 'hover')[0]
+        w.other = g['require']('leonidacollectibles_mapview') if events else None
+        w.long = g['require']('leonidacollectibles_texts')
         w.set = T(hover=True, hover_key='H', map_pad=True); w.found = T(); cat = T(name='Flamingos')
         def pin(sid, x, y, name): s = T(id=sid, note='A note.'); return T(spot=s, cat=cat, name=name, x=x, y=y, words=name)
         w.pins = T(); w.pins.set(7, pin('f--6414-4039', 500.0, -300.0, 'Flamingo A')); w.pins.set(9, pin('nowhere', 1100.0, -100.0, 'Flamingo B'))
@@ -69,7 +69,7 @@ class World:
         for _ in range(max(1, int(sec * 60))): w.clock += 1 / 60; w.drawn = []; w.h.get('frame')(w.with_)
         return [d[1] for d in w.drawn if d[0] == 'text'], [d[1] for d in w.drawn if d[0] == 'image']
 def test_controller_middle():
-    t, i = World().go(); assert 'Flamingo A' in t and i == ['completionist_game/one.jpg'], (t, i); assert 'Flamingos, 1.2 km N' in t
+    t, i = World().go(); assert 'Flamingo A' in t and i == ['leonidacollectibles_game/one.jpg'], (t, i); assert 'Flamingos, 1.2 km N' in t
 def test_pictures():   # its own shape; a card without one, or one that does not load, has no gap for it
     w = World(); high = lambda: (w.go(0.02), [d for d in w.drawn if d[0] == 'text'][0][3])[1]
     w.go(); a = high(); assert abs([d for d in w.drawn if d[0] == 'image'][0][2] - 2) < 0.01 and a > 0
@@ -78,7 +78,7 @@ def test_follows_the_game():   # only what the game has selected, wherever the c
     w = World(selected=9); assert 'Flamingo B' in w.go()[0]; w.put(w.sel, 'I', 0); w.go(0.02); assert not w.drawn
     w.put(w.sel, 'I', 7); assert 'Flamingo A' in w.go(0.02)[0]; w.put(w.sel, 'I', 1234); w.go(0.02); assert not w.drawn, 'one of the game'
 def test_real_code():   # the bytes of the running game lead to the markers this reads
-    t = (LIB / 'completionist_mapview.luau').read_text(encoding='utf-8'); m = re.search(r'MARKERS, MARKERS_CODE = (\w+), (\w+)', t); c = bytes(int(x, 16) for x in re.search(r'MARKERS_CHECK = \{ (.*?) \}', t)[1].split(', '))
+    t = (LIB / 'leonidacollectibles_mapview.luau').read_text(encoding='utf-8'); m = re.search(r'MARKERS, MARKERS_CODE = (\w+), (\w+)', t); c = bytes(int(x, 16) for x in re.search(r'MARKERS_CHECK = \{ (.*?) \}', t)[1].split(', '))
     assert int(m[2], 16) + 7 + struct.unpack('<i', c[3:7])[0] == int(m[1], 16)
 def test_keys_without_selection():   # H and J go on when the selected marker can not be read
     w = World(); w.h.set('sees', False); calls = []; w.with_.set('show', lambda on: (calls.append(on), True)[1]); w.set.set('icons', True); w.set.set('icons_key', 'J'); assert not w.go()[0]
@@ -157,14 +157,14 @@ def test_icons_by_controller():   # both sticks at once, once a press; one alone
     for on in (0, 0x200, 0x400, 0): w.put(at, 'I', on); w.go(0.1); assert w.set.get('icons') is True
     w.put(at, 'I', 0x200); w.go(); w.put(at, 'I', 0x600); w.go(1); assert w.set.get('icons') is False and w.h.get('dirty') is True; w.put(at, 'I', 0); w.go(); w.put(at, 'I', 0x600); w.go(); assert w.set.get('icons') is True
     w.set.set('icons_pad', 'off'); w.put(at, 'I', 0); w.go(); w.put(at, 'I', 0x600); w.go(); assert w.set.get('icons') is True
-def test_by_the_small_script():   # completionist_map reads, this one only listens: the same card, and it reads for itself once that one is gone
+def test_by_the_small_script():   # leonidacollectibles_map reads, this one only listens: the same card, and it reads for itself once that one is gone
     ears = {}; w = World(events=T(on=lambda n, f: ears.setdefault(n, []).append(f), emit=lambda n, v=None: [f(v) for f in ears.get(n, [])]))
     w.clock = 9.0   # nobody answers for the long texts: they are read here
-    v = w.other; v.get('find_game')(); ears['completionist_map_here'][0](True); reads = []
+    v = w.other; v.get('find_game')(); ears['leonidacollectibles_map_here'][0](True); reads = []
     step = lambda: v.get('frame')(1920.0, 1080.0, lambda i, x: (reads.append(i), ears[v.get('events').get(i)][0](x)))
     step(); assert len(reads) == 20 and 'Flamingo A' in w.go()[0]; n = len(reads); step(); assert len(reads) == n, 'only what changed'
     w.put(w.sel, 'I', 9); assert 'Flamingo A' in w.go()[0]; step(); assert 'Flamingo B' in w.go()[0]; w.put(w.mgr + 0x40D, 'B', 0); step(); assert not w.go()[0]
-    w.put(w.mgr + 0x40D, 'B', 1); ears['completionist_map_here'][0](False); assert 'Flamingo B' in w.go()[0]
+    w.put(w.mgr + 0x40D, 'B', 1); ears['leonidacollectibles_map_here'][0](False); assert 'Flamingo B' in w.go()[0]
 def test_off_reminder():   # icons off since last time: said once each time the map opens, until J
     w = World(); w.with_.set('show', lambda on: True); w.set.set('icons', False); w.set.set('icons_key', 'J'); t, i = w.go(2); assert t == ['Collectibles are off. Press J to show them'] and not i
     w.go(5); assert not w.drawn; w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 1); assert w.go()[0]; w.keys = {'J'}; assert 'Collectibles on' in w.go(0.1)[0]; assert 'Flamingo A' in w.go(3)[0]

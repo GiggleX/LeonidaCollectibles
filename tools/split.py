@@ -1,4 +1,4 @@
-"""For build_mod.py, after stages.py: moves the menu out of completionist.luau into lib/completionist_menu.luau, so that both stay small.
+"""For build_mod.py, after stages.py: moves the menu out of leonidacollectibles.luau into lib/leonidacollectibles_menu.luau, so that both stay small.
 It reads the names as the compiler does (tests/luaucheck.py). What both files use goes through one table, `share`:
 a name that is only set once is copied into a local of the other file, and one that changes is a field of `share` in both."""
 import re, sys
@@ -13,7 +13,7 @@ class Name(str):
 class Reader(lc.P):
     """Every local at the top (of the file or of `start`): where it is declared, used and changed. Places are token numbers."""
     def __init__(s, text):
-        s.name = 'completionist.luau'; s.t = []; s.pos = []; i = 0; line = 1
+        s.name = 'leonidacollectibles.luau'; s.t = []; s.pos = []; i = 0; line = 1
         while i < len(text):
             m = lc.TOK.match(text, i); assert m, text[i:i + 40]
             k = m.lastgroup if m.lastgroup in ('num', 'name', 'str', 'op') else None
@@ -104,11 +104,11 @@ def split(text, begin, end, module, what):
     k = '\nlocal function start()\n'; assert before.count(k) == 1
     before = before.replace(k, k + 'local share: any = {} -- what this file and its parts both use (tools/split.py)\n')
     main = (before + lines(taken, give) + f'vise.wait(0)\n;(require("{module}") :: any)(share) -- {what}\n' + lines(given, copy) + after)
-    part = (f'--!nonstrict\n-- {what}: a part of completionist.luau, which runs it once at its start. Made by tools/split.py.\nreturn function(share: any)\n'
+    part = (f'--!nonstrict\n-- {what}: a part of leonidacollectibles.luau, which runs it once at its start. Made by tools/split.py.\nreturn function(share: any)\n'
         + lines(taken, copy) + body.rstrip('\n') + '\n' + lines(given, give) + 'end\n')
-    print(f'{module}: {len(part) // 1024} KB, completionist.luau: {len(main) // 1024} KB; {len(taken)} names taken, {len(given)} given, {len(live)} shared')
+    print(f'{module}: {len(part) // 1024} KB, leonidacollectibles.luau: {len(main) // 1024} KB; {len(taken)} names taken, {len(given)} given, {len(live)} shared')
     return main, part
 
 def menu(text):
     find = lambda t: re.search(r'(?m)^-- ' + t + r' -{12,}$', text)[0]
-    return split(text, '\n' + find('The menu') + '\n', '\n' + find('The progress box') + '\n', 'completionist_menu', 'The menu')
+    return split(text, '\n' + find('The menu') + '\n', '\n' + find('The progress box') + '\n', 'leonidacollectibles_menu', 'The menu')

@@ -1,4 +1,4 @@
-"""For build_mod.py: the shortcuts with their clashes (completionist_binds), the language of the game, and quicker finds (completionist_near)."""
+"""For build_mod.py: the shortcuts with their clashes (leonidacollectibles_binds), the language of the game, and quicker finds (leonidacollectibles_near)."""
 SETTINGS = '''    { id = "icons_pad", name = "Collectibles on Map: Controller", start = "sticks", hint = "Hides and shows your lists while the map is open. The game's own icons stay.",
         choices = { { "sticks", "L3 + R3" }, { "LS", "LS" }, { "RS", "RS" }, { "off", "Off" } } },
     { id = "extra_key", name = "Nearest", start = "F", hint = "The key for this in the menu.", choices = parts.menu_choices.key },
@@ -49,7 +49,7 @@ def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('counts = require("completionist_counts"),', 'counts = require("completionist_counts"), binds = require("completionist_binds"), near = require("completionist_near"), needs = require("completionist_jobs"),')
+    put('counts = require("leonidacollectibles_counts"),', 'counts = require("leonidacollectibles_counts"), binds = require("leonidacollectibles_binds"), near = require("leonidacollectibles_near"), needs = require("leonidacollectibles_jobs"),')
     put('local SETTINGS: { any } = {\n', '''parts.menu_choices = { key = { { "F", "F" }, { "SPACE", "Space" }, { "G", "G" }, { "M", "M" }, { "V", "V" }, { "N", "N" }, { "R", "R" }, { "C", "C" }, { "T", "T" }, { "X", "X" }, { "Z", "Z" }, { "B", "B" }, { "K", "K" }, { "L", "L" }, { "off", "Off" } }, pad = { { "X", "X" }, { "Y", "Y" }, { "LT", "LT" }, { "RT", "RT" }, { "View", "View" }, { "LS", "LS" }, { "RS", "RS" }, { "off", "Off" } } }
 local SETTINGS: { any } = {
 ''')
@@ -96,7 +96,7 @@ local function choice(s: any): number
     put('local pair = PADS[set.near_pad]\n        if not state', 'local pair = PADS[live.near_pad]\n        if not state')
     put('for _, id in ipairs({ set.pad, set.near_pad }) do', 'for _, id in ipairs({ set.pad, live.near_pad }) do')
     put('if driving and PADS[set.near_pad][2] ==', 'if driving and PADS[live.near_pad][2] ==')
-    put('if not PS5 and set.near_key ~= "off" and Input.combo("completionist-near-" .. set.near_key, set.near_key, nil)', 'if not PS5 and parts.binds.live.near_key ~= "off" and Input.combo("completionist-near-" .. parts.binds.live.near_key, parts.binds.live.near_key, nil)')
+    put('if not PS5 and set.near_key ~= "off" and Input.combo("leonidacollectibles-near-" .. set.near_key, set.near_key, nil)', 'if not PS5 and parts.binds.live.near_key ~= "off" and Input.combo("leonidacollectibles-near-" .. parts.binds.live.near_key, parts.binds.live.near_key, nil)')
     put('text ..= if set.icons_key ~= "off" then " They are hidden now: press " .. set.icons_key .. " on the open map." else " They are hidden now, see the settings."',
         'text ..= " " .. (if parts.icons_button() ~= "off" then F("They are hidden now: press %s on the open map.", parts.icons_button()) else L("They are hidden now, see the settings."))')
     put('text = "Ready. No list is switched on for the map."', 'text = L("Ready. No list is switched on for the map.")')
@@ -115,7 +115,26 @@ local function choice(s: any): number
 ''')
     # the wide menu and the cards
     put('        end, gangs = function(): number\n', '''        end, binds = parts.binds, pad_name = parts.pad_name, others = function(s: any): any
-            return parts.near.others(s, 3)
+            return parts.near.others(s, 9)
+        end, here = function(): (number?, number?)
+            if not share.has_pos then
+                return nil, nil
+            end
+            return share.px, share.py
+        end, close = function(cat: any, again: any): (any, any, any) -- what is close by in a list that is open
+            if cat ~= near_cat then
+                return parts.near.close(cat, 9, distance), nil, true
+            end
+            local best, around, done = parts.near.around(parts.extras.skip or {}, distance, vague, again)
+            if not done then
+                return best, around, false
+            end
+            local out = {}
+            for n = 1, math.min(12, #around) do
+                local c = around[n].cat
+                out[n] = { name = L(c.short or c.name), icon = c.id, tint = parts.colours.rgb[set["colour_" .. c.id]], n = around[n].n }
+            end
+            return best, out
         end, version = function(): number
             return parts.version
         end, gangs = function(): number
@@ -360,7 +379,7 @@ function parts.after_marks()
 ''' + x[b + len('    check += dt\n    parts.time += math.min(dt, 0.25)\n'):]
     put('    parts.safe("missables", parts.follow_story)\n    near_line = nil\n', '    parts.story_due = true\n    near_line = nil\n')
     put('\nlocal function build_list()\n', '\nlocal function build_list()\n    parts.listed = true\n')
-    # what a job needs, and what of it is taken (completionist_jobs)
+    # what a job needs, and what of it is taken (leonidacollectibles_jobs)
     put('    buffer.writeu32(id_buf, 0, vise.joaat(m[1]))\n', '    buffer.writeu32(id_buf, 0, if type(m[1]) == "number" then m[1] else vise.joaat(m[1]))\n')
     put('            s.left, s.marks_n = nil, n\n', '            s.left, s.marks_n = nil, n\n            parts.safe("job needs", parts.needs.look, s, s.marks[1], n)\n')
     put('    table.clear(parts.unsure)\n    parts.sets.reset()\n', '    table.clear(parts.unsure)\n    parts.needs.forget()\n    parts.sets.reset()\n')

@@ -1,4 +1,4 @@
-"""Writes scripts/lib/completionist_proof.luau: lists whose entries have a mark each, and are only ticked while the marks agree with
+"""Writes scripts/lib/leonidacollectibles_proof.luau: lists whose entries have a mark each, and are only ticked while the marks agree with
 the game's own total. Races, challenges: tools/races.tsv, tools/challenges.tsv. usage: build_proof.py
 Ids: GTA-VI-Save-Library and Save Garage, both GPL-3.0; every code was recomputed from its name."""
 import collections, re
@@ -27,7 +27,7 @@ def main():
     groups['pool'] = [('all', (0xe63546fd, 0xda956bab, TOTAL), 'base = 0x68ea5b9f', list(POOL.items()))]
     groups['bottle'] = [('all', (0x61f97681, 0, TOTAL), 'base = 0x66593d26', [(f'bottle-{i}', c) for i, c in enumerate(BOTTLES, 1)])]
     assert sum(len(g[3]) for g in groups['race']) == 40 and [len(g[3]) for g in groups['challenge']] == [10] * 8
-    have = set(re.findall(r'(?m)^\{ "([^"]+)"', (lib / 'completionist_data.luau').read_text(encoding='utf-8') + (lib / 'completionist_activities.luau').read_text(encoding='utf-8')))
+    have = set(re.findall(r'(?m)^\{ "([^"]+)"', (lib / 'leonidacollectibles_data.luau').read_text(encoding='utf-8') + (lib / 'leonidacollectibles_activities.luau').read_text(encoding='utf-8')))
     lost = [i for v in groups.values() for g in v for i, _ in g[3] if i not in have]; assert not lost, lost
     out = ['--!nonstrict', '-- Lists with a mark for each entry that nobody has seen in a running game yet. Made by tools/build_proof.py.',
         '-- A group is only ticked while its marks say as many as the game\'s own total; else the total is all there is. In plain Lua, for tests/test_proof.py.',
@@ -113,6 +113,6 @@ function proof.odd(id)
 end
 
 return proof''')
-    (lib / 'completionist_proof.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
+    (lib / 'leonidacollectibles_proof.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
     print({k: sum(len(g[3]) for g in v) for k, v in groups.items()}, 'entries')
 if __name__ == '__main__': main()

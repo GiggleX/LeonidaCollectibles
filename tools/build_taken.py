@@ -1,4 +1,4 @@
-"""Codes of things found before the mod was there: adds tools/found_codes.tsv to completionist_codes.luau.
+"""Codes of things found before the mod was there: adds tools/found_codes.tsv to leonidacollectibles_codes.luau.
 usage: build_taken.py [folder with the tables read from the game's files: makes found_codes.tsv new]"""
 import csv, sys
 from pathlib import Path
@@ -16,7 +16,7 @@ if len(sys.argv) > 1:
 OFF = {'book'}   # which code is which title isn't proven yet: take it out of here once it is
 rows = [l.split('\t') for l in tsv.read_text(encoding='utf-8').splitlines() if not l.startswith('#')]
 assert len({r[1] for r in rows}) == len(rows) and len({r[2] for r in rows if r[0] != 'book'}) == sum(r[0] != 'book' for r in rows)   # a title lies at several places
-p = here.parent / 'scripts/lib/completionist_codes.luau'; t = p.read_text(encoding='utf-8'); mark = '-- from tools/found_codes.tsv'
+p = here.parent / 'scripts/lib/leonidacollectibles_codes.luau'; t = p.read_text(encoding='utf-8'); mark = '-- from tools/found_codes.tsv'
 end = '} :: { [string]: number } }\n'; assert t.endswith(end)
 t = t[:-len(end)].split(mark)[0]
 p.write_text(t + mark + '\n' + ''.join(f'["{b}"] = {c},\n' for a, b, c in rows if a not in OFF) + end, encoding='utf-8', newline='\n')

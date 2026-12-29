@@ -1,9 +1,9 @@
-"""For build_mod.py: joins completionist_buttons: one press is one step, and the game gets no button of the open menu."""
+"""For build_mod.py: joins leonidacollectibles_buttons: one press is one step, and the game gets no button of the open menu."""
 def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('wide = require("completionist_wide"),', 'wide = require("completionist_wide"), buttons = require("completionist_buttons"),')
+    put('wide = require("leonidacollectibles_wide"),', 'wide = require("leonidacollectibles_wide"), buttons = require("leonidacollectibles_buttons"),')
     put('    parts.menu_keys = MENU_KEYS\n', '''    parts.menu_keys = MENU_KEYS
     parts.buttons.use({ busy = UI.busy, Input = Input, call = vise.native.call, log = log, foot = FOOT_BLOCK, car = CAR_BLOCK, read = CAR_READ, wide = parts.wide_block, probe = PROBE })
 ''')

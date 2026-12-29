@@ -1,7 +1,7 @@
 """For build_mod.py: the 4,300 entries in less memory. An entry is { id, where its place is, distance, name } and only the fields it needs.
 The places of a list are in one buffer, cat.at: x, y and z in 12 bytes, not 48. An entry without a name of its own has none ("Flamingo 17"
 is put together when it is read). One code is kept as it is, without a table around it, and the places of an animal are a buffer too
-(lib/completionist_pack.luau). VISE gives scripts Luau's buffers, but not its vectors."""
+(lib/leonidacollectibles_pack.luau). VISE gives scripts Luau's buffers, but not its vectors."""
 
 import re
 
@@ -62,5 +62,5 @@ def main_script(main, once):
     for x in reversed(at):
         y = main.rindex('for _, s in ipairs(cat.spots) do', 0, x); line = main.rindex('\n', 0, y) + 1; assert x - y < 90
         main = main[:line] + main[line:y] + 'local places: any = cat.at\n' + main[line:]
-    main = once(main, 'whole = require("completionist_whole"),', 'whole = require("completionist_whole"), pack = require("completionist_pack"),')
+    main = once(main, 'whole = require("leonidacollectibles_whole"),', 'whole = require("leonidacollectibles_whole"), pack = require("leonidacollectibles_pack"),')
     a = '(s[6] or s.dist) // 100'; assert main.count(a) == 2; return main.replace(a, '(s[3] or s.dist) // 100')

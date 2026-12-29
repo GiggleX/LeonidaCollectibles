@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
-src = (HERE.parent / 'scripts/lib/completionist_free.luau').read_text(encoding='utf-8')
+src = (HERE.parent / 'scripts/lib/leonidacollectibles_free.luau').read_text(encoding='utf-8')
 def pcall(f, *a):
     try:
         r = f(*a); return [True] + (r if isinstance(r, list) else [r])

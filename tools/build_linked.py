@@ -1,19 +1,19 @@
-"""Writes scripts/lib/completionist_linked.luau from tools/linked.tsv: codes and names, and the spots that are one and the same thing. usage: build_linked.py"""
+"""Writes scripts/lib/leonidacollectibles_linked.luau from tools/linked.tsv: codes and names, and the spots that are one and the same thing. usage: build_linked.py"""
 import collections, json, re, sys
 from pathlib import Path
 here = Path(__file__).resolve().parent; sys.path.insert(0, str(here)); from build_proof import POOL; lib = here.parent / 'scripts/lib'
 rows = [l.split('\t') for l in (here / 'linked.tsv').read_text(encoding='utf-8').splitlines() if l and l[0] != '#']
-known = set(re.findall(r'^\{ "((?:watch|playlist)-[^"]+)"', (lib / 'completionist_activities.luau').read_text(encoding='utf-8'), re.M))
+known = set(re.findall(r'^\{ "((?:watch|playlist)-[^"]+)"', (lib / 'leonidacollectibles_activities.luau').read_text(encoding='utf-8'), re.M))
 assert {r[0] for r in rows} == known and len(rows) == len(known), {r[0] for r in rows} ^ known
 same = collections.defaultdict(list)
 for spot, code, name, _ in rows: same['vault' if name.startswith('The Vault Radio') else int(code, 16)].append(spot)   # any one of the Vault's three posters is enough
 assert len([1 for r in {(r[1], r[0][:5]) for r in rows} if r[1] == 'watch']) == 34
 books = collections.defaultdict(list)   # the same magazine, book or comic at several places
-for i, n in re.findall(r'(?m)^\{ "(book-[^"]+)", [^"]*"([^"]+)"', (lib / 'completionist_activities.luau').read_text(encoding='utf-8')): books[n].append(i)
+for i, n in re.findall(r'(?m)^\{ "(book-[^"]+)", [^"]*"([^"]+)"', (lib / 'leonidacollectibles_activities.luau').read_text(encoding='utf-8')): books[n].append(i)
 assert len(books) == 27
 CODES = [l.split('\t') for l in (Path(__file__).resolve().parent / 'book_codes.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#' and l[:4] != 'code']; assert {c[2] for c in CODES} == set(books)
 BILLBOARDS = ('k2b73a5e4', 'k1889000f', 'k998181d6', 'k3d39c970')   # Peewees, from the WAiNK locations
-ACT = (lib / 'completionist_activities.luau').read_text(encoding='utf-8')
+ACT = (lib / 'leonidacollectibles_activities.luau').read_text(encoding='utf-8')
 LOOSE = {i: 'This range has no medals, so it does not count.' for i in ('range--5968-4545', 'range--2321-1246', 'range--2301-1241', 'range--2397-1396')}
 LOOSE['golf--4510-3830'] = 'Only a golf challenge: this course does not count.'
 LOOSE |= {i: 'No opponent plays at this table, so it does not count.' for i in re.findall(r'(?m)^\{ "(pool-[^"]+)"', ACT) if i not in POOL}
@@ -138,5 +138,5 @@ function linked.once(list)
 end
 
 return linked''']
-(lib / 'completionist_linked.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
+(lib / 'leonidacollectibles_linked.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
 print(len(rows), 'spots,', [len(g) for g in same.values() if len(g) > 1], 'in groups')

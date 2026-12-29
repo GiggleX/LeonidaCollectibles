@@ -1,7 +1,7 @@
 # How the add-on and the mod talk (protocol 1)
 
 Both use VISE's events (`vise.events` in the script). Every name starts with `leonida_collectibles:`.
-Without the add-on nobody answers, and the mod works as it always did.
+Without the add-on nobody answers. The mod still tracks everything, but while VISE's own layer is off it has only the old menu and no map cards.
 
 ## The mod sends (no payload, except `copy_link`; an empty table is fine)
 
@@ -26,7 +26,7 @@ Nothing goes online before `updates_on` or `check_now`. Sending it again does no
 
 | Event | Payload |
 | :--- | :--- |
-| `addon` | `{ version = "1.1.0", protocol = 1, copy_link = true, check_now = true }`. The last two are missing in 1.0.0, which can do neither: test for `p.copy_link == true` and `p.check_now == true`, not for the version. With another protocol number the mod should not use the add-on. |
+| `addon` | `{ version = "1.2.2", protocol = 1, copy_link = true, check_now = true, layer = true }`. `layer` says that this version can draw (see below); the script does not need it. `copy_link` and `check_now` are missing in 1.0.0, which can do neither: test for `p.copy_link == true` and `p.check_now == true`, not for the version. With another protocol number the mod should not use the add-on. |
 | `pointer` | `{ x, y, buttons, wheel, moved }` on every tick with the mouse |
 | `copied` | `{ ok = true }` or `{ ok = false }`, once for each `copy_link`. A refusal comes at once, still inside the `emit` call. Otherwise it comes on a later tick, normally the next few, and after about half a second when another program keeps the clipboard busy |
 | `checked` | `{ ok = true, version = "1.2.0" }` with the newest release on GitHub, whether it is newer or not, or `{ ok = false }` when there was no usable answer (no connection, GitHub down, or too many requests from this address). Once for each accepted `check_now`, on a later tick, after 15 seconds at the latest. While the regular looks are on, `latest` comes as well |
@@ -45,3 +45,28 @@ Nothing goes online before `updates_on` or `check_now`. Sending it again does no
 - It compares `latest` with its own version as numbers, part by part (1.10 is newer than 1.9), and shows "Update for Leonida Collectibles available" like its start message, once per new version and session.
 - It offers "copy the link" only with `copy_link = true` in `addon`, and otherwise shows the link as text. It says "copied" only after `ok = true`. Without an answer within 2 seconds, treat it as not copied. Set "waiting" before the `emit`, because a refusal can arrive inside it.
 - Subscribe while the script loads. Send from a tick, not from the drawing callback.
+
+## Drawing in the add-on's own window (1.2.0)
+
+VISE draws `vise.ui` in the game's picture. With `frame_gen_compat = auto` or `safe` it often leaves that out, so that frame generation keeps working. VISE then offers the drawings to whoever asks (`vise_core_poll_external_hud_v1` in `vise_core.dll`). From the first `hello` on, the add-on asks, and shows what this mod draws in a window of its own over the game.
+
+- **Who draws:** VISE's own layer whenever it is on. The add-on only when it is off. VISE decides that and never gives a drawing to both. The files are the same for both cases.
+- **VISE Menu** asks for the same drawings if it is installed. VISE then runs every `on_hud` once for each of the two. The script draws only for the add-on's pass.
+- **Only this mod:** the add-on shows what stands between `@leonida_begin` and `@leonida_end`. VISE also runs the `on_hud` of other mods when it is asked. The add-on does not show their drawings.
+- **How often:** about 60 times a second while something shows, about 30 while nothing does, 4 while VISE's layer is on. While the game is not in front, nothing is shown, but the add-on still asks about 20 times a second. So the script knows that somebody draws, and does not go back to the old menu.
+
+The events above don't arrive while the map is open, because scripts have no ticks then. So this part does not use them. The script sends orders as texts, and questions as texts to measure:
+
+| Text | Called with | Meaning |
+| :--- | :--- | :--- |
+| `@leonida_layer` | `measure_text_px` | Width 7001: the add-on draws in this pass. Any other width: it does not. |
+| `@leonida_begin`, `@leonida_end` | `draw_text_px` | Around everything the mod draws. |
+| `@leonida_have\|<file>` | `measure_text_px` | Width 7001: the picture is ready. 0: it is loading, or can't be read. The first question starts loading it. |
+| `@leonida_size` | `draw_text_px` | x and y are the width and height of the next picture. |
+| `@leonida_image\|<file>` | `draw_text_px` | The picture at x and y, in the colour and opacity of the text. White changes nothing. Any other colour fills the picture's shape with that colour. That is meant for white icons and works up to one million pixels (for example 1024 x 1024); a larger picture stays as it is. |
+
+`<file>` is a path below VISE's `scripts` folder to a `.png`, `.jpg`, `.jpeg` or `.bmp`, with `/` between folders. A path with `..`, `:` or `\`, or one that starts with `/`, is refused.
+
+`leonidacollectibles_layer.luau` is the script's side of this. Never send an order when `@leonida_layer` was not answered with 7001: VISE would show it as text.
+
+If this VISE has no `vise_core_poll_external_hud_v1`, or the window can't be made, the add-on says so in `vise.log`, and the rest of it works as before.

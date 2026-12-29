@@ -1,9 +1,9 @@
-"""For build_mod.py: hooks the wide menu (completionist_wide), teleport (completionist_teleport) and their keys into the main script."""
+"""For build_mod.py: hooks the wide menu (leonidacollectibles_wide), teleport (leonidacollectibles_teleport) and their keys into the main script."""
 def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('missions = require("completionist_missions") }', 'missions = require("completionist_missions"),\n    wide = require("completionist_wide"), counts = require("completionist_counts"), teleport = require("completionist_teleport"), folds = require("completionist_folds"), cars = require("completionist_vehicles"), stats = require("completionist_stats"), art = require("completionist_art") }')
+    put('missions = require("leonidacollectibles_missions") }', 'missions = require("leonidacollectibles_missions"),\n    wide = require("leonidacollectibles_wide"), counts = require("leonidacollectibles_counts"), teleport = require("leonidacollectibles_teleport"), folds = require("leonidacollectibles_folds"), cars = require("leonidacollectibles_vehicles"), stats = require("leonidacollectibles_stats"), art = require("leonidacollectibles_art") }')
     # settings
     put('    { id = "go_on", name = "Auto Next Destination"', '''    { id = "sort", name = "Sort Lists", start = "near", hint = "The order of the entries in a list. By group: sets and decks, where a list has them.",
         choices = { { "near", "Closest" }, { "name", "Name" }, { "group", "Group" } } },
@@ -128,7 +128,7 @@ local function build_list()
     put('vise.on_unload(function()\n', 'vise.on_unload(function()\n    pcall(parts.teleport.stop) -- nobody stays frozen\n')
     return x
 
-HOOK = '''-- The wide menu (completionist_wide): what it needs from here. The menu above stays: for VISE without its layer, and for who wants it.
+HOOK = '''-- The wide menu (leonidacollectibles_wide): what it needs from here. The menu above stays: for VISE without its layer, and for who wants it.
 do
     local update, draw, opened = screen.update, screen.draw, screen._opened
     local seen: { [string]: any } = {} -- the pictures by spot
@@ -244,7 +244,7 @@ do
             if p == nil then
                 local about = if PS5 then nil else parts.hover.about(id)
                 local name, w, h = string.match(about or "", "^(%S+) (%d+) (%d+)$")
-                p = if name ~= nil then { "completionist_game/" .. name .. ".jpg", tonumber(w), tonumber(h) } else {}
+                p = if name ~= nil then { "leonidacollectibles_game/" .. name .. ".jpg", tonumber(w), tonumber(h) } else {}
                 seen[id] = p
             end
             return p[1], p[2], p[3]

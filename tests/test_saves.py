@@ -3,7 +3,7 @@ import re, struct, sys, math
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T, LuaError, show
-SRC = (HERE.parent / 'scripts/lib/completionist_saves.luau').read_text(encoding='utf-8')
+SRC = (HERE.parent / 'scripts/lib/leonidacollectibles_saves.luau').read_text(encoding='utf-8')
 BASE = 0x140000000
 class Game:
     def __init__(g, disk=None, file=None):

@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_wide import LIB, T, load, one, vals
 def world():
-    m = load('completionist_proof'); stats, goals, log, found = {}, set(), [], T()
+    m = load('leonidacollectibles_proof'); stats, goals, log, found = {}, set(), [], T()
     def value(x): return stats.get((x.get(1), x.get(2), x.get(3)), 0)
     def sync(cat, goal=lambda s, g: (s, g) in goals):
         log.clear(); return one(m.get('sync')(T(id=cat), value, goal, found, log.append))

@@ -20,7 +20,7 @@ def main_script(x, once):
             end
         end
     end
-    if not PS5 then -- lib/completionist_keys.luau: what is new in it counts
+    if not PS5 then -- lib/leonidacollectibles_keys.luau: what is new in it counts
         local new, now = parts.binds.listen.file(parts.keys_there, parts.keys_file, parts.binds.names(), if type(saved) == "table" then saved.file_keys else nil, parts.binds.in_menu)
         set.file_keys = now
         for id, value in pairs(new) do
@@ -32,7 +32,7 @@ def main_script(x, once):
         end
     end
 ''')
-    put('function parts.read_settings(saved: any)\n', '''parts.keys_there, parts.keys_file = pcall(require, "completionist_keys")
+    put('function parts.read_settings(saved: any)\n', '''parts.keys_there, parts.keys_file = pcall(require, "leonidacollectibles_keys")
 function parts.read_settings(saved: any)
 ''')
     # a picked key: like a choice, without the list
@@ -118,7 +118,7 @@ function parts.icons_button(): string -- what''')
         end
 ''')
     put('    if parts.search.by_keyboard() then\n        return -- letters', '    if parts.search.by_keyboard() or parts.binds.listen.on ~= nil then\n        return -- letters')
-    put('    if not PS5 and Input.combo("completionist-" .. set.key, set.key, nil) then\n', '''    if parts.binds.listen.on == nil and not PS5 and Input.combo("completionist-" .. set.key, set.key, nil) and not (parts.search.by_keyboard() and parts.binds.listen.types(set.key)) then
+    put('    if not PS5 and Input.combo("leonidacollectibles-" .. set.key, set.key, nil) then\n', '''    if parts.binds.listen.on == nil and not PS5 and Input.combo("leonidacollectibles-" .. set.key, set.key, nil) and not (parts.search.by_keyboard() and parts.binds.listen.types(set.key)) then
 ''')
     put('    if not PS5 and parts.binds.live.near_key ~= "off" and', '    if not PS5 and parts.binds.listen.on == nil and parts.binds.live.near_key ~= "off" and')
     # the controller's shortcuts: any two buttons
@@ -205,7 +205,7 @@ parts.notice.hidden = parts.box.is_hidden
     put('string.format("%d places are on the map, but without their own icons. A restart of the game may help.", icons)', '"The lists are on the map, but without their own icons. A restart of the game may help."')
     put('F("Ready: %d icons are on the map.", icons)', 'L("Ready.")')
     put('''    log(string.format("loading: %.0f s,''', '''    if #parts.binds.listen.trouble > 0 then
-        UI.notify(F("Not used from your keybind file, completionist_keys.luau: %s. The keybinds in the menu's settings still work.", table.concat(parts.binds.listen.trouble, ", ")), { title = L("Keybinds") })
+        UI.notify(F("Not used from your keybind file, leonidacollectibles_keys.luau: %s. The keybinds in the menu's settings still work.", table.concat(parts.binds.listen.trouble, ", ")), { title = L("Keybinds") })
     end
     log(string.format("loading: %.0f s,''')
     # missables: the message says what to press, and opening the menu meanwhile leads to the entry

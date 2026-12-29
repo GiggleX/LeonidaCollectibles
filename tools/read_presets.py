@@ -7,8 +7,8 @@ from pathlib import Path
 table, engine, lib = map(Path, sys.argv[1:4]); name = {}
 for f in ('garagevariants.py', 'standoutdata.py'):
     for m in re.finditer(r"\(0x([0-9a-f]{8}), 0x([0-9a-f]{8})\): \{\s*'name': (?:'((?:[^'\\]|\\.)*)'|\"([^\"]*)\")", (engine / f).read_text(encoding='utf-8')): name.setdefault(m[2], set()).add((m[3] or m[4]).replace("\\'", "'"))
-mine = {int(k, 16): m[1] for m in re.finditer(r'^\{ "k-[^"]+",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', (lib / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0], re.M) for k in re.findall('0x[0-9a-f]+', m[2])}
-open_ = {int(c, 16) for g in re.findall(r'^\{ codes = \{([^}]*)\}', (lib / 'completionist_added.luau').read_text(encoding='utf-8'), re.M) for c in re.findall('0x[0-9a-f]+', g)}
+mine = {int(k, 16): m[1] for m in re.finditer(r'^\{ "k-[^"]+",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0], re.M) for k in re.findall('0x[0-9a-f]+', m[2])}
+open_ = {int(c, 16) for g in re.findall(r'^\{ codes = \{([^}]*)\}', (lib / 'leonidacollectibles_added.luau').read_text(encoding='utf-8'), re.M) for c in re.findall('0x[0-9a-f]+', g)}
 old = Path(__file__).resolve().parent / 'standout_named.tsv'
 if old.exists(): open_ |= {int(l.split('\t')[0], 16) for l in old.read_text(encoding='utf-8').splitlines() if l[0] != '#'}
 yes, no, out = 0, [], []

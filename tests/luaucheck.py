@@ -14,7 +14,7 @@ class P:
             k = m.lastgroup if m.lastgroup in ('num', 'name', 'str', 'op') else None
             if k: s.t.append(('op' if k == 'name' and m[0] in KW else k, m[0], line))
             line += m[0].count('\n'); i = m.end()
-        s.t.append(('eof', '<end>', line)); s.i = 0; s.scopes = [{}]; s.fn = [0]; s.globals = {}; s.most = 0; s.top = []; s.inner = 0; s.main = False  # main: inside `start`, which holds all of completionist.luau
+        s.t.append(('eof', '<end>', line)); s.i = 0; s.scopes = [{}]; s.fn = [0]; s.globals = {}; s.most = 0; s.top = []; s.inner = 0; s.main = False  # main: inside `start`, which holds all of leonidacollectibles.luau
     def fail(s, w): raise SyntaxError(f'{s.name}:{s.t[s.i][2]}: {w}, at {s.t[s.i][1]!r}')
     def op(s, *o): return s.t[s.i][0] == 'op' and s.t[s.i][1] in o
     def word(s, w): return s.t[s.i][:2] == ('name', w)

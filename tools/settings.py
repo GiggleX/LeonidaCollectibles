@@ -3,7 +3,7 @@ def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    # Hide Extras: the lists leave the map as well, and are remembered (completionist_extras)
+    # Hide Extras: the lists leave the map as well, and are remembered (leonidacollectibles_extras)
     put('''        parts.card_lines = {}
     end
     overall = stat''', '''        parts.card_lines = {}
@@ -29,6 +29,15 @@ function parts.bring(n: number)
 ''')
     put('                table.clear(parts.last_time) -- not those of last time either\n', '                table.clear(parts.last_time) -- not those of last time either\n                table.clear(parts.extras.aside)\n')
     put('            if by_id[id] ~= nil then\n                table.insert(out, by_id[id].spots)', '            if by_id[id] ~= nil and not parts.extras.away(id) then\n                table.insert(out, by_id[id].spots)')
+    # Before the lists of last time are back on the map, the minimap would show all kinds, and most of that would go again.
+    put('''    mini_wait = 0
+    local most = MINI_MOST
+''', '''    if #parts.last_time > 0 then
+        return
+    end
+    mini_wait = 0
+    local most = MINI_MOST
+''')
     put('''-- What they are picked from: the lists''', '''parts.extras.use({ shades = shades, off = unshade, mini = mini_clear, back = function(lines: { string })
     table.move(lines, 1, #lines, #parts.last_time + 1, parts.last_time)
     if bring_back < 1 then -- else they come with those of last time
@@ -84,7 +93,7 @@ parts.apply_settings()
         choices = { { 75, "75%" }, { 100, "100%" }, { 125, "125%" } } },
     { id = "sort", name = "Sort Lists"''')
     put('if SETTINGS[i].id == "teleport"', 'if SETTINGS[i].id == "scale" or SETTINGS[i].id == "teleport"')
-    # the menu's own keys: their rows are made in completionist_binds
+    # the menu's own keys: their rows are made in leonidacollectibles_binds
     a = x.index('parts.menu_choices = {'); x = x[:a] + x[x.index('\n', a) + 1:]
     a = x.index('    { id = "extra_key", name = "Nearest"'); b = x.index('    { id = "size", name = "Circle Size"', a); x = x[:a] + x[b:]
     put('local PS5 = (vise :: any).platform == "ps5"\n', 'parts.binds.add(SETTINGS)\nlocal PS5 = (vise :: any).platform == "ps5"\n')

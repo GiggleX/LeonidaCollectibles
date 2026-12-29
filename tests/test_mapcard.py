@@ -34,11 +34,11 @@ class Card(World):
         w.names = {'map_pad': 'Y', 'tele_pad': 'X', 'key mark_key': 'Y', 'key tele_key': 'T', **(names or {})}
         super().__init__(cursor=cursor); c = CASES[case]; m = w.m = Menu(theme); w.case = c; w.pad = pad; w.size = tuple(map(float, size)); m.device = 'pad' if pad else 'key'
         for n in ('draw_rect', 'draw_rect_gradient', 'draw_text_px', 'draw_image', 'push_clip_rect', 'pop_clip_rect', 'measure_text_px'): w.ui.set(n, m.vise.get('ui').get(n))
-        words = load('completionist_lang_' + lang) if lang != 'en' else None; L = lambda t: (words and words.get(t)) or t; w.L = L
+        words = load('leonidacollectibles_lang_' + lang) if lang != 'en' else None; L = lambda t: (words and words.get(t)) or t; w.L = L
         cat = T(id=c['cat'], name=c['list']); s = T(id='x-test', note=c.get('note', ''), cat=cat, left=c.get('left')); w.calls = []
         if 'shop' in c: s.set('shop', True); w.with_.set('clothes', lambda s, who: c['shop'][who == 'J'])
-        if 'pic' in c: World.cards['completionist_pictures'].set('x-test', (next((p.stem for p in Path(ARGS[1]).glob('*.jpg') if W.PIC and f'{p.stem} {c["pic"]}' in W.PIC.values()), 'none') if len(ARGS) > 1 else 'none') + ' ' + c['pic'])
-        elif World.cards['completionist_pictures'].get('x-test'): World.cards['completionist_pictures'].set('x-test', None)
+        if 'pic' in c: World.cards['leonidacollectibles_pictures'].set('x-test', (next((p.stem for p in Path(ARGS[1]).glob('*.jpg') if W.PIC and f'{p.stem} {c["pic"]}' in W.PIC.values()), 'none') if len(ARGS) > 1 else 'none') + ' ' + c['pic'])
+        elif World.cards['leonidacollectibles_pictures'].get('x-test'): World.cards['leonidacollectibles_pictures'].set('x-test', None)
         w.pins.set(7, T(spot=s, cat=cat, name=c['name'], x=500.0, y=-300.0, words='w')); b = c.get('bars'); v = b and (b[1] if c.get('off') and b[1] else b[2]); f = lambda v=v, b=b: T(name=L(b[0]), text='%d/%d' % v, part=v[0] / v[1], gold=not (c.get('off') and b[1]), done=v[0] == v[1], enough=bool(b[1]) and not c.get('off') and b[1][0] == b[1][1] and v[0] < v[1])
         if c.get('found'): w.found.set('x-test', True)
         def tick(s, on): w.calls.append(on); w.found.set('x-test', True if on else None)
@@ -114,8 +114,8 @@ def test_quick():   # a card is made once, the last ones are kept, and none take
     n = w.h.get('made'); [(w.put(w.sel, 'I', i), w.go()) for i in (20, 21, 7, 20, 21, 7) * 5]; assert w.h.get('made') == n + 2; [(w.put(w.sel, 'I', i), w.go()) for i in range(20, 32)]; assert w.h.get('made') == n + 12
     print('     pieces: ' + ', '.join(f'{c} {len(Card(c).ops)}' for c in CASES))
 def test_picture_late():   # no room for it until it is there, and then a new card
-    w = Card('card'); assert any(n == 'draw_image' and 'none' in a[0] or n == 'draw_image' and 'art' not in a[0] for n, a in w.ops); w = Card('hand'); World.cards['completionist_pictures'].set('x-test', 'late 512 288'); w.long.get('get')('picture', 'another'); real = w.ui.get('draw_image'); w.ui.set('draw_image', lambda *a: False if 'late' in a[0] else real(*a))
-    w.h.get('frame'); w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 1); w.go(); a = w.check(); w.ui.set('draw_image', real); w.go(); b = w.check(); assert b > a + 200, (a, b); World.cards['completionist_pictures'].set('x-test', None)
+    w = Card('card'); assert any(n == 'draw_image' and 'none' in a[0] or n == 'draw_image' and 'art' not in a[0] for n, a in w.ops); w = Card('hand'); World.cards['leonidacollectibles_pictures'].set('x-test', 'late 512 288'); w.long.get('get')('picture', 'another'); real = w.ui.get('draw_image'); w.ui.set('draw_image', lambda *a: False if 'late' in a[0] else real(*a))
+    w.h.get('frame'); w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 1); w.go(); a = w.check(); w.ui.set('draw_image', real); w.go(); b = w.check(); assert b > a + 200, (a, b); World.cards['leonidacollectibles_pictures'].set('x-test', None)
 if __name__ == '__main__':
     if ARGS:
         W.OUT = Path(ARGS[0]); W.PICS = ARGS[1]

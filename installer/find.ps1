@@ -1,5 +1,7 @@
 # What install.ps1 and report.ps1 share: talking to the player, and finding the mod loader, the game and the saves.
 # Needs $here, the folder of these scripts. Only looks and reads.
+# Is this mod there, put there by install.bat? Its files were called completionist... until 1.2.2.
+function Test-Mod($d) { (Test-Path -LiteralPath (Join-Path $d 'scripts\lib\leonidacollectibles_files.txt')) -or (Test-Path -LiteralPath (Join-Path $d 'scripts\lib\completionist_files.txt')) }
 function Say($text, $colour = 'Gray') { Write-Host $text -ForegroundColor $colour }
 function Stop-Here($text) { Write-Host ''; Write-Host $text -ForegroundColor Yellow; exit 1 }
 function Test-Loader($d) { $d -and (Test-Path -LiteralPath (Join-Path $d 'vise_core.dll')) -and (Test-Path -LiteralPath (Join-Path $d 'scripts')) }
@@ -15,7 +17,7 @@ function Read-Json($f) { try { Get-Content -LiteralPath $f -Raw -Encoding UTF8 -
 function Test-Runner($d) {   # the program that starts the game, not its launcher or setup
     if (-not $d -or -not (Test-Path -LiteralPath $d -PathType Container)) { return $false }
     foreach ($x in Get-ChildItem -LiteralPath $d -Filter '*.exe' -File -ErrorAction SilentlyContinue) {
-        if ($x.BaseName -match '^(vodka|tequila|larp|victory|revictory|vesper|pengvin|xmem|cnf|darner|lmb|minivi|oceandrive|legend|kovak)' -and $x.BaseName -notmatch 'launcher|setup|install|updat|crash|helper|native$') { return $true }
+        if ($x.BaseName -match '^(vodka|tequila|larp|victory|revictory|vesper|pengvin|xmem|cnf|darner|lmb|minivi|oceandrive|legend|kovak)' -and $x.BaseName -notmatch 'launcher|setup|install|updat|crash|helper|baker|native$') { return $true }
     }
     return $false
 }
@@ -28,7 +30,11 @@ foreach ($f in $configs) {
     $c = Read-Json $f
     foreach ($p in $c.paths, $c) {
         if (-not $p) { continue }
-        if ($p.larpExe) { $dirs += Get-Parent $p.larpExe; $chosen += Get-Parent $p.larpExe }
+        if ($p.larpExe) {
+            $x = Get-Parent $p.larpExe
+            if ("$($c.engine)$($c.launch.engine)" -eq 'native' -and (Test-Path -LiteralPath (Join-Path $x 'native'))) { $x = Join-Path $x 'native' }   # Tequila, set to its native version
+            $dirs += $x; $chosen += $x
+        }
         foreach ($k in 'gameDir', 'game_dir', 'gamePath') { if ($p.$k) { $games += $p.$k } }
         if ($p.dataDir) { $datas += $p.dataDir }
     }
@@ -55,7 +61,7 @@ $dirs = @($dirs | Where-Object { $_ } | Select-Object -Unique)
 # downloads, documents and the drives, a few folders deep and for 10 seconds at most. It reads the names of folders and files, nothing else.
 $script:cut = $false
 function Search-Loaders([string[]]$roots) {
-    $skip = '^(\$.*|\..*|windows|windowsapps|programdata|appdata|users|recovery|perflogs|system volume information|node_modules|completionist_backup)$'
+    $skip = '^(\$.*|\..*|windows|windowsapps|programdata|appdata|users|recovery|perflogs|system volume information|node_modules|completionist_backup|leonidacollectibles_backup)$'
     $watch = [Diagnostics.Stopwatch]::StartNew(); $seen = @{}
     $todo = New-Object System.Collections.Queue
     if ($roots) { foreach ($d in $roots) { $todo.Enqueue(@($d, 4)) } }
@@ -81,19 +87,55 @@ function Search-Loaders([string[]]$roots) {
         foreach ($x in $in) { if ([IO.Path]::GetFileName($x) -notmatch $skip) { $todo.Enqueue(@($x, ($deep - 1))) } }
     }
 }
-# One of each, with what the player may want to know: is it the launcher's, does it have VISE, is this mod in it?
+# Darner takes VISE and its scripts from beside darner.exe, also for its native version: nothing in Darner\native is ever loaded.
+# (Tequila is the other way round: the native version has a folder of its own.) So Darner\native means the folder above it.
+function Get-Right($d) {
+    if ($d -and (Split-Path -Leaf $d) -eq 'native') { $up = Get-Parent $d; if (Test-Path -LiteralPath (Join-Path $up 'darner.exe')) { return $up } }
+    $d
+}
+function Get-Program($d) {   # the name of the program that starts the game: vodka-continued, tequila ...
+    $x = Get-ChildItem -LiteralPath $d -Filter '*.exe' -File -ErrorAction SilentlyContinue | Where-Object { $_.BaseName -notmatch 'launcher|setup|install|updat|crash|helper|native$' }
+    ($x | Sort-Object @{ e = { $_.BaseName -notmatch '^(vodka|tequila|larp|victory|revictory|vesper|pengvin|xmem|cnf|darner|lmb|minivi|oceandrive|legend|kovak)' } }, Name | Select-Object -First 1).BaseName
+}
+# When the game was last played with it, by the logs. Nothing if they don't say.
+function Get-Played($d, $program, $native) {
+    $f = @(Join-Path $d 'vise.log')
+    if ($program -eq 'darner' -and $env:LOCALAPPDATA) { $f += Join-Path $env:LOCALAPPDATA 'darner\logs\darner-play-*.log' }
+    if ($program -eq 'tequila' -and $native -and $env:APPDATA) { $f += Join-Path $env:APPDATA 'app.tequila.launcher\logs\tequila-native.log' }
+    $x = foreach ($p in $f) { $w = Split-Path -Parent $p; if (Test-Path -LiteralPath $w) { Get-ChildItem -LiteralPath $w -Filter (Split-Path -Leaf $p) -File -ErrorAction SilentlyContinue } }
+    ($x | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
+}
+# One of each, with what the player may want to know: whose is it, when to pick it, is it the launcher's, does it have VISE, is this mod in it?
 function Get-Loaders([string[]]$roots) {
     $had = @{}; $mine = @($chosen | ForEach-Object { "$_".TrimEnd('\').ToLowerInvariant() }); $out = @()
-    foreach ($d in @($dirs) + @(Search-Loaders $roots)) {
-        if (-not $d -or -not (Test-Path -LiteralPath $d -PathType Container)) { continue }
-        foreach ($n in 'bin', 'native') { if (-not (Test-Loader $d) -and (Test-Loader (Join-Path $d $n))) { $d = Join-Path $d $n } }   # VISE lies beside the program
+    $look = foreach ($d in @($dirs) + @(Search-Loaders $roots)) { if ($d) { $d = $d.TrimEnd('\'); $d; Join-Path $d 'native' } }   # a native version is a choice of its own
+    foreach ($d in $look) {
+        if (-not (Test-Path -LiteralPath $d -PathType Container)) { continue }
+        if (-not (Test-Loader $d) -and (Test-Loader (Join-Path $d 'bin'))) { $d = Join-Path $d 'bin' }   # VISE lies beside the program
+        $right = Get-Right $d
+        if ($right -ne $d -and -not (Test-Mod $d)) { $d = $right }
         $vise = [bool](Test-Loader $d)
+        if (Test-Path -LiteralPath (Join-Path $d 'Install-VISE.cmd')) { continue }   # VISE's own download, no mod loader
         if (-not $vise -and -not (Test-Runner $d)) { continue }
         $p = (Resolve-Path -LiteralPath $d).ProviderPath.TrimEnd('\'); $key = $p.ToLowerInvariant()
         if ($had[$key]) { continue }
         $had[$key] = $true
-        $mod = $vise -and (Test-Path -LiteralPath (Join-Path $p 'scripts\lib\completionist_files.txt'))
-        $out += [pscustomobject]@{ Path = $p; Vise = $vise; Mod = $mod; Chosen = $mine -contains $key; At = $out.Count }
+        $mod = $vise -and (Test-Mod $p)
+        $native = (Split-Path -Leaf $p) -eq 'native'
+        $home_ = if ((Split-Path -Leaf $p) -in 'native', 'bin') { Get-Parent $p } else { $p }
+        $program = Get-Program $home_; if (-not $program) { $program = Get-Program $p }; if (-not $program) { $program = Split-Path -Leaf $home_ }
+        $both = Test-Path -LiteralPath (Join-Path $home_ 'native')
+        $when = if ($program -eq 'darner' -and $native) { 'Not this one: Darner does not load anything from here. It needs the folder above it.' }
+            elseif ($program -eq 'darner') { 'Pick this if you play with Darner. It is the right one for the normal AND the native version.' }
+            elseif ($program -eq 'tequila' -and $native) { 'Pick this if "Native PC renderer" is ON in Tequila (its launcher, page Play).' }
+            elseif ($program -eq 'tequila' -and $both) { 'Pick this if "Native PC renderer" is OFF in Tequila (its launcher, page Play). It is off unless you turned it on.' }
+            elseif ($native) { "Pick this if you play the native version of $program." }
+            elseif ($both) { "Pick this if you play the normal version of $program, not the native one." }
+            else { "Pick this if you start the game with $program from this folder." }
+        $out += [pscustomobject]@{ Path = $p; Vise = $vise; Mod = $mod; Chosen = $mine -contains $key; At = $out.Count
+            Name = $program.Substring(0, 1).ToUpperInvariant() + $program.Substring(1) + $(if ((Split-Path -Leaf $home_) -ne $program) { ", in the folder $(Split-Path -Leaf $home_)" }); Home = $home_; When = $when; Played = Get-Played $p $program $native; Wrong = $program -eq 'darner' -and $native }
     }
-    $out | Sort-Object @{ e = { -not $_.Chosen } }, @{ e = { -not $_.Mod } }, @{ e = { -not $_.Vise } }, At
+    # Those of one launcher stay together. First the launcher that was played last, and in it the one it is set to.
+    $newest = @{}; foreach ($l in $out) { if ($l.Played -and (-not $newest[$l.Home] -or $l.Played -gt $newest[$l.Home])) { $newest[$l.Home] = $l.Played } }
+    $out | Sort-Object @{ e = { if ($newest[$_.Home]) { -$newest[$_.Home].Ticks } else { 0 } } }, Home, Wrong, @{ e = { -not $_.Chosen } }, @{ e = { if ($_.Played) { -$_.Played.Ticks } else { 0 } } }, @{ e = { -not $_.Mod } }, At
 }

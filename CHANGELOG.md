@@ -2,6 +2,57 @@
 
 Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your ticks or settings.
 
+## 1.3.0
+
+The mouse add-on is now part of the mod, and the menu and map cards also work where VISE's own drawing layer is off. The menu has a new look, and the mod does less work at once.
+
+**To update:** close the game and run `update.bat` if you have 1.1.0 or newer, or the new `install.bat` from any version. Your progress, settings and keybinds are kept. VISE 1.1.0 or newer is now required. If you installed the mouse add-on separately, it is replaced.
+
+**New file names:** the mod's files are now called `leonidacollectibles` instead of `completionist`. `install.bat` and `update.bat` move your progress, settings and keybinds to the new names, and keep the old files in `leonidacollectibles_backup`. See [Files with the old name](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#files-with-the-old-name-completionist).
+
+**Antivirus warnings:** antivirus programs may wrongly report `leonida_collectibles_addon.asi`, because it reads mouse input. See [Antivirus warnings](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/mouse-add-on.md#antivirus-warnings).
+
+**Network access:** the mod now contacts GitHub when the game starts and about every 30 minutes, to check for a newer version. Before, only the separate add-on did this. No information about you is sent. To stop it, turn off **Settings > Help & About > Update Notice**. See [Privacy and network access](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/privacy.md).
+
+### Added
+
+- Mouse support, the update notice and link copying are included. They no longer need a separate download.
+- The menu and the map cards are also shown where VISE's drawing layer is off, for example with its default setting for frame generation. If you changed `frame_gen_compat` as a workaround, you can [change it back](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#changing-frame_gen_compat-back).
+- `install.bat` explains when to pick which mod loader, including the normal and native versions of Darner and Tequila, and shows which one you played with last if it can tell.
+- A message if icons cannot be shown on the map. It names the affected lists. See [Icons are missing on the map](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#icons-are-missing-on-the-map).
+- A short welcome message when the mod starts for the first time.
+- Separate forms on GitHub for problem reports and feature requests.
+
+### Changed
+
+- New look of the menu.
+- The settings are divided into new groups, such as **Counting**, **Map** and **Help & About**. Their names are the same.
+- The button hints also follow the mouse.
+- **Nearby Messages** is off by default. The update also turns it off once for everyone. You can turn it on again under **Settings > Nearby & Routes**.
+- In a new installation, all lists of the Collectibles page are on the map, and entries appear on the minimap within 300 m instead of 100 m. Existing settings are kept.
+- Up to 2,000 icons can be on the map at once, instead of 900.
+- The mod does less work while the large map is open.
+- `report.bat` opens the new form for problem reports.
+- Test builds of this version ran in the game with Vodka-continued, Tequila and Darner. The final build was not tested in the game before its release.
+
+### Fixed
+
+- With many entries marked by hand, the mod could do too much work at once. VISE then stops it, so that entries are no longer marked and the menu does not open. This is the likely cause of [issue 3](https://github.com/GiggleX/LeonidaCollectibles/issues/3), although the reported case could not be reproduced exactly.
+- With Darner, the camera moved with the mouse while the menu was open.
+- Loading another save with many found entries on the map could stop the mod.
+- With a full map, the mod tried again and again to add the missing icons.
+- With found entries shown and more than 32 lists on the map, lists could lose their own icons. Each list now keeps its icon, and all found entries share a grey check mark if necessary.
+- After loading, the minimap could show icons for a moment that then vanished. It still only shows lists that are shown on the large map.
+- Opening and sorting long lists, searching, finding the nearest entry and **Reset Settings** also need less work at once.
+
+### Known issues
+
+- The game has its own limit for icons. In one test with Darner, it took about 2,400 in total. Other launchers were not measured.
+- With very many icons on the map, the mod uses almost all of the memory VISE allows. It then adds no more icons and may show no new hover cards for a moment.
+- The update to the new file names was tested in test folders with versions 1.0.0, 1.2.0, 1.2.1 and 1.2.2, but not with 1.1.0. If `update.bat` does not work, run the `install.bat` of the new version.
+- The removal of the add-on by an actual antivirus program has not been tested.
+- The known issues of 1.2.2 still apply. See [Troubleshooting](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#known-issues).
+
 ## 1.2.2
 
 This version makes the installer easier to use and fixes the button icons of some controllers. Lists and tracking are unchanged.

@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_wide import LIB, T, load, one, vals
 def world(ticked, game, uncertain=(), groups=(), lists=None):
-    m = load('completionist_check'); w = type('W', (), {})(); w.ticked, w.game, w.ready, w.gone = T(**{k: True for k in ticked}), set(game), True, []
+    m = load('leonidacollectibles_check'); w = type('W', (), {})(); w.ticked, w.game, w.ready, w.gone = T(**{k: True for k in ticked}), set(game), True, []
     group = lambda s: next((g for g in groups if s.get('id') in g), [s.get('id')])
     def remove(ids, l):
         for i in vals(ids): w.ticked.set(i, None); w.gone.append(i)

@@ -3,7 +3,7 @@ def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('near = require("completionist_near"),', 'near = require("completionist_near"), world = require("completionist_world"), proof = require("completionist_proof"),')
+    put('near = require("leonidacollectibles_near"),', 'near = require("leonidacollectibles_near"), world = require("leonidacollectibles_world"), proof = require("leonidacollectibles_proof"),')
     # tables only needed while the entries are made: out of the module's box, or VISE keeps them for good
     put('local Draw, Input = UI.draw, UI.input\n', '''for _, name in ipairs({ "codes", "marks", "places" }) do
     local box = parts[name]
@@ -133,7 +133,7 @@ function parts.sync_items(cat: any)
         end
     end
 end
--- Is this challenge of the game done? The game's own scripts ask like this, but with other sets: completionist_proof only believes it
+-- Is this challenge of the game done? The game's own scripts ask like this, but with other sets: leonidacollectibles_proof only believes it
 -- when the answers add up to the game's total. One failure, and it is not asked again.
 function parts.goal(set: number, goal: number): boolean?
     if parts.no_goals then
@@ -147,7 +147,7 @@ function parts.goal(set: number, goal: number): boolean?
     end
     return on == true
 end
--- Lists whose marks are only believed while they agree with the game's total (completionist_proof). Its lines wait for the log's turn.
+-- Lists whose marks are only believed while they agree with the game's total (leonidacollectibles_proof). Its lines wait for the log's turn.
 function parts.sync_proved(cat: any)
     local n = parts.proof.sync(cat, parts.mark_value, parts.goal, found, function(text: string)
         table.insert(parts.says, text)

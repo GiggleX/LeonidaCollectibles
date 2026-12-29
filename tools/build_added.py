@@ -8,7 +8,7 @@ import itertools, json, math, re, sys
 from pathlib import Path
 lib, rows_file = map(Path, sys.argv[1:3]); HERE = Path(__file__).resolve().parent; OUT = HERE.parent / 'scripts/lib'
 A, B, C, D = 31.9646, -16372.07, -31.9862, 16378.67   # Open map x, y -> game x, y
-lists = (lib / 'completionist_lists.luau').read_text(encoding='utf-8')
+lists = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8')
 part = lambda t, i: t.split(f'id = "{i}"')[1].split('\n{ id = ')[0]
 PLAIN = str.maketrans({'\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"', '\u2013': '-', '\u2014': '-', '\u2026': '...', '\u00a0': ' ', '\u2192': '>'})
 words = lambda s: set(re.sub(r"[^a-z0-9 ]", ' ', s.translate(PLAIN).lower().replace("'", '')).split())
@@ -19,7 +19,7 @@ for r in cars: r['at'] = (A * r['x'] + B, C * r['y'] + D)
 ALIAS, PICK = {}, {}
 for l in (HERE / 'standout_rows.tsv').read_text(encoding='utf-8').splitlines():
     if l and l[0] != '#': n, kind, v = l.split('\t'); (ALIAS if kind == 'name' else PICK)[n] = v
-heights = [tuple(map(float, h)) for f in lib.glob('completionist_*.luau') for h in re.findall(r'^\{ "[^"]+", (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)', f.read_text(encoding='utf-8'), re.M)]
+heights = [tuple(map(float, h)) for f in lib.glob('leonidacollectibles_*.luau') for h in re.findall(r'^\{ "[^"]+", (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)', f.read_text(encoding='utf-8'), re.M)]
 ground = lambda x, y: min(heights, key=lambda h: math.hypot(h[0] - x, h[1] - y))[2]   # of the closest spot we know
 several, without = [], []
 def row(name):
@@ -31,7 +31,7 @@ def row(name):
     return same[0]
 have = {}
 for i in (1, 2):
-    for a, b in re.findall(r'(?m)^(k-\S+) (.*)$', (OUT / f'completionist_cards{i}.luau').read_text(encoding='utf-8').replace('\\n', '\n')): have[a] = b
+    for a, b in re.findall(r'(?m)^(k-\S+) (.*)$', (OUT / f'leonidacollectibles_cards{i}.luau').read_text(encoding='utf-8').replace('\\n', '\n')): have[a] = b
 places, cards = {}, {}
 def card(sid, name):
     r = row(name)
@@ -155,8 +155,8 @@ o[at:at] = [f'{{ codes = {{ {hx(c)} }}, spots = {{ {ids(m)} }}, maybe = {{ {ids(
 print('sets', len(sets), 'codes', sum(len(v[0]) for v in sets.values()), 'places', sum(len(v[1]) for v in sets.values()), 'no set', len(unknown), {s: (len(v[0]), len(v[1])) for s, v in sets.items() if v[2]})
 for kind, rows in adds.items():
     o += [f'{kind} = {{'] + [f'{{ "{i}", ' + (at3(p) + ', ' if p else '') + f'{q(n)}' + (f', keys = {{ {hx(k)} }}' if k else '') + ' },' for n, i, p, k in rows] + ['},']
-(OUT / 'completionist_added.luau').write_text('\n'.join(o + ['},', '} :: any']) + '\n', encoding='utf-8', newline='\n')
-(OUT / 'completionist_cards3.luau').write_text('-- Made by tools/build_added.py, as completionist_cards1. Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0.\nreturn { text = "\\n' + ''.join(f'{i} {q(t)[1:-1]}\\n' for i, t in sorted(cards.items())) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
+(OUT / 'leonidacollectibles_added.luau').write_text('\n'.join(o + ['},', '} :: any']) + '\n', encoding='utf-8', newline='\n')
+(OUT / 'leonidacollectibles_cards3.luau').write_text('-- Made by tools/build_added.py, as leonidacollectibles_cards1. Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0.\nreturn { text = "\\n' + ''.join(f'{i} {q(t)[1:-1]}\\n' for i, t in sorted(cards.items())) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
 print({k: len(v) for k, v in adds.items()}, 'places', len(places), 'texts', len(cards), '| not on the map:', without)
 for s in several: print('several places:', *s)
 if len(sys.argv) > 3:

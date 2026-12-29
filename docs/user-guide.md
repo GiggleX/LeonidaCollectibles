@@ -12,10 +12,11 @@ This page explains the features of Leonida Collectibles. For installation, see t
 - [Story missions and spoilers](#story-missions-and-spoilers)
 - [Clothing](#clothing)
 - [Vehicles](#vehicles)
+- [Trophies](#trophies)
 - [Teleport](#teleport)
 
 > [!NOTE]
-> The screenshots were taken with version 1.1. Since 1.2, the categories are on the left instead of at the top, some have new names, and the colours are different.
+> The pictures show version 1.3.0 with example progress. The menu pictures were created from the mod's code, not taken in the game. The map pictures are screenshots of the game's map with the current card drawn on top.
 
 ## Terms used in this documentation
 
@@ -26,14 +27,15 @@ This page explains the features of Leonida Collectibles. For installation, see t
 
 ## Map
 
-Each list has its own icon and colour. If you show found entries on the map, their icons are grey. While the map is open:
+Each list has its own icon and colour. If you show found entries on the map, their icons are grey. With very many lists on the map, they share a grey check mark. While the map is open:
 
 - **Hover cards** show the picture, clue, distance and list progress of the icon under the cursor.
 - **Also near this place** names other open entries close by, from the lists shown on the map.
 - You can mark an entry as found directly on its card. Press the key twice to confirm.
+- Up to 2,000 icons of the mod can be shown at once. If icons do not fit, a message names the affected lists. See [Icons are missing on the map](troubleshooting.md#icons-are-missing-on-the-map).
 - You can hide and show all icons of the mod. The game's own icons are not affected.
 
-Entries you still need also appear on the minimap when you are within 100 m. You can change the distance or turn this off under **Settings > Map**.
+Entries you still need, from the lists shown on the map, also appear on the minimap when you are within 300 m. If you updated from an older version, your previous distance is kept, which is 100 m unless you changed it. You can change the distance or turn this off under **Settings > Nearby & Routes**.
 
 When you find something nearby, its icon usually disappears within two seconds.
 
@@ -56,14 +58,18 @@ The menu shows categories, lists, entries and details from left to right.
 | Misc | Safes, ATMs, arcade machines, containers, drive-throughs, secrets. These lists do not count towards any percentage. |
 | Settings | Options, keybinds, menu guide, problem report |
 
-![The What Next page of version 1.1 with overall progress and nearly completed lists](images/menu-what-next.jpg)
+![The What Next page with the closest open entries, nearly completed lists, and what is within 500 m](images/menu-what-next.jpg)
 
 - **Search** is the first row of the menu. It covers all lists, missables and clothing. Typing with a keyboard is experimental, because other mods also react to the keys.
 - **Groups** divide trading cards, vehicles, weapons, animals, watches and WAiNK locations. You can open and close them, or show a single list.
 - **Filters** switch between entries to find, found entries and all entries.
-- **Menu Guide**, at the top of the settings, explains the colours and symbols and shows the installed version.
+- **Menu Guide**, under **Settings > Help & About**, explains the colours and symbols and shows the installed version.
 
-![The Collectibles page of version 1.1 with lists, trading cards and details](images/menu-collectibles.jpg)
+![The Collectibles page with lists, the trading cards of a set and details](images/menu-collectibles.jpg)
+
+![Animals divided into groups such as birds and wild mammals, with pictures](images/menu-animals.jpg)
+
+![Search results for "Rockridge" from several lists](images/menu-search.jpg)
 
 ## Completion modes
 
@@ -71,7 +77,7 @@ The menu shows categories, lists, entries and details from left to right.
 
 | Setting | Colour | Counts |
 |---|---|---|
-| On (default) | Gold | Everything the mod tracks |
+| On (default) | Gold | True completion: everything except the lists under Misc |
 | Off | Green | Only what the game requires for 100% |
 
 With Completionist Mode off, **Hide Extras** also removes the lists that 100% does not need from the menu, the map and the minimap.
@@ -89,7 +95,7 @@ A **!** next to a list means that the game's total and the marked entries differ
 
 A gang operation, bank, payday loan store or smash 'n' grab only counts as complete once you have taken everything the game asks for. The mod lists these requirements and shows whether each item is taken, not taken or not known.
 
-![A gang operation in version 1.1: three of four items are taken](images/menu-jobs.jpg)
+![A gang operation with four required items, three of them taken](images/menu-jobs.jpg)
 
 The requirements were compiled from players' guides. What you have taken comes from the game. Where guides disagree, the entry is marked as not certain.
 
@@ -99,16 +105,16 @@ The Missables category covers 118 things that can become permanently unavailable
 
 - **Timeline** shows what you can do now, and before which mission each entry closes.
 - Entries include steps where several are needed, and a note where information is uncertain.
-- Some entries link to an external guide. With the [mouse add-on](mouse-add-on.md), you can copy the link.
+- Some entries link to an external guide. You can copy the link.
 - A warning appears three story missions before something closes, and again when that mission is next. **Missables: Warning** changes this or turns it off. While missions are hidden, warnings do not name them.
 - Later chapters stay hidden until you reach them, unless you change **Missables: Later Chapters**.
 
-![The Missables page of version 1.1 with chapter 1 open](images/menu-missables.jpg)
+![The Missables page with the timeline and an entry that is marked as not certain](images/menu-missables.jpg)
 
 > [!IMPORTANT]
 > 51 of the 118 entries contain information that is marked as uncertain. Countdowns are approximate, because the story is not played in a strict order. See [Accuracy of missables](progress-tracking.md#accuracy-of-missables).
 
-You can edit the entries in `scripts\lib\completionist_missables.luau` in your mod loader's folder. Updates replace this file, so keep a copy.
+You can edit the entries in `scripts\lib\leonidacollectibles_missables.luau` in your mod loader's folder. Updates replace this file, so keep a copy.
 
 ## Story missions and spoilers
 
@@ -125,15 +131,23 @@ The mod lists the clothing stores and every piece of clothing for Lucia and Jaso
 
 The game only exposes the wardrobe of the character you are playing. The other character's status appears as **?** until you have played them once with the mod installed. Clothing is tracked from chapter 2, because clothes from chapter 1 may be lost.
 
-![The Clothing page of version 1.1 with a store and the missing pieces](images/menu-clothing.jpg)
+![The Clothing page with stores, the count for each character and the missing pieces](images/menu-clothing.jpg)
 
 ## Vehicles
 
 The vehicle lists work as a reference, including vehicles you have not found. They show the picture, the game's description and its ratings, where available. You can filter vehicles by type and sort them by their ratings.
 
+![Vehicles by type, with the picture and the ratings of the selected one](images/menu-vehicles.jpg)
+
 Standout vehicles have their own ratings, which the mod does not know yet. They show **TBD**.
 
-![Standout vehicles in version 1.1](images/menu-discovery.jpg)
+![Standout vehicles by class, with the picture and location of the selected one](images/menu-discovery.jpg)
+
+## Trophies
+
+The Trophies category lists all 55 trophies, with your progress where the game provides it.
+
+![The Trophies page with the progress of each trophy](images/menu-trophies.jpg)
 
 ## Teleport
 

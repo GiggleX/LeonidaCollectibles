@@ -10,13 +10,13 @@ Bug reports, corrections and pull requests are welcome. For a larger change, ple
 
 ## Reporting problems
 
-See [Reporting a problem](docs/troubleshooting.md#reporting-a-problem). If tracking or a location is wrong, name the list, the entry and what you expected.
+See [Reporting a problem](docs/troubleshooting.md#reporting-a-problem). There is a separate form for feature requests, which does not ask for files. If tracking or a location is wrong, name the list, the entry and what you expected.
 
 ## Changing the mod
 
 - [BUILDING.md](BUILDING.md) explains how to build the mod and run its tests.
 - [Technical notes](docs/technical-notes.md) lists the limits set by VISE and the rules for new features.
-- `scripts/completionist.luau` is generated. Change the scripts in `tools` instead.
+- `scripts/leonidacollectibles.luau` is generated. Change the scripts in `tools` instead.
 - Do not add game files or pictures extracted from the game.
 
 ## Data sources

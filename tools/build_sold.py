@@ -1,4 +1,4 @@
-"""Writes scripts/lib/completionist_sold.luau: where a standard weapon is sold, from the game's shop stock lists.
+"""Writes scripts/lib/leonidacollectibles_sold.luau: where a standard weapon is sold, from the game's shop stock lists.
 usage: build_sold.py <weapon_sources.tsv>. Only what the lists show counts as sold; what they leave open says so.
 Knives: seen in the game at Ammu-Nation. The ones to find: Open GTA 6 Map (CC BY 4.0)."""
 import csv, sys
@@ -16,5 +16,5 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'), delimiter='\t'):
 assert len(rows['w22']) == 1 and len(rows['none']) == 1
 out = ['--!nonstrict', "-- Where the standard weapons are sold. Made by tools/build_sold.py from the game's shop lists.", 'return {']
 out += [f'    {{ "{TEXT[k]}", "{" ".join(sorted(rows[k]))}" }},' for k in TEXT] + ['}', '']
-(Path(__file__).resolve().parent.parent / 'scripts/lib/completionist_sold.luau').write_text('\n'.join(out), encoding='utf-8', newline='\n')
+(Path(__file__).resolve().parent.parent / 'scripts/lib/leonidacollectibles_sold.luau').write_text('\n'.join(out), encoding='utf-8', newline='\n')
 print({k: len(v) for k, v in rows.items()})

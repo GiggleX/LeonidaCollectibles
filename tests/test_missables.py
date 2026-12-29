@@ -19,11 +19,11 @@ class World:
         g = dict(ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), tostring=show,
             type=lambda v: 'nil' if v is None else 'boolean' if isinstance(v, bool) else 'number' if isinstance(v, (int, float)) else 'string' if isinstance(v, str) else 'table',
             table=T(insert=insert, sort=sort, clear=lambda t: t.d.clear(), concat=lambda t, s='', a=1, b=None: s.join(show(t.d[i]) for i in range(int(a), int(t.n() if b is None else b) + 1))), math=T(max=max, min=min), string=base()['string'], tonumber=base()['tonumber'])
-        src = {n: (LIB / (n + '.luau')).read_text(encoding='utf-8') for n in ('completionist_story', 'completionist_details', 'completionist_tasks', 'completionist_missables', 'completionist_autos', 'completionist_missed')}
-        src['completionist_missed'] = re.sub(r'(\w+): (?:any|number|string|boolean)(?=[,)])', r'\1', re.sub(r'\): (?:string|number|boolean)\n', ')\n', src['completionist_missed'])).replace('local host: any', 'local host')
-        if data: src['completionist_missables'] = data(src['completionist_missables'])
-        g['require'] = lambda n: one(Lua(g).run(src[n], n)); w.story = [[m.get(1), m.get(2)] + [m.get(k) for k in range(3, m.n() + 1)] for m in (g['require']('completionist_story').get(i) for i in range(1, 98))]
-        w.done = set(); w.tasks = set(); w.other = {}; w.said = []; w.logs = []; w.found = T(); w.set = T(warn=warn, later=later); w.m = g['require']('completionist_missed')
+        src = {n: (LIB / (n + '.luau')).read_text(encoding='utf-8') for n in ('leonidacollectibles_story', 'leonidacollectibles_details', 'leonidacollectibles_tasks', 'leonidacollectibles_missables', 'leonidacollectibles_autos', 'leonidacollectibles_missed')}
+        src['leonidacollectibles_missed'] = re.sub(r'(\w+): (?:any|number|string|boolean)(?=[,)])', r'\1', re.sub(r'\): (?:string|number|boolean)\n', ')\n', src['leonidacollectibles_missed'])).replace('local host: any', 'local host')
+        if data: src['leonidacollectibles_missables'] = data(src['leonidacollectibles_missables'])
+        g['require'] = lambda n: one(Lua(g).run(src[n], n)); w.story = [[m.get(1), m.get(2)] + [m.get(k) for k in range(3, m.n() + 1)] for m in (g['require']('leonidacollectibles_story').get(i) for i in range(1, 98))]
+        w.done = set(); w.tasks = set(); w.other = {}; w.said = []; w.logs = []; w.found = T(); w.set = T(warn=warn, later=later); w.m = g['require']('leonidacollectibles_missed')
         def read(b, q, o):
             if b == 'highestmedal': return 1 if o in w.done else 0
             return w.other.get((b, q, o), 0)
@@ -38,7 +38,7 @@ class World:
 def test_data():
     w = World(); t = w.m.get('trouble'); assert t.n() == 0, [t.get(i) for i in range(1, t.n() + 1)]; assert len(w.spots()) == 118
     known = set()
-    for f in LIB.glob('completionist_*.luau'):
+    for f in LIB.glob('leonidacollectibles_*.luau'):
         if 'missa' not in f.name: known |= set(re.findall(r'^\s*\{ "([^"]+)"', f.read_text(encoding='utf-8'), re.M))
     items = [s.get('item') for s in w.spots().values() if s.get('item')]; assert len(items) > 25; assert not [i for i in items if i not in known]
 def test_story(): c = [m[0] for m in World().story]; assert len(c) == 97 and c == sorted(c) and c[0] == 1 and c[-1] == 5
@@ -109,7 +109,7 @@ def test_page():
 def test_soonest_first(): w = World(); w.until('Building a Life'); r = w.rows(1); assert r.index('Clock Out') < r.index("Lucia's Necklace")
 def test_bad_line(): w = World(data=lambda t: t.replace('before = "Slam Dunk"', 'before = "Slam Donk"')); assert w.m.get('trouble').n() == 3 and len(w.logs) == 3 and len(w.spots()) > 90
 def test_order():   # what leads to a mission is before it in the list, but for one: missed.look goes through the list twice
-    w = World(); t = (LIB / 'completionist_details.luau').read_text(encoding='utf-8'); t = t[t.index('local STORY'):t.index('local TASKS')]; at = {}; [at.setdefault(m[1], i) for i, m in enumerate(w.story)]
+    w = World(); t = (LIB / 'leonidacollectibles_details.luau').read_text(encoding='utf-8'); t = t[t.index('local STORY'):t.index('local TASKS')]; at = {}; [at.setdefault(m[1], i) for i, m in enumerate(w.story)]
     n = 0
     for l in t.splitlines():
         for a in (re.search(r'\|after=([^|]*)', l) or ['', ''])[1].split('; '): n += bool(a); assert not a or at[a] < at[l.split('|')[0]] or (a, l.split('|')[0]) == ('Fresh Evidence', "Child's Play"), (a, l)

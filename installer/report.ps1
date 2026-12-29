@@ -3,7 +3,7 @@
 param([string]$Target, [string]$Out, [string]$Skip, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$page = 'https://github.com/GiggleX/LeonidaCollectibles/issues/new'
+$page = 'https://github.com/GiggleX/LeonidaCollectibles/issues/new/choose'
 . (Join-Path $here 'find.ps1')
 
 if (-not $Target) {
@@ -43,7 +43,9 @@ function Remove-Names($text) {   # your Windows name and the name of your PC
     $text
 }
 
-$log = Join-Path $Target 'vise.log'; $own = Join-Path $Target 'scripts\.data\completionist.json'; $keys = Join-Path $Target 'scripts\lib\completionist_keys.luau'
+$log = Join-Path $Target 'vise.log'; $own = Join-Path $Target 'scripts\.data\leonidacollectibles.json'; $keys = Join-Path $Target 'scripts\lib\leonidacollectibles_keys.luau'
+if (-not (Test-Path -LiteralPath $own)) { $own = Join-Path $Target 'scripts\.data\completionist.json' }   # until 1.2.2
+if (-not (Test-Path -LiteralPath $keys)) { $keys = Join-Path $Target 'scripts\lib\completionist_keys.luau' }
 $all = @()
 if ($save) {
     $slot = $save.Directory.Parent.Name.Substring(0, 8)
@@ -57,11 +59,11 @@ if (Test-Path -LiteralPath $log) {
         About = @('The names of all your mods and scripts, the folders they are in, versions, times and errors, and what this mod', 'checked. Your Windows name and the name of your PC are replaced by "(name removed)"; other folder names stay.', 'Other mods write into this file too, and what they write is not ours: look into it if you are not sure.') }
 }
 if (Test-Path -LiteralPath $own) {
-    $all += @{ Name = 'completionist.json'; From = $own; Names = $true; Title = 'completionist.json, the mod''s own file'
+    $all += @{ Name = 'leonidacollectibles.json'; From = $own; Names = $true; Title = 'leonidacollectibles.json, the mod''s own file'
         About = @('Your ticks for each save, the mod''s settings, where in the game world some things were found, which clothes', 'you own, and when and how long you played your last sessions (date and time).') }
 }
 if (Test-Path -LiteralPath $keys) {
-    $all += @{ Name = 'completionist_keys.luau'; From = $keys; Names = $true; Title = 'completionist_keys.luau, your keybind file'
+    $all += @{ Name = 'leonidacollectibles_keys.luau'; From = $keys; Names = $true; Title = 'leonidacollectibles_keys.luau, your keybind file'
         About = @('The keys and buttons you set in that file, and anything else you typed into it.') }
 }
 if (-not $all) { Stop-Here "Nothing was found to report: no save, no vise.log and no file of the mod.`nNo zip was made." }
@@ -81,7 +83,7 @@ Say '    with your GitHub name on it, download the zip and open every file in it
 Say '  - GitHub takes the file the moment you drop it into the page, even before you press the button that posts the report.'
 Say '    So decide before that.'
 Say '  - You can delete a file or a report later, but others may have a copy by then, and an old link may still work.'
-Say '  - You don''t have to add anything: a report without the zip, or with only some of the files, helps too.'
+Say '  - You can leave out any of the files. If you don''t want to share the zip, the form also takes a screenshot.'
 
 $left = @()
 $answer = $Skip
@@ -124,8 +126,8 @@ $z = [IO.Compression.ZipFile]::OpenRead($zip)
 try { foreach ($e in $z.Entries) { Say ("  {0,-26} {1,7:N0} KB" -f $e.FullName, [math]::Ceiling($e.Length / 1KB)) } } finally { $z.Dispose() }
 Say 'It is a normal zip: open it and look, if you like.'
 if (-not $Quiet) {
-    Say "`nTo report: write what is wrong on the mod's page on GitHub (you need an account there), and drop the zip into the text"
-    Say 'if you want to add it. From then on it is public, see above.'
+    Say "`nTo report: fill in the form on the mod's page on GitHub (you need an account there), and drop the zip into its field for files."
+    Say 'From then on the zip is public, see above.'
     if ((Read-Host 'Open that page and the folder of the zip now? Type Y for yes') -match '^\s*(y|yes)\s*$') {
         Start-Process explorer.exe -ArgumentList ('/select,"' + $zip + '"')
         Start-Process $page

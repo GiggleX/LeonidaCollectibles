@@ -1,42 +1,55 @@
-# Mouse add-on
+# Included add-on
 
-The optional add-on provides three features that a VISE script cannot provide itself:
+Leonida Collectibles consists of scripts and one small program file, the add-on `leonida_collectibles_addon.asi`. It does what a VISE script cannot do itself. Since version 1.3.0 it is part of the mod. Earlier versions offered it as a separate, optional download.
 
+- [Functions](#functions)
+- [Installing, updating and uninstalling](#installing-updating-and-uninstalling)
+- [Antivirus warnings](#antivirus-warnings)
+- [Network access](#network-access)
+- [Clipboard](#clipboard)
+- [Licence](#licence)
+
+## Functions
+
+- **Display:** draws the menu and the map cards where VISE's own drawing layer is turned off, for example by its setting for frame generation. Where VISE's layer is on, VISE draws them.
 - **Mouse support in the menu:** point, click and scroll. The camera does not move while the menu is open. A right-click goes back.
 - **Update notice:** a message in the game when a newer version of the mod is available.
-- **Link copying:** copies the link of a missables guide to the clipboard. Requires version 1.2.0 or newer of the mod.
+- **Link copying:** copies the link of a missables guide to the clipboard.
 
-The mod works fully without it, using a keyboard or controller.
-
-## Requirements
-
-- Leonida Collectibles 1.1.0 or newer
-- GTA VI 1.0.2.1
-- VISE 1.1.0 or newer
+The add-on requires VISE 1.1.0 or newer and game version 1.0.2.1. On other versions of the game it stays off.
 
 ## Installing, updating and uninstalling
 
-1. Install Leonida Collectibles first.
-2. Download the file whose name starts with `Optional-Mouse-Addon` from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest).
-3. Close the game, extract the file and run its `install.bat`.
+`install.bat`, `update.bat` and `uninstall.bat` of the mod include the add-on. It is placed in the `plugins` folder of your mod loader.
 
-To update the add-on, install the new version the same way. The mod's own `update.bat` does not update it. To remove the add-on, run its `uninstall.bat`.
+If you installed version 1.0.0 or 1.1.0 of the add-on separately, it is replaced. If it cannot be replaced, the old file stays and `install.bat` tells you.
+
+## Antivirus warnings
+
+Antivirus programs may wrongly report the add-on as harmful. The file is new and has no digital signature. It also reads mouse input while the menu is open, which some harmful programs do as well. In addition, it can write links to the clipboard and go online.
+
+If your antivirus removes or blocks the file, the mod keeps working:
+
+| | Without the add-on |
+|---|---|
+| Progress tracking, and keyboard and controller support | Not affected |
+| Mouse support, update notice, link copying | Not available |
+| Menu and map cards, if VISE's drawing layer is on | Not affected |
+| Menu and map cards, if VISE's drawing layer is off | Only the simple menu, without map cards and map shortcuts |
+
+`install.bat` tells you if the file disappears during the installation. If it disappears later, a message appears in the game, but only if VISE's drawing layer is off. The removal by an actual antivirus program has not been tested.
+
+You do not need to turn off your antivirus to use the mod. If you want to check the file, the [source code](../addon/README.md) is public, and you can build it yourself. With every change, GitHub builds the file again and checks that it is identical to the one in the download. You can also send the file to the maker of your antivirus program for review.
 
 ## Network access
 
-The add-on asks GitHub for the number of the newest version when the game starts and every 30 minutes. It sends no information about you, and it does not download or install anything. As with any website, GitHub sees your IP address.
+While **Settings > Help & About > Update Notice** is on, the add-on asks GitHub for the number of the newest version when the game starts and every 30 minutes. It sends no information about you, and it does not download or install anything. As with any website, GitHub sees your IP address.
 
-You can turn this off with **Update Notice** in the mod's settings. The add-on then only goes online when you select the update check in the **Menu Guide**.
+With **Update Notice** off, the add-on only goes online when you select the update check in the **Menu Guide**.
 
 ## Clipboard
 
 The add-on only writes `https` links to the clipboard, and only when you select the copy action. It never reads the clipboard and never opens links.
-
-## Antivirus warnings
-
-Antivirus programs may flag the add-on. It is a new, unsigned file that reads mouse input, writes to the clipboard and goes online. If your antivirus blocks it, leave it out. Only the three features above are lost.
-
-The [source code](../addon/README.md) is available, so you can review it and build the file yourself.
 
 ## Licence
 

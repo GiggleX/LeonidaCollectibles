@@ -3,7 +3,7 @@ def main_script(x, once):
     def put(a, b):
         nonlocal x
         x = once(x, a, b)
-    put('proof = require("completionist_proof"),', 'proof = require("completionist_proof"), check = require("completionist_check"),')
+    put('proof = require("leonidacollectibles_proof"),', 'proof = require("leonidacollectibles_proof"), check = require("leonidacollectibles_check"),')
     # Magazines and books: once every title the game counts was read by name, its answers are certain
     put('parts.linked.read(parts.read_title, found)\n    end\n', '''parts.linked.read(parts.read_title, found)
         local says = 0
@@ -25,7 +25,7 @@ def main_script(x, once):
 ''', '')
     put('    local n, all, sure = 0, 0, 0\n', '    local n, all = 0, 0\n')
     put('            sure += if parts.certain(s) then 1 else 0\n', '')
-    # Ticks by hand against the game's answers (completionist_check)
+    # Ticks by hand against the game's answers (leonidacollectibles_check)
     put('parts.world.use({ spots = by_id.scoop.spots,', '''function parts.still_there(list: any, spots: { any }): any -- asks the game again about these: which of them it has
     local has: { [string]: boolean }, all, ids = {}, {}, {}
     if list.prove and not list.proof then -- its codes don't agree with the game's total, or weren't compared yet

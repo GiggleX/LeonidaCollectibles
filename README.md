@@ -1,8 +1,10 @@
 # Leonida Collectibles
 
-A single-player mod for GTA VI on PC that shows collectibles on the game's own map and keeps track of what you have found.
+A single-player mod for GTA VI on PC that tracks 100% and true completion on the game's own map, and fills in the progress you made before you installed it.
 
-![Leonida Collectibles: icons on the game's map, cards with pictures and clues, and automatic tracking](docs/images/project-image.jpg)
+You can install it at any point of a playthrough. When you load an existing save, the mod reads what the game has recorded and marks what you have already found or completed. This works for 49 of the 50 lists that count towards 100% or true completion, completely or in part. The map and the menu then show what is left, and new finds are marked while you play. The remaining list, Kirk's effigies, and a few single entries [have to be marked by hand](docs/progress-tracking.md#progress-from-an-existing-save).
+
+![Your save already knows. 100% and true completion, filled in and tracked from any save. Leonida Collectibles, a mod for GTA VI: a car, a gang job, a trading card and a clothing store, each with its marker and card on the map](docs/images/project-image.jpg)
 
 [Download](https://github.com/GiggleX/LeonidaCollectibles/releases/latest) · [Changelog](CHANGELOG.md) · [Documentation](#documentation) · [Report a problem](docs/troubleshooting.md#reporting-a-problem)
 
@@ -24,13 +26,26 @@ A single-player mod for GTA VI on PC that shows collectibles on the game's own m
 
 ## Overview
 
-Leonida Collectibles covers 57 lists with more than 4,000 entries, from trading cards and flamingos to stunts, robberies, vehicles and animals. It reads your progress from the game, marks what you have already found, and shows what is left for 100% or for full completion.
+Leonida Collectibles covers 50 lists with more than 3,400 entries, from trading cards and flamingos to stunts, robberies, vehicles and animals. You choose what counts:
+
+- **100%:** only what the game requires for its own 100%.
+- **True completion:** all 50 lists, including what 100% does not require.
+
+Safes, towable ATMs, SCOOP containers and a few similar lists are included to help you find them. They do not count towards either.
 
 The mod runs on [VISE](https://github.com/letilav0/VISE), a script extender: a program that lets mods run inside the game. It is built on [CompletionistVI](https://github.com/bigFloofster/CompletionistVI) by bigFloofster and replaces it.
 
 The mod reads your savegames but never writes to them.
 
+**Network access:** by default, the mod contacts GitHub when the game starts and about every 30 minutes, to check for a newer version. The request contains the name of the mod and no information about you or your savegame. As with any website, GitHub sees your IP address. To stop these checks, turn off **Settings > Help & About > Update Notice**. See [Privacy and network access](docs/privacy.md).
+
 ## Features
+
+**Progress from your save**
+
+- Fills in earlier progress from an existing save, and marks new finds while you play.
+- Progress towards 100%, or towards true completion.
+- Separate progress for each manual save.
 
 **On the map**
 
@@ -43,22 +58,21 @@ The mod reads your savegames but never writes to them.
 
 - Lists sorted by category, with search, filters, pictures and distances.
 - Routes to a single entry, and tours through several entries of a list.
-- Progress towards 100%, or towards everything the mod tracks.
 - 118 missables with a timeline, step-by-step instructions, and warnings before they become unavailable.
 - Clothing for both characters, all 55 trophies, and a history of your play sessions.
 
 **General**
 
-- Automatic tracking wherever the game keeps a usable record, with separate progress for each savegame.
 - Story missions and optional tasks stay hidden until you turn them on, to avoid spoilers.
-- Keyboard and controller support, with configurable shortcuts.
+- Mouse, keyboard and controller support, with configurable shortcuts. The button hints follow the device in use.
 - English, German, Spanish, Brazilian Portuguese and Romanian. Untranslated text appears in English.
-- Optional extras: teleport (off by default) and a separate [mouse add-on](docs/mouse-add-on.md).
+- A notice in the game when a newer version is available.
+- Optional teleport, off by default.
 
 ## Screenshots
 
 > [!NOTE]
-> The screenshots were taken with version 1.1. The colours and the layout of the menu have changed since 1.2.
+> The pictures show version 1.3.0 with example progress. The menu pictures were created from the mod's code, not taken in the game. The map pictures are screenshots of the game's map with the current card drawn on top.
 
 ![A hover card for a trading card on the game's map, with its picture, location and set](docs/images/map-trading-card.jpg)
 
@@ -69,30 +83,39 @@ The mod reads your savegames but never writes to them.
 | ![Hover card of a gang operation with its four requirements](docs/images/map-gang-operation.jpg) | ![Hover card of a flamingo with a clue and the progress of the list](docs/images/map-flamingo.jpg) |
 | Gang operation | Flamingo |
 
-More screenshots, including the menu, are in the [user guide](docs/user-guide.md).
+![The menu with categories, lists, the trading cards of a set, and the picture and location of the selected card](docs/images/menu-collectibles.jpg)
+
+| | |
+|---|---|
+| ![The What Next page with the closest open entries and almost completed lists](docs/images/menu-what-next.jpg) | ![The Missables page with a timeline and the missions left before each entry closes](docs/images/menu-missables.jpg) |
+| What Next | Missables |
+
+More pictures are in the [user guide](docs/user-guide.md).
 
 ## Requirements and compatibility
 
 | Component | Requirement |
 |---|---|
 | Game | GTA VI for PC, version 1.0.2.1 |
-| Script extender | VISE 1.0.1 or newer. Version 1.1.0 or 1.2.0 is recommended, as the mod was only tested with these. |
+| Script extender | VISE 1.1.0 or newer |
 | Mod loader | One with VISE installed: the folder contains `vise_core.dll` and a `scripts` folder |
 | Operating system | Windows 10 or 11 |
 | Disk space | About 60 MB |
 
-**Tested configuration:** the mod has been tested on one PC, with Vodka-continued, VISE 1.1.0 and 1.2.0, and game version 1.0.2.1. The installer accepts other mod loaders with VISE, but they are untested.
+**Tested configuration:** test builds of version 1.3.0 ran on one PC with Vodka-continued, Tequila and Darner, and game version 1.0.2.1. The final build was not tested in the game before its release. VISE 1.2.0 was used for earlier test builds, and VISE 1.1.0 was not tested with this version. The installer accepts other mod loaders with VISE, but they are untested.
 
 **Other mods and tools:**
 
 - CompletionistVI cannot run alongside this mod. The installer replaces it and keeps a backup.
 - ViceHook does not replace VISE.
 
+**Antivirus programs:** the mod includes a small program file, `leonida_collectibles_addon.asi`. Antivirus programs may wrongly report it, because it reads mouse input. See [Antivirus warnings](docs/mouse-add-on.md#antivirus-warnings).
+
 ## Installation
 
 1. Close the game.
 2. Download `LeonidaCollectibles.zip` from the [latest release](https://github.com/GiggleX/LeonidaCollectibles/releases/latest) and extract it to any folder.
-3. Run `install.bat`. It lists the mod loaders it finds and asks which one to use: enter its number, or <kbd>F</kbd> to choose another folder. If it cannot find your mod loader or the game, it asks for the folder.
+3. Run `install.bat`. It lists the mod loaders it finds, explains when to pick which one, and asks: enter its number, or <kbd>F</kbd> to choose another folder. If it cannot find your mod loader or the game, it asks for the folder.
 4. Start the game and press <kbd>F3</kbd>, or R3 + D-pad down on a controller.
 
 Keep the extracted folder. You need it to update, uninstall or report a problem.
@@ -108,7 +131,7 @@ This step is **experimental**. It has only been tried in test folders, not with 
 ## Getting started
 
 1. **Open the menu** with <kbd>F3</kbd> or R3 + D-pad down. Categories are on the left, followed by their lists and entries.
-2. **Choose a list** and press <kbd>M</kbd> or LT to show it on the map. Trading cards, flamingos, styles and clothing stores are shown by default.
+2. **Choose a list** and press <kbd>M</kbd> or LT to show it on the map. In a new installation, all lists of the Collectibles page and the clothing and shoe stores are shown.
 3. **Choose an entry** and press <kbd>Enter</kbd> or A to set a route to it.
 4. **Open the game's map** and point at an icon to see its hover card.
 
@@ -122,10 +145,12 @@ How an entry is tracked depends on what the game records:
 
 | Tracking | Applies to |
 |---|---|
-| Automatic | Most lists, usually including what you found before installing the mod |
+| Automatic | Most lists, usually including what you did before installing the mod |
 | Automatic, with a check against the game's total | Races, challenges, video games, pool, mini golf, messages in a bottle, meteorites |
-| Partly automatic | Missables, gym memberships, shooting ranges, SCOOP containers |
-| Manual | Safes, towable ATMs, arcade machines, Kirk's effigies, secrets and easter eggs |
+| Partly automatic | Missables, gym memberships, shooting ranges, SCOOP containers* |
+| Manual | Kirk's effigies, safes*, towable ATMs*, arcade machines*, secrets and easter eggs* |
+
+\* Not counted towards 100% or true completion.
 
 [Progress tracking](docs/progress-tracking.md) lists every case, explains how manual marks and savegames work, and names what has not been confirmed in the game yet.
 
@@ -139,7 +164,7 @@ How an entry is tracked depends on what the game records:
 
 ## Updating and uninstalling
 
-Close the game before either step. Your progress and settings are kept.
+Close the game before either step. Your progress and settings are kept. Files from version 1.2.2 or older get [new names](docs/troubleshooting.md#files-with-the-old-name-completionist).
 
 | Task | What to run |
 |---|---|
@@ -147,7 +172,7 @@ Close the game before either step. Your progress and settings are kept.
 | Update from 1.0.0 | `install.bat` of the new version. Version 1.0.0 has no `update.bat`. |
 | Uninstall | `uninstall.bat`. It removes only the files of this mod. |
 
-`update.bat` does not update the [mouse add-on](docs/mouse-add-on.md), which is installed separately. To return to CompletionistVI, see [Restoring CompletionistVI](docs/troubleshooting.md#restoring-completionistvi).
+All three also handle the included [add-on](docs/mouse-add-on.md). If you installed it separately with an earlier version, it is replaced. To return to CompletionistVI, see [Restoring CompletionistVI](docs/troubleshooting.md#restoring-completionistvi).
 
 ## Documentation
 
@@ -155,10 +180,10 @@ Close the game before either step. Your progress and settings are kept.
 |---|---|
 | [User guide](docs/user-guide.md) | The map, the menu, missables, clothing and spoiler settings |
 | [Controls and settings](docs/controls-and-settings.md) | Keyboard and controller reference, keybinds, all settings |
-| [Progress tracking](docs/progress-tracking.md) | What is tracked automatically, manual marks, savegames, accuracy |
+| [Progress tracking](docs/progress-tracking.md) | What is filled in from an existing save, what is tracked automatically, manual marks, savegames, accuracy |
 | [Troubleshooting](docs/troubleshooting.md) | Known issues, common problems, reporting a problem |
 | [Privacy and network access](docs/privacy.md) | What goes online, and what a bug report contains |
-| [Mouse add-on](docs/mouse-add-on.md) | Optional mouse support, update notice and link copying |
+| [Included add-on](docs/mouse-add-on.md) | Mouse support, display, update notice, antivirus warnings |
 
 ## Building and contributing
 

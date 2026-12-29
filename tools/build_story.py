@@ -1,9 +1,9 @@
-"""Writes scripts/lib/completionist_story.luau: the story's missions in order, with the codes the game keeps them under.
+"""Writes scripts/lib/leonidacollectibles_story.luau: the story's missions in order, with the codes the game keeps them under.
 usage: build_story.py <VISE folder> <Save Garage engine folder>
 Order, chapters and titles: VISE's sdk/include/vise_story.hpp (MIT, from ViceHook's storylist.h). Codes: Save Garage (GPL-3.0)."""
 import json, re, sys
 from pathlib import Path
-vise, engine = map(Path, sys.argv[1:3]); out = Path(__file__).resolve().parent.parent / 'scripts/lib/completionist_story.luau'
+vise, engine = map(Path, sys.argv[1:3]); out = Path(__file__).resolve().parent.parent / 'scripts/lib/leonidacollectibles_story.luau'
 rd = lambda p: p.read_text(encoding='utf-8')
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 pair = r"0x([0-9a-f]{8}): (?:'((?:[^'\\]|\\.)*)'|\"([^\"]*)\")"

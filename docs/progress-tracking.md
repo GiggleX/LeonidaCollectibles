@@ -2,13 +2,44 @@
 
 The mod can only track what the game records. For some things the game remembers each item, for others only a total, and for some nothing at all. This page describes what that means for each list.
 
+- [Progress from an existing save](#progress-from-an-existing-save)
 - [Tracking by list](#tracking-by-list)
-- [Items found before installation](#items-found-before-installation)
 - [Manual marks](#manual-marks)
 - [Accuracy of missables](#accuracy-of-missables)
 - [Not yet confirmed in the game](#not-yet-confirmed-in-the-game)
 - [Clothing](#clothing)
 - [Savegames](#savegames)
+
+## Progress from an existing save
+
+You can install the mod at any point of a playthrough. After you load a save, the mod reads what the game has recorded and marks what you have already done. This can take a few minutes. You do not need to visit a place again.
+
+| Filled in from an existing save | Lists |
+|---|---|
+| Yes, entry by entry | All lists under [Automatic](#automatic), except gold doubloons and drive-throughs |
+| Yes, if the records match the game's total | Races, challenges, video games, pool, mini golf, messages in a bottle, meteorites (297 of 311) |
+| Yes, once a group is complete | Kenton's dive sites, Wyman's cars |
+| In part | Gold doubloons, shooting ranges, gym memberships |
+| No, marked by hand | Kirk's effigies |
+
+That is 49 of the 50 lists that count towards 100% or true completion, completely or in part. Missables are counted separately: the game has a record of 78 of the 118.
+
+The lists that are filled in only in part:
+
+- **Gold doubloons:** in the savegame used for testing, the game counted six, but had no record of which ones. The cause is unknown. If the game's total is higher than the number of marked entries, mark the missing ones manually.
+- **Shooting ranges and gym memberships:** some entries have no record in the game. See [Partly automatic](#partly-automatic).
+
+The seven lists under **Misc** in the menu are not included in these numbers, because they do not count towards 100% or true completion:
+
+| Misc list | Filled in from an existing save |
+|---|---|
+| Drive-throughs | Yes |
+| SCOOP containers | Only those the game still keeps in its list. Check the rest yourself. |
+| Safes with a code, other safes, towable ATMs, arcade machines, secrets and easter eggs | No, marked by hand |
+
+[Clothing](#clothing) is read separately for Lucia and Jason, so play each of them once with the mod installed.
+
+This has been tested with the savegames of one player, on game version 1.0.2.1.
 
 ## Tracking by list
 
@@ -60,14 +91,6 @@ The game has no usable record of these, so you mark them yourself:
 - Secrets and easter eggs
 - 40 of the missables
 
-## Items found before installation
-
-Most automatic lists also recognise what you found before you installed the mod. There are three exceptions:
-
-- **Gold doubloons:** in the savegame used for testing, the game counted six, but had no record of which ones. The cause is unknown. If the game's total is higher than the number of marked entries, mark the missing ones manually.
-- **SCOOP containers:** earlier ones are only recognised if the game still keeps them in its list. Check the rest yourself.
-- **Manual lists** start empty.
-
 ## Manual marks
 
 By default, you cannot manually mark an entry that the mod tracks reliably, because a wrong mark would hide something you still need. To mark any entry, set **Manual Ticks** to **Everything** in the settings.
@@ -77,7 +100,7 @@ With the default setting, the mod also compares your manual marks with the game,
 - If the game reports twice that you do not have an entry, its mark is removed.
 - This only happens where the game has a record of that exact entry.
 - If the game confirms none of the marks in a list, the whole list is left unchanged.
-- A copy of your marks is kept in `completionist.json` before the first one is removed, and `vise.log` names each removed mark.
+- A copy of your marks is kept in `leonidacollectibles.json` before the first one is removed, and `vise.log` names each removed mark.
 
 The removal of marks has only been tested outside the game.
 
@@ -97,8 +120,6 @@ The following should work according to the game's data, but nobody has seen it h
 - The 26 missables described above
 - The meditation spot Ascent
 
-The mod has been tested with the savegames of one player.
-
 ## Clothing
 
 Clothing is tracked separately for Lucia and Jason and cannot be marked manually. The game only exposes the wardrobe of the character you are playing, so play each of them once with the mod installed. Tracking starts in chapter 2, because clothes from chapter 1 may be lost.
@@ -108,4 +129,4 @@ Clothing is tracked separately for Lucia and Jason and cannot be marked manually
 - The mod reads your savegames but never writes to them.
 - Progress is kept separately for each manual save. If you load another save, its marks are restored.
 - The autosave is a single shared slot. Use manual saves if you have more than one playthrough.
-- Marks, settings and session history are stored in `scripts\.data\completionist.json` in your mod loader's folder.
+- Marks, settings and session history are stored in `scripts\.data\leonidacollectibles.json` in your mod loader's folder.

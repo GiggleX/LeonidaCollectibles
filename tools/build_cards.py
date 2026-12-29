@@ -1,6 +1,6 @@
 """Makes the texts of the hover cards and the picture list, for every CompletionistVI list.
 usage: build_cards.py <CompletionistVI/scripts/lib> <Open GTA 6 Map locations.json> <picture list out> [folder with the JPEGs]
-Also makes the places of the weapon variants (completionist_places.luau), found by name.
+Also makes the places of the weapon variants (leonidacollectibles_places.luau), found by name.
 With the JPEG folder, only pictures that exist there are named. Places, texts: Open GTA 6 Map (CC BY 4.0)."""
 import json, math, re, sys
 from pathlib import Path
@@ -23,7 +23,7 @@ for r in rows: r['gx'], r['gy'] = A * r['x'] + B, C * r['y'] + D
 lists = {}
 for f in ('data', 'extra', 'activities', 'more', 'lists'):
     cur = None
-    for line in (lib / f'completionist_{f}.luau').read_text(encoding='utf-8').splitlines():
+    for line in (lib / f'leonidacollectibles_{f}.luau').read_text(encoding='utf-8').splitlines():
         h = re.match(r'\s*\{ id = "(\w+)"', line)
         if h: cur = h[1]
         m = SPOT.match(line.strip())
@@ -47,9 +47,9 @@ for d, lid, i, j in sorted(pairs):   # each row belongs to one spot, the closest
 # Weapon variants: CompletionistVI only has their names and codes.
 ALIAS = {'Swamp Bait Akulus': 'Gold Revolver', 'Buntosaurus Bat': 'Bat Batesaurio', 'Scrapper VF5C': 'Scraper VF5C', "Russo's 1922": "President Russo's Pistol", 'Smuggler Gorse 425': 'Legendary Shotgun', 'Unpacked Comshot 12': 'Comshot 12', 'Iron & Oak WCR1': 'Iron & Oak WCR-1',
     'Black Eagle Import M306 TMR': 'M306 TMR Rifle (Black Eagle Import)', "Hunter's Laird 350": 'Laird 350 Longarm Rifle (Hunters event reward)', 'Money Bag 1922': 'Money Bag & Deadringer 1922 Pistols'}
-part = (lib / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "variant"')[1].split('\n{ id = ')[0]
+part = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "variant"')[1].split('\n{ id = ')[0]
 guns, places, lost, several = [r for r in rows if r['kind'] == 'weapon'], [], [], []
-heights = [(float(a), float(b), float(c)) for f in lib.glob('completionist_*.luau') for a, b, c in re.findall(r'^\{ "[^"]+", (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)', f.read_text(encoding='utf-8'), re.M)]
+heights = [(float(a), float(b), float(c)) for f in lib.glob('leonidacollectibles_*.luau') for a, b, c in re.findall(r'^\{ "[^"]+", (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)', f.read_text(encoding='utf-8'), re.M)]
 # Where Open GTA 6 Map has a weapon at several places: the row to take.
 PICK = {'Gun Nut SMS-01': 'unique-weapon-069', 'CPD Moreland 850': 'unique-weapon-097', 'Quarter Mile ES9': 'unique-weapon-003', 'Swamp Bait Akulus': 'weapon-spawn-025'}   # the house in the Keys, the exit of the cells, the gang operation, the cabin southwest of Hamlet (the pin with its own name is 5.7 km off; this one has the same text)
 for sid, name in re.findall(r'^\{ "([^"]+)", "((?:[^"\\]|\\.)*)"', part, re.M):
@@ -62,7 +62,7 @@ for sid, name in re.findall(r'^\{ "([^"]+)", "((?:[^"\\]|\\.)*)"', part, re.M):
     z = min(heights, key=lambda h: math.hypot(h[0] - x, h[1] - y))[2]   # the ground of the closest spot we know
     places.append(f'["{sid}"] = {{ {x:.1f}, {y:.1f}, {z:.1f} }},')
     lists.setdefault('variant', []).append(dict(id=sid, x=x, y=y, name=name, note='', row=row, d=0))
-(OUT / 'completionist_places.luau').write_text('-- Made by tools/build_cards.py: where the weapon variants are. x, y: Open GTA 6 Map (CC BY 4.0); z: about.\nreturn { {\n' + '\n'.join(places) + '\n} :: { [string]: { number } } }\n', encoding='utf-8', newline='\n')
+(OUT / 'leonidacollectibles_places.luau').write_text('-- Made by tools/build_cards.py: where the weapon variants are. x, y: Open GTA 6 Map (CC BY 4.0); z: about.\nreturn { {\n' + '\n'.join(places) + '\n} :: { [string]: { number } } }\n', encoding='utf-8', newline='\n')
 print(len(places), 'variants with a place, without:', lost)
 for n, r in several: print('several places:', n, r)
 lua = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', ' ').replace('\r', '') + '"'
@@ -94,7 +94,7 @@ for lid, spots in lists.items():
     print(f'{lid:10} {len(spots):4} spots {n:4} matched {p:4} pictures {t:4} texts' + (f'  median {ds[len(ds)//2]:.1f} m' if ds else ''))
 half = (len(cards) + 1) // 2
 for k, part in enumerate((cards[:half], cards[half:]), 1):
-    f = OUT / f'completionist_cards{k}.luau'
+    f = OUT / f'leonidacollectibles_cards{k}.luau'
     f.write_text('-- Made by tools/build_cards.py. One text, a line for each spot: its id, "+" with a picture or "-" without, then the clue. Small ones take twice the memory.\n-- Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0, shortened in places.\nreturn { text = "\\n' + ''.join(part) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
     print(f.name, f.stat().st_size, 'bytes')
 dedupe = {}

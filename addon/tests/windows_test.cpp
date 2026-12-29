@@ -17,6 +17,12 @@ static std::string g_log;
 static int g_moved; // how often a pointer said that the mouse moved
 static int g_downs, g_ups, g_presses;
 static long g_rx, g_ry;
+static long g_lx; // what a DLL beside the launcher read, as in Tequila's native version
+using Reader = UINT (*)(HRAWINPUT, RAWINPUT*);
+static Reader g_dll, g_dll_kept, g_dll_late; // through its import table, and by addresses it looked up early and late
+static long g_kept, g_late;
+extern "C" void* __imp_GetRawInputData;
+static long read_with(Reader f, LPARAM l) { RAWINPUT o; return f && f((HRAWINPUT)l, &o) != (UINT)-1 ? labs(o.data.mouse.lLastX) + labs(o.data.mouse.lLastY) : 0; }
 
 static void VISE_CALL log_line(void*, vise_log_level_t, vise_str_view_t s) { std::printf("log: %.*s\n", (int)s.len, s.data); g_log += std::string(s.data, s.len) + "\n"; }
 static vise_status_t VISE_CALL subscribe(void*, vise_str_view_t n, vise_event_fn f, void*, vise_handle_t* h) { g_on[std::string(n.data, n.len)] = f; h->id = 1; return VISE_OK; }
@@ -30,6 +36,7 @@ static LRESULT CALLBACK window(HWND h, UINT m, WPARAM w, LPARAM l)
     RAWINPUT r; UINT n = sizeof(r);
     if (m == WM_INPUT && GetRawInputData((HRAWINPUT)l, RID_INPUT, &r, &n, sizeof(RAWINPUTHEADER)) != (UINT)-1 && r.header.dwType == RIM_TYPEMOUSE) {
         g_rx += r.data.mouse.lLastX; g_ry += r.data.mouse.lLastY;
+        g_lx += read_with(g_dll, l); g_kept += read_with(g_dll_kept, l); g_late += read_with(g_dll_late, l);
         g_presses += r.data.mouse.usButtonFlags & 1;
     }
     g_downs += m == WM_LBUTTONDOWN; g_ups += m == WM_LBUTTONUP;
@@ -63,6 +70,12 @@ static void check(bool ok, const char* what) { std::printf("%s %s\n", ok ? "PASS
 
 int main(int argc, char** argv)
 {
+    const HMODULE reader = LoadLibraryA("reader.dll");
+    const auto call = [&](const char* name) { return ((int (*)())GetProcAddress(reader, name))(); };
+    g_dll = (Reader)GetProcAddress(reader, "read_mouse"); g_dll_kept = (Reader)GetProcAddress(reader, "read_kept"); g_dll_late = (Reader)GetProcAddress(reader, "read_late");
+    call("keep");
+    void* const chain = (void*)GetProcAddress(reader, "chain"); // another mod was there first
+    DWORD old; VirtualProtect(&__imp_GetRawInputData, 8, PAGE_READWRITE, &old); *(void* volatile*)&__imp_GetRawInputData = chain;
     if (argc > 2) g_build = argv[2];
     vise_host_api_v1 h{}; h.size = sizeof(h); h.abi_major = VISE_ABI_MAJOR; h.abi_minor = VISE_ABI_MINOR; h.ctx = &h;
     h.log = log_line; h.subscribe_event = subscribe; h.emit_event = emit; h.register_tick = tick; h.query_capability = capability; h.target_image = image;
@@ -82,8 +95,10 @@ int main(int argc, char** argv)
         check(g_downs == 1 && g_ups == 1, "another game version: leaves the mouse alone");
         return g_failed;
     }
-    check(g_last["leonida_collectibles:addon"] == R"({"version":"1.1.0","protocol":1,"copy_link":true,"check_now":true})", "answers hello");
+    check(g_last["leonida_collectibles:addon"] == R"({"version":"1.2.2","protocol":1,"copy_link":true,"check_now":true,"layer":true})", "answers hello");
     check(g_count[ptr] == 0, "quiet while the menu is closed");
+    mouse_event(MOUSEEVENTF_MOVE, 7, 5, 0, 0); play(200, false); std::printf("menu closed: read %ld %ld, DLL %ld, kept %ld\n", g_rx, g_ry, g_lx, g_kept);
+    check(g_rx && g_lx && g_kept, "all of them read the mouse while the menu is closed");
     click(MOUSEEVENTF_LEFTDOWN); play(100, false); play(200, true); click(MOUSEEVENTF_LEFTUP); play(100, true);
     check(g_downs == 1 && g_ups == 1, "a press from before the menu gets its release");
     click(MOUSEEVENTF_LEFTDOWN); play(100, true);
@@ -94,9 +109,12 @@ int main(int argc, char** argv)
     check(g_downs == 2 && g_ups == 2, "mouse_off gives the mouse back at once");
     play(200, true); play(700, false); click(MOUSEEVENTF_LEFTDOWN); click(MOUSEEVENTF_LEFTUP); play(100, false);
     check(g_downs == 3 && g_ups == 3, "a script that stops gives it back too");
-    play(300, true); g_rx = g_ry = 0; std::printf("MOVE\n"); std::fflush(stdout); play(1500, true);
+    call("keep_late"); play(300, true); g_rx = g_ry = g_lx = g_kept = g_late = 0; std::printf("MOVE\n"); std::fflush(stdout); play(1500, true);
     std::printf("launcher read %ld %ld, pointer %s\n", g_rx, g_ry, g_last[ptr].c_str());
     check(g_rx == 0 && g_ry == 0 && g_last[ptr].find("\"x\":0.50000") == std::string::npos, "the pointer moves and the launcher reads nothing");
+    check(g_lx == 0, "nor does a DLL beside it");
+    check(g_kept == 0 && !call("as_before"), "nor one that keeps the address, like TrueKeys");
+    check(g_late == 0, "also when it looked it up after the first menu");
     // another menu: the launcher stops reading, F3 stays open, and then it is opened anew
     const std::string before = g_last[ptr];
     RAWINPUTDEVICE stop{1, 2, RIDEV_REMOVE, nullptr}; RegisterRawInputDevices(&stop, 1, sizeof(stop));
@@ -153,5 +171,6 @@ int main(int argc, char** argv)
     say("check_now"); play(1000, false); check(g_count[checked] == 4 && g_last[checked] == yes, "works again after that");
     ((void(*)(const vise_host_api_v1*))GetProcAddress(addon, "vise_plugin_shutdown"))(&h);
     click(MOUSEEVENTF_LEFTDOWN); click(MOUSEEVENTF_LEFTUP); play(100, false); check(g_downs == 4 && g_ups == 4, "shuts down");
+    check(call("as_before") && *(void* volatile*)&__imp_GetRawInputData == chain, "and everything is as it was before");
     return g_failed;
 }

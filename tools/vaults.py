@@ -23,6 +23,6 @@ def main_script(x, once):
     x = once(x, 'F("Press %s to show the code.", L(DPAD.right))', 'F("Press %s to show the code.", Input.name("code"))')
     x = once(x, 'set.hint, L(DPAD.right))', 'set.hint, Input.name("code"))')
     x = once(x, 'local DPAD = { left = "Left:", right = "right" } -- arrow keys, or the D-pad\n', '')
-    return once(x, 'local by_id: { [string]: any } = {}\n', 'local by_id: { [string]: any } = {}\n;(require("completionist_icons") :: any).vault = (require("completionist_icons") :: any).safe\n;(require("completionist_icons") :: any).drivethru = (require("completionist_icons") :: any).stickup\n')
+    return once(x, 'local by_id: { [string]: any } = {}\n', 'local by_id: { [string]: any } = {}\n;(require("leonidacollectibles_icons") :: any).vault = (require("leonidacollectibles_icons") :: any).safe\n;(require("leonidacollectibles_icons") :: any).drivethru = (require("leonidacollectibles_icons") :: any).stickup\n')
 def lines(x, once): return once(once(x, 'name = "Vaults Hit", same = true, ', 'name = "Vaults Hit", '), 'stat = { "robbedvaultsunique" }, cat = "bank"', 'stat = { "robbedvaultsunique" }, cat = "vault"')
 def trophies(x, once): return once(x, 'of = 5, stat = { "robbedvaultsunique" }, cat = "bank"', 'of = 5, stat = { "robbedvaultsunique" }, cat = "vault"')

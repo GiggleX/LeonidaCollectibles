@@ -1,13 +1,16 @@
-// The optional add-on of Leonida Collectibles, a VISE plugin. It does the three things a VISE script cannot
-// do: tell where the mouse is while the F3 menu is open, look for a newer release on GitHub, and copy a guide's link.
+// The add-on of Leonida Collectibles, a VISE plugin. It does what a VISE script cannot do: tell where the mouse is while the
+// F3 menu is open, show the mod's drawings while VISE's own layer is off, look for a newer release on GitHub, and copy a
+// guide's link.
 // PROTOCOL.md says how it and the script talk to each other.
 #include <winsock2.h>
+#include <initguid.h>
 #include <windows.h>
 
 #include <atomic>
 #include <vise.hpp>
 
 #include "clipboard.hpp"
+#include "layer.hpp"
 #include "logic.hpp"
 #include "raw_mouse.hpp"
 #include "updates.hpp"
@@ -187,6 +190,21 @@ void stay_loaded() noexcept
         done = this_module(true) != nullptr;
 }
 
+// Hook thread. It can take some milliseconds, which the game must not wait for.
+void hold_back_raw()
+{
+    static int told = -1;
+    const std::uint64_t start = now_us();
+    const int places = raw::install(&mouse_wanted);
+    if (places == told)
+        return;
+    told = places;
+    char text[160];
+    std::snprintf(text, sizeof(text), "Leonida Collectibles add-on: the launcher's mouse input is held back in %d places while the menu is open (looked for %llu us)",
+                  places, static_cast<unsigned long long>(now_us() - start));
+    vise::Host(g_host).log(VISE_LOG_INFO, text);
+}
+
 DWORD WINAPI hook_thread(void*)
 {
     const RealPixels pixels; // Windows gives a hook real ones, and GetCursorPos has to answer in the same
@@ -195,6 +213,7 @@ DWORD WINAPI hook_thread(void*)
     while (!g_quit.load()) {
         const bool on = g_hook_on.load();
         if (on && !hook) {
+            hold_back_raw(); // before the hook: Windows waits for this thread once it is in
             g_saw = raw::buttons_down();
             hook = SetWindowsHookExW(WH_MOUSE_LL, on_mouse, this_module(false), 0);
         } else if (!on && hook) {
@@ -227,7 +246,6 @@ void take_mouse()
             return;
         SetThreadPriority(g_thread, THREAD_PRIORITY_HIGHEST);
     }
-    raw::install(&mouse_wanted);
     g_dx = g_dy = g_wheel = 0;
     g_buttons = 0;
     raw::g_dx = raw::g_dy = 0;
@@ -341,8 +359,10 @@ void VISE_CALL on_hello(void*, vise_str_view_t, vise_str_view_t)
 {
     if (!right_build())
         return;
-    char text[112];
-    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\",\"protocol\":%d,\"copy_link\":true,\"check_now\":true}", kVersion.data(), kProtocol);
+    stay_loaded(); // the thread that draws runs until the game ends
+    layer::start(g_host, this_module(false));
+    char text[128];
+    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\",\"protocol\":%d,\"copy_link\":true,\"check_now\":true,\"layer\":true}", kVersion.data(), kProtocol);
     tell("leonida_collectibles:addon", std::string_view(text, static_cast<std::size_t>(n)));
 }
 
@@ -466,6 +486,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
 
 VISE_PLUGIN_SHUTDOWN(const vise_host_api_v1*)
 {
+    layer::stop();
     updates::set(false);
     end_hook_thread();
     raw::uninstall();

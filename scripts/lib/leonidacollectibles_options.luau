@@ -1,0 +1,647 @@
+--!nonstrict
+-- The settings in the wide menu: groups in the second column, the settings of the open one under headers in the third,
+-- the picked one with all its choices in the details. The keybinds take the last two columns.
+-- Added for Leonida Collectibles. What a setting is and does stays leonidacollectibles.luau's: this finds its line there and says which
+-- choice was picked. leonidacollectibles_wide hands over the keys and its drawing tools (the kit).
+local options = {}
+
+-- A group: its name, its icon, and parts that begin with a header. "@": the name of a line that is no setting. A setting that is
+-- in none of them would be nowhere, tests/test_options.py looks for that.
+local GROUPS = {
+    { "General", "gear", { "Look", "lang", "theme", "scale", "glyphs" }, { "Order", "@Menu Pages", "order", "sort" }, { "While you play", "box" } },
+    { "Counting", "check", { "What counts", "complete", "hide_extras" }, { "Ticks", "manual", "@Sessions" } },
+    { "Story & Missables", "story", { "Story", "story", "titles" }, { "Missables", "missables", "warn", "later" } },
+    { "Map", "map", { "Your lists", "icons", "rows", "shown", "@Icon Colours" }, { "Cards and circles", "hover", "size" }, { "Do now", "@Everything for 100%", "@Clear the Map" } },
+    { "Nearby & Routes", "near", { "Nearby", "reach", "say", "hint" }, { "Routes", "go_on", "tour", "teleport" } },
+    { "Keybinds", "arcade" },
+    { "Help & About", "book", { "Help", "@Menu Guide", "@Report a Problem" }, { "Updates", "updates" }, { "Reset", "@Reset Settings" }, { "About", "@Based on Save Garage", "@Based on CompletionistVI" } },
+}
+options.GROUPS = GROUPS
+local KEYBINDS = 6
+local HEADS = { "Any time", "With the menu closed", "On the open map", "In the menu" } -- of the keybinds, by their row's head
+local HINTS = { rows = "Where your lists are on the big map." } -- for a setting whose own hint is one for each choice
+local ROW_H, ROW_GAP, HEAD_H = 46, 5, 33
+local BIND_H, BIND_GAP = 42, 4
+
+local host, K = nil, nil -- K: the drawing tools
+local g, row, at = 1, 1, "groups" -- the open group, the picked setting, and which column has the keys: "groups", "rows", "choices" or "binds"
+local pick, bind, col = 1, 1, "key"
+local sub, back_row = nil, 1 -- a page behind a line: its name, and the line to go back to
+local top, from = 0, 1 -- how far the rows are scrolled, and the first choice that is drawn
+local lines, known = {}, -1 -- the lines by their setting or their name
+
+function options.use(with, kit)
+    host, K = with, kit
+end
+function options.rest() -- another page, or the menu closed
+    at, sub, row, top, from = "groups", nil, 1, 0, 1
+end
+function options.reset()
+    options.rest()
+    g, bind, col = 1, 1, "key"
+end
+function options.at()
+    return at
+end
+
+-- The add-on brings a line of its own later on, so they are looked up again when there are more.
+local function collect()
+    local n = 0
+    for _, page in ipairs(host.PAGES) do
+        n = n + ((page.binds or page.name == "Map") and #page.lines or 0)
+    end
+    if n ~= known then
+        known, lines = n, {}
+        for _, page in ipairs(host.PAGES) do
+            for i, l in ipairs((page.binds or page.name == "Map") and page.lines or {}) do
+                lines[l.set ~= nil and l.set.id or "@" .. l.name] = l
+            end
+        end
+    end
+    return lines
+end
+local function page_of(name)
+    for _, page in ipairs(host.PAGES) do
+        if page.name == name then
+            return page
+        end
+    end
+    return nil
+end
+
+-- What is in the third column: headers and lines, and which of them can be picked.
+local function items()
+    local out, all = {}, {}
+    if sub ~= nil then
+        local page = page_of(sub)
+        for _, l in ipairs(page ~= nil and page.lines or {}) do
+            table.insert(out, { line = l })
+            table.insert(all, l)
+        end
+        return out, all
+    end
+    local by = collect()
+    for n = 3, #GROUPS[g] do
+        local part, head = GROUPS[g][n], false
+        for i = 2, #part do
+            local l = by[part[i]]
+            if l ~= nil then
+                if not head then
+                    table.insert(out, { head = part[1] })
+                    head = true
+                end
+                table.insert(out, { line = l })
+                table.insert(all, l)
+            end
+        end
+    end
+    return out, all
+end
+
+local function now_of(s) -- which choice counts
+    for i, c in ipairs(s.choices or {}) do
+        if c[1] == host.set[s.id] then
+            return i
+        end
+    end
+    return 1
+end
+local function is_switch(s) -- exactly on and off
+    local c = s.choices or {}
+    return #c == 2 and (c[1][2] == "On" and c[2][2] == "Off" or c[1][2] == "Off" and c[2][2] == "On")
+end
+local function dimmed(s)
+    return s.id == "hide_extras" and host.all()
+end
+
+-- The keybinds as they are shown: by where they count. Their own order decides which one wins, so that stays.
+local function bind_rows()
+    local out = {}
+    for head = 1, #HEADS do
+        for n = 1, host.binds.count() do
+            if host.binds.rows[n].head == head then
+                table.insert(out, n)
+            end
+        end
+    end
+    return out
+end
+
+-- The keys -----------------------------------------------------------------------------------
+
+local function turn(line, to) -- to: which choice
+    local by = to - now_of(line.set)
+    if by ~= 0 then
+        host.set_to(line, by)
+    end
+end
+local function use_line(line)
+    if line == nil then
+        return
+    elseif line.set ~= nil and is_switch(line.set) then
+        turn(line, 3 - now_of(line.set))
+    elseif line.set ~= nil then
+        at, pick, from = "choices", now_of(line.set), 1
+    elseif line.page ~= nil then
+        back_row, sub, row, top = row, line.page, 1, 0
+    elseif line.cat ~= nil and host.lists[line.cat] ~= nil then
+        host.open(host.lists[line.cat], line)
+        host.to("spot")
+        host.pick(1)
+    elseif line.action ~= nil then
+        host.action(line)
+    end
+end
+local function enter()
+    if g == KEYBINDS then
+        at, col = "binds", host.Input.device() == "pad" and "pad" or "key"
+    else
+        at = "rows"
+    end
+end
+local function open_group(n)
+    if n ~= g or sub ~= nil then
+        g, sub, row, top, bind = n, nil, 1, 0, 1
+    end
+end
+local function up(from_row) -- one column back
+    if at == "choices" then
+        at = "rows"
+    elseif sub ~= nil then
+        sub, row, top = nil, back_row, 0
+    else
+        at = "groups"
+    end
+end
+
+-- Menu Pages: a list of the game's own menu, with keys of its own.
+function options.pages(dt, list, i)
+    local I = host.Input
+    if I.pressed("up") or I.pressed("down") then
+        host.pick((i - 1 + (I.pressed("down") and 1 or -1)) % math.max(1, #list) + 1)
+        return true
+    end
+    at = "rows"
+    return host.old(dt)
+end
+
+-- false: out of the settings, to the categories.
+function options.update(fresh)
+    local I = host.Input
+    local by = I.pressed("down") and 1 or I.pressed("up") and -1 or 0
+    local back, left, right = I.pressed("back"), fresh("left"), fresh("right")
+    if at == "groups" then
+        if by ~= 0 then
+            open_group((g - 1 + by) % #GROUPS + 1)
+        elseif back or left then
+            return false
+        elseif right or I.pressed("accept") then
+            enter()
+        end
+        return true
+    elseif at == "binds" then
+        local rows = bind_rows()
+        local r = host.binds.rows[rows[math.min(bind, #rows)]]
+        if by ~= 0 then
+            bind = (bind - 1 + by) % #rows + 1
+        elseif I.pressed("right") then
+            col = "pad"
+        elseif left and col == "pad" and r.pad ~= nil then
+            col = "key"
+        elseif left or back then
+            at = "groups"
+        elseif I.pressed("accept") then
+            host.binds.listen_to(r[col] or r.key)
+        end
+        return true
+    end
+    local _, all = items()
+    row = math.max(1, math.min(row, #all))
+    local line = all[row]
+    if at == "choices" and (line == nil or line.set == nil) then
+        at = "rows"
+    end
+    if at == "choices" then
+        if by ~= 0 then
+            pick = (pick - 1 + by) % #line.set.choices + 1
+        elseif back or left then
+            at = "rows"
+        elseif I.pressed("accept") then
+            turn(line, pick)
+            at = "rows"
+        end
+    elseif by ~= 0 and #all > 0 then
+        row = (row - 1 + by) % #all + 1
+    elseif back or left then
+        up()
+    elseif I.pressed("accept") or right and line ~= nil and (line.page ~= nil or line.set ~= nil and not is_switch(line.set)) then
+        use_line(line)
+    end
+    return true
+end
+
+-- The mouse. true: something here was clicked.
+function options.click(what, one, two)
+    if what == "group" then
+        host.shut()
+        open_group(one)
+        at = "groups"
+        if g == KEYBINDS then
+            enter()
+        end
+    elseif what == "option" then
+        local _, all = items()
+        local again = at == "rows" and row == one
+        at, row = "rows", one
+        local l = all[one]
+        if l ~= nil and (again or l.set ~= nil and is_switch(l.set)) then
+            use_line(l)
+        end
+    elseif what == "choice" then
+        local _, all = items()
+        if all[row] ~= nil and all[row].set ~= nil then
+            turn(all[row], one)
+            at = "rows"
+        end
+    elseif what == "bind" then
+        local again = at == "binds" and bind == one and col == two
+        at, bind, col = "binds", one, two
+        if again then
+            local r = host.binds.rows[bind_rows()[one]]
+            host.binds.listen_to(r[two] or r.key)
+        end
+    else
+        return false
+    end
+    return true
+end
+-- The wheel turns what is under it. where: the column.
+function options.wheel(where)
+    if where == "groups" then
+        host.shut()
+        at, sub = "groups", nil
+    elseif g == KEYBINDS then
+        if at ~= "binds" then
+            enter()
+        end
+    elseif at == "groups" or where == "rows" then
+        at = "rows"
+    end
+end
+
+-- What is to be seen ------------------------------------------------------------------------
+
+local function word(l) -- on the right of its row
+    local s = l.set
+    if s ~= nil then
+        local c = s.choices[now_of(s)]
+        return c ~= nil and host.L(c[2]) or "", is_switch(s) and (c[2] == "On" and "on" or "off") or "value"
+    elseif l.page ~= nil or l.action ~= nil and not l.legend or l.cat ~= nil then
+        return "", "arrow"
+    end
+    return host.L(l.value or ""), "plain"
+end
+
+-- keys_on: the keys are here, not on the categories. hint: puts a key at the bottom.
+function options.build(m, keys_on, cat, list, i, about_line, hint)
+    collect()
+    local o = { groups = {}, rows = {}, at = keys_on and at or "", g = g }
+    m.options, m.left, m.right = o, m.left or {}, {}
+    for n, group in ipairs(GROUPS) do
+        o.groups[n] = { name = host.L(group[1]), icon = group[2], on = n == g }
+    end
+    local L = host.binds.listen
+    o.title = host.L(sub or GROUPS[g][1])
+    if g == KEYBINDS then
+        o.binds, m.over = {}, true
+        local head, rows = nil, bind_rows()
+        bind = math.min(bind, #rows)
+        for nth, n in ipairs(rows) do
+            local r = host.binds.rows[n]
+            if r.head ~= head then
+                head = r.head
+                table.insert(o.binds, { head = host.L(HEADS[head]) })
+            end
+            local one = { nth = nth, name = host.L(r.name), note = r.note ~= nil and host.L(r.note) or "" }
+            for _, c in ipairs({ "key", "pad" }) do
+                if r[c] ~= nil then
+                    local by = host.binds.taken(r[c])
+                    local text, off = host.binds.text(r[c])
+                    if c == "pad" and not off then
+                        text = host.pad_name(text)
+                    end
+                    one[c] = { text = off and host.L(text) or text, off = off, taken = by ~= nil, on = o.at == "binds" and nth == bind and (col == c or col == "pad" and r.pad == nil) }
+                    if by ~= nil then
+                        one.warn = host.F("Already used by \"%s\"", host.L(by))
+                    end
+                end
+            end
+            one.on = nth == bind
+            table.insert(o.binds, one)
+        end
+        if L.on ~= nil and m.toast == nil then
+            m.toast = L.hint()
+        end
+        if o.at == "binds" then
+            hint(m.right, "accept", "Set a new key")
+        end
+    elseif cat ~= nil then -- Menu Pages
+        o.title = host.L("Menu Pages")
+        for n, s in ipairs(list) do
+            local r = host.inner_row(n, n == i)
+            table.insert(o.rows, { nth = n, name = r.label, value = r.value, how = "plain", icon = r.icon, dim = r.dim, on = n == i, entry = true })
+        end
+        o.at = keys_on and "rows" or ""
+        m.detail = about_line(host.open_line() or lines["@Menu Pages"])
+        if keys_on then
+            hint(m.left, "left", "Move")
+            hint(m.left, "extra", "Reset")
+            hint(m.right, "accept", "Show")
+        end
+    else
+        local all, lines_ = items()
+        row = math.max(1, math.min(row, #lines_))
+        local nth = 0
+        for _, one in ipairs(all) do
+            if one.head ~= nil then
+                table.insert(o.rows, { head = host.L(one.head) })
+            else
+                nth = nth + 1
+                local l = one.line
+                local value, how = word(l)
+                local r = { nth = nth, name = host.L(l.name), value = value, how = how, on = nth == row and at ~= "groups", dim = l.set ~= nil and dimmed(l.set) }
+                if sub ~= nil then
+                    local was = host.line_row(l, false)
+                    r.icon, r.tint = was.icon, was.tint
+                end
+                table.insert(o.rows, r)
+            end
+        end
+        local line = lines_[row]
+        if at == "groups" or line == nil then
+            local heads = {}
+            for n = 3, #GROUPS[g] do
+                table.insert(heads, host.L(GROUPS[g][n][1]))
+            end
+            m.detail = { list = true, name = host.L(GROUPS[g][1]), icon = GROUPS[g][2], text = table.concat(heads, ", ") }
+        elseif line.set == nil then
+            m.detail = about_line(line)
+        else
+            local s = line.set
+            local own = { name = host.L(line.name), icon = sub ~= nil and host.icon(line) or GROUPS[g][2], tint = s.list ~= nil and host.rgb(host.set[s.id]) or nil, group = host.L(sub or GROUPS[g][1]),
+                hint = host.L(HINTS[s.id] or s.hint or ""), choices = {}, now = now_of(s), pick = o.at == "choices" and pick or nil, id = s.id, dim = dimmed(s) }
+            for n, c in ipairs(s.choices) do
+                own.choices[n] = { name = host.L(c[2]), text = c[3] ~= nil and host.L(c[3]) or nil, default = c[1] == s.start,
+                    colours = s.id == "theme" and K.theme(c[1]) or s.list ~= nil and { host.rgb(c[1]) } or nil }
+            end
+            o.about = own
+        end
+        if o.at == "groups" then
+            hint(m.right, "accept", "Open")
+        elseif o.at == "choices" then
+            hint(m.right, "accept", "Change")
+        elseif o.at == "rows" and line ~= nil and (line.set ~= nil or line.page ~= nil or line.cat ~= nil or line.action ~= nil) then
+            hint(m.right, "accept", line.set ~= nil and "Change" or line.action == "reset" and "Reset" or line.action == "newest" and "Check for updates" or line.action ~= nil and "Choose" or "Open", line.set ~= nil and dimmed(line.set))
+        end
+    end
+    if o.at == "groups" and g == KEYBINDS then
+        hint(m.right, "accept", "Open")
+    end
+    return o
+end
+
+-- Drawing -----------------------------------------------------------------------------------
+
+local WHITE, DARK = { 255, 255, 255 }, { 0, 0, 0, 0.3 }
+local function switch(x, y, on, lit, C)
+    K.rect(x, y, 46, 26, on and (lit and C.ink or C.accent) or lit and DARK or C.bar, 13)
+    K.rect(on and x + 23 or x + 3, y + 3, 20, 20, WHITE, 10)
+end
+local function sized(text, size, weight, room) -- a little smaller where it has no room
+    while size > 20 and K.width(text, size, weight) > room do
+        size = size - 1
+    end
+    return size
+end
+local function arrow(right, mid, c)
+    K.icon("forth", right - 20, mid - 10, 20, c)
+end
+
+local function groups_draw(o, C, x, y, w)
+    for n, one in ipairs(o.groups) do
+        local lit = one.on and o.at == "groups"
+        local ink = lit and C.ink or C.text
+        K.row_box(x, y, w, ROW_H, C, one.on, lit, n == #o.groups)
+        K.zone("group", x, y, w, ROW_H, n)
+        K.icon(one.icon, x + 12, y + 11, 24, lit and C.ink or C.accent)
+        arrow(x + w - 10, y + 23, lit and C.ink or C.soft)
+        local size = sized(one.name, K.ROW, 1, w - 80)
+        K.write(one.name, x + 44, y + 23 - size * K.CAPS, size, ink, 1, 0, w - 44 - 36)
+        y = y + ROW_H + ROW_GAP
+    end
+end
+
+-- Only whole rows show; the picked one always does.
+local function scrolled(rows, high, gap, room)
+    local all, tops, a, b = 0, {}, 0, 0
+    for n, r in ipairs(rows) do
+        tops[n] = all
+        if r.on then
+            a, b = rows[n - 1] ~= nil and rows[n - 1].head ~= nil and tops[n - 1] or all, all + high
+        end
+        all = all + (r.head ~= nil and HEAD_H or high + gap)
+    end
+    top = K.follow(a, b, top, room, all)
+    return tops, all
+end
+local function rows_draw(o, C, x, y, w, room)
+    local tops, all = scrolled(o.rows, ROW_H, ROW_GAP, room)
+    for n, r in ipairs(o.rows) do
+        local ry = y + tops[n] - top
+        if ry < y - 1 or ry + (r.head ~= nil and HEAD_H or ROW_H) > y + room + 1 then
+            -- not in view
+        elseif r.head ~= nil then
+            K.write(r.head, x + 4, ry + 18 - K.FAR * K.CAPS, K.FAR, C.accent, 1, 0, w - 8)
+        else
+            local lit, mid = r.on and o.at == "rows", ry + 23
+            local open = r.on and o.at == "choices"
+            K.row_box(x, ry, w, ROW_H, C, open, lit, o.rows[n + 1] == nil or o.rows[n + 1].head ~= nil)
+            K.zone(r.entry and "entry" or "option", x, ry, w, ROW_H, r.nth)
+            local ink, right, left = lit and C.ink or C.text, x + w - 14, x + 14
+            if r.icon ~= nil then
+                K.icon(r.icon, x + 12, ry + 11, 24, lit and C.ink or r.tint or r.dim and C.soft or C.accent)
+                left = x + 46
+            end
+            if r.how == "on" or r.how == "off" then
+                switch(right - 46, mid - 13, r.how == "on" and not r.dim, lit, C)
+                right = right - 46
+            elseif r.how == "arrow" then
+                arrow(right, mid, lit and C.ink or C.soft)
+                right = right - 20
+            else
+                local free = right - left - math.min(w * 0.6, K.width(r.name, K.ENTRY, 1)) - 14
+                local size = sized(r.value, K.ROW, 1, free)
+                right = right - K.write(r.value, right, mid - size * K.CAPS, size, lit and C.ink or r.how == "value" and C.gold or C.soft, 1, 2, free)
+            end
+            local size = sized(r.name, K.ENTRY, 1, right - 12 - left)
+            K.write(r.name, left, mid - size * K.CAPS, size, r.dim and not lit and C.soft or ink, 1, 0, right - 12 - left, r.dim and 0.6 or 1)
+        end
+    end
+    K.scroller(x + w + 2, y, room, { top, room, all }, C)
+end
+
+local function about_draw(a, C, x, y, w, bottom)
+    K.tile(a.icon, x + 12, y + 6, 72, a.tint, C)
+    local tx, room = x + 100, w - 104
+    local names = K.lines_of(a.name, K.NAME, room, 1)
+    local size = #names > 1 and K.TITLE or K.NAME
+    names = K.lines_of(a.name, size, room, 1)
+    for n = 1, math.min(2, #names) do
+        K.write(names[n], tx, y, size, C.text, 1, 0, room)
+        y = y + size - 1
+    end
+    y = K.chips({ { a.group, "accent" } }, tx, y + 4, room, C) + 14
+    K.rule(x + 4, y, w - 8, C.rule)
+    y = y + 8
+    if a.hint ~= "" then
+        for _, line in ipairs(K.lines_of(a.hint, K.FAR, w - 28)) do
+            K.write(line, x + 14, y, K.FAR, C.text)
+            y = y + K.FAR + 1
+        end
+        y = y + 7
+        K.rule(x + 4, y, w - 8, C.rule)
+        y = y + 5
+    end
+    K.write(host.L("Choices"), x + 4, y, K.FAR, C.accent, 1, 0, w - 8)
+    y = y + 30
+    -- how high each of them is
+    local wraps, high, gap = {}, {}, ROW_GAP
+    local fits = 0
+    for n, c in ipairs(a.choices) do
+        wraps[n] = c.text ~= nil and K.lines_of(c.text, K.SMALL, w - 60) or {}
+        high[n] = #wraps[n] > 0 and 39 + #wraps[n] * K.SMALL + 7 or 40
+        fits = fits + high[n] + gap
+    end
+    local want = a.pick or a.now
+    if fits - gap <= bottom - y then
+        from = 1
+    else
+        from = math.min(from, want)
+        while true do -- down until the picked one is whole
+            local h = 0
+            for n = from, want do
+                h = h + high[n] + gap
+            end
+            if h - gap <= bottom - y or from >= want then
+                break
+            end
+            from = from + 1
+        end
+    end
+    local first, all, before, shown = y, 0, 0, 0
+    for n, c in ipairs(a.choices) do
+        if n < from then
+            before = before + high[n] + gap
+        elseif y + high[n] <= bottom and shown == n - from then
+            shown = shown + 1
+            local lit, now = a.pick == n, a.now == n
+            K.row_box(x, y, w, high[n], C, now, lit, n == #a.choices)
+            K.zone("choice", x, y, w, high[n], n)
+            local ink, soft, mid = lit and C.ink or C.text, lit and C.ink or C.soft, y + 20
+            K.rect(x + 14, mid - 9, 19, 19, lit and C.ink or now and C.accent or C.soft, 9.5)
+            K.rect(x + 16, mid - 7, 15, 15, lit and C.accent or now and C.open or C.lists1, 7.5)
+            if now then
+                K.rect(x + 19, mid - 4, 9, 9, lit and C.ink or C.accent, 4.5)
+            end
+            local right = x + w - 14
+            for q = #(c.colours or {}), 1, -1 do
+                K.rect(right - 26, mid - 13, 26, 26, c.colours[q], 7)
+                right = right - 32
+            end
+            if c.default then
+                right = right - K.write(host.L("Default"), right, mid - K.SMALL * K.CAPS, K.SMALL, soft, 0, 2, 120) - 10
+            end
+            local size = sized(c.name, K.ROW, 1, right - x - 50)
+            K.write(c.name, x + 46, mid - size * K.CAPS, size, ink, 1, 0, right - x - 50, a.dim and 0.6 or 1)
+            for q, line in ipairs(wraps[n]) do
+                K.write(line, x + 46, y + 36 + (q - 1) * K.SMALL, K.SMALL, soft)
+            end
+            y = y + high[n] + gap
+        end
+        all = all + high[n] + gap
+    end
+    K.scroller(x + w + 1, first, bottom - first, { before, bottom - first, all - gap }, C)
+end
+
+local function binds_draw(o, C, x, y, right, room)
+    local px = right - 170
+    local kx = px - 200
+    K.write(host.L("Keyboard"), kx + 65, y - 29 - K.SMALL * K.CAPS, K.SMALL, C.soft, 0, 1, 190)
+    K.write(host.L("Controller"), px + 85, y - 29 - K.SMALL * K.CAPS, K.SMALL, C.soft, 0, 1, 190)
+    local tops, all = scrolled(o.binds, BIND_H, BIND_GAP, room)
+    for n, b in ipairs(o.binds) do
+        local ry = y + tops[n] - top
+        if ry < y - 1 or ry + (b.head ~= nil and HEAD_H or BIND_H) > y + room + 1 then
+            -- not in view
+        elseif b.head ~= nil then
+            K.write(b.head, x + 4, ry + 18 - K.FAR * K.CAPS, K.FAR, C.accent, 1, 0, kx - x - 20)
+        else
+            local mid = ry + BIND_H / 2
+            K.row_box(x, ry, right - x + 8, BIND_H, C, false, false, o.binds[n + 1] == nil or o.binds[n + 1].head ~= nil)
+            local note = b.warn or b.note
+            local w = K.write(b.name, x + 14, mid - K.ROW * K.CAPS, K.ROW, C.text, 1, 0, kx - x - 24)
+            local nx, c = x + 14 + w + 16, b.warn ~= nil and C.gold or C.soft
+            if note ~= "" and kx - 10 - nx > 60 then
+                local rows = K.lines_of(note, K.SMALL, kx - 10 - nx)
+                if #rows < 2 then
+                    K.write(note, nx, mid - K.SMALL * K.CAPS, K.SMALL, c)
+                else
+                    for q, line in ipairs(K.lines_of(note, 20, kx - 10 - nx)) do
+                        if q <= 2 then
+                            K.write(line, nx, ry + 1 + (q - 1) * 20, 20, c, 0, 0, kx - 10 - nx)
+                        end
+                    end
+                end
+            end
+            for _, d in ipairs({ { b.key, kx, 130 }, { b.pad, px, 170, true } }) do
+                local v, cx, cw = d[1], d[2], d[3]
+                if v == nil then
+                    K.write("-", cx + cw / 2, mid - K.SMALL * K.CAPS, K.SMALL, C.soft, 1, 1)
+                else
+                    K.zone("bind", cx, mid - 18, cw, 36, b.nth, d[4] and "pad" or "key")
+                    if v.on then
+                        K.picked(cx, mid - 18, cw, 36, C, 8)
+                    else
+                        K.frame(cx, mid - 18, cw, 36, C, v.off and C.lists2 or C.s2, 8, v.taken and C.gold or nil, v.taken and 2 or nil)
+                    end
+                    if d[4] and not v.off then
+                        K.key(v.text, cx + cw / 2 - K.key_width(v.text, true, 30) / 2, mid - 15, 30, C, true, v.on, v.taken and 0.45 or 1)
+                    else
+                        K.write(v.text, cx + cw / 2, mid - K.SMALL * K.CAPS, K.SMALL, v.on and C.ink or (v.off or v.taken) and C.soft or C.text, 1, 1, cw - 14)
+                    end
+                end
+            end
+        end
+    end
+    K.scroller(right + 12, y, room, { top, room, all }, C)
+end
+
+-- box: where the columns are. The panels are there already.
+function options.draw(m, box)
+    local o, C = m.options, m.C
+    groups_draw(o, C, box.lists + 8, box.y + 4, box.mid - box.lists - 12)
+    local x = box.mid + 8
+    local room = box.bottom - box.y - 8
+    if o.binds ~= nil then
+        K.heading(o.title, x, box.right - 12 - x, C, 400)
+        return binds_draw(o, C, x, box.y, box.right - 30, room)
+    end
+    local w = box.side - 11 - x
+    K.heading(o.title, x, w, C, w - 8)
+    rows_draw(o, C, x, box.y, w, room)
+    if o.about ~= nil then
+        about_draw(o.about, C, box.side + 8, box.y - 39, box.right - box.side - 21, box.bottom - 10)
+    end
+end
+
+return options

@@ -33,16 +33,22 @@ After changing the version or one of the scripts in `tools` that modify Completi
 python -X utf8 -I tools/build_mod.py <CompletionistVI folder>
 ```
 
-`build_mod.py` applies this project's changes to CompletionistVI: `scripts/completionist.luau`, the pins, the box, the art and the icons. It stops if a place it has to change does not exist exactly once, so another version of CompletionistVI needs new changes. It also writes the version into the mod. The version is only maintained in `version.txt`.
+`build_mod.py` applies this project's changes to CompletionistVI and writes `scripts/leonidacollectibles.luau`, the pins, the box, the art and the icons. It stops if a place it has to change does not exist exactly once, so another version of CompletionistVI needs new changes. It also writes the version into the mod. The version is only maintained in `version.txt`.
 
-The optional mouse add-on is built separately. See [addon/README.md](addon/README.md).
+The package also contains the add-on, `addon/leonida_collectibles_addon.asi`. The repository holds the built file, and `build_package.py` stops if it is missing. To build it from its C++ source, see [addon/README.md](addon/README.md) and run:
+
+```sh
+sh addon/build.sh <VISE 1.1.0 source folder>
+```
+
+On Ubuntu 24.04, this creates exactly the same file as the one in the repository. GitHub Actions checks that.
 
 ## Testing
 
 Check the syntax and names, then run the tests. They do not need the game.
 
 ```sh
-python -X utf8 -I tests/luaucheck.py scripts/completionist.luau scripts/lib/*.luau
+python -X utf8 -I tests/luaucheck.py scripts/*.luau scripts/lib/*.luau
 python -X utf8 -I tests/test_hover.py
 ```
 
@@ -57,7 +63,7 @@ Before a build goes into a game, it also has to pass VISE's own test runner (`vi
 
 ## Source files
 
-In `scripts/lib`: `completionist_clothes`, `_pack`, `_colours`, `_free`, `_hover`, `_missables`, `_missed`, `_notice`, `_pages`, `_saves`, `_sets`, `_missions`, `_mission_text`, `_whole`, `_wide`, `_extras`, `_groups`, `_folds`, `_neutral`, `_vehicles`, `_teleport`, `_counts`, `_near`, `_binds`, `_mapcard`, `_mapview`, `_texts`, `_jobs`, `_buttons`, `_autos`, `_box`, `_check`, `_details`, `_listen`, `_lines`, `_look`, `_mouse`, `_search`, `_session` and `_world`, and in `scripts` the small script `completionist_map.luau`. Our changes to CompletionistVI's own files are in `tools/build_mod.py`, `tools/more_pages.py`, `tools/wide_menu.py`, `tools/shortcuts.py` and the other `tools/*.py` that `build_mod.py` calls (the last ones are `after_25.py`, `after_26.py`, `pack.py` and `pads.py`; `late.py` changes the files taken over from CompletionistVI): change them there, not in `completionist.luau`. `tools/more_icons.py` draws the icons of the stores, the buttons and the kinds of clothing. `tools/fewer_locals.py` runs last: Luau allows 200 local names at the top of a file, so it moves some of them into the table `parts`.
+In `scripts/lib`: `leonidacollectibles_clothes`, `_pack`, `_colours`, `_free`, `_hover`, `_missables`, `_missed`, `_notice`, `_pages`, `_saves`, `_sets`, `_missions`, `_mission_text`, `_whole`, `_wide`, `_extras`, `_groups`, `_folds`, `_neutral`, `_vehicles`, `_teleport`, `_counts`, `_near`, `_binds`, `_mapcard`, `_mapview`, `_texts`, `_jobs`, `_buttons`, `_autos`, `_box`, `_check`, `_details`, `_layer`, `_listen`, `_lines`, `_look`, `_mouse`, `_options`, `_search`, `_session` and `_world`, and in `scripts` the small script `leonidacollectibles_map.luau`. Our changes to CompletionistVI's own files are in `tools/build_mod.py`, `tools/more_pages.py`, `tools/wide_menu.py`, `tools/shortcuts.py` and the other `tools/*.py` that `build_mod.py` calls (the last ones are `after_25.py`, `after_26.py`, `pack.py`, `pads.py`, `layer.py` and `options.py`; `late.py` changes the files taken over from CompletionistVI): change them there, not in `leonidacollectibles.luau`. `scripts/completionist.luau` and `scripts/completionist_map.luau` are small files that only exist for updates from 1.2.2 and older, whose `update.bat` expects these names. `tools/more_icons.py` draws the icons of the stores, the buttons and the kinds of clothing. `tools/fewer_locals.py` runs last: Luau allows 200 local names at the top of a file, so it moves some of them into the table `parts`.
 
 ## Generated data
 
@@ -91,9 +97,9 @@ Sources:
 2. https://github.com/fbritoferreira/gta6, CC BY 4.0
 3. https://github.com/letilav0/VISE, version 1.1.0
 4. https://github.com/NotHGM/save-garage, GPL-3.0 with additional terms
-5. Not here, because it is a copy of the game's own data: five JSON files with the stock lists of the stores, read from the running game (version 1.0.2.1) and its store files. What we made from them is in `completionist_stores.luau`, as readable text, and can be changed there.
+5. Not here, because it is a copy of the game's own data: five JSON files with the stock lists of the stores, read from the running game (version 1.0.2.1) and its store files. What we made from them is in `leonidacollectibles_stores.luau`, as readable text, and can be changed there.
 
-`tools/new_words.tsv` has the translations of the texts that came with 1.1 and 1.2.
+`tools/new_words.tsv` has the translations of the texts that came with 1.1 and later.
 
 The other files in `scripts/lib` come from CompletionistVI. The scripts named at the top of those files are its author's.
 

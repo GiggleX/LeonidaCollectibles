@@ -68,8 +68,8 @@ end
     put('    if parts.picture_hint and parts.load.done == true then', '''    if parts.twice ~= false and parts.load.done == true then
         parts.twice_for = (parts.twice_for or 0) + dt
         if parts.twice_for == dt then
-            vise.events.emit("vise.ui_kit.mods", { kind = "hello", owner = "completionist_look" }) -- those on the list answer
-            vise.events.emit("completionist_here", parts.token)
+            vise.events.emit("vise.ui_kit.mods", { kind = "hello", owner = "leonidacollectibles_look" }) -- those on the list answer
+            vise.events.emit("leonidacollectibles_here", parts.token)
         elseif parts.twice_for > 3 then
             for _, name in ipairs(UI.mods()) do
                 parts.twice = parts.twice or name == "Leonida Collectibles" or string.find(name, "^Completionist") ~= nil
@@ -83,7 +83,7 @@ end
     end
     if parts.picture_hint and parts.load.done == true then''')
     put('vise.on_tick(function(dt: number)\n', '''parts.token = tostring(vise.perf.now_ms()) .. tostring({})
-vise.events.on("completionist_here", function(token: any)
+vise.events.on("leonidacollectibles_here", function(token: any)
     if token ~= parts.token and parts.twice == nil then
         parts.twice = true
     end

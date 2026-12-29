@@ -25,7 +25,7 @@ class Font:   # the widths of the letters in Windows' own font, as VISE's layer 
                     for ch in range(a, min(e, 0x24FF) + 1):
                         g = (ch + d) & 0xFFFF if r == 0 else (lambda v: (v + d) & 0xFFFF if v else 0)(u('H', rng + 2 * j + r + 2 * (ch - a))[0])
                         s.w[ch] = u('H', tab[b'hmtx'] + 4 * min(g, n - 1))[0] / s.em
-    def of(s, text, size): return sum(s.w.get(ord(c), 0.55) if s.w else guess_width(c) for c in text) * size
+    def of(s, text, size): return sum(s.w.get(ord(c), 0.55) if s.w else guess_width(c) for c in text) * size / 1.33   # a size is the height of the line
 def guess_width(c):   # without that font, such as on GitHub's Linux: about as wide as it is there
     return 0.25 if c in " .,:;'!|()[]ilIj" else 0.36 if c in '-frt/"' else 0.88 if c in 'mMW@%' else 0.66 if c.isupper() else 0.55
 FONTS = [Font('C:/Windows/Fonts/' + f) for f in ('segoeui.ttf', 'seguisb.ttf', 'segoeuib.ttf')]
@@ -60,22 +60,23 @@ def base():
 def pcall(f, *a):
     try: return [True, one(f(*a))]
     except Exception as e: return [False, str(e)]
+LAYERS = []   # leonidacollectibles_layer, as the last module that was loaded has it
 def load(name, **more):
-    if name.startswith('completionist_about_'): return T(**{'m-vitello': 'High-end supercar.'} if name.endswith('_en') else {'m-vitello': 'Supersportwagen.'}) if name[-2:] in ('en', 'de') else 1 / 0
-    G = base(); G['vise'] = T(); G.update(more); G['require'] = lambda n: load(n); return one(Lua(G).run((LIB / f'{name}.luau').read_text(encoding='utf-8'), name))
+    if name.startswith('leonidacollectibles_about_'): return T(**{'m-vitello': 'High-end supercar.'} if name.endswith('_en') else {'m-vitello': 'Supersportwagen.'}) if name[-2:] in ('en', 'de') else 1 / 0
+    G = base(); G['vise'] = T(); G.update(more); G['require'] = lambda n: LAYERS.append(load(n, vise=G['vise'])) or LAYERS[-1] if n == 'leonidacollectibles_layer' else load(n); return one(Lua(G).run((LIB / f'{name}.luau').read_text(encoding='utf-8'), name))
 def about():
     out = {}
-    for f in sorted(LIB.glob('completionist_cards*.luau')): out.update(dict(re.findall(r'(?m)^(\S+) (.*)$', f.read_text(encoding='utf-8').split('text = "')[1].rsplit('" }', 1)[0].replace('\\n', '\n'))))
+    for f in sorted(LIB.glob('leonidacollectibles_cards*.luau')): out.update(dict(re.findall(r'(?m)^(\S+) (.*)$', f.read_text(encoding='utf-8').split('text = "')[1].rsplit('" }', 1)[0].replace('\\n', '\n'))))
     return out
-PIC = dict(re.findall(r'(?m)^(\S+) (\S+ \d+ \d+)$', (LIB / 'completionist_pictures.luau').read_text(encoding='utf-8').replace('\\n', '\n')))
-LOOK = (LIB / 'completionist_look.luau').read_text(encoding='utf-8')
+PIC = dict(re.findall(r'(?m)^(\S+) (\S+ \d+ \d+)$', (LIB / 'leonidacollectibles_pictures.luau').read_text(encoding='utf-8').replace('\\n', '\n')))
+LOOK = (LIB / 'leonidacollectibles_look.luau').read_text(encoding='utf-8')
 def theme(n):
     c = {k: T([float(v) for v in v.split(',')]) for k, v in re.findall(r'(\w+) = \{ ([\d., ]+) \}', re.search(r'    ' + n + r' = \{(.*?)\} \},', LOOK, re.S)[1] + ' }')}; c['fold'] = T(vals(c['track'])[:3] + [0.045]); light = n == 'paper'; c['green'] = T([29.0, 122.0, 62.0, 1.0] if light else [95.0, 211.0, 138.0, 1.0]); c['gold'] = T([143.0, 92.0, 0.0, 1.0] if light else [255.0, 206.0, 84.0, 1.0]); return D(c)
 vals_of = lambda t: list(t.d.values())
 BINDS = dict(extra_key='F', extra_pad='Y', alt_key='SPACE', alt_pad='X', map_key='M', map_list_pad='LT', show_key='V', show_pad='View', sets_key='G', sets_pad='RS', next_key='N', next_pad='RS', reveal_key='R', reveal_pad='RS', code_key='C', code_pad='LS', teleport_key='T', teleport_pad='RT', left_key='Q', right_key='E', tele_key='T', tele_pad='X')
 KEYS_, PADS_ = ['F', 'SPACE', *'GMVNRCTQE'], ['X', 'Y', 'LT', 'RT', 'View', 'LS', 'RS']
 TYPED = {**{c: c for c in 'abcdefghijklmnopqrstuvwxyz0123456789'}, 'BACK': None, 'RETURN': None}
-class Find:   # completionist_search itself, with the kit's keyboard as it is described in ui_kit_extras
+class Find:   # leonidacollectibles_search itself, with the kit's keyboard as it is described in ui_kit_extras
     def __init__(s, m):
         s.m = m; s.keys, s.down = [], set(); p = m.pressed; low = lambda f, *a: (lambda g: g(*a))(base()['string'].get(f))
         def keyboard(o):
@@ -101,13 +102,13 @@ class Find:   # completionist_search itself, with the kit's keyboard as it is de
                 elif on('back'): k.get('on_cancel')(); return False
                 return True
             k.set('update', update); return k
-        x = (LIB / 'completionist_search.luau').read_text(encoding='utf-8'); i = x.index('local BASE:'); j = x.index('function search.plain'); x = x[:i] + 'local BASE = {}\n' + x[j:]
+        x = (LIB / 'leonidacollectibles_search.luau').read_text(encoding='utf-8'); i = x.index('local BASE:'); j = x.index('function search.plain'); x = x[:i] + 'local BASE = {}\n' + x[j:]
         x = x.replace('string.gsub(s, "\\xC3[\\x80-\\xBF]", BASE)', 's'); x = re.sub(r' :: (?:any|string|\{ any \})', '', x); x = re.sub(r'(?m)^(local [\w, ]+?): [^=\n]+(?: = |$)', lambda q: q[1] + (' = ' if q[0].endswith('= ') else ''), x)
         x = x.replace('{ { any } }, ranks: { { number } }', 'X'); x = re.sub(r'(?m)^local best.*$', 'local best, ranks = { {}, {} }, { {}, {} }', x); x = re.sub(r'(\w+): (?:\(any\) -> boolean|\(string\) -> \(\)|\{ any \}|any|string|number|boolean)\??(?=[,)])', r'\1', x); x = re.sub(r'\): (?:any|string|number|boolean|\{ any \})\??\n', ')\n', x)
         x = re.sub(r'(?m)^(\s*local shown): string', r'\1', x); x = x.replace('ranks[which][k] // 1e7', 'math.floor(ranks[which][k] / 1e7)')
         G = base(); tb = G['table']; tb.set('clone', lambda q: D(dict(q.d))); tb.set('unpack', lambda q, i=1, j=None: [q.get(k) for k in range(1, int(j) + 1)]); G['string'].set('lower', str.lower); st = G['string']; old = st.get('gsub'); st.set('gsub', lambda a, q, r: old(a, r'%-' if q == '%-' else q, r))
-        inp = T(is_down=lambda k: k in s.down, just_pressed=lambda k: k in s.keys, pad_is_down=lambda k: False); texts = load('completionist_texts')
-        G['vise'] = T(input=inp); state = T(pressed=p); G['require'] = lambda n: T(keyboard=keyboard, draw=T(), input=T(state=state, device=lambda: m.device)) if n == 'ui_kit' else T(colours=T()) if n == 'completionist_look' else texts
+        inp = T(is_down=lambda k: k in s.down, just_pressed=lambda k: k in s.keys, pad_is_down=lambda k: False); texts = load('leonidacollectibles_texts')
+        G['vise'] = T(input=inp); state = T(pressed=p); G['require'] = lambda n: T(keyboard=keyboard, draw=T(), input=T(state=state, device=lambda: m.device)) if n == 'ui_kit' else T(colours=T()) if n == 'leonidacollectibles_look' else texts
         s.t = one(Lua(G).run(x, 'search')); s.cat = s.t.get('cat')
     def use(s):
         m = s.m; piece = lambda typed, g, add: [add(T(id=f'x-piece{i}', name=n, cat=m.hats, x=0, y=0, z=0, dist=9e6, garment=True, nowhere=True, tag='Mid 1 +2', state='open', note='Closest store: Mid 1.'), False) for i, n in enumerate(('3 Hole Ski Mask (Black)', '3 Hole Ski Mask (Red)', 'Straw Hat')) if all(texts_fits(n.lower(), w) for w in typed.split())]
@@ -119,19 +120,24 @@ class Find:   # completionist_search itself, with the kit's keyboard as it is de
     def settle(s): [s.m.tick() for _ in range(60)]
     def done(s): s.keys.append('RETURN'); s.down = {'RETURN'}; s.m.tick(); s.down = set(); s.settle(); s.m.frame()
 TX = []
-def load_texts(): TX or TX.append(load('completionist_texts')); return TX[0]
+def load_texts(): TX or TX.append(load('leonidacollectibles_texts')); return TX[0]
+def settings():   # the real ones, out of the main script
+    t = (HERE.parent / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8'); t = 'local SETTINGS = {' + t.split('local SETTINGS: { any } = {')[1].split('\n}\ndo\n')[0] + '\n}\nreturn SETTINGS'
+    G = base(); G.update(LOOK=T(choices=T([T([n, n.capitalize()]) for n in ('vice', 'tide', 'dusk', 'paper', 'night', 'ember')])), fold=lambda w: w); return one(Lua(G).run(t, 'settings'))
+NAMED = [('Menu Guide', dict(legend=True, fixed=True, icon='discover')), ('Menu Pages', dict(cat='x-pages', fixed=True)), ('Icon Colours', dict(page='Icon Colours', fixed=True)), ('Sessions', dict(page='Sessions', fixed=True)), ('Everything for 100%', dict(action='all')), ('Clear the Map', dict(action='clear')),
+    ('Reset Settings', dict(action='reset')), ('Based on Save Garage', dict(fixed=True)), ('Based on CompletionistVI', dict(fixed=True)), ('Report a Problem', dict(action='report', notes=T([T(['i', 'How it works', 'Press the button here.'])])))]
 class Menu:
     def __init__(s, theme_name='vice', lang=lambda w: w, w=1920, h=1080, pages=None, **set_):
         s.pressed, s.held, s.log, s.ops, s.clip, s.asking, s.size = T(), T(), [], [], [], None, (w, h); s.at, s.page, s.line, s.cat, s.open_line, s.list, s.spot, s.filter = 'line', 1, 1, None, None, T(), 1, 1
         s.found, s.shades, s.revealed, s.target, s.device = T(), {}, T(), None, 'keyboard'; s.set = T(hint=0, story=True, titles=False, teleport=False); s.set.d.update(set_); s.set.set('theme', theme_name); s.lists, s.L = T(), lang
-        s.linked, s.missions, s.words, s.folds = load('completionist_linked'), load('completionist_missions'), about(), load('completionist_folds'); s.rolling = False; s.cars = load('completionist_vehicles'); s.cars.get('load')(s.set, s.set); s.make_lists(); s.find = Find(s); s.pages = pages or s.make_pages()
+        s.linked, s.missions, s.words, s.folds = load('leonidacollectibles_linked'), load('leonidacollectibles_missions'), about(), load('leonidacollectibles_folds'); s.rolling = False; s.cars = load('leonidacollectibles_vehicles'); s.cars.get('load')(s.set, s.set); s.make_lists(); s.find = Find(s); s.pages = pages or s.make_pages()
         F = lambda f, *a: fmt_(lang(f), *a); fmt_ = base()['string'].get('format')
         s.missions.get('use')(T(found=s.found, read=lambda *a: 1 if s.done(a[2]) else 0, task=lambda c: False, set=s.set, F=F)); s.missions.get('look')()
         NAMES = dict(sets='G', up='Arrows', down='Arrows', left='Arrows', right='Arrows', accept='Enter', back='Backspace', alt='Space', extra='F', tab_left='Q', tab_right='E', map='M', show='V', next='N', reveal='R', code='C', teleport='T')
         PAD = dict(sets='RS', up='D-pad', accept='A', back='B', alt='X', extra='Y', tab_left='LB', tab_right='RB', map='LT', show='View', next='RS', reveal='RS', code='LS', teleport='RT')
         PS = dict(sets='R3', up='D-pad', accept='\u00d7', back='O', alt='Square', extra='Triangle', tab_left='L1', tab_right='R1', map='L2', show='Share', next='R3', reveal='R3', code='L3', teleport='R2')
-        state = T(pressed=s.pressed, held=s.held); I = T(state=state, pressed=lambda a: s.pressed.get(a) is True, held=lambda a: s.held.get(a) is not None, device=lambda: s.device, name=lambda a: (PS if getattr(s, 'ps', False) else PAD if s.device == 'pad' else NAMES).get(a, a))
-        ART = (LIB / 'completionist_art.luau').read_text(encoding='utf-8'); n = {k: int(v) for k, v in re.findall(r'\b(w|h|cell|cols) = (\d+)', ART)}; art = T(names=T(re.findall(r'^\s+"(\w+)"', ART, re.M)), **n)
+        state = T(pressed=s.pressed, held=s.held); I = T(state=state, pressed=lambda a: s.pressed.get(a) is True, held=lambda a: s.held.get(a) is not None, device=lambda: s.device, set_device=lambda d: setattr(s, 'device', 'pad' if d == 'pad' else 'keyboard'), name=lambda a: (PS if getattr(s, 'ps', False) else PAD if s.device == 'pad' else NAMES).get(a, a))
+        ART = (LIB / 'leonidacollectibles_art.luau').read_text(encoding='utf-8'); n = {k: int(v) for k, v in re.findall(r'\b(w|h|cell|cols) = (\d+)', ART)}; art = T(names=T(re.findall(r'^\s+"(\w+)"', ART, re.M)), **n)
         say = lambda name: lambda *a: s.log.append((name,) + tuple(x.get('id') if isinstance(x, T) else x for x in a))
         color = lambda i: T([255.0, 120.0, 209.0]) if hash_(i) % 3 == 0 else T([94.0, 200.0, 250.0]) if hash_(i) % 3 == 1 else T([255.0, 190.0, 90.0]); hash_ = lambda i: sum(map(ord, i))
         def go(x): s.target = x; s.log.append(('route', x.get('id')))
@@ -143,36 +149,36 @@ class Menu:
             s.spot = 1; s.folds.set('last', None); s.cat and s.build()
         def shade(cat, view): i = cat.get('id'); s.shades.pop(i, None) if i in s.shades else s.shades.__setitem__(i, view)
         def pick(i): s.spot = int(i); s.spot += 1 if s.list.get(s.spot) and s.list.get(s.spot).get('head') and not s.list.get(s.spot).get('fold') and s.list.get(s.spot + 1) else 0
-        def picture(i): p = PIC.get(i); return [f'completionist_game/{p.split()[0]}.jpg', *map(float, p.split()[1:])] if p else None
+        def picture(i): p = PIC.get(i); return [f'leonidacollectibles_game/{p.split()[0]}.jpg', *map(float, p.split()[1:])] if p else None
         def row(l, on): return T(label=lang(l.get('name')), value=lang(l.get('value') or '-'), icon=l.get('icon') or l.get('cat') or 'check', on=on, part=None if l.get('set') else l.get('part'), done=l.get('done'), set=l.get('set') is not None, tint=None)
         def go_to(p, l): s.log.append(('go', p.get('name'), l and l.get('name'))); s.shut(); s.page = vals(s.pages).index(p) + 1; s.line = vals(p.get('lines')).index(l) + 1 if l else 1
         def ui(name): return lambda *a: s.op(name, a)
-        s.counts = load('completionist_counts'); s.counts.get('use')(T(lists=s.lists, found=s.found, ticked=T(), linked=s.linked, L=lang, F=F, read=lambda i: i not in ('gym',), key=lambda: I.get('name')('alt'), gangs=lambda: 0))
-        s.binds = load('completionist_binds'); [s.set.set(i, v) for i, v in dict(key='F3', pad='down', near_key='off', near_pad='up', hover_key='H', hover_pad='right', mark_key='Y', map_pad=True, icons_key='J', icons_pad='sticks', **BINDS).items() if s.set.get(i) is None]
+        s.counts = load('leonidacollectibles_counts'); s.counts.get('use')(T(lists=s.lists, found=s.found, ticked=T(), linked=s.linked, L=lang, F=F, read=lambda i: i not in ('gym',), key=lambda: I.get('name')('alt'), gangs=lambda: 0))
+        s.binds = load('leonidacollectibles_binds'); [s.set.set(i, v) for i, v in dict(key='F3', pad='down', near_key='off', near_pad='up', hover_key='H', hover_pad='right', mark_key='Y', map_pad=True, icons_key='J', icons_pad='sticks', **BINDS).items() if s.set.get(i) is None]
         def rebind(x, by): c = [q.get(1) for q in vals(x.get('choices'))]; s.set.set(x.get('id'), c[(c.index(s.set.get(x.get('id'))) + int(by)) % len(c)]); s.binds.get('refresh')()
         opt = lambda i, *c: T(id=i, hint='What ' + i + ' does.', choices=T([T([v, n]) for v, n in c])); F3 = [('F3', 'F3'), ('F7', 'F7'), ('F12', 'F12')]; way = [(w, 'R3 + ' + w.capitalize()) for w in ('down', 'up', 'left', 'right')]; off = [('off', 'Off')]
         s.keys_now, s.pad_now = set(), set(); s.binds.get('use')(T(set=s.set, change=rebind, pick=lambda i, v: (s.set.set(i, v), s.binds.get('refresh')()), keys=T(key=lambda n: n in s.keys_now, pad=lambda n: n in s.pad_now, L=lang, F=F, name=lambda i, v: one(s.binds.get('listen').get('label')(i, v)), say=lambda x: s.wide.get('say')(x)), settings=T([opt('key', *F3), opt('near_key', *off, *F3), opt('pad', *way), opt('near_pad', *off, *way), opt('hover_key', ('H', 'H'), ('F12', 'F12'), *off), opt('hover_pad', *way[2:], *off), opt('mark_key', ('Y', 'Y'), ('K', 'K'), *off), opt('map_pad', (True, 'Y'), ('LS', 'LS'), (False, 'Off')), opt('icons_key', ('J', 'J'), ('K', 'K'), *off), opt('icons_pad', ('sticks', 'L3 + R3'), ('LS', 'LS'), *off), *[opt(i, *[(v, v) for v in (KEYS_ if i.endswith('_key') else PADS_)], *off) for i in BINDS]])))
-        s.near = load('completionist_near'); s.near.get('use')(T(all=T([c for c in vals_of(s.lists) if c.get('id') not in ('vehicle',)]), found=s.found)); s.version = 0
-        s.needs = load('completionist_jobs'); s.marks = {}; s.needs.get('use')(T(lists=D({i: s.lists.get(i) or T() for i in ('gang', 'bank', 'payday', 'smash')}), found=s.found, L=lang, F=F, language=lambda: 'en', stat=lambda b, o, q: float(s.marks.get((int(b), int(o), int(q)), 0)), flags=lambda o: float(s.marks.get(int(o), 0))))
-        host = s.host = dict(missed=T(text=lambda x: x.get('note'), notes=lambda x: None, steps=lambda x: None, about=lambda x: None, way=lambda x: None, now=lambda x: 'open now', late=lambda x: False), needs=s.needs, pad_name=lambda n: n, binds=s.binds, others=lambda x: s.near.get('others')(x, 3), version=lambda: s.version, counts=s.counts, cars=s.cars, list=lambda: s.list, capitals=str.upper, folds=s.folds, mask=s.missions.get('mask'), set=s.set, art=art, linked=s.linked, Input=I, missions=s.missions, search=s.find.t, PAGES=s.pages, lists=s.lists, found=s.found, stats=load('completionist_stats'), revealed=s.revealed, C=theme(theme_name), L=lang, F=F,
+        s.near = load('leonidacollectibles_near'); s.near.get('use')(T(all=T([c for c in vals_of(s.lists) if c.get('id') not in ('vehicle',)]), found=s.found)); s.version = 0
+        s.needs = load('leonidacollectibles_jobs'); s.marks = {}; s.needs.get('use')(T(lists=D({i: s.lists.get(i) or T() for i in ('gang', 'bank', 'payday', 'smash')}), found=s.found, L=lang, F=F, language=lambda: 'en', stat=lambda b, o, q: float(s.marks.get((int(b), int(o), int(q)), 0)), flags=lambda o: float(s.marks.get(int(o), 0))))
+        host = s.host = dict(missed=T(text=lambda x: x.get('note'), notes=lambda x: None, steps=lambda x: None, about=lambda x: None, way=lambda x: None, now=lambda x: 'open now', late=lambda x: False), needs=s.needs, pad_name=lambda n: n, binds=s.binds, action=lambda l: s.log.append(('action', l.get('name'))), set_to=lambda l, by: s.choose(l.get('set'), int(by)), rgb=lambda n: T([10.0, 200.0, 90.0]), others=lambda x: s.near.get('others')(x, 3), version=lambda: s.version, here=lambda: [0.0, 0.0], close=s.close, counts=s.counts, cars=s.cars, list=lambda: s.list, capitals=str.upper, folds=s.folds, mask=s.missions.get('mask'), set=s.set, art=art, linked=s.linked, Input=I, missions=s.missions, search=s.find.t, PAGES=s.pages, lists=s.lists, found=s.found, stats=load('leonidacollectibles_stats'), revealed=s.revealed, C=theme(theme_name), L=lang, F=F,
             distance=lambda x, *_: x.get('dist'), where=lambda x: '' if x.get('nowhere') else f"{x.get('dist') / 1000:.1f} km NW", vague=lambda x: False, by_set=lambda on, c: s.set.set(c.get('id') + '_sets', on), nearest=lambda c, *_: next((x for x in vals(c.get('spots')) if not s.found.get(x.get('id'))), None),
             can_map=lambda c: not c.get('mixed') and not c.get('missions'), on_map=lambda c: s.shades.get(c.get('id')) == s.filter, going=lambda x: s.target is x and x is not None, set_target=go, drop_target=lambda: setattr(s, 'target', None), build=s.build, mark=lambda x: 'auto' if s.found.get(x.get('id')) else None, tracking=lambda i: T(['i', 'Ticks itself', 'How it ticks.']), recorded=lambda x: x.get('key') is not None,
-            icon=lambda l: l.get('icon') or l.get('cat') or 'check', ready=lambda f, x, y: True, line_row=row, inner_row=row, fold=lambda: [0, 0], row=lambda: s.line, tick=tick, rolling=lambda: s.device == 'pad' and s.rolling, parts=lambda p: [0.82, 0.553] if p.get('tab') else [None, 0.4] if p.get('name') in ('Trophies', 'Clothing', 'Missables') else [], avg=lambda p, which, g=None: 0.33 if which == 'green' else 0.44, all=lambda: s.set.get('complete') is not False, overall=lambda: [0.687, 0.5512], go=go_to, old=s.old, asking=lambda: s.asking, at=lambda: s.at, to=lambda w: setattr(s, 'at', w), said=lambda r: None,
+            icon=lambda l: l.get('icon') or l.get('cat') or 'check', ready=lambda f, x, y: True, line_row=row, inner_row=lambda n, on: row(s.pages.get(s.page).get('lines').get(1), on) if s.cat is None else (lambda q: T(label=lang(q.get('name')), value='', icon='check', on=on))(vals(s.cat.get('spots'))[int(n) - 1]), fold=lambda: [0, 0], row=lambda: s.line, tick=tick, rolling=lambda: s.device == 'pad' and s.rolling, parts=lambda p: [0.82, 0.553] if p.get('tab') else [None, 0.4] if p.get('name') in ('Trophies', 'Clothing', 'Missables') else [], avg=lambda p, which, g=None: 0.33 if which == 'green' else 0.44, all=lambda: s.set.get('complete') is not False, overall=lambda: [0.687, 0.5512], go=go_to, old=s.old, asking=lambda: s.asking, at=lambda: s.at, to=lambda w: setattr(s, 'at', w), said=lambda r: None,
             state=lambda: [s.page, s.line, s.cat, s.list, s.spot, s.which()], open_line=lambda: s.open_line, open=s.open, shut=s.shut, line=lambda i: setattr(s, 'line', int(i)), pick=pick, filter=filt, map=shade, shown=lambda i: i in s.shades, shaded=lambda x: False, touring=lambda: False, show_code=code, teleport=lambda x: say('teleport')(x),
             picture=picture, clue=lambda i: s.words.get(i, ' ')[1:].replace('\\"', '"'), colour=color, xbox=lambda: s.device == 'pad' and not getattr(s, 'ps', False), title=lambda p, short=None: (lambda n: lang('Tab: ' + n) if short and lang('Tab: ' + n) != 'Tab: ' + n else lang(n))(p.get('name')), page_icon=lambda p: 'nextup', pages_n=lambda: s.pages.n())
         v = T(ui=T(viewport_size=lambda: [float(w), float(h)], measure_text_px=lambda t, size, weight=0: [FONTS[int(weight or 0)].of(t, size), size], **{n: ui(n) for n in ('draw_rect', 'draw_line', 'draw_rect_gradient', 'draw_text_px', 'draw_image', 'push_clip_rect', 'pop_clip_rect')}), perf=T(now_ms=lambda: s.now)); s.now = 0.0
-        s.find.use(); s.vise = v; s.wide = load('completionist_wide', vise=v); s.wide.get('use')(D(host)); s.cars.get('use')(T(set=s.set, found=s.found, linked=s.linked, L=lang, keep=say('kept'), by_name=lambda l, c: (lambda v: [l.set(i + 1, x) for i, x in enumerate(v)])(sorted(vals(l), key=lambda x: x.get('name'))))); s.frame(); s.tick()
+        s.find.use(); s.vise = v; s.wide = load('leonidacollectibles_wide', vise=v); s.wide.get('use')(D(host)); s.cars.get('use')(T(set=s.set, found=s.found, linked=s.linked, L=lang, keep=say('kept'), by_name=lambda l, c: (lambda v: [l.set(i + 1, x) for i, x in enumerate(v)])(sorted(vals(l), key=lambda x: x.get('name'))))); s.frame(); s.tick()
     def done(s, code): return code in s.known
     def make_lists(s):
-        acts = (LIB / 'completionist_activities.luau').read_text(encoding='utf-8'); names = s.linked.get('names')
+        acts = (LIB / 'leonidacollectibles_activities.luau').read_text(encoding='utf-8'); names = s.linked.get('names')
         def cat(id_, name, rows, **k):
             c = T(id=id_, name=name, one=name, spots=T(), found=0, total=len(rows), **k)
             for i, (sid, n) in enumerate(rows): c.get('spots').set(i + 1, T(id=sid, name=n, cat=c, note='', dist=240.0 + i * 37, x=1.0, y=2.0, z=3.0, nowhere=False))
             s.lists.set(id_, c); return c
         watches = re.findall(r'^\{ "(watch-[^"]+)"', acts, re.M); cat('watch', 'Luxury Watches', [(i, names.get(i) or i) for i in watches])
         cat('playlist', 'Playlists', [(i, names.get(i)) for i in re.findall(r'^\{ "(playlist-[^"]+)"', acts, re.M)])
-        part = (LIB / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]; c = cat('vehicle', 'Vehicles', [(i, n.replace('\\"', '"')) for i, n in re.findall(r'^\{ "([^"]+)", "((?:[^"\\]|\\.)*)"', part, re.M)]); [x.set('nowhere', True) for x in vals(c.get('spots'))]; [s.found.set(x.get('id'), True) for i, x in enumerate(vals(c.get('spots'))) if i % 4]
-        cards = re.findall(r'^\{ "(c-[^"]+)",.*?"((?:[^"\\]|\\.)*)".*note = "(Set: [^"]+)"', (LIB / 'completionist_data.luau').read_text(encoding='utf-8'), re.M); c = cat('card', 'Trading Cards', [(i, n.replace('\\"', '"')) for i, n, _ in cards]); [c.get('spots').get(k + 1).set('note', t) for k, (_, _, t) in enumerate(cards)]; [s.found.set(i, True) for k, (i, _, t) in enumerate(cards) if k % 3 == 0 or 'Backyard' in t]
+        part = (LIB / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]; c = cat('vehicle', 'Vehicles', [(i, n.replace('\\"', '"')) for i, n in re.findall(r'^\{ "([^"]+)", "((?:[^"\\]|\\.)*)"', part, re.M)]); [x.set('nowhere', True) for x in vals(c.get('spots'))]; [s.found.set(x.get('id'), True) for i, x in enumerate(vals(c.get('spots'))) if i % 4]
+        cards = re.findall(r'^\{ "(c-[^"]+)",.*?"((?:[^"\\]|\\.)*)".*note = "(Set: [^"]+)"', (LIB / 'leonidacollectibles_data.luau').read_text(encoding='utf-8'), re.M); c = cat('card', 'Trading Cards', [(i, n.replace('\\"', '"')) for i, n, _ in cards]); [c.get('spots').get(k + 1).set('note', t) for k, (_, _, t) in enumerate(cards)]; [s.found.set(i, True) for k, (i, _, t) in enumerate(cards) if k % 3 == 0 or 'Backyard' in t]
         gyms = cat('gym', 'Gyms', [(f'gym-{i}', f'Gym number {i} with a rather long name for its row to see where it is cut, near the beach') for i in range(5)]); gyms.get('spots').get(1).set('code', '4827'); gyms.get('spots').get(1).set('note', 'Go in at the back.'); gyms.get('spots').get(2).set('key', 1)
         for c in vals(s.missions.get('cats')): s.lists.set(c.get('id'), c)
         s.known = {o for c in vals(s.missions.get('cats')) for x in vals(c.get('spots'))[:47] for o in vals(x.get('owners'))}
@@ -182,12 +188,15 @@ class Menu:
         c = lambda n, of: T(n=n, of=of, part=n / of, known=True)
         def ln(name, cat, group, green, gold, **k): return T(name=name, cat=cat, group=group, green=green and c(*green), gold=c(*gold), value='%d/%d' % (green or gold), part=0.5, hint=k.pop('hint', 'What this list is about, in one line.'), **k)
         many = lambda: [ln('Story', 'mission', 1, (47, 97), (47, 97)), ln('Optional Tasks', 'task', 1, (31, 100), (80, 264)), ln('Luxury Watches', 'watch', 2, None, (9, 34)), ln('Playlists', 'playlist', 2, (1, 2), (1, 2), hint='The Sniper of La Perle: scan all 4 posters. The Vault Radio: scan any 1 of the 3 posters in The Vault nightclub.'), ln('Vehicles', 'vehicle', 2, (200, 200), (214, 282)), ln('Trading Cards', 'card', 2, (4, 15), (336, 480), units=T(['sets', 'cards'])), ln('Gyms', 'gym', 2, None, (2, 5)), ln('Vaults Hit', None, 2, (3, 8), (3, 8)), ln('Vehicles Fenced', None, 2, (104000, 200000), (104000, 200000), money=True), ln('Garages', 'gym', 2, None, (2, 5))]
-        sets = T([T(name=f'Setting {i}', set=T(id=f's{i}'), value='On', hint='What this setting does, in a sentence that may well be longer than one line of the details.', part=0) for i in range(30)] + [T(name='Keybinds', page='Keybinds', value='', hint='Every key.', part=0)])
+        plain_ = T([T(name=f'Setting {i}', set=T(id=f's{i}'), value='On', hint='What this setting does, in a sentence that may well be longer than one line of the details.', part=0) for i in range(30)] + [T(name='Keybinds', page='Keybinds', value='', hint='Every key.', part=0)])
+        real = [c for c in vals(settings()) if not (c.get('id').endswith(('key', 'pad')))]; [s.set.set(c.get('id'), c.get('start')) for c in real if s.set.get(c.get('id')) is None]
+        sets = T([T(name=n, hint='What this line does, in one sentence.', value='', **k) for n, k in NAMED] + [T(name=c.get('name'), hint=c.get('hint'), set=c, value='') for c in real])
         tabs = ['Story & Tasks', 'Crime', 'Activities', 'Vehicles & Weapons', 'Nature & Sea', 'Collectibles']; first = [T(first=True, name='Search', hint='Find any spot.', action='search'), T(first=True, name='Note', note=True, hint='Hidden.')]
-        return T([T(name=n, tab=n in tabs, next=n == 'What Next', binds=True if n == 'Settings' else None, lines=T(first + many()[2:]) if n == 'What Next' else sets if n in ('Settings', 'Trophies') else T(many() if n != 'Collectibles' else many() + many()[2:]) if n in tabs else T(many()[2:])) for n in ['What Next', *tabs, 'Missables', 'Clothing', 'Trophies', 'Settings']])
+        return T([T(name=n, tab=n in tabs, next=n == 'What Next', binds=True if n == 'Settings' else None, lines=T(first + many()[2:]) if n == 'What Next' else sets if n == 'Settings' else plain_ if n == 'Trophies' else T(many() if n != 'Collectibles' else many() + many()[2:]) if n in tabs else T(many()[2:])) for n in ['What Next', *tabs, 'Missables', 'Clothing', 'Trophies', 'Settings']])
+    def choose(s, c, by): v = [q.get(1) for q in vals(c.get('choices'))]; s.set.set(c.get('id'), v[(v.index(s.set.get(c.get('id'))) + by) % len(v)]); s.log.append(('set', c.get('id'), s.set.get(c.get('id'))))
     def is_cars(s): return bool(s.cat) and s.cat.get('id') == 'vehicle'
     def which(s): return s.set.get('car_filter') if s.is_cars() else s.filter
-    def build(s):
+    def build(s, *_):
         c = s.cat; l = s.list; f = s.which()
         if c is s.find.cat: s.find.t.get('rows')(l, s.wide.get('reach')); s.spot = max(1, min(s.spot, l.n())); return
         if c.get('missions'): s.missions.get('rows')(c, s.filter, l); s.spot = 2 if s.at == 'spot' and l.n() > 1 and s.spot == 1 else s.spot; return
@@ -209,6 +218,9 @@ class Menu:
         elif 'down' in k or 'up' in k: s.line = (s.line - 1 + (1 if 'down' in k else -1)) % s.pages.get(s.page).get('lines').n() + 1
         elif 'back' in k: return False
         return True
+    def close(s, c, again=None):
+        near = sorted((x for x in vals(c.get('spots')) if not s.found.get(x.get('id')) and not x.get('nowhere')), key=lambda x: x.get('dist'))[:9]
+        return T([T(spot=x, far=x.get('dist')) for x in near])
     def op(s, name, a):
         a = [v for v in a]
         if name == 'push_clip_rect': s.clip.append(a)
@@ -232,8 +244,8 @@ class Menu:
             elif n == 'draw_rect': o.append(f'<div style="position:absolute;left:{a[0]:.2f}px;top:{a[1]:.2f}px;width:{a[2]:.2f}px;height:{a[3]:.2f}px;background:{c(*a[4:8])};border-radius:{a[8]:.1f}px"></div>')
             elif n == 'draw_line': d = math.dist(a[:2], a[2:4]); o.append(f'<div style="position:absolute;left:{a[0]:.2f}px;top:{a[1] - a[8] / 2:.2f}px;width:{d:.2f}px;height:{a[8]:.2f}px;background:{c(*a[4:8])};transform-origin:0 50%;transform:rotate({math.atan2(a[3] - a[1], a[2] - a[0])}rad)"></div>')
             elif n == 'draw_rect_gradient': o.append(f'<div style="position:absolute;left:{a[0]:.2f}px;top:{a[1]:.2f}px;width:{a[2]:.2f}px;height:{a[3]:.2f}px;background:linear-gradient({"to bottom" if a[12] else "to right"},{c(*a[4:8])},{c(*a[8:12])})"></div>')
-            elif n == 'draw_text_px': x = {0: '', 1: 'transform:translateX(-50%);', 2: 'transform:translateX(-100%);'}[int(a[9])]; o.append(f'<div style="position:absolute;white-space:pre;left:{a[0]:.2f}px;top:{a[1]:.2f}px;{x}font:{(400, 600, 700)[int(a[8])]} {a[3]:.2f}px/1.33 \'Segoe UI\';color:{c(*a[4:8])}">{html.escape(a[2])}</div>')
-            elif n == 'draw_image' and 'art.png' in a[0]: o.append(f'<div style="position:absolute;left:{a[1]:.2f}px;top:{a[2]:.2f}px;width:{a[3]:.2f}px;height:{a[4]:.2f}px;background:{c(*a[5:9])};-webkit-mask:url(completionist_art.png) 0 0/100% 100%"></div>')
+            elif n == 'draw_text_px': x = {0: '', 1: 'transform:translateX(-50%);', 2: 'transform:translateX(-100%);'}[int(a[9])]; o.append(f'<div style="position:absolute;white-space:pre;left:{a[0]:.2f}px;top:{a[1]:.2f}px;{x}font:{(400, 600, 700)[int(a[8])]} {a[3] / 1.33:.2f}px/1.33 \'Segoe UI\';color:{c(*a[4:8])}">{html.escape(a[2])}</div>')
+            elif n == 'draw_image' and 'art.png' in a[0]: o.append(f'<div style="position:absolute;left:{a[1]:.2f}px;top:{a[2]:.2f}px;width:{a[3]:.2f}px;height:{a[4]:.2f}px;background:{c(*a[5:9])};-webkit-mask:url(leonidacollectibles_art.png) 0 0/100% 100%"></div>')
             elif n == 'draw_image': o.append(f'<img src="file:///{str(Path(PICS).resolve()).replace(chr(92), '/')}/{a[0].split("/")[-1]}" style="position:absolute;left:{a[1]:.2f}px;top:{a[2]:.2f}px;width:{a[3]:.2f}px;height:{a[4]:.2f}px;opacity:{a[8]:.2f}">')
         (OUT / f'{name}.html').write_text(f'<!doctype html><meta charset=utf-8><body style="margin:0;width:{w}px;height:{h}px;position:relative;overflow:hidden;background:linear-gradient(120deg,#47637a,#c98a6a)">' + ''.join(o), encoding='utf-8')
     def inside(s):   # nothing outside the panel, no text over the edge of its column
@@ -243,7 +255,7 @@ class Menu:
             elif n == 'pop_clip_rect': clip.pop()
             elif not clip and n in ('draw_rect', 'draw_rect_gradient', 'draw_text_px'):
                 if n != 'draw_text_px': x, y, ww, hh = a[:4]
-                else: ww = FONTS[int(a[8])].of(a[2], a[3]); x, y, hh = a[0] - ww * int(a[9]) / 2, a[1], a[3] * 1.33
+                else: ww = FONTS[int(a[8])].of(a[2], a[3]); x, y, hh = a[0] - ww * int(a[9]) / 2, a[1], a[3]
                 assert x >= x0 - 1 and y >= y0 and x + ww <= w - x0 + 1 and y + hh <= h - y0 + 1, (n, a, ww)
 def test_keys():
     m = Menu(watch_sets=False); m.press('tab_right', 'tab_right'); assert m.page == 3 and m.cat.get('id') == 'mission' and m.at == 'line'
@@ -274,7 +286,7 @@ def test_spoilers():
 def test_code_and_notes():
     m = Menu(); m.press('tab_right', 'tab_right', *['down'] * 6, 'accept'); assert 'Show the code' in m.texts() and '4827' not in ' '.join(m.texts()); m.press('code'); assert 'Code: 4827' in m.texts(); m.press('down'); assert 'itself' not in ' '.join(m.texts()); m.press('back'); m.frame(); assert 'How it ticks.' in ' '.join(m.texts())
 def test_stats():
-    m = Menu(); m.press('tab_right', 'tab_right', *['down'] * 4, 'accept', 'accept', 'down'); s = vals(load('completionist_stats').get(m.picked().get('id'))); t = m.texts(); assert 'Base Model Stats' in t and f'{s[0] / 10:.1f}' in t and str(int(s[5])) in t and str(int(s[6])) in t
+    m = Menu(); m.press('tab_right', 'tab_right', *['down'] * 4, 'accept', 'accept', 'down'); s = vals(load('leonidacollectibles_stats').get(m.picked().get('id'))); t = m.texts(); assert 'Base Model Stats' in t and f'{s[0] / 10:.1f}' in t and str(int(s[5])) in t and str(int(s[6])) in t
 def test_standouts_say_tbd():   # not the numbers of the base model
     m = Menu(vehicle_sets=False); m.press('tab_right', 'tab_right', *['down'] * 4, 'accept'); m.cat.set('id', 'standout'); m.set.set('standout_sets', False); m.folds.get('off').set('standout', True); m.tick(); m.press(); t = m.texts(); assert 'Base Model Stats' not in t and 'Standout Stats' in t and t.count('TBD') == 7, t
 def test_timeline():   # the steps, their entries and the route
@@ -287,34 +299,6 @@ def test_timeline():   # the steps, their entries and the route
     if OUT: m.page_html('timeline')
     m.press('accept'); assert ('route', 'x-clockin') in m.log or m.target is None
     n = m.list.n(); [m.press('down') for _ in range(n)]; m.inside(); m.press('show'); assert m.filter == 1
-def test_settings():   # picked first, then changed; a switch turns with each press; left goes back and changes nothing
-    m = Menu(); m.press('tab_left', 'down'); t = m.texts(); assert m.line == 2 and 'Open and close the menu' not in t and 'What this setting does, in a sentence that may well be longer than one line of the details.' in ' '.join(t); m.inside()
-    did = lambda: [x for x in m.log if x[0] != 'old' or len(x) > 1]
-    v = m.pages.get(m.page).get('lines'); v.get(2).get('set').set('choices', T([T([1, 'a']), T([2, 'b']), T([3, 'c'])])); v.get(3).get('set').set('choices', T([T([True, 'On']), T([False, 'Off'])]))
-    n = len(did()); m.press('right'); assert len(did()) == n and m.wide.get('focus') == 'lists'; m.press('left'); assert len(did()) == n and m.wide.get('focus') == 'cats'; m.press('right')
-    m.press('accept'); assert len(did()) == n and any(x.startswith('<  ') for x in m.texts()); m.press('right'); assert did()[n:] == [('old', 'right')]; m.press('left'); assert did()[-1] == ('old', 'left') and m.wide.get('focus') == 'lists'; m.inside()
-    n = len(did()); m.press('accept'); assert len(did()) == n and not any(x.startswith('<  ') for x in m.texts()); m.press('accept', 'back'); assert m.wide.get('focus') == 'lists' and len(did()) == n
-    m.press('accept', 'down'); assert m.line == 3 and not any(x.startswith('<  ') for x in m.texts()); n = len(did()); m.press('accept'); assert did()[-1] == ('old', 'accept') and not any(x.startswith('<  ') for x in m.texts())
-def test_keybinds():   # pick a row, press any key: it says so everywhere
-    m = Menu(); m.press('tab_left'); v = m.pages.get(m.page).get('lines'); m.line = v.n(); m.press(); assert 'Open and close the menu' not in m.texts(); m.press('accept'); t = m.texts(); assert 'Open and close the menu' in t and 'F3' in t; m.inside(); n = len(m.log)
-    def hit(*k, pad=False): s = m.pad_now if pad else m.keys_now; s.clear(); [m.tick() for _ in range(2)]; s.update(k); [m.tick() for _ in range(2)]; s.clear(); [m.tick() for _ in range(2)]; m.frame(); return m.texts()
-    live = lambda i: m.binds.get('live').get(i); m.press('down', 'accept'); t = m.texts(); assert 'Press a key' in t and [x for x in t if x.startswith('Backspace or B')]; m.inside(); m.press('down'); assert m.binds.get('listen').get('on') is not None
-    t = hit('F3'); assert m.set.get('near_key') == 'F3' and live('near_key') == 'off' and [x for x in t if x.startswith('Already used by')] and m.line == v.n() and len(m.log) == n; m.inside()
-    m.press('accept'); t = hit('PAGEDOWN'); assert live('near_key') == 'PAGEDOWN' and 'Page Down' in t and not [x for x in t if 'Already' in x]; m.inside()
-    m.press('up', 'accept'); t = hit('F7'); assert m.set.get('key') == 'F3' and 'Again: F7' in t; m.inside(); t = hit('F7'); assert m.set.get('key') == 'F7' and 'F7' in t
-    m.press('right', 'accept'); assert 'Hold, then press' in m.texts(); m.inside(); m.pad_now.clear(); m.tick()
-    for s in ({'LT'}, {'LT', 'X'}, set(), {'LT'}, {'LT', 'X'}, set()): m.pad_now.clear(); m.pad_now.update(s); [m.tick() for _ in range(2)]
-    m.frame(); assert live('pad') == 'LT + X' and 'LT' in m.texts() and 'X' in m.texts(); m.inside()
-    m.press('back'); assert 'Open and close the menu' not in m.texts(); m.press('up'); assert m.line == v.n() - 1; here = m.page; m.press('down', 'right', 'tab_left'); assert m.page != here; m.press('tab_right'); n = m.line; m.press('down'); assert m.line == n % v.n() + 1   # another page: back in the settings
-    b = m.binds; m.set.set('key', 'F12'); m.set.set('near_key', 'F12'); m.set.set('hover_key', 'F12'); b.get('refresh')(); assert [b.get('live').get(i) for i in ('key', 'near_key', 'hover_key')] == ['F12', 'off', 'off']
-    m = Menu(); m.device = 'pad'; m.press('tab_left', 'up', 'right'); assert 'R3 + Down' not in m.texts() and 'LB' in m.texts(); m.inside()
-def test_all_binds():   # every action has a row, they scroll, and only what counts at the same time clashes
-    m = Menu(); m.press('tab_left', 'up', 'right'); names = set(); b = m.binds
-    for _ in range(int(one(b.get('count')()))): names |= set(m.texts()); m.inside(); m.press('down')
-    want = [r.get('name') for r in vals(b.get('rows'))]; assert set(want[:-2]) <= names and want[-1] == 'Teleport' not in names, set(want) - names; m.set.set('teleport', True); m.press('up'); assert 'Teleport' in m.texts()
-    live = lambda **k: ([m.set.set(i, v) for i, v in k.items()], b.get('refresh')(), {i: b.get('live').get(i) for i in k})[2]; assert all(b.get('live').get(i) == v for i, v in BINDS.items()) and b.get('live').get('icons_pad') == 'sticks'
-    assert live(map_pad='LS')['map_pad'] == 'LS' and b.get('live').get('icons_pad') == 'off'; assert live(map_pad=False, icons_pad='LS')['icons_pad'] == 'LS'   # the menu's own LS is another time
-    assert live(alt_pad='Y')['alt_pad'] == 'off' and live(alt_pad='X', code_pad='RS')['code_pad'] == 'off'; assert live(sets_key='J')['sets_key'] == 'J'; assert live(next_key='F')['next_key'] == 'off'; assert live(key='F12', hover_key='F12')['hover_key'] == 'off'
 def test_game_buttons():   # the game's own pictures when VISE has them, only with Xbox names
     m = Menu(); m.device = 'pad'; m.press('tab_right', 'tab_right'); assert 'LB' in m.texts(); drawn = []
     m.vise.get('ui').set('draw_game_atlas', lambda *a: drawn.append(a) or True); m.vise.set('gameui', T(game_atlas=lambda: T(width=1000.0, height=500.0, icons=T(**{f'btn_{n}': T([10.0, 20.0, 60.0, w]) for n, w in dict(a=60.0, b=60.0, x=60.0, y=60.0, lb=36.0, rb=36.0, lt=50.0, view=60.0, dpad=60.0).items()}))))
@@ -326,7 +310,7 @@ def test_buttons_differ():   # every button has a picture of its own: our drawin
         m = Menu(); m.device, m.ps = 'pad', ps; m.vise.set('log', lambda t: None); order, on = [], [how]
         if how is not None:
             m.vise.get('ui').set('draw_game_atlas', lambda *a: (order.append('draw'), m.ops.append(('game', a)) if a[11] else None, on[0])[2]); m.vise.set('gameui', T(game_atlas=lambda: (order.append('ask'), T(width=2048.0, height=1024.0, icons=T(**{'btn_' + n: T(r) for n, r in rects.items()})))[1]))
-        m.wide = load('completionist_wide', vise=m.vise); m.wide.get('use')(D(m.host)); [m.wide.get('tick')(1.1) for _ in range(3)]; assert not order, 'asked for before the layer is up'
+        m.wide = load('leonidacollectibles_wide', vise=m.vise); m.wide.get('use')(D(m.host)); [m.wide.get('tick')(1.1) for _ in range(3)]; assert not order, 'asked for before the layer is up'
         m.wide.get('frame')(); m.wide.get('tick')(1.1); m.wide.get('frame')(); m.ops = []; seen = {}
         def look(n): m.ops = []; w = one(m.wide.get('button')(n, 100.0, 100.0, 34.0, 1.0)); return w, repr([(o, [x for x in a if not callable(x)]) for o, a in m.ops if o != 'game' or on[0]])
         for n in names:
@@ -347,7 +331,7 @@ def test_hints_stay():   # the keys at the bottom, the filter and the counts do 
 def test_near():
     q = lambda i, x, **k: T(id=i, x=float(x), y=0.0, name=i, **k); found = T(); a, b, c = T(id='a', spots=T([q('a1', 10), q('a2', 900), q('a3', 20, nowhere=True)])), T(id='b', spots=T([q('b1', 100), q('b2', 5)])), T(id='c', spots=T([q('c1', 0, areas=T([600.0, 0.0, 0.0, 400.0]))]))
     [x.set('cat', q_) for q_ in (a, b, c) for x in vals(q_.get('spots'))]
-    asked, whole, end = [], [], []; n = load('completionist_near'); here = [0.0, 0.0]; n.get('use')(T(lists=T([a, b, c]), all=T([a, b, c]), found=found, at=lambda: here, spots=lambda cat, s: asked.append((cat.get('id'), [x.get('id') for x in vals(s)])), list=lambda cat: whole.append(cat.get('id')), done=lambda: end.append(1)))
+    asked, whole, end = [], [], []; n = load('leonidacollectibles_near'); here = [0.0, 0.0]; n.get('use')(T(lists=T([a, b, c]), all=T([a, b, c]), found=found, at=lambda: here, spots=lambda cat, s: asked.append((cat.get('id'), [x.get('id') for x in vals(s)])), list=lambda cat: whole.append(cat.get('id')), done=lambda: end.append(1)))
     [n.get('tick')() for _ in range(4)]; asked.clear(); whole.clear(); n.get('tick')(); assert asked == [('a', ['a1']), ('b', ['b1', 'b2']), ('c', ['c1'])], asked
     found.set('b2', True); asked.clear(); n.get('tick')(); assert ('b', ['b1']) in asked and len(whole) == 1; [n.get('tick')() for _ in range(6)]; assert set(whole) == {'a', 'b', 'c'}   # a whole list each second
     here[0] = 5000.0; [n.get('tick')() for _ in range(4)]; asked.clear(); n.get('tick')(); assert not asked
@@ -362,14 +346,14 @@ def test_vehicles():   # to look things up: categories, orders, the panel, the g
     assert kind(m.picked()) in text(); n = len(m.log); m.press('extra', 'map', 'accept', 'teleport'); assert m.log[n:] == [] and m.target is None and not m.shades
     m.press('down', 'sets'); was = m.picked(); assert 'By type' in m.texts() and 'Sort by' in m.texts() and 'Close without a change' in m.texts() and 'Asphalt Handling' in m.texts()
     m.press('show', 'alt', 'extra'); assert m.asking is None and m.which() == 3; m.press('back'); assert 'Sort by' not in m.texts() and m.at == 'spot' and m.picked() is was
-    m.press('sets', 'left', 'accept'); s = m.picked(); fold = [x for x in vals(m.list) if x.get('fold')]; assert m.set.get('vehicle_sets') is not False and len(fold) == 19 and s is was and 'Show: By type' in m.texts() and [x.get('name') for x in fold] == vals(load('completionist_kinds').get('names')), (s.get('name'), was.get('name'), [x.get('name') for x in fold], [x for x in m.texts() if 'Show' in x])
+    m.press('sets', 'left', 'accept'); s = m.picked(); fold = [x for x in vals(m.list) if x.get('fold')]; assert m.set.get('vehicle_sets') is not False and len(fold) == 19 and s is was and 'Show: By type' in m.texts() and [x.get('name') for x in fold] == vals(load('leonidacollectibles_kinds').get('names')), (s.get('name'), was.get('name'), [x.get('name') for x in fold], [x for x in m.texts() if 'Show' in x])
     g = one(m.folds.get('head')(s)); assert g.get('open') and [kind(x) for x in vals(m.list) if not x.get('fold')] == [g.get('name')] * g.get('all') and sum(x.get('all') for x in fold) == 282; n = len(m.log)
     while not m.picked().get('fold'): m.press('up')
     m.press('extra', 'map', 'alt'); assert m.log[n:] == [] and m.asking is None and 'Close group' in m.texts() and 'Mark as found' not in m.texts(); m.press('accept'); assert m.list.n() == 19; m.press('sets', 'right', 'accept'); assert m.list.n() == 282
     s = m.picked(); m.press('sets'); [m.press('down') for _ in range(7)]; p = m.cars.get('panel'); assert p.get('part') == 2, (p.get('part'), p.get('i')); [m.press('up') for _ in range(9)]; assert p.get('part') == 1 and p.get('i') <= 3
     while p.get('part') == 1: m.press('down')
     while (p.get('i') - 1) % 3: m.press('left')
-    m.press('right', 'right', 'accept'); st = load('completionist_stats'); v = [st.get(x.get('id')).get(1) if st.get(x.get('id')) else -1 for x in vals(m.list)]; assert v == sorted(v, reverse=True) and m.picked() is s and 'Sort: Speed' in m.texts(), v
+    m.press('right', 'right', 'accept'); st = load('leonidacollectibles_stats'); v = [st.get(x.get('id')).get(1) if st.get(x.get('id')) else -1 for x in vals(m.list)]; assert v == sorted(v, reverse=True) and m.picked() is s and 'Sort: Speed' in m.texts(), v
     assert f'Speed {st.get(m.picked().get("id")).get(1) / 10:.1f}' in m.texts()
     def pick(part, i): m.press('sets'); q = m.cars.get('panel'); q.set('part', part); q.set('i', i); m.press('accept')
     pick(2, 3); v = [st.get(x.get('id')).get(1) if st.get(x.get('id')) else 1e9 for x in vals(m.list)]; assert v == sorted(v) and m.set.get('car_up') is True   # the other way around
@@ -383,7 +367,7 @@ def test_groups():   # the long lists by type, in the order of the table
     m = Menu(); m.press('tab_right', 'tab_right', 'down', 'down', 'accept'); f = vals(m.list); assert [x.get('name') for x in f] == ['B&G', 'Crowex', 'Novak'] and all(x.get('fold') for x in f), [x.get('name') for x in f]
     c = m.texts(); assert 'Open group' in c and 'All' in c and 'B&G' in c; m.press('extra'); s = m.picked(); assert not s.get('fold') and s is m.target and one(m.folds.get('head')(s)).get('open')   # the closest one opens its group
     m.press('sets'); assert m.set.get('watch_sets') is False and m.picked() is s and m.set.get('vehicle_sets') is not False; m.press('sets'); assert m.picked() is s
-    of = m.folds.get('kind'); g = load('completionist_groups'); names = {'standout': 19, 'weapon': 12, 'variant': 12, 'animal': 7}
+    of = m.folds.get('kind'); g = load('leonidacollectibles_groups'); names = {'standout': 19, 'weapon': 12, 'variant': 12, 'animal': 7}
     for row in (LIB.parent.parent / 'tools/groups.tsv').read_text(encoding='utf-8').splitlines():
         if row and row[0] != '#': q = row.split('\t'); assert one(of(T(id=q[1], name=q[2], cat=T(id=q[0], spots=T())))) == q[3], q
     assert all(g.get(k).get('names').n() == n for k, n in names.items())
@@ -426,7 +410,7 @@ def test_sets_fold():
     m.press('sets'); assert m.picked() is c and one(m.folds.get('head')(c)).get('open') and m.at == 'spot'; m.press('back'); assert m.at == 'line'; m.press('sets'); assert not heads() and m.at == 'line'
     m = Menu(card_sets=False); m.press(*to); assert not heads() and m.list.n() == sum(1 for x in vals(m.lists.get('card').get('spots')) if not m.found.get(x.get('id'))) and 'Mark as found' in m.texts()   # as one list
 def test_waink_groups():
-    m = Menu(); c = T(id='waink', name='WAiNK Locations', spots=T(), found=0); m.lists.set('waink', c); rows = re.findall(r'^\{ "(k\w+)",.*?"([^"]+)"', (LIB / 'completionist_extra.luau').read_text(encoding='utf-8').split('id = "waink"')[1].split('\n} }')[0], re.M)
+    m = Menu(); c = T(id='waink', name='WAiNK Locations', spots=T(), found=0); m.lists.set('waink', c); rows = re.findall(r'^\{ "(k\w+)",.*?"([^"]+)"', (LIB / 'leonidacollectibles_extra.luau').read_text(encoding='utf-8').split('id = "waink"')[1].split('\n} }')[0], re.M)
     for i, (sid, n) in enumerate(rows): c.get('spots').set(i + 1, T(id=sid, name=n, cat=c, note=m.linked.get('notes').get(sid) or '', dist=240.0 + i * 37, x=1.0, y=2.0, z=3.0, nowhere=False))
     by = {}; [by.setdefault(one(m.folds.get('set')(x)), []).append(x.get('id')) for x in vals(c.get('spots'))]
     assert {k: len(v) for k, v in by.items()} == {'Landmarks': 31, 'Curiosities': 35, 'Sculptures': 23, 'Peewees Billboards': 4, 'No Flusher Tags': 15}, by.keys()
@@ -455,11 +439,11 @@ def test_everything_fits():
     print('     ', n, 'pictures of the menu checked')
 def about_menu(lang=lambda x: x, action='newest', state=None, **k):
     m = Menu(lang=lang, **k); m.press('tab_left'); i = m.page; assert m.pages.get(i).get('name') == 'Settings'; _ = next(i for i in range(1, m.pages.n() + 1) if m.pages.get(i).get('name') == 'Settings'); v = m.pages.get(i).get('lines')
-    v.set(1, T(name='Menu Guide', legend=True, fixed=True, icon='discover', value='', hint='What the signs mean.', version='1.2.0', action=action, state=state)); m.press('accept') if m.at != 'line' else None; m.press('down', 'up'); return m
+    q = v.get(1); [q.set(k_, v_) for k_, v_ in dict(value='', hint='What the signs mean.', version='1.2.0', action=action, state=state).items()]; m.press('up', 'accept'); return m   # Help & About is the last group, the guide its first line
 def test_signs():   # every sign with its text, none cut and none under the version, in every language; the button only where the add-on can
-    src = (LIB / 'completionist_wide.luau').read_text(encoding='utf-8'); part = src[src.index('local SIGNS'):src.index('local function legend_draw')]; n = part.count('\n    { "'); assert n == 8
+    src = (LIB / 'leonidacollectibles_wide.luau').read_text(encoding='utf-8'); part = src[src.index('local SIGNS'):src.index('function P.legend_draw')]; n = part.count('\n    { "'); assert n == 8
     for code in ('en', 'de', 'es', 'pt', 'ro'):
-        words = {} if code == 'en' else dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'completionist_lang_{code}.luau').read_text(encoding='utf-8')))
+        words = {} if code == 'en' else dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'leonidacollectibles_lang_{code}.luau').read_text(encoding='utf-8')))
         for title, text in re.findall(r'"([^"]+)", "([^"]+)" \}', part): assert code == 'en' or title in words and text in words, (code, title, text)
         L = lambda t: words.get(t, t); m = about_menu(L); t = [a[2] for o, a in m.ops if o == 'draw_text_px']; at = {a[2]: a for o, a in m.ops if o == 'draw_text_px'}
         for title, _ in re.findall(r'"([^"]+)", "([^"]+)" \}', part): assert L(title) in t, (code, title)
@@ -471,7 +455,7 @@ def test_signs():   # every sign with its text, none cut and none under the vers
     t = [a[2] for o, a in about_menu(action=None).ops if o == 'draw_text_px']; assert 'Check for updates' not in t and any(x.startswith('Looking for updates needs') for x in t)
     t = [a[2] for o, a in about_menu(state='You have the newest version.').ops if o == 'draw_text_px']; assert 'You have the newest version.' in t
 def test_scale():   # 75, 100 and 125 %: the panel gets as large as asked for, in the middle, and nothing of any page is ever off the screen
-    de = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / 'completionist_lang_de.luau').read_text(encoding='utf-8'))); n = 0; full = {}
+    de = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / 'leonidacollectibles_lang_de.luau').read_text(encoding='utf-8'))); n = 0; full = {}
     for w, h in ((1920, 1080), (3840, 2160), (2560, 1080), (1280, 800), (1024, 768), (1080, 1920)):
         for size in (100, 75, 125):
             for lang in (lambda x: x, lambda x: de.get(x, x)):
@@ -482,7 +466,7 @@ def test_scale():   # 75, 100 and 125 %: the panel gets as large as asked for, i
                         for op, a in m.ops:
                             clip += (op == 'push_clip_rect') - (op == 'pop_clip_rect')
                             if clip or op not in ('draw_rect', 'draw_text_px'): continue
-                            ww = a[2] if op == 'draw_rect' else FONTS[int(a[8])].of(a[2], a[3]); x = a[0] - (0 if op == 'draw_rect' else ww * int(a[9]) / 2); hh = a[3] * (1 if op == 'draw_rect' else 1.33)
+                            ww = a[2] if op == 'draw_rect' else FONTS[int(a[8])].of(a[2], a[3]); x = a[0] - (0 if op == 'draw_rect' else ww * int(a[9]) / 2); hh = a[3]
                             assert x >= 0 and a[1] >= 0 and x + ww <= w and a[1] + hh <= h, (w, h, size, op, a)
                     m.press('tab_right')
                 wide = max(a[0] + a[2] for op, a in m.ops if op == 'draw_rect') - min(a[0] for op, a in m.ops if op == 'draw_rect')
@@ -496,9 +480,9 @@ def test_two_counts():   # green for 100%, gold for everything, and once if they
     m = Menu(); m.press('tab_right', 'tab_right'); C = {k: tuple(v / 255 for v in x) for k, x in (('green', (95, 211, 138)), ('gold', (255, 206, 84)))}
     ink = lambda t: [tuple(a[4:7]) for n, a in m.ops if n == 'draw_text_px' and a[2] == t]; t = m.texts(); near = lambda a, b: all(abs(x - y) < 1e-6 for x, y in zip(a, b))
     assert near(ink('336/480')[0], C['gold']) and near(ink('9/34')[0], C['gold']) and '4/15' not in t and '44%' in t and 'Needed for 100%' in t and 'Extras' in t, t
-    m.press(*['down'] * 5); assert '336 of 480 cards' in m.texts()
+    m.press(*['down'] * 5); assert '336 of 480 cards' not in m.texts() and 'For 100%: 4 of 15 sets' in m.texts()   # only what the row does not say
     m = Menu(complete=False); m.press('tab_right', 'tab_right'); t = m.texts(); assert near(ink('4/15')[0], C['green']) and near(ink('9/34')[0], C['gold']) and '336/480' not in t and '33%' in t, t
-    m.press(*['down'] * 5); assert 'For 100%: 4 of 15 sets' in m.texts()
+    m.press(*['down'] * 5); assert 'Completionist: 336 of 480 cards' in m.texts()
 def test_clothing_page():   # each kind with its own gold number and bar; from which chapter on is said once, at the category
     m = Menu(); p = next(x for x in vals_of(m.pages) if x.get('name') == 'Clothing'); L = vals(p.get('lines')); about = 'Only from chapter 2 on.'; p.set('about', about); gold = tuple(v / 255 for v in (255, 206, 84))
     for i, l in enumerate(L): l.d.pop('gold', None); l.d.pop('green', None); l.set('value', f'{i}/40'); l.set('bar', T(n=i, of=40)); l.set('done', False)
@@ -509,7 +493,7 @@ def test_brake():
     m.rolling = True; m.tick(); m.frame(); assert a('Teleport') == a('List on map') == 0.45 and a('Set route') == 1
 def test_other_languages():   # all pages stay on the top bar, all hints on the bottom one
     for l in ('de', 'es', 'pt', 'ro'):
-        w = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'completionist_lang_{l}.luau').read_text(encoding='utf-8'))); m = Menu(lang=lambda t: w.get(t, t), teleport=True)
+        w = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'leonidacollectibles_lang_{l}.luau').read_text(encoding='utf-8'))); m = Menu(lang=lambda t: w.get(t, t), teleport=True)
         for keys in ((), ('tab_right', 'tab_right'), ('down', 'down', 'down', 'accept'), ('back', 'down', 'accept'), ('sets',), ('back', 'back', *['down'] * 2, 'accept'), ('back', *['up'] * 6, 'accept', 'reveal')): m.press(*keys); m.inside()
         foot = [a[3] for n, a in m.ops if n == 'draw_text_px' and a[2] == w['Navigate']]; print('     ', l, 'hints in size', foot[0]); assert foot[0] >= 16 and w['Everything'] in m.texts() and w['Nature & Sea'] in m.texts() and w['Crime'] in m.texts()
 def flamingos(m, got=67, says=70):   # a list whose two counts differ, at the end of the third page
@@ -523,26 +507,26 @@ def test_how_it_is_counted():
     m.press('accept'); assert 'How this list is counted' not in m.texts(); m.press('back'); assert 'How this list is counted' in m.texts()
     m = Menu(); n = flamingos(m, 70); m.press('tab_right', 'tab_right', *['down'] * (n - 1)); assert 'Both counts match' in m.texts()
     for l in ('de', 'es', 'pt', 'ro'):
-        w = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'completionist_lang_{l}.luau').read_text(encoding='utf-8'))); m = Menu(lang=lambda t: w.get(t, t)); n = flamingos(m); m.press('tab_right', 'tab_right', *['down'] * (n - 1)); m.inside(); assert w['How this list is counted'] in m.texts() and 'Why' not in m.texts(), l
+        w = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'leonidacollectibles_lang_{l}.luau').read_text(encoding='utf-8'))); m = Menu(lang=lambda t: w.get(t, t)); n = flamingos(m); m.press('tab_right', 'tab_right', *['down'] * (n - 1)); m.inside(); assert w['How this list is counted'] in m.texts() and 'Why' not in m.texts(), l
 def test_no_layer():
     m = Menu(); assert one(m.wide.get('on')()) is True; [m.tick() for _ in range(31)]; assert not one(m.wide.get('on')()); m.frame(); assert one(m.wide.get('on')()) is True
     m.set.set('wide', False); assert one(m.wide.get('on')())   # saved by an older version, which had a setting for it
 def jobs(m, cat, name, marks, at=1):   # gang operations or banks, in place of the watches
-    data = (LIB / 'completionist_data.luau').read_text(encoding='utf-8').split('{ id = "%s"' % cat)[1].split('\n    } }')[0]; q = T(id=cat, name=name, spots=T(), needs=True)
+    data = (LIB / 'leonidacollectibles_data.luau').read_text(encoding='utf-8').split('{ id = "%s"' % cat)[1].split('\n    } }')[0]; q = T(id=cat, name=name, spots=T(), needs=True)
     for i, (sid, n) in enumerate(re.findall(r'\{ "([^"]+)", [^"]+"([^"]+)" \}', data)): q.get('spots').set(i + 1, T(id=sid, name=n, cat=q, note='', key=1, dist=240.0 + i * 370, x=1.0, y=2.0, z=3.0, nowhere=False))
     m.lists.set(cat, q); m.marks.update(marks); m.pages.get(3).get('lines').get(3).set('cat', cat); m.pages.get(3).get('lines').get(3).set('name', name)
     for i, s in enumerate(vals(q.get('spots'))): m.needs.get('look')(s, T(['ganglocationcleared', 0.0, float(i), 1.0] if cat == 'gang' else ['robbed', float(i), 9.0, 1.0]), 0.0)
     m.press('tab_right', 'tab_right', 'down', 'down', 'accept', *['down'] * (at - 1))
 GANG_MARKS = {(0x0e3a164e, 1, 0x1a4b1e08): 1, (0x6112a557, 1, 0x1a4b1e08): 0x15c91700, (0x0e3a164e, 6, 0x28c1baf5): 1, (0x6112a557, 6, 0x28c1baf5): 0x06986915, (0x0e3a164e, 6, 0x1a4b1e08): 1, (0x6112a557, 6, 0x1a4b1e08): 0x15c91700}
 def test_jobs():
-    m = Menu(); jobs(m, 'gang', 'Gang Operations', {}); t = m.texts(); assert 'Needed to complete' in t and "The mod can't see which of these you have already taken." in ' '.join(t) and 'Not taken' not in t and 'Also near this place' in t; m.inside()
+    m = Menu(); jobs(m, 'gang', 'Gang Operations', {}); t = m.texts(); assert 'Needed to complete' in t and "The mod can't see which of these you have already taken." in ' '.join(t) and 'Not taken' not in t and 'Also near this place' not in t; m.inside()   # more than half full: nothing from close by
     m = Menu(); jobs(m, 'gang', 'Gang Operations', GANG_MARKS, 2); t = m.texts(); i = next(k for k, s in enumerate(vals(m.list), 1) if s is m.picked()); assert any(x.endswith(' taken') and ' of ' in x for x in t); m.inside()
     for _ in range(38): m.press('down'); m.inside(); assert 'Needed to complete' in m.texts(), m.picked().get('name')
     m = Menu(); jobs(m, 'bank', 'Bank Jobs', {i: 0x80200 for i in range(0, 22, 3)}); t = m.texts(); assert '1 of 3 taken' in t and 'Vault' in t and t.count('Not taken') == 2 and not any('Robbery' in x for x in t), t
     for _ in range(21): m.press('down'); m.inside()
 def show_pages():
-    OUT.mkdir(exist_ok=True); (OUT / 'completionist_art.png').write_bytes((LIB / 'completionist_art.png').read_bytes()); go = ['tab_right', 'tab_right']
-    def lang(l): w = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'completionist_lang_{l}.luau').read_text(encoding='utf-8'))); return lambda s: w.get(s, s)
+    OUT.mkdir(exist_ok=True); (OUT / 'leonidacollectibles_art.png').write_bytes((LIB / 'leonidacollectibles_art.png').read_bytes()); go = ['tab_right', 'tab_right']
+    def lang(l): w = dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'leonidacollectibles_lang_{l}.luau').read_text(encoding='utf-8'))); return lambda s: w.get(s, s)
     for name, keys, kw in (('next', [], {}), ('cats', go + ['left'], {}), ('lists', go + ['down'] * 5, dict(pad=1)), ('lists_green', go + ['down'] * 5, dict(complete=False)), ('cards', go + ['down'] * 5 + ['accept', 'accept', 'down', 'down'], dict(pad=1)), ('cars', go + ['down'] * 4 + ['accept', 'down', 'accept', 'down'], {}), ('cars_panel', go + ['down'] * 4 + ['accept', 'sets'], {}),
             ('watches_paper', go + ['down'] * 2 + ['accept', 'accept', 'down', 'show', 'show'], dict(theme_name='paper')), ('settings', ['tab_left', 'down'], {}), ('binds', ['tab_left', 'left', 'right', 'accept', 'down'], dict(pad=1)), ('trophies', ['tab_left', 'tab_left', 'down'], {}), ('german', go + ['down'] * 5, dict(l='de')), ('missions', go + ['accept'], {})):
         pad = kw.pop('pad', None); l = kw.pop('l', None); m = Menu(**kw, **(dict(lang=lang(l)) if l else {})); m.device = 'pad' if pad else 'keyboard'; m.press(*keys); m.frame(); m.page_html(name)

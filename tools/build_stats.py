@@ -1,4 +1,4 @@
-"""Writes scripts/lib/completionist_stats.luau: the numbers of the game's own vehicle cards (Progress > Vehicles, "Base Model Stats").
+"""Writes scripts/lib/leonidacollectibles_stats.luau: the numbers of the game's own vehicle cards (Progress > Vehicles, "Base Model Stats").
 usage: build_stats.py <game folder> <Save Garage engine folder>. Only reads. The numbers are in common.rpf, in plain text (CVehicleBaseRatingsAndEstimatesMap);
 Save Garage's garagedata.py says which model an entry of the list is. The game cuts them to one decimal: Thrax 879.5 is 8.7 on its card.
 Standouts are not in there: the game works theirs out from their parts. They get the numbers of the model they are built on, where
@@ -27,7 +27,7 @@ def joaat(s):
     h = h + (h << 3) & 0xffffffff; h ^= h >> 11; return h + (h << 15) & 0xffffffff
 for m, name in ast.literal_eval(re.search(r'^GAME_NAMES = (\{.*?\})', (Path(sys.argv[2]) / 'vehicles_compendium.py').read_text(encoding='utf-8'), re.M | re.S)[1]).items():   # listed under another name than the model's
     models.setdefault(joaat(name), next(v for v in models.values() if v[0] == m))
-part = (lib / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]
+part = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]
 rows, none = {}, []
 def odd(v, group): return v[6] < 50 or max(v[:4]) > 1000 or min(v[2:4]) < 20 or re.search('boat|water|air|plane|heli', group, re.I)   # boats and aircraft have no real numbers
 def shown(v): return [int(n / 10) for n in v[:4]] + [int(v[4] * 100 + 1e-4)] + [int(n) for n in v[5:]]
@@ -36,7 +36,7 @@ for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*
     v = base[next(iter(hit))[0]] if len(hit) == 1 else None
     if v is None or odd(v, next(iter(hit))[2]): none.append((m[2], len(hit))); continue
     rows[m[1]] = shown(v)
-standouts = (lib / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0]
+standouts = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0]
 of = {int(c, 16): k for c, k in (l.split('\t') for l in (Path(__file__).resolve().parent / 'standout_base.tsv').read_text(encoding='utf-8').splitlines() if l[:1] != '#')}
 kind = {k: g for k, _, g in models.values()}; plain, left = len(rows), []
 for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', standouts, re.M):
@@ -47,5 +47,5 @@ out = ['--!nonstrict', "-- The game's own numbers of each vehicle: speed, accele
     '-- Made by tools/build_stats.py from the game (build 1.0.2.1). Standouts (k-) have the numbers of the model they are built on.', '-- Vehicles with the same numbers share one row: less memory.', 'local r = {']
 same = list(dict.fromkeys(tuple(v) for v in rows.values())); out += [f'    {{ {", ".join(map(str, v))} }},' for v in same] + ['}', 'return {']
 out += [f'    ["{k}"] = r[{same.index(tuple(v)) + 1}],' for k, v in rows.items()] + ['}']
-(lib / 'completionist_stats.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
+(lib / 'leonidacollectibles_stats.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
 print(len(rows) - plain, 'of', len(rows) - plain + len(left), 'standouts; without:', left); print(len(base), 'models,', plain, 'of', plain + len(none), 'vehicles with numbers; without:', none)

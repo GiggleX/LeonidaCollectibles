@@ -1,4 +1,4 @@
-"""Every field of completionist.luau's table `parts` is one thing: a module, a function, a list or a value. usage: test_names.py [scripts folder]"""
+"""Every field of leonidacollectibles.luau's table `parts` is one thing: a module, a function, a list or a value. usage: test_names.py [scripts folder]"""
 import re, sys
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from source import whole
 from collections import defaultdict

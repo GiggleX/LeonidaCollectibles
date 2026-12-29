@@ -59,7 +59,7 @@ def draw(shape, n, k=4): # n x n, 0 to 1
     return [sum(shape((x * k + i + .5) * s, (y * k + j + .5) * s) for i in range(k) for j in range(k)) / k / k for y in range(n) for x in range(n)]
 def pins(text):
     out = ''
-    for name, f in SHAPES.items():
+    for name, f in {**SHAPES, 'found': lambda x, y: line(x, y, 10, 25, 20, 35, 4) or line(x, y, 20, 35, 39, 13, 4)}.items():   # found: one for all lists, when VISE has no room for more pictures
         v = [round(a * 3) for a in draw(f, 48)]
         out += '    %s = "%s",\n' % (name, ''.join(AB[v[i] * 16 + v[i + 1] * 4 + v[i + 2]] for i in range(0, 48 * 48, 3)))
     out += '    guns = "%s",\n' % re.search(r'^    weapon = "([^"]+)"', text, re.M)[1]
@@ -93,5 +93,5 @@ def art(png, luau):
     png.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(b''.join(b'\0' + bytes(r) for r in rows), 9)) + chunk(b'IEND', b''))
     luau.write_text(t, encoding='utf-8', newline='\n')
 def add(lib):
-    p = lib / 'completionist_icons.luau'; p.write_text(pins(p.read_text(encoding='utf-8').replace('\r\n', '\n')), encoding='utf-8', newline='\n')
-    l = lib / 'completionist_art.luau'; l.write_text(l.read_text(encoding='utf-8').replace('\r\n', '\n'), encoding='utf-8', newline='\n'); art(lib / 'completionist_art.png', l)
+    p = lib / 'leonidacollectibles_icons.luau'; p.write_text(pins(p.read_text(encoding='utf-8').replace('\r\n', '\n')), encoding='utf-8', newline='\n')
+    l = lib / 'leonidacollectibles_art.luau'; l.write_text(l.read_text(encoding='utf-8').replace('\r\n', '\n'), encoding='utf-8', newline='\n'); art(lib / 'leonidacollectibles_art.png', l)

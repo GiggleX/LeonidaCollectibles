@@ -1,4 +1,4 @@
-"""Makes completionist_stores.luau and completionist_stores_names.luau: every piece of clothing of the unmodded game, and
+"""Makes leonidacollectibles_stores.luau and leonidacollectibles_stores_names.luau: every piece of clothing of the unmodded game, and
 which store sells which. usage: build_stores.py <folder with the read data> <Save Garage engine folder>
 The folder has stores.json (what the game's lists say), storefiles.json (which store uses which list, and where it is),
 racks.json (the racks of each store), hidden.json (what UNLOCK_IS_VISIBLE says no to) and pl.json (names of places). Names of the clothes: Save Garage (GPL-3.0)."""
@@ -106,10 +106,10 @@ out = ['-- Every piece of clothing of the unmodded game and the stores that sell
 for w, k, items in groups: out.append('        { "%s", %s, "%s", %d },' % (w, q('Not Sold in Stores' if k < 0 else KINDS[k][0]), 'egg' if k < 0 else KINDS[k][1], len(items)))
 out += ['    },', '    hashes = {'] + ['        "%s",' % ''.join(items) for _, _, items in groups] + ['    },', '    rules = {']
 out += ['        "%s%s",' % (who(next(iter(a))), code(a).replace('"', '\\"')) for a in rules] + ['    },', '    stores = {'] + lines + ['    },', '}', '']
-(LIB / 'completionist_stores.luau').write_text('\n'.join(out), encoding='utf-8', newline='\n')
-names = ['-- The names of the clothes, in the order of completionist_stores: made by tools/build_stores.py. From Save Garage by NotHGM (GPL-3.0), which has them from the game.', 'return {']
+(LIB / 'leonidacollectibles_stores.luau').write_text('\n'.join(out), encoding='utf-8', newline='\n')
+names = ['-- The names of the clothes, in the order of leonidacollectibles_stores: made by tools/build_stores.py. From Save Garage by NotHGM (GPL-3.0), which has them from the game.', 'return {']
 names += ['    %s,' % q('\n'.join(label(i).replace('\n', ' ') for i in items)) for _, _, items in groups] + ['}', '']
-(LIB / 'completionist_stores_names.luau').write_text('\n'.join(names), encoding='utf-8', newline='\n')
+(LIB / 'leonidacollectibles_stores_names.luau').write_text('\n'.join(names), encoding='utf-8', newline='\n')
 print(len(index), 'pieces:', {w: sum(len(g[2]) for g in groups if g[0] == w and g[1] >= 0) for w in 'LJ'}, 'sold,', {w: sum(len(g[2]) for g in groups if g[0] == w and g[1] < 0) for w in 'LJ'}, 'not sold;', len(rules), 'lists;', collections.Counter(s['cat'] for s in stores))
 print([(g[0], KINDS[g[1]][0] if g[1] >= 0 else '-', len(g[2])) for g in groups]); print('owned by', collections.Counter(who(i) for i in own if i in index), 'known', len(own & set(index)), 'of', len(own))
 

@@ -7,7 +7,7 @@ P = Path(__file__).resolve().parent.parent; L = Path(sys.argv[1]); sys.path.inse
 from game_item_rules import RACE_CHALLENGES, SHOOTING_RANGES, joaat
 data = {}
 for f in ('data', 'activities'):
-    for m in re.finditer(r'\{ id = "(\w+)", name = [^\n]*spots = \{\n(.*?)\n *\} \}', (P / f'scripts/lib/completionist_{f}.luau').read_text(encoding='utf-8'), re.S):
+    for m in re.finditer(r'\{ id = "(\w+)", name = [^\n]*spots = \{\n(.*?)\n *\} \}', (P / f'scripts/lib/leonidacollectibles_{f}.luau').read_text(encoding='utf-8'), re.S):
         data[m[1]] = [(s[1], float(s[2]), float(s[3]), s[4]) for s in re.finditer(r'\{ "([^"]+)", (-?[\d.]+), (-?[\d.]+), -?[\d.]+(?:, "([^"]+)")?', m[2])]
 STORY = joaat('story000'); out = {}
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
@@ -42,5 +42,5 @@ for i, x, y, n in data['drone']:
 t = ['-- Made by tools/build_marks.py. For each place: the game\'s own statistics that must all say it is done: { base, qualifier, owner, at least }.',
      '-- Ids: Leonida-Map-Tracker and Save Garage, GPL-3.0.', 'return { {']
 t += [f'["{i}"] = {{ ' + ', '.join('{ %s, 0x%x, 0x%x, %d }' % (f'"{m[0]}"' if isinstance(m[0], str) else hex(m[0]), *m[1:]) for m in ms) + ' },' for i, ms in sorted(out.items())] + ['} :: { [string]: { { any } } } }']
-(P / 'scripts/lib/completionist_marks.luau').write_text('\n'.join(t) + '\n', encoding='utf-8', newline='\n')
+(P / 'scripts/lib/leonidacollectibles_marks.luau').write_text('\n'.join(t) + '\n', encoding='utf-8', newline='\n')
 print({c: (sum(1 for s in data[c] if s[0] in out), len(data[c])) for c in ('stickup', 'drivethru', 'smash', 'bank', 'payday', 'gang', 'trial', 'range', 'drone')})

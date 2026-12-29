@@ -1,4 +1,4 @@
-"""Luau gives the top of a file 200 registers, and completionist.luau had used them all: these locals become fields of its table `parts`."""
+"""Luau gives the top of a file 200 registers, and leonidacollectibles.luau had used them all: these locals become fields of its table `parts`."""
 import re
 
 NAMES = """PROBE VISE_NAME CAR_READ CAR_BLOCK FOOT_BLOCK VEHICLE_BUTTONS GAME_BUTTONS LINE_ICONS PAGE_ICONS FILTERS

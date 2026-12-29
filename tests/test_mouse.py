@@ -10,7 +10,7 @@ class Mouse:
     """A menu with the module, and what an add-on would do."""
     def __init__(s, **set_):
         s.sent, s.on, s.notes, s.knew = [], {}, [], []
-        s.m = W.Menu(**set_); s.mod = load('completionist_mouse')
+        s.m = W.Menu(**set_); s.mod = load('leonidacollectibles_mouse')
         s.mod.get('use')(D(dict(events=T(on=lambda n, f: s.on.__setitem__(n, f), emit=lambda n, *a: s.sent.append(n[len(N):])), set=s.m.set, version='1.1.0', known=s.knew.append, notice=s.notes.append)))
         s.m.wide.get('use')(D({**s.m.host, 'mouse': s.mod, 'row_to': lambda i: setattr(s.m, 'line', int(i))})); s.m.frame()
     def say(s, name, **p): s.on[N + name](D(p))
@@ -51,6 +51,11 @@ def test_talk():
     s.tick(open_=False); assert s.sent[-1] == 'mouse_off' and not s.mod.get('live'); n = len(s.sent); [s.tick(open_=False) for _ in range(40)]; n, more = len(s.sent), len(s.sent) - n; assert 0 < more <= 10 and set(s.sent[-more:]) == {'mouse_off'}; s.tick(open_=False); assert len(s.sent) == n   # said a few times, then quiet
     s.m.set.set('updates', False); s.tick(open_=False); assert s.sent[-1] == 'updates_off'; s.m.set.set('updates', True); s.tick(open_=False); assert s.sent[-1] == 'updates_on'
     s.tick(); s.tick(9, 9, 1); s.tick(9, 9, 1); assert s.mod.get('live'); assert s.mod.get('take')()[0] is False, 'a button held since before is no click'
+def test_keys_change():   # the mouse moves after the controller: the keyboard's keys show. A tremble does not count, and the controller has them back at once
+    s = Mouse().start(); s.m.device = 'pad'; s.m.press('down'); s.mod.set('shown', False)
+    for i in range(30): s.tick(960 + i % 3, 540 - i % 2, moved=True); assert s.m.device == 'pad'
+    s.tick(1000, 540, moved=True); assert s.m.device == 'keyboard' and 'Arrows' in s.m.texts() or s.tick(1001, 540, moved=True) and 'Arrows' in s.m.texts(), s.m.texts()
+    s.m.device = 'pad'; s.m.press('down'); s.tick(1001, 540); assert s.m.device == 'pad' and 'Arrows' not in s.m.texts(); s.click(300, 400); assert s.m.device == 'keyboard'
 def test_it_stops():   # in the middle of a session: the pointer goes, the keys stay, and it may come back
     s = Mouse().start(); assert s.mod.get('shown'); s.say('pointer', x=0.5, y=0.5, buttons=1.0, wheel=-1200.0, moved=True)
     for _ in range(40): s.mod.get('tick')(1 / 60, True)
@@ -64,7 +69,7 @@ def test_nonsense():
     s.on[N + 'pointer'](None); s.on[N + 'addon']('x'); s.on[N + 'latest'](7.0); s.say('latest', version='1.2.0 <b>'); s.say('latest', version=3.0); s.say('latest', version='9' * 40)
     s.say('pointer', x=1e9, y=-1e9, buttons='q', wheel='q', moved=1.0); s.tick(); assert not s.notes and s.mod.get('x') == 1 and s.mod.get('y') == 0
 def test_versions():
-    new = load('completionist_mouse').get('newer')
+    new = load('leonidacollectibles_mouse').get('newer')
     for a, b, want in (('1.10.0', '1.9.0', True), ('1.1.0', '1.1.0', False), ('1.1', '1.1.0', False), ('1.0.9', '1.1.0', False), ('2', '1.9.9', True), ('1.1.1', '1.1', True)): assert W.one(new(a, b)) is want, (a, b)
     s = Mouse(); s.say('latest', version='1.1.0'); s.say('latest', version='1.0.0'); assert not s.notes
     s.say('latest', version='1.2.0'); s.say('latest', version='1.2.0'); assert s.notes == ['1.2.0']; s.say('latest', version='1.3.0'); assert s.notes == ['1.2.0', '1.3.0']
@@ -101,14 +106,23 @@ def test_every_page():   # each place on every page, with a click on it: nothing
         for key, at in list(s.zones().items()):
             s.m.page, s.m.asking = p, None; s.tick(5, 5); s.click(*at); s.tick(*at, wheel=-120); s.tick(*at, wheel=120); n += 1
     print('     places clicked:', n); assert n > 200
-def test_settings():
-    s = Mouse().start(); s.m.page = next(i for i, p in enumerate(vals(s.m.pages), 1) if p.get('name') == 'Settings'); s.tick(5, 5); s.tick(5, 5); z = s.zones()
-    s.click(*z[('row', 3, False)]); assert s.m.line == 3; s.click(*z[('row', 3, False)]); assert ('old', 'accept') in s.m.log[-6:], s.m.log[-6:]
-    assert not [k for k in z if k[0] == 'bind']; s.m.line = s.m.pages.get(s.m.page).get('lines').n(); s.m.press('accept'); s.tick(5, 5); s.tick(5, 5); z = s.zones()
-    b = next(k for k in z if k[0] == 'bind' and k[1] == 2 and k[2] == 'key'); was = str(dict(s.m.set.d)); s.click(*z[b]); s.click(*z[b]); assert str(dict(s.m.set.d)) == was and s.m.wide is not None   # it waits for a key now, tests/test_listen.py has the rest
+def test_settings():   # a switch turns with one click, another setting is picked, a choice is taken; the keybinds as before
+    s = Mouse().start(); s.m.page = next(i for i, p in enumerate(vals(s.m.pages), 1) if p.get('name') == 'Settings'); s.tick(5, 5); s.tick(5, 5); z = s.zones(); assert len([k for k in z if k[0] == 'group']) == 7, z
+    s.click(*z[('group', 2, False)]); z = s.zones(); assert not [k for k in z if k[0] == 'bind']; s.click(*z[('option', 1, False)]); assert s.m.set.get('complete') is False; s.click(*s.zones()[('group', 1, False)]); z = s.zones(); s.click(*z[('option', 2, False)]); assert s.m.set.get('theme') == 'vice'; z = s.zones(); s.click(*z[('choice', 3, False)]); assert s.m.set.get('theme') == 'dusk'
+    s.click(*s.zones()[('group', 6, False)]); z = s.zones()
+    b = next(k for k in z if k[0] == 'bind' and k[1] == 2 and k[2] == 'key'); was = str(dict(s.m.set.d)); s.click(*z[b]); s.click(*z[b]); assert str(dict(s.m.set.d)) == was and s.m.binds.get('listen').get('on') is not None   # it waits for a key now, tests/test_listen.py has the rest
 def test_gap():   # the game stood still, for its pause menu or another one: the mouse is given back and asked for anew
     s = Mouse().start(); n = len(s.sent); s.mod.get('tick')(4.0, True); assert s.sent[n] == 'mouse_off' and not s.mod.get('live') and not s.mod.get('shown'), s.sent[n:]
     s.tick(); assert 'mouse_on' in s.sent[n + 1:], s.sent[n:]; s.tick(960, 540, moved=True); assert s.mod.get('live')
+def test_in_the_background():   # the game is not in front: no drawing, but the add-on still sends the pointer, so the narrow menu stays away
+    s = Mouse(); layer = W.LAYERS[-1]; s.start(); on = lambda: W.one(s.m.wide.get('on')()) is True; layer.set('mine', True)
+    def tick(): (on() and s.m.wide.get('show')()); s.m.wide.get('tick')(1 / 60); s.mod.get('tick')(1 / 60, on())   # as the main script does
+    for _ in range(90): s.say('pointer', x=0.5, y=0.5, buttons=0.0, wheel=0.0, moved=False); tick(); assert on()
+    s.m.frame(); assert on()
+    seen = []
+    for _ in range(150): tick(); seen.append(on())   # the add-on is gone: the narrow menu, once
+    assert seen[-1] is False and sum(a != b for a, b in zip(seen, seen[1:])) == 1, seen
+    s.m.frame(); assert on()   # something draws again
 def pictures(to):
     for name, clicks in dict(mouse_lists=[('tab', 3), ('line', 3)], mouse_home=[]).items():
         s = Mouse().start()

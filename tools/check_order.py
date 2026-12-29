@@ -5,7 +5,7 @@ already knows, with the names taken away, and has to put them back. Nothing else
 import itertools, random, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-part = (Path(sys.argv[1]) / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0]
+part = (Path(sys.argv[1]) / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0]
 known = {int(k, 16): m[1].replace('\\"', '"').lower() for m in re.finditer(r'^\{ "[^"]+",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', part, re.M) for k in re.findall('0x[0-9a-f]+', m[2])}
 order = [[int(c, 16) for c in l.split('\t')[1].split()] for l in (HERE / 'standout_order.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#']
 def chain(g, hidden):

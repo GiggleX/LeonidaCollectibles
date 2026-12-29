@@ -8,6 +8,7 @@ sed -i 's/now - last < 10000000/false/' "$t/src/main.cpp"
 sed -i 's/30u \* 60u \* 1000u/1500u/; s/10u \* 1000u/1000u/; s/15u \* 1000u/1500u/' "$t/src/logic.hpp"
 "$t/build.sh" "$1" || exit 1
 x86_64-w64-mingw32-g++ -std=c++20 -static -I"$1/sdk/include" "$here/tests/windows_test.cpp" -o "$t/test.exe" -luser32 || exit 1
+x86_64-w64-mingw32-g++ -shared -static "$here/tests/reader.cpp" -o "$t/reader.dll" -luser32 || exit 1
 cat > "$t/server.py" <<'P'
 import http.server, time
 n = 0

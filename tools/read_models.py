@@ -5,7 +5,7 @@ CompletionistVI's vehicle list has the name for that one."""
 import re, struct, sys, zlib
 from pathlib import Path
 game, lib = map(Path, sys.argv[1:3]); HERE = Path(__file__).resolve().parent; path = game / 'packs.rpf'; STEP = 32 << 20; BLOCK = 1 << 18
-part = (lib / 'completionist_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]
+part = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "vehicle"')[1].split('\n{ id = ')[0]
 cars = {int(k, 16): m[1].replace('\\"', '"') for m in re.finditer(r'^\{ "[^"]+",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', part, re.M) for k in re.findall('0x[0-9a-f]+', m[2])}
 want = {int(c, 16) for l in (HERE / 'standout_sets.tsv').read_text(encoding='utf-8').splitlines() if l[:1] != '#' for c in l.split('\t')[1].split()}
 found, cur = {}, set()

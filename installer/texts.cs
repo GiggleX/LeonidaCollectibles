@@ -59,7 +59,7 @@ public static class GameTexts
         return o;
     }
 
-    // rows: "id key" of each vehicle. Writes completionist_about_<language>.luau into the folder; says how many texts each got.
+    // rows: "id key" of each vehicle. Writes leonidacollectibles_about_<language>.luau into the folder; says how many texts each got.
     public static string[] Save(string data, string[] rows, string folder)
     {
         const int Step = 32 << 20, More = 1 << 20, Page = 65536;
@@ -108,7 +108,7 @@ public static class GameTexts
                         had++;
                     }
                     if (had == 0) continue;
-                    File.WriteAllText(Path.Combine(folder, "completionist_about_" + Lang[lang] + ".luau"), o.Append("}\n").ToString(), new UTF8Encoding(false));
+                    File.WriteAllText(Path.Combine(folder, "leonidacollectibles_about_" + Lang[lang] + ".luau"), o.Append("}\n").ToString(), new UTF8Encoding(false));
                     done.Add(Lang[lang]);
                     said.Add(Lang[lang] + " " + had);
                 }

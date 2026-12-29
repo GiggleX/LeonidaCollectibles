@@ -43,10 +43,10 @@ end
 ''')
     put('function screen._closed(self: any)\n', 'function screen._closed(self: any)\n    parts.search.leave()\n')
     # The game's pause menu or VISE's own opens: this menu closes. It would keep the mouse and the keys otherwise.
-    put('''    if not PS5 and Input.combo("completionist-" .. set.key, set.key, nil) then
+    put('''    if not PS5 and Input.combo("leonidacollectibles-" .. set.key, set.key, nil) then
         UI.toggle_open(screen)
     end
-''', '''    if not PS5 and Input.combo("completionist-" .. set.key, set.key, nil) then
+''', '''    if not PS5 and Input.combo("leonidacollectibles-" .. set.key, set.key, nil) then
         UI.toggle_open(screen)
     elseif not PS5 and screen.is_open and (vise.input.is_down("ESCAPE") or vise.input.is_down("F4") or vise.input.pad_is_down("START")) then
         UI.toggle_open(screen)

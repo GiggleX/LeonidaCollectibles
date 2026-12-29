@@ -1,23 +1,36 @@
 # Privacy and network access
 
-The mod itself does not go online. Only these optional or manually started parts do:
+The mod checks for updates by default. Since version 1.3.0, this applies to every player, because the add-on that does it is part of the mod.
+
+These parts go online:
 
 | Part | Connects to | When | Purpose |
 |---|---|---|---|
 | `update.bat` | GitHub | When you run it | Finds, downloads and verifies the newest release |
 | `install.bat` | GitHub | Only if VISE is missing and you agree to install it | Downloads VISE from its release page |
-| [Mouse add-on](mouse-add-on.md) | GitHub | At the start of the game and every 30 minutes, unless turned off | Reads the number of the newest version |
+| [Included add-on](mouse-add-on.md#network-access) | GitHub | At the start of the game and every 30 minutes while **Update Notice** is on, or when you select the update check | Reads the number of the newest version |
 
 None of them sends information about you. As with any website, GitHub sees your IP address.
 
 `report.bat` creates a file on your PC and sends nothing. It opens the project's issue page only if you agree.
+
+## Automatic update check
+
+- **When:** at the start of the game and about every 30 minutes while it runs.
+- **What is sent:** a request to `api.github.com` for the newest release of this mod. It contains the name `LeonidaCollectibles-addon`, but no information about you, your PC, your savegame or your progress.
+- **What happens with the answer:** the mod shows a message if there is a newer version. It does not download or install anything.
+- **How to turn it off:** set **Settings > Help & About > Update Notice** to **Off**. The mod then only contacts GitHub when you select the update check in the **Menu Guide**.
+
+## Mouse input and clipboard
+
+The [included add-on](mouse-add-on.md) reads mouse input while the mod's menu is open. It writes a link to the clipboard only when you select the copy action, and never reads the clipboard.
 
 ## Access to your files
 
 - **Game files** are only read. The installer extracts pictures and vehicle descriptions from them into your mod loader's folder. Do not share a folder that contains them.
 - **Folders:** to find your mod loader, the scripts look through your desktop, downloads, documents and drives, a few folders deep and for 10 seconds at most. This only reads the names of folders and files.
 - **Savegames** are only read, never changed.
-- **The mod's data** is stored in `scripts\.data\completionist.json` in your mod loader's folder.
+- **The mod's data** is stored in `scripts\.data\leonidacollectibles.json` in your mod loader's folder.
 
 ## Contents of a problem report
 
@@ -27,8 +40,8 @@ None of them sends information about you. As with any website, GitHub sees your 
 |---|---|
 | Newest savegame | The complete file: story progress, collected and purchased items, money and statistics |
 | `vise.log` | Messages of VISE and all your mods since the game last started, including mod names and folders |
-| `completionist.json` | Your marks for each save, settings, where some items were found, owned clothing, and the times and length of your last sessions |
-| `completionist_keys.luau` | Your keybind file |
+| `leonidacollectibles.json` | Your marks for each save, settings, where some items were found, owned clothing, and the times and length of your last sessions |
+| `leonidacollectibles_keys.luau` | Your keybind file |
 
 - Your Windows user name and the name of your PC are replaced in the text files. Other folder names stay.
 - The savegames examined so far contained no player name, e-mail address or account name, but the meaning of every value is not known.

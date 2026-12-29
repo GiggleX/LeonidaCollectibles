@@ -1,6 +1,11 @@
 LEONIDA COLLECTIBLES
 
-A single-player mod for GTA VI on PC. It shows collectibles on the game's own map and keeps track of what you have found.
+A single-player mod for GTA VI on PC that tracks 100% and true completion on the game's own map, and fills in the progress you
+made before you installed it.
+
+When you load an existing save, the mod marks what you have already found or completed. This works for 49 of the 50
+lists that count towards 100% or true completion, completely or in part. The remaining list, Kirk's effigies, and a few single
+entries have to be marked by hand. Section 6 explains the details.
 
 Full documentation: https://github.com/GiggleX/LeonidaCollectibles
 
@@ -12,7 +17,7 @@ CONTENTS
   5. Controls
   6. Progress tracking
   7. Settings
-  8. Mouse add-on (optional)
+  8. Included add-on and antivirus warnings
   9. Known issues
  10. Reporting a problem
  11. Privacy
@@ -22,19 +27,21 @@ CONTENTS
 1. REQUIREMENTS
 
 - GTA VI for PC, version 1.0.2.1
-- A mod loader with VISE 1.0.1 or newer, for example Vodka-continued. The mod was tested with VISE 1.1.0 and 1.2.0.
+- A mod loader with VISE 1.1.0 or newer, for example Vodka-continued.
 - Windows 10 or 11
 - About 60 MB of disk space
 
-The mod was only tested on one PC, with Vodka-continued. Other mod loaders with VISE are untested.
+Test builds of version 1.3.0 ran on one PC with Vodka-continued, Tequila and Darner. The final build was not tested in the game
+before its release. VISE 1.1.0 was not tested with this version. Other mod loaders with VISE are untested.
 
 
 2. INSTALLATION
 
 1. Close the game.
-2. Extract this folder anywhere and run install.bat. It lists the mod loaders it finds, with their full paths, and asks which
-   one to use: enter its number, F to choose another folder, or X to stop. If it cannot find your mod loader or the
-   game, it asks for the folder.
+2. Extract this folder anywhere and run install.bat. It lists the mod loaders it finds, explains when to pick which
+   one, and asks: enter its number, F to choose another folder, or X to stop. If it cannot find your mod loader or the game, it
+   asks for the folder. Darner uses the same folder for its normal and its native version. Tequila has a folder of its own for
+   the native version.
 3. Start the game and press F3, or R3 + D-pad down on a controller.
 
 Keep this folder. You need it to update, uninstall or report a problem.
@@ -42,7 +49,7 @@ Keep this folder. You need it to update, uninstall or report a problem.
 The installer extracts the pictures and the vehicle descriptions from your own copy of the game. It only reads the game's
 files. Do not share a folder that contains the extracted files.
 
-If CompletionistVI is installed, it is replaced. A backup is kept in completionist_backup in your mod loader's folder.
+If CompletionistVI is installed, it is replaced. A backup is kept in leonidacollectibles_backup in your mod loader's folder.
 
 Installing VISE (experimental)
 If your mod loader does not have VISE, install.bat can install it. It asks for permission first, then downloads the newest
@@ -59,15 +66,18 @@ download the new version and run its install.bat. Your progress, settings and ke
 If the mod is installed in several mod loaders, update.bat, uninstall.bat and report.bat ask which one you
 mean.
 
-update.bat does not update the mouse add-on.
+Up to version 1.2.2, the mod's files had names starting with "completionist". install.bat and update.bat move your progress,
+settings and keybinds to the new names, and keep the old files in leonidacollectibles_backup in your mod loader's folder.
+
+The included add-on is updated as well. A copy that you installed separately is replaced.
 
 
 4. UNINSTALLING
 
 Close the game and run uninstall.bat. It removes only the files of this mod, not VISE. These files stay in your mod loader's
 folder, and you can delete them:
-- scripts\.data\completionist.json             your progress and settings
-- scripts\lib\completionist_keys.luau          your keybind file
+- scripts\.data\leonidacollectibles.json       your progress and settings
+- scripts\lib\leonidacollectibles_keys.luau    your keybind file
 
 
 5. CONTROLS
@@ -94,7 +104,7 @@ In the menu                          Keyboard       Xbox          PlayStation
   Next location of the same entry    N              RS            R3
   Reveal a hidden mission (twice)    R              RS            R3
   Show a safe code                   C              LS            L3
-  Copy a guide's link (add-on)       L              RS            R3
+  Copy a guide's link                L              RS            R3
   Teleport (twice, if turned on)     T              RT            R2
 
 On the open map                      Keyboard       Controller
@@ -108,9 +118,9 @@ In a vehicle, LT and RT only work while it is standing still.
 To change a shortcut, open Settings > Keybinds, choose an action, press Enter or A, then press the new key or button.
 Backspace or B cancels. Delete, or LB alone, turns the shortcut off.
 
-If you cannot open the menu because F3 is already in use, open scripts\lib\completionist_keys.luau in your mod loader's folder
-with a text editor before you start the game. The file explains its format. The most recent change applies, in the file or in
-the menu.
+If you cannot open the menu because F3 is already in use, open scripts\lib\leonidacollectibles_keys.luau in your mod loader's
+folder with a text editor before you start the game. The file explains its format. The most recent change applies, in the file
+or in the menu.
 
 
 6. PROGRESS TRACKING
@@ -118,7 +128,7 @@ the menu.
 The mod can only track what the game records. The menu calls the mark of a found entry a "tick".
 
 Automatic
-  Most lists, usually including what you found before you installed the mod.
+  Most lists, usually including what you did before you installed the mod.
 Automatic, checked against the game's total
   Races, challenges, video games, pool, mini golf, messages in a bottle and meteorites. If the individual records do not add up
   to the game's total, the menu says so and you mark the entries yourself.
@@ -126,7 +136,10 @@ Partly automatic
   Missables (78 of 118), gym memberships (8 of 10), shooting ranges (the 12 with medals), and SCOOP containers (when you open
   them).
 Manual
-  Safes, towable ATMs, arcade machines, Kirk's effigies, secrets and easter eggs, and 40 missables.
+  Kirk's effigies, safes, towable ATMs, arcade machines, secrets and easter eggs, and 40 missables.
+Not counted
+  The lists under Misc do not count towards 100% or true completion: safes, towable ATMs, SCOOP containers, arcade machines,
+  drive-throughs, and secrets and easter eggs.
 
 Items found before installation
   The game may not record which gold doubloons you already have. If its total is higher than the number of marked entries, mark
@@ -140,8 +153,8 @@ Manual marks
 Missables
   Some information is uncertain and is marked as such, and countdowns are approximate. Do not rely on the mod alone for something
   you do not want to miss. "Ticked, but not certain" means that the automatic mark has not been confirmed in the game yet. If you
-  remove such a mark, the mod does not set it again. You can edit the entries in scripts\lib\completionist_missables.luau. Updates
-  replace this file, so keep a copy.
+  remove such a mark, the mod does not set it again. You can edit the entries in
+  scripts\lib\leonidacollectibles_missables.luau. Updates replace this file, so keep a copy.
 
 Clothing
   The game only exposes the wardrobe of the character you are playing, so play Lucia and Jason once each. Tracking starts in
@@ -166,13 +179,25 @@ Savegames
 - Reset Settings: restores all settings and keybinds. Your progress stays.
 
 
-8. MOUSE ADD-ON (OPTIONAL)
+8. INCLUDED ADD-ON AND ANTIVIRUS WARNINGS
 
-The separate download Optional-Mouse-Addon adds mouse support in the menu, a notice when a newer version of the mod is available,
-and copying of guide links. It requires VISE 1.1.0 or newer. The mod works fully without it, using a keyboard or controller.
+The mod includes a small program file, plugins\leonida_collectibles_addon.asi. It adds mouse support in the menu, a notice when a
+newer version of the mod is available, and copying of guide links. It also draws the menu and the map cards where VISE's own
+drawing layer is turned off.
 
-The add-on asks GitHub for the number of the newest version when the game starts and every 30 minutes. It sends no information
-about you and installs nothing. You can turn this off with Settings > Update Notice.
+Antivirus warnings
+  Antivirus programs may wrongly report this file as harmful. It is new, has no digital signature, reads mouse input while the
+  menu is open, can write links to the clipboard and goes online. The source code is public:
+  https://github.com/GiggleX/LeonidaCollectibles/tree/main/addon
+
+  If your antivirus removes the file, progress tracking, the keyboard and the controller still work. The mouse, the update notice
+  and link copying do not. Where VISE's drawing layer is off, you also only get a simple menu, without map cards and map
+  shortcuts. You do not need to turn off your antivirus to use the mod.
+
+Network access
+  While Settings > Help & About > Update Notice is on, the add-on asks GitHub for the number of the newest version when the game
+  starts and every 30 minutes. It sends no information about you and installs nothing. With the setting off, it only does so when
+  you select the update check in the Menu Guide.
 
 
 9. KNOWN ISSUES
@@ -189,17 +214,20 @@ about you and installs nothing. You can turn this off with Settings > Update Not
 
 10. REPORTING A PROBLEM
 
-1. In the menu, open Settings and select Report a Problem.
+1. In the menu, open Settings > Help & About and select Report a Problem.
 2. Close the game and run report.bat from this folder. It creates a zip file and sends nothing.
-3. Open an issue at https://github.com/GiggleX/LeonidaCollectibles/issues and describe the problem. Attach the zip file if you
-   want to. A report without it is helpful too.
+3. Open https://github.com/GiggleX/LeonidaCollectibles/issues/new/choose and fill in the form "Report a problem". It asks for
+   your launcher, the version of the mod, a description and the zip file. If you do not want to share the zip file, or report.bat
+   does not work, add a screenshot instead.
+
+For ideas and wishes, use the form "Suggest a feature" on the same page. It does not ask for files.
 
 The zip file can contain up to four files. report.bat explains each one, and you can leave out any of them:
 - Your newest savegame: story progress, items, money and statistics. Anyone who has it can probably continue playing from it.
 - vise.log: messages of VISE and all your mods, including mod names and folders. Your Windows user name and the name of your PC
   are replaced.
-- completionist.json: your marks, settings, owned clothing, and the times and length of your last sessions
-- completionist_keys.luau: your keybind file
+- leonidacollectibles.json: your marks, settings, owned clothing, and the times and length of your last sessions
+- leonidacollectibles_keys.luau: your keybind file
 
 The savegames examined so far contained no player name, e-mail address or account name, but the meaning of every value is not
 known.
@@ -210,8 +238,13 @@ before you submit the issue. Others may keep a copy after you delete it.
 
 11. PRIVACY
 
-The mod itself does not go online. Only these parts connect to GitHub: update.bat when you run it, install.bat if you agree to
-install VISE, and the optional mouse add-on. As with any website, GitHub sees your IP address.
+By default, the mod contacts GitHub when the game starts and about every 30 minutes, to check for a newer version. The request
+contains the name of the mod and no information about you. To stop this, set Settings > Help & About > Update Notice
+to Off.
+
+Only these parts connect to GitHub: update.bat when you run it, install.bat if you agree to
+install VISE, and the included add-on while Update Notice is on or when you select the update check (section 8). As with any
+website, GitHub sees your IP address.
 
 
 12. CREDITS AND LICENCE
