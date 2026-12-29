@@ -797,6 +797,12 @@ _m = main[_a:_b].replace('Draw.text(', 'parts.free.text(')
 _m = once(_m, '    while long > 8 do\n', '    while long > 8 and not parts.free.open do\n')
 _m = once(_m, ' + (if l.split then 1 else 0)\n', ' + (if l.split then 1 else 0) + (if l.part ~= nil then 1 else 0) + #(l.marks or {})\n')
 _m = once(_m, '    for _, l in ipairs(a) do\n        if not l.on and letters(l.label) > long then\n', '    if not parts.free.open then\n        long = parts.free.steady(PAGES[page_i].name .. top_row .. (if open_cat ~= nil then open_cat.id else ""), long)\n    end\n    for _, l in ipairs(a) do\n        if not l.on and letters(l.label) > long then\n')
+# Long names: the letters were counted again for every letter taken off, which could go over VISE's step limit.
+_m = once(_m, '            while letters(s) > long - 2 do\n                s = string.sub(s, 1, -2)\n            end\n', '            local over = letters(s) - (long - 2)\n            while over > 0 do -- so many at once; more rounds only for the spaces between them\n                s = string.sub(s, 1, -1 - over)\n                over = letters(s) - (long - 2)\n            end\n')
+_m = once(_m, '    local long = 0\n', '    local long, n_of = 0, {} :: { [any]: number }\n    for _, l in ipairs(a) do\n        n_of[l] = letters(l.label)\n    end\n')
+assert _m.count('letters(l.label)') == 5, _m.count('letters(l.label)')
+_i = _m.index('        n_of[l] = letters(l.label)\n') + 36
+_m = _m[:_i] + _m[_i:].replace('letters(l.label)', 'n_of[l]')
 # Messages: a box of their own, or the foot of the open menu (leonidacollectibles_notice).
 _m = once(_m, '        if news ~= "" and news_age < 8 then\n', '        local said = parts.notice.foot(now)\n        if said ~= nil then\n            parts.free.text(fold(said), X + PAD, foot, { size = 20, color = C.good, wrap = W - PAD * 2 })\n        elseif news ~= "" and news_age < 8 then\n')
 _m = once(_m, '        if note ~= "" then\n            local _, h =', '        note = parts.notice.foot(now) or note\n        if note ~= "" then\n            local _, h =')

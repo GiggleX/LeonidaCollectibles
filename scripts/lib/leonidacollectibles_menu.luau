@@ -787,19 +787,22 @@ local function rows(a: { Row })
 	-- Every letter is a piece. When they would not all fit, the longest names get shorter, so that none is missing;
 	-- the one picked stays whole.
 	local room = ENOUGH - Draw.count() - 3 -- the row picked is three
-	local long = 0
+	local long, n_of = 0, {} :: { [any]: number }
+	for _, l in ipairs(a) do
+		n_of[l] = letters(l.label)
+	end
 	for _, l in ipairs(a) do
 		room -= (if l.done and not l.on then 1 else letters(l.value)) + 1 + (if l.set and l.on then 2 else 0) + (if (l.part or 0) > 0 then 1 else 0) + (if l.fold ~= nil then 1 else 0) + (if l.split then 1 else 0) + (if l.part ~= nil then 1 else 0) + #(l.marks or {})
 		if l.on then
-			room -= letters(l.label)
+			room -= n_of[l]
 		else
-			long = math.max(long, letters(l.label))
+			long = math.max(long, n_of[l])
 		end
 	end
 	while long > 8 and not parts.free.open do
 		local sum = 0
 		for _, l in ipairs(a) do
-			sum += if l.on then 0 else math.min(letters(l.label), long)
+			sum += if l.on then 0 else math.min(n_of[l], long)
 		end
 		if sum <= room then
 			break
@@ -810,10 +813,12 @@ local function rows(a: { Row })
 		long = parts.free.steady(PAGES[page_i].name .. top_row .. (if share.open_cat ~= nil then share.open_cat.id else ""), long)
 	end
 	for _, l in ipairs(a) do
-		if not l.on and letters(l.label) > long then
+		if not l.on and n_of[l] > long then
 			local s = l.label
-			while letters(s) > long - 2 do
-				s = string.sub(s, 1, -2)
+			local over = letters(s) - (long - 2)
+			while over > 0 do -- so many at once; more rounds only for the spaces between them
+				s = string.sub(s, 1, -1 - over)
+				over = letters(s) - (long - 2)
 			end
 			l.label = (string.gsub(string.gsub(s, "[\xC2-\xDF]$", ""), "[%s%(]+$", "")) .. ".." -- not half a letter
 		end
@@ -1382,7 +1387,9 @@ do
 			revealed[s.id] = if revealed[s.id] then nil else true
 			hints_changed(s)
 		end,
-		teleport = parts.go_there,
+		teleport = function(s: any): string? -- it is only made further down
+			return parts.go_there(s)
+		end,
 		said = function(row: number): string?
 			return parts.notice.foot(row)
 		end,

@@ -76,7 +76,11 @@ If only a simple menu appears afterwards, the add-on of the mod may be missing. 
 
 ### Only a simple menu appears, or the mouse does not work
 
+The mod opens the simple menu of earlier versions if it cannot draw the full menu or if an error occurs in it. Tracking still works.
+
 The file `leonida_collectibles_addon.asi` may be missing from the `plugins` folder of your mod loader, for example because an antivirus program removed it. See [Antivirus warnings](mouse-add-on.md#antivirus-warnings).
+
+If the file is there and the simple menu still appears, please [report the problem](#reporting-a-problem).
 
 ### Icons are missing on the map
 

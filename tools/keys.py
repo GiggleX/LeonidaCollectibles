@@ -174,7 +174,7 @@ end, button_width = function(h: number, id: string): number
         parts.safe("teleport", parts.teleport.tick, dt)
 ''')
     a = x.index('        teleport = function(s: any): string?\n'); b = x.index('        end,\n', a) + len('        end,\n')
-    x = x[:a] + '        teleport = parts.go_there,\n' + x[b:]
+    x = x[:a] + '        teleport = function(s: any): string? -- it is only made further down\n            return parts.go_there(s)\n        end,\n' + x[b:]
     put('parts.notice.hidden = parts.box.is_hidden\n', '''function parts.go_there(s: any): string?
     return parts.teleport.go(s.x, s.y, s.z, function(there: boolean)
         log((if there then "teleported to " else "no teleport, the place did not load: ") .. s.id)

@@ -38,6 +38,8 @@ The mouse add-on is now part of the mod, and the menu and map cards also work wh
 ### Fixed
 
 - With many entries marked by hand, the mod could do too much work at once. VISE then stops it, so that entries are no longer marked and the menu does not open. This is the likely cause of [issue 3](https://github.com/GiggleX/LeonidaCollectibles/issues/3), although the reported case could not be reproduced exactly.
+- Teleporting from the menu failed and opened the old, simple menu instead. Thanks to neoskynet89 for the report in [issue 4](https://github.com/GiggleX/LeonidaCollectibles/issues/4).
+- Shortening long names in the simple menu could stop the mod.
 - With Darner, the camera moved with the mouse while the menu was open.
 - Loading another save with many found entries on the map could stop the mod.
 - With a full map, the mod tried again and again to add the missing icons.
