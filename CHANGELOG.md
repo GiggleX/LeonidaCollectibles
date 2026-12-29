@@ -104,7 +104,7 @@ Far more ticks itself now, also what you found before you had the mod. The F3 me
 
 ### New: the menu
 
-- Laid out anew: categories, their lists and the entries stand side by side. D-pad or stick go through all three, LB and RB (Q and E) change the category from anywhere. New categories: Crime, Vehicles & Weapons, Nature & Sea, and Misc. New colours for all themes. The old narrow menu is gone.
+- Laid out anew: categories, their lists and the entries stand side by side. D-pad or stick go through all three, LB and RB (Q and E) change the category from anywhere. New categories: Crime, Vehicles & Weapons, Nature & Sea, and Misc. New colours for all themes. The old narrow menu is no longer a setting. It only opens if the new one can't be drawn or has an error.
 - Completionist Mode (Settings, on at first): counts and bars are gold and count everything there is. Off, they are green and only show what 100% needs, and Hide Extras takes away the lists that 100% doesn't need, also on the map and the minimap. Missables, Clothing and Trophies are always gold.
 - Vehicles, Standout Vehicles, Weapons, Weapon Variants, Animals, Luxury Watches and WAiNK Locations lie in groups that open and close, or show as one list.
 - Search is the first row of the menu: type, and the matches follow each letter. It looks through all lists, the missables and every piece of clothing. With a keyboard it is experimental: other mods also react to the keys you type, and the menu says so.
