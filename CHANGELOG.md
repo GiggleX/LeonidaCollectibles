@@ -37,14 +37,80 @@ The mouse add-on is now part of the mod, and the menu and map cards also work wh
 
 ### Fixed
 
+VISE stops a script that does too much work in one go. The limit is 120,000 steps, and several of these problems were related to it. Open **Cause** under an entry to read what went wrong.
+
 - With many entries marked by hand, the mod could do too much work at once. VISE then stops it, so that entries are no longer marked and the menu does not open. This is the likely cause of [issue 3](https://github.com/GiggleX/LeonidaCollectibles/issues/3), although the reported case could not be reproduced exactly.
+
+  <details>
+  <summary>Cause</summary>
+
+  Since 1.2.0, the mod compares the entries you marked by hand with the game. Some watches can lie in several places. To find the other places of such a watch, the mod went through its whole list of about 4,600 entries, once for each watch and all in one go. In a measurement outside the game, this alone took up to about 46,500 of the 120,000 steps. The log in issue 3 shows that the limit was reached during this search. What used up the rest is not known. The mod now finds these places directly and spreads the comparison out over time.
+
+  </details>
+
 - Teleporting from the menu failed and opened the old, simple menu instead. Thanks to neoskynet89 for the report in [issue 4](https://github.com/GiggleX/LeonidaCollectibles/issues/4).
+
+  <details>
+  <summary>Cause</summary>
+
+  The menu is loaded before the part of the mod that teleports. It took over the teleport function at a moment when that function did not exist yet, so confirming a teleport called nothing and caused an error. After an error in the menu, the mod switches to the simple menu. Teleporting from a card on the map was not affected, because it looks up the function only when it is used. The menu now does the same.
+
+  </details>
+
 - Shortening long names in the simple menu could stop the mod.
+
+  <details>
+  <summary>Cause</summary>
+
+  To shorten a name, the mod removed one character, counted the whole name again, and repeated this until the name fit. With many long names on a page, this could take more than the 120,000 steps VISE allows. The mod now works out how much to remove and does it at once.
+
+  </details>
+
 - With Darner, the camera moved with the mouse while the menu was open.
+
+  <details>
+  <summary>Cause</summary>
+
+  The add-on keeps mouse movements away from the game while the menu is open. To do that, it steps in where the mod loader asks Windows for the mouse. Darner gets hold of the same Windows function in a different way, which the add-on did not cover. Now it covers both.
+
+  </details>
+
 - Loading another save with many found entries on the map could stop the mod.
+
+  <details>
+  <summary>Cause</summary>
+
+  Another save can have hundreds of entries with a different state. Each of them needs a new icon, and the mod replaced all of them in one go. It now replaces up to 48 at a time.
+
+  </details>
+
 - With a full map, the mod tried again and again to add the missing icons.
+
+  <details>
+  <summary>Cause</summary>
+
+  About every five seconds, the mod checks whether icons are missing from the map and adds them again. It did not take into account that the map can be full, so it kept trying. Now it waits a minute before it tries again.
+
+  </details>
+
 - With found entries shown and more than 32 lists on the map, lists could lose their own icons. Each list now keeps its icon, and all found entries share a grey check mark if necessary.
+
+  <details>
+  <summary>Cause</summary>
+
+  VISE has room for 64 different icon pictures. Lists use one for open entries and a second one for found entries, so 32 lists fill it completely.
+
+  </details>
+
 - After loading, the minimap could show icons for a moment that then vanished. It still only shows lists that are shown on the large map.
+
+  <details>
+  <summary>Cause</summary>
+
+  The minimap shows the lists you have on the large map, or nearby entries of every list if you have none there. After loading, the mod puts your lists back on the large map one after another. The minimap did not wait for that, so it first showed entries of every list and then removed the ones that did not belong there. Now it waits.
+
+  </details>
+
 - Opening and sorting long lists, searching, finding the nearest entry and **Reset Settings** also need less work at once.
 
 ### Known issues
