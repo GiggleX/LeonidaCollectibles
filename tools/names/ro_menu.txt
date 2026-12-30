@@ -1,0 +1,10 @@
+# Names from the game, translated before translations/ had only our own words. Not for translators: they go when the mod reads them from the game.
+Backroom Weed Front = Paravan de iarbă din spate
+Combat = Luptă
+Criminal = Infracțiuni
+Fitness = Fitness
+Shopping = Cumpărături
+Sports = Sport
+Survival = Supraviețuire
+Exploration = Explorare
+Vehicle = Vehicul

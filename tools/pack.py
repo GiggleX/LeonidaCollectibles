@@ -53,7 +53,7 @@ def main_script(main, once):
         ('for _, name in ipairs(s.names or {}) do', 'for _, name in ipairs(parts.pack.each(s.names)) do'),
         ('own.names ~= nil and #own.names > 0 or', 'own.names ~= nil or'),
         ('local c = s.names ~= nil and s.names[1]', 'local c = parts.pack.each(s.names)[1]'),
-        ('local a = s.areas :: { number }', 'local a = parts.pack.list(s.areas)'),
+        ('local a = s.areas :: { number }', 'local a = unpacked[i] or parts.pack.list(s.areas)\n            unpacked[i] = a'),
         ('local i = if parts.in_place then shade_index(key) or 1 else nil\n', 'local i = if parts.in_place then shade_index(key) or 1 else nil\n    at = parts.pack.list(at)\n'),
     ): main = once(main, a, b)
     a = '(row[2] or s.x) - px, (row[3] or s.y) - py'; assert main.count(a) == 2   # these go through every entry

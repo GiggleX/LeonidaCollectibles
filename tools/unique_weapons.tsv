@@ -1,0 +1,158 @@
+id	hash	weapon	base_gun_hash	slot	part	raw_name	name_source	shared_with	label	label_source
+k-b1ac303b	b1ac303b	Assassin Nipper .38	a0f6d6a7	0ee68bd5	0133da75		none		finish	inferred
+k-8be3aa44	8be3aa44	Backdoor Hobo	f6a49c8c	0ee68bd5	919478c5		none		finish	inferred
+k-65761b58	65761b58	Bae-Luxe's Bat	a856495a	0ee68bd5	c4a096b4		none		finish	inferred
+k-9b775a81	9b775a81	Bae-Luxe's W-10	241c85a2	0ee68bd5	01c17dcf		none		finish	inferred
+k-6dbbea37	6dbbea37	Basher Gorse 425	73c0e6bd	0ee68bd5	21366c42		none		finish	inferred
+k-6dbbea37	6dbbea37	Basher Gorse 425	73c0e6bd	ae484dbf	0702f239		none		cosmetic part	game: no effect on ratings, kind unknown
+k-6dbbea37	6dbbea37	Basher Gorse 425	73c0e6bd	79eed608	234c03da		none		cosmetic part	game: no effect on ratings, kind unknown
+k-6dbbea37	6dbbea37	Basher Gorse 425	73c0e6bd	678e7e0f	61868da5		none		cosmetic part	game: no effect on ratings, kind unknown
+k-6dbbea37	6dbbea37	Basher Gorse 425	73c0e6bd	bd041775	d5107d59		none		cosmetic part	game: no effect on ratings, kind unknown
+k-9d09b5d0	9d09b5d0	Black Eagle Import Kalinga .50	29eb8ae0	0ee68bd5	9e79d775		none		finish	inferred
+k-d6856f41	d6856f41	Black Eagle Import M306 TMR	cf339c0d	0ee68bd5	1b9d1c2a		none		finish	inferred
+k-5a297b68	5a297b68	Brainwasher 1922	63701876	0ee68bd5	5dda83f0		none		finish	inferred
+k-4024a027	4024a027	Bruiser Super400	a4c51aae	0ee68bd5	676dffc4		none		finish	inferred
+k-db02c2bc	db02c2bc	Buntosaurus Bat	a856495a	0ee68bd5	a964769a		none		finish	inferred
+k-818f19bc	818f19bc	Caminos Signature K17	5875b5dc	0ee68bd5	3f55d94b		none		finish	inferred
+k-6267136c	6267136c	Candy Suxxx Bat		0ee68bd5	4626b984		none		finish	inferred
+k-24708d4a	24708d4a	Cargo H&L .38	b0942fb7	0ee68bd5	c5b928c8		none		finish	inferred
+k-38065d83	38065d83	Chromium W-10	241c85a2	0ee68bd5	adcafafa		none		finish	inferred
+k-38065d83	38065d83	Chromium W-10	241c85a2	853e480b	c892777a	weaponmod_smg_micro_muzzle_suppressor_01	internal	Little Friend W-10	muzzle	slot
+k-7ac01354	7ac01354	Chronic Vatra	5ea6e528	0ee68bd5	ad3aa4ee		none		finish	inferred
+k-2f1c94e7	2f1c94e7	Clunker 556	298d4e30	0ee68bd5	770d821f		none		finish	inferred
+k-d127a8df	d127a8df	Cockroach Xtreme 556	298d4e30	0ee68bd5	3b71a002		none		finish	inferred
+k-62dd0d81	62dd0d81	Cold War 556	298d4e30	0ee68bd5	3a443132		none		finish	inferred
+k-f7d3f9b2	f7d3f9b2	Conspiracist Type 9	817f229b	0ee68bd5	e4fc47b9		none		finish	inferred
+k-51d3a2e9	51d3a2e9	Convict Kalinga .50	29eb8ae0	0ee68bd5	d7f54100		none		finish	inferred
+k-5e50e4e2	5e50e4e2	Copperheads W-14	77080f3e	0ee68bd5	1ffe68d8		none		finish	inferred
+k-5e50e4e2	5e50e4e2	Copperheads W-14	77080f3e	06134d10	56ea7fcb		none		cosmetic part	game: no effect on ratings, kind unknown
+k-5e50e4e2	5e50e4e2	Copperheads W-14	77080f3e	4361af5a	b80bbf64		none		cosmetic part	game: no effect on ratings, kind unknown
+k-5e50e4e2	5e50e4e2	Copperheads W-14	77080f3e	3890964e	e1861820		none		cosmetic part	game: no effect on ratings, kind unknown
+k-56d31b70	56d31b70	Couch Potato Mustang .357	63900e61	0ee68bd5	a440df9c		none		finish	inferred
+k-a9d4522f	a9d4522f	CPD Moreland 850	f238661c	0ee68bd5	b8559ce9		none		finish	inferred
+k-9da186b7	9da186b7	Crabshack VF5	9b877501	0ee68bd5	4e2186ba		none		finish	inferred
+k-d1f59b29	d1f59b29	Cruel Huntsman's SM-69	3db03763	0ee68bd5	167a7210		none		finish	inferred
+k-d1f59b29	d1f59b29	Cruel Huntsman's SM-69	3db03763	cf09765a	b3d80caa		none	Gun Nut SMS-01	sight	slot
+k-b8c92e0f	b8c92e0f	Cursed Knife	8d6185fc	0ee68bd5	941da6c5		none		finish	inferred
+k-80cdcb78	80cdcb78	Darknite Drifter	3a7f4de1	0ee68bd5	51a4f3ce		none		finish	inferred
+k-53371ed1	53371ed1	Dazzler DW-9	42a2194a	0ee68bd5	62b9607b		none		finish	inferred
+k-a8151ff9	a8151ff9	Deadringer 1922	63701876	0ee68bd5	71cf4563		none		finish	inferred
+k-11a1b24a	11a1b24a	Dirty Drifter	3a7f4de1	0ee68bd5	1b1461fd		none		finish	inferred
+k-d6587a06	d6587a06	Donnie's H&L .38	b0942fb7	0ee68bd5	0c921df5		none		finish	inferred
+k-50f88a6e	50f88a6e	Donnie's Knife	8d6185fc	0ee68bd5	b2e13713		none		finish	inferred
+k-c40f3ec4	c40f3ec4	Double Cross Vatra	5ea6e528	0ee68bd5	ac7ce0ce		none		finish	inferred
+k-ec0bdc6a	ec0bdc6a	Drug Mule KZ-59	5dd5e66d	0ee68bd5	fd304c78		none		finish	inferred
+k-9e7557a0	9e7557a0	Dumpster K17 MCD	58a6daa2	0ee68bd5	98cbda0f		none		finish	inferred
+k-599a84fe	599a84fe	Duval Signature ES9	362c337e	0ee68bd5	245634f2		none		finish	inferred
+k-520e3438	520e3438	DWNPLY's K17	5875b5dc	0ee68bd5	9a3cd686		none		finish	inferred
+k-4e1ccd51	4e1ccd51	EJ's K17	5875b5dc	ae484dbf	4e23813b		none		cosmetic part	game: no effect on ratings, kind unknown
+k-4e1ccd51	4e1ccd51	EJ's K17	5875b5dc	678e7e0f	78345c4a		none		cosmetic part	game: no effect on ratings, kind unknown
+k-4e1ccd51	4e1ccd51	EJ's K17	5875b5dc	bd041775	84ccdeaa		none		cosmetic part	game: no effect on ratings, kind unknown
+k-bfab262	0bfab262	Eris Fresh DSG	3b209582	0ee68bd5	c7f245c4		none		finish	inferred
+k-2679e44	02679e44	Explorer's Knife	ec26da4a	0ee68bd5	681f294d		none		finish	inferred
+k-73196453	73196453	FIB SM-69	3db03763	0ee68bd5	248adf37		none		finish	inferred
+k-79e5735b	79e5735b	Final Chapter KVGA-12	62315124	0ee68bd5	88ac8757		none		finish	inferred
+k-e6e3a4e2	e6e3a4e2	Final Chapter Shortstraw	dd26fa33	0ee68bd5	fb8d98b5		none		finish	inferred
+k-e6e3a4e2	e6e3a4e2	Final Chapter Shortstraw	dd26fa33	31cd13b0	2ce115fa	weaponmod_shotgun_double_barrel_sawed_02	internal		barrel	slot
+k-369e5c7	0369e5c7	Fincredible Laird 350	13a8dc79	0ee68bd5	89b39046		none		finish	inferred
+k-1d0118bb	1d0118bb	Firebreak SM-69	3db03763	0ee68bd5	075863e3		none		finish	inferred
+k-9c1bf672	9c1bf672	Francisco's LMG 6	f2fb85f4	0ee68bd5	7cac9450		none		finish	inferred
+k-879291fc	879291fc	Furry DW-9	42a2194a	0ee68bd5	3ede84a7		none		finish	inferred
+k-64572c77	64572c77	Gil's Kalinga .50	29eb8ae0	0ee68bd5	32ef59a2		none		finish	inferred
+k-e292b5	00e292b5	GRX 556	298d4e30	0ee68bd5	625d435a		none		finish	inferred
+k-e2d331af	e2d331af	Guardia Brothers FRA	d20c3144	0ee68bd5	38cbcda5		none		finish	inferred
+k-6856d78e	6856d78e	Guardia Brothers VF5	9b877501	0ee68bd5	a335fedb		none		finish	inferred
+k-9ba43839	9ba43839	Gun Nut SMS-01	c4e9d4ed	0ee68bd5	ca0585ad		none		finish	inferred
+k-9ba43839	9ba43839	Gun Nut SMS-01	c4e9d4ed	cf09765a	b3d80caa		none	Cruel Huntsman's SM-69	sight	slot
+k-ec552a26	ec552a26	Hellspawn Comshot 12	8a47693c	0ee68bd5	eb8580a1		none		finish	inferred
+k-1fff4d15	1fff4d15	Honky Tonk Mustang .357	63900e61	0ee68bd5	0046d95b		none		finish	inferred
+k-1fff4d15	1fff4d15	Honky Tonk Mustang .357	63900e61	853e480b	3e5de90c	weaponmod_revolver_magnum_muzzle_regular_01	internal		muzzle	slot
+k-1fff4d15	1fff4d15	Honky Tonk Mustang .357	63900e61	cf09765a	74ee30e6	weaponmod_revolver_magnum_sight_dot_01	internal		sight	slot
+k-d6f81ae	0d6f81ae	Hostile Super400	a4c51aae	0ee68bd5	f1b2af2c		none		finish	inferred
+k-d6f81ae	0d6f81ae	Hostile Super400	a4c51aae	853e480b	89a1becb	weaponmod_shotgun_combat_muzzle_bespoke_01	internal		muzzle	slot
+k-d6f81ae	0d6f81ae	Hostile Super400	a4c51aae	cf09765a	27bfc105		none		sight	slot
+k-50b817d4	50b817d4	Hunter's Laird 350	13a8dc79	0ee68bd5	f6a483fc		none		finish	inferred
+k-f80bfc1e	f80bfc1e	IAA SMS-01	c4e9d4ed	0ee68bd5	591d6e26		none		finish	inferred
+k-e96513dc	e96513dc	Internal Affairs FF-SR	2f824957	0ee68bd5	2696c367		none		finish	inferred
+k-3761eb13	3761eb13	Iron & Oak WCR1	40c2bfb8	0ee68bd5	359d99a9		none		finish	inferred
+k-811509a3	811509a3	Island Poacher FF-50	f6f083a9	0ee68bd5	3d837f66		none		finish	inferred
+k-811509a3	811509a3	Island Poacher FF-50	f6f083a9	cf09765a	1b24bf48		none		sight	slot
+k-e7a27cdf	e7a27cdf	Jack Sheepe H&L .38	b0942fb7	0ee68bd5	1908e3f8		none		finish	inferred
+k-f2abae5d	f2abae5d	Killtelligence SM-69	3db03763	0ee68bd5	5d6ba0a0		none		finish	inferred
+k-cfe4614a	cfe4614a	Kingfishers Akulus	a96d4140	0ee68bd5	bff60359		none		finish	inferred
+k-cfe4614a	cfe4614a	Kingfishers Akulus	a96d4140	cf09765a	ea4d9bee		none		sight	slot
+k-639ca278	639ca278	Kingfishers Laird 350	13a8dc79	0ee68bd5	898b8ec7		none		finish	inferred
+k-639ca278	639ca278	Kingfishers Laird 350	13a8dc79	cf09765a	46525146		none		sight	slot
+k-cb1ac53	0cb1ac53	Kingfishers W-22	5694b416	0ee68bd5	be6bdff7		none		finish	inferred
+k-4cd636ac	4cd636ac	Kingpin Heathen	1cdd313e	0ee68bd5	cdd37227		none		finish	inferred
+k-60daf863	60daf863	Kolt & Associates 556	298d4e30	0ee68bd5	895726b2		none		finish	inferred
+k-2734929a	2734929a	Kolt & Associates Vatra	5ea6e528	0ee68bd5	b1dc101d		none		finish	inferred
+k-c487db86	c487db86	La Polilla Negra KZ-59	5dd5e66d	0ee68bd5	4673985f		none		finish	inferred
+k-9f65abb0	9f65abb0	La Polilla Negra VF-G1	b371b958	0ee68bd5	13344fd4		none		finish	inferred
+k-dae3171d	dae3171d	Little Cuba Hind	01b42dd9	0ee68bd5	5ac61449		none		finish	inferred
+k-555e2464	555e2464	Little Friend W-10	241c85a2	0ee68bd5	813a00c0		none		finish	inferred
+k-555e2464	555e2464	Little Friend W-10	241c85a2	853e480b	c892777a	weaponmod_smg_micro_muzzle_suppressor_01	internal	Chromium W-10	muzzle	slot
+k-f71dd6de	f71dd6de	Low Point Nipper .38	a0f6d6a7	0ee68bd5	b071d760		none		finish	inferred
+k-b45b016e	b45b016e	Lyle's H&L .38	b0942fb7	0ee68bd5	ea33b33b		none		finish	inferred
+k-3a6bbcfc	3a6bbcfc	Mahi Nipper .38	a0f6d6a7	0ee68bd5	014180b5		none		finish	inferred
+k-d7979f08	d7979f08	Marabunta Grande Hobo	f6a49c8c	0ee68bd5	40c23f28		none		finish	inferred
+k-6ff3db61	6ff3db61	Marabunta Grande KZ-59	5dd5e66d	0ee68bd5	9a89da0c		none		finish	inferred
+k-ffb3151d	ffb3151d	Marabunta Grande Type 9	817f229b	0ee68bd5	4220ec54		none		finish	inferred
+k-17f9fed	017f9fed	Martha's 1922	63701876	0ee68bd5	a69798cb		none		finish	inferred
+k-dcc553c	0dcc553c	Mercenary LMG 6	f2fb85f4	0ee68bd5	f21d9055		none		finish	inferred
+k-dcc553c	0dcc553c	Mercenary LMG 6	f2fb85f4	7e1b9df0	ad38d1c4	weaponmod_heavy_gpmg_accs_cover_01	internal		accessory	slot
+k-dcc553c	0dcc553c	Mercenary LMG 6	f2fb85f4	853e480b	68fe437a	weaponmod_heavy_gpmg_muzzle_bespoke_02	internal		muzzle	slot
+k-e0fb4976	e0fb4976	Midlife Crisis VF5	9b877501	0ee68bd5	59a1259b		none		finish	inferred
+k-9d587f85	9d587f85	Mister Mangrove Laird 350	13a8dc79	0ee68bd5	5a88d173		none		finish	inferred
+k-9d587f85	9d587f85	Mister Mangrove Laird 350	13a8dc79	ae484dbf	86240392		none		cosmetic part	game: no effect on ratings, kind unknown
+k-9d587f85	9d587f85	Mister Mangrove Laird 350	13a8dc79	cf09765a	84f820c8		none		sight	slot
+k-95ce7b6c	95ce7b6c	Money Bag 1922	63701876	0ee68bd5	637628b1		none		finish	inferred
+k-7334a196	7334a196	Moneymaker W-10	241c85a2	0ee68bd5	da0e37f8		none		finish	inferred
+k-95587c52	95587c52	Monty's 1922	63701876	0ee68bd5	f6a3db44		none		finish	inferred
+k-616263a	0616263a	Mossy Mediator	e685e32f	0ee68bd5	ad5825cb		none		finish	inferred
+k-4c727943	4c727943	Neon Sunset Type 9	817f229b	0ee68bd5	803d21a7		none		finish	inferred
+k-619a96e0	619a96e0	Nightmare KZ-59	5dd5e66d	0ee68bd5	81fb319f		none		finish	inferred
+k-64c5a615	64c5a615	Nite Raptor K17	5875b5dc	0ee68bd5	07d4fef1		none		finish	inferred
+k-fe7650ac	fe7650ac	Nitepower AZ1200	2e40179c	0ee68bd5	b74afda7		none		finish	inferred
+k-2c65966e	2c65966e	Pete's KZ-59	5dd5e66d	0ee68bd5	e5e386a2		none		finish	inferred
+k-21c5830f	21c5830f	Pocketblast DSG	3b209582	0ee68bd5	a67fb861		none		finish	inferred
+k-21c5830f	21c5830f	Pocketblast DSG	3b209582	cf09765a	0f8913c2		none		sight	slot
+k-97e22c2f	97e22c2f	PTT Youngin$ K17	5875b5dc	0ee68bd5	ab1b5fad		none		finish	inferred
+k-f823d5f4	f823d5f4	Quarter Mile ES9	362c337e	0ee68bd5	6c02da1f		none		finish	inferred
+k-70c4d65d	70c4d65d	Raul's 1922	63701876	0ee68bd5	88a07490		none		finish	inferred
+k-2d4b3165	2d4b3165	Raul's CQB 556	298d4e30	0ee68bd5	bdc3972f		none		finish	inferred
+k-8af6ecb7	8af6ecb7	Raul's Heist 556	298d4e30	0ee68bd5	cdbd3722		none		finish	inferred
+k-dbcadd80	dbcadd80	Redneck W-22	5694b416	0ee68bd5	b7e16299		none		finish	inferred
+k-dd6a1fb3	dd6a1fb3	Ride Free H&L .38	b0942fb7	0ee68bd5	56a5ab09		none		finish	inferred
+k-20f85842	20f85842	Rogue Alpha DRX	9fcad864	0ee68bd5	def4729c		none		finish	inferred
+k-71500633	71500633	Roxy's W-10	241c85a2	0ee68bd5	048e8369		none		finish	inferred
+k-e60b1c1f	e60b1c1f	Russo's 1922	63701876	0ee68bd5	91c2ccb8		none		finish	inferred
+k-1eac0ce3	1eac0ce3	San4San Gorse 425	73c0e6bd	0ee68bd5	2e8203df		none		finish	inferred
+k-c8db537a	c8db537a	San4San K17	5875b5dc	0ee68bd5	acaf1608		none		finish	inferred
+k-e4e24e72	e4e24e72	San4San KZ-59	5dd5e66d	0ee68bd5	41470db1		none		finish	inferred
+k-26f10c5	026f10c5	Sand Storm ES9	362c337e	0ee68bd5	a9e4615a		none		finish	inferred
+k-e2e00556	e2e00556	Scrapper VF5C	edda1bf8	0ee68bd5	eadef23c		none		finish	inferred
+k-e2e00556	e2e00556	Scrapper VF5C	edda1bf8	cf09765a	c94cf542		none		sight	slot
+k-6980d289	6980d289	Shack Attack W-14	77080f3e	0ee68bd5	3e8fb82c		none		finish	inferred
+k-8d73e454	8d73e454	Shark Knife	ec26da4a	0ee68bd5	5f616825		none		finish	inferred
+k-f1652289	f1652289	Smuggler Gorse 425	73c0e6bd	0ee68bd5	b129f3df		none		finish	inferred
+k-6e8770ba	6e8770ba	Soldier's Combat Knife	4969611c	0ee68bd5	101d9703		none		finish	inferred
+k-a9f3c6b	0a9f3c6b	Spangled Vatra	5ea6e528	0ee68bd5	0b6731b0		none		finish	inferred
+k-eb9aede	0eb9aede	Stoner K17 MCD	58a6daa2	bd041775	0fc8df1a		none		cosmetic part	game: no effect on ratings, kind unknown
+k-eb9aede	0eb9aede	Stoner K17 MCD	58a6daa2	06134d10	36a6f6b3		none		cosmetic part	game: no effect on ratings, kind unknown
+k-4b9fc780	4b9fc780	Swamp Bait Akulus	a96d4140	0ee68bd5	4f5a794b		none		finish	inferred
+k-83c4ecc5	83c4ecc5	Tallaloko Knife	8d6185fc	0ee68bd5	3a41926a		none		finish	inferred
+k-ab657cd9	ab657cd9	The Guardian ES18	b46f4efe	0ee68bd5	515941c2		none		finish	inferred
+k-fa45f3cf	fa45f3cf	The Patriarch DRX	9fcad864	0ee68bd5	2a97d204		none		finish	inferred
+k-94be96	0094be96	The Silver 1922	63701876	0ee68bd5	061aa481		none		finish	inferred
+k-92ac39dc	92ac39dc	Throttler Verro	218cbd7d	0ee68bd5	5d7f4609		none		finish	inferred
+k-e467d276	e467d276	Turnt Nipper .38	a0f6d6a7	0ee68bd5	f5dec613		none		finish	inferred
+k-b042ca80	b042ca80	Twin's Laird 350	13a8dc79	0ee68bd5	71dd5b1f		none		finish	inferred
+k-b042ca80	b042ca80	Twin's Laird 350	13a8dc79	ae484dbf	c1d65115		none		cosmetic part	game: no effect on ratings, kind unknown
+k-b042ca80	b042ca80	Twin's Laird 350	13a8dc79	cf09765a	2d6bfe47	weaponmod_sniper_country_sight_dot_01	internal		sight	slot
+k-71ce2f14	71ce2f14	Tyrone's W-10	241c85a2	0ee68bd5	b0ec301e		none		finish	inferred
+k-a634a68b	a634a68b	Unpacked Comshot 12	8a47693c	0ee68bd5	9c4f1109		none		finish	inferred
+k-1cdb2cbb	1cdb2cbb	Vice City Heathen	1cdd313e	0ee68bd5	d0748d27		none		finish	inferred
+k-fc3c459d	fc3c459d	Watcher Pro Moreland 850	f238661c	0ee68bd5	612954b0		none		finish	inferred
+k-d93f5080	d93f5080	Woodhatch Longshot	6ee185ac	0ee68bd5	b782a921		none		finish	inferred
+k-4b76ed28	4b76ed28	Zodiac Nipper .38	a0f6d6a7	0ee68bd5	985cee32		none		finish	inferred

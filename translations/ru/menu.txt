@@ -1,0 +1,857 @@
+# Leonida Collectibles, Русский (ru): menu.txt
+# Buttons, headings, counters and other short texts of the menu and the map. Changes with most updates.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+Hold: Teleport = Удерживать: телепорт
+Off the map = Убрать с карты
+Tour = Экскурсия
+Remove route = Удалить маршрут
+Set route = Задать маршрут
+Hide = Скрыть
+Press again to reveal = Нажмите ещё раз, чтобы отобразить
+Reveal this one = Показать этот
+Mark as not done = Пометить как «не выполнено»
+Mark as done = Пометить как выполненное
+
+# Please check: nobody who speaks this language has read this translation yet.
+Remove from Collected = Убрать из собранного
+
+Hide the code = Скрыть код
+Chapter %d = Глава %d
+place %d of %d = место %d из %d
+It is somewhere in a circle of %d m. = Это где-то в окружности %d м.
+Cancel = Отменить
+To do = Что нужно сделать
+The game only keeps a count here. = Здесь игра лишь ведет подсчет.
+Base Model Stats = Характеристики базовой модели
+Off-road = Бездорожье
+Street = Улица
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as collected? = Отметить как собранное?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Remove from Collected? = Убрать из собранного?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark = Отметить
+
+Speed = Скорость
+Acceleration = Ускорение
+Asphalt Handling = Обработка асфальта
+Off-Road Handling = Управляемость на бездорожье
+Strength = Сила
+The game does not say if a mission is running, so this stays off. = В игре нет информации о том, выполняется ли миссия, поэтому эта опция остается отключенной.
+Not during a mission. = Не во время выполнения задания.
+Not right now. = Не сейчас.
+Story Missions = Сюжетные миссии
+Story mission %d = Сюжетная миссия %d
+Optional task %d = Дополнительное задание %d
+Press again to reveal the name and description. = Нажмите ещё раз, чтобы отобразить название и описание.
+Not done yet, so its name and description are hidden. = Еще не готово, поэтому его название и описание скрыты.
+More without a name yet: they only show in the count = Еще больше без названия: они отображаются только в подсчете
+Completionist = Полное прохождение
+Every piece a store sells, each colour on its own. = Каждый товар, продаваемый в магазине, представлен в отдельном цвете.
+Open set = Открытое множество
+Close set = Плотно расположенный набор
+
+# Please check: nobody who speaks this language has read this translation yet.
+Card set, %d of %d collected = Набор карточек, собрано %d из %d
+
+%d missing = Отсутствует %d
+The closest: %s, %s = Наиболее близкие: %s, %s
+(hidden mission) = (скрытая миссия)
+Jobs = Задания
+By set = По набору
+All cards = Все карты
+Hidden to avoid spoilers. = Скрыто, чтобы избежать спойлеров.
+Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings. = Раздел «Сюжет и задания» скрыт, чтобы избежать спойлеров. Его можно включить в настройках.
+Missions are hidden and not tracked, to avoid spoilers. To track them, open the menu (%s) and turn on Story & Tasks in Settings. = Миссии скрыты и не отслеживаются во избежание спойлеров. Чтобы включить отслеживание, откройте меню (%s) и активируйте пункт «Сюжет и задания» в настройках.
+Needed for 100% = Требуется для достижения 100%
+Close without a change = Закрыть без изменений
+%s of %s sets = %s из наборов %s
+%s of %s cards = Карты %s из серии %s
+%s of %s doubloons = %s из дублонов %s
+%s of %s = %s из %s
+For 100%%: %s = Для 100%%: %s
+Part of the 300 stunts for 100% = Одна из 300 трюков для достижения 100 %
+Not needed for 100% = Не требуется для 100 %
+Without missions while they are hidden. = Без заданий, пока они находятся в скрытом состоянии.
+Everything this mod can track. = Всё, что может отслеживать этот мод.
+Category = Категория
+Sort by = Сортировать по
+Off-road number = Номер внедорожника
+Street number = Номер дома
+No stats = Статистика отсутствует
+
+# Please check: nobody who speaks this language has read this translation yet.
+What you collected and did in this session and in the ones before. = Что вы собрали и выполнили в этой и прошлых сессиях.
+
+The colour of each list's icons on the map. = Цвет значков каждого списка на карте.
+Icon Colours = Цвета значков
+Completionist: %s = «Комплетист»: %s
+How this list is counted = Как формируется этот список
+The game says = В игре говорится:
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected in the mod = Собрано в моде
+
+Why = Почему
+What you can do = Что вы можете сделать
+Both counts match = Оба пункта совпадают
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 not marked as collected yet = Ещё не отмечено как собранное: 1
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d not marked as collected yet = Ещё не отмечено как собранное: %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 too many marked as collected = Лишнее в собранном: 1
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d too many marked as collected = Лишнее в собранном: %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+You mark this list yourself = Этот список вы отмечаете сами
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marked as collected = Отмечаются собранными автоматически
+
+Only a total = Всего
+Two different counts = Два разных счёта
+No count = Без подсчёта
+No list = Список отсутствует
+Not read yet = Еще не прочитал
+The cause isn't known yet. = Причина пока неизвестна.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game only gives a total here, not which ones. When it goes up, the mod marks the closest one, so those from before the mod can be missing. = Игра даёт здесь только общее число, а не конкретные места. Когда оно растёт, мод отмечает ближайшее, поэтому найденного до установки мода может не быть.
+
+The game says for each one whether you have it. = В игре для каждого из них указано, есть ли он у вас.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark the ones you have as collected: %s on an entry. = Отметьте как собранное то, что у вас есть: %s на записи.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Look through Collected and remove what you don't have. = Просмотрите «Собрано» и уберите то, чего у вас нет.
+
+# Please check: nobody who speaks this language has read this translation yet.
+You marked %d of them yourself. One of those may be wrong. = Отмечено вами вручную: %d. Возможно, одна из отметок ошибочна.
+
+The game also counts places that are not among the 39 for 100%%: %d of yours. = Игра также учитывает места, которые не входят в число 39 для вашего кода 100%%: %d.
+The mod can't tell %d of the standouts apart for certain yet. = Модификация пока не может с уверенностью отличить %d от других выдающихся моделей.
+The game only keeps the amount you have earned. = В игре сохраняется только та сумма, которую вы заработали.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game counts full decks. The animals on them are marked automatically. = Игра считает полные колоды. Животные на картах отмечаются автоматически.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game counts complete sets. The cards are marked as collected automatically, one by one. = Игра считает полные наборы. Карточки отмечаются собранными автоматически, по одной.
+
+The game counts every task. This list only has the ones with a name. = В игре учитываются все задания. В этом списке перечислены только те из них, у которых есть название.
+opponents = противники
+games = игры
+decks = палубы
+animals = животные
+tasks = задачи
+tasks with a name = задачи с именем
+magazines = журналы
+banks = банки
+The totals match, but the game doesn't say which ones you have. = Итоговые цифры совпадают, но в игре не указано, какие именно у вас есть.
+The shortcuts of this mod, for keyboard and controller. = Сочетания клавиш и кнопок этого мода для клавиатуры и контроллера.
+What shows on the game's map. = Что отображается на карте игры.
+Already used by "%s". This one stays off until you pick another. = Уже используется «%s». Этот вариант останется отключенным, пока вы не выберете другой.
+Standout Stats = Выдающиеся статистические показатели
+Also near this place = Также неподалеку от этого места
+Security = Безопасность
+Take value = Принять значение
+Key valuables = Основные ценности
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game marks this one itself = Игра сама это отмечает
+
+Hover cards on = Включить всплывающие карточки
+Hover cards off = Отключить всплывающие карточки
+Collectibles on = Предметы коллекционирования на
+Collectibles off = Отключить коллекционные предметы
+Collectibles on once you close the map = Коллекционные предметы появляются, как только вы закроете карту
+Collectibles off once you close the map = Предметы коллекции исчезают после закрытия карты
+Collectibles are off. Press %s to show them = Коллекционные предметы скрыты. Нажмите %s, чтобы их отобразить
+Collectibles are off in the mod's settings = В настройках мода отключена функция «Коллекционные предметы»
+They are hidden now: press %s on the open map. = Сейчас они скрыты: нажмите %s на открытой карте.
+They are hidden now, see the settings. = Сейчас они скрыты, посмотрите в настройках.
+Ready. No list is switched on for the map. = Готово. Для этой карты не включен ни один список.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Press again: yes, I collected it = Нажмите ещё раз: да, собрано
+
+Press again: yes, take it away = Нажмите ещё раз: да, уберите это
+
+# Please check: nobody who speaks this language has read this translation yet.
+collected = собрано
+
+Missing = Отсутствует
+Other kinds = Другие виды
+Has it all = Здесь есть всё
+Play as %s once = Сыграйте за персонажа %s один раз
+Could not be read = Не удалось прочитать
+Nothing here = Здесь ничего нет
+Also here: %s = Также здесь: %s
+The menu can show its code. = В меню может отображаться его код.
+Tops = Топы
+Jackets = Куртки
+Pants = Брюки
+Dresses = Платья
+Swimwear = Купальники
+Shoes = Обувь
+Hats = Шляпы
+Masks = Маски
+Glasses = Очки
+Jewelry = Ювелирные изделия
+Clothing Stores = Магазины одежды
+Shoe Stores = Магазины обуви
+Gun Stores = Магазины оружия
+Small Shops = Небольшие магазины
+Needed to complete = Необходимо для завершения
+%d of %d taken = %d из %d взято
+%d things = %d — разные вещи
+1 thing = 1 вещь
+Taken = Снято
+Not taken = Не принято
+not certain = не уверен
+The mod can't see which of these you have already taken. = Мод не может определить, какие из них вы уже взяли.
+It isn't clear yet what the game wants from a store. To be safe, take the register and the safe, if there is one. = Пока не совсем понятно, что именно требуется в магазине для прохождения игры. На всякий случай заберите кассу и сейф, если он есть.
+Luxury watch = Роскошные часы
+Cash = Наличные
+Cash drawer = Кассовый ящик
+Vault = Хранилище
+Back room safe = Сейф в подсобном помещении
+What is on display = Что представлено на выставке
+Jewelry and goods = Ювелирные изделия и товары
+Your VISE lacks something this mod needs. Please update VISE to 1.0.1 or newer: until then, parts of the mod may be missing or not work. = В вашей версии VISE отсутствует функция, необходимая для работы этого мода. Пожалуйста, обновите VISE до версии 1.0.1 или более поздней: до тех пор некоторые элементы мода могут отсутствовать или не работать.
+Not known = Неизвестно
+The sources disagree on whether the things marked as not certain are needed. = Источники расходятся во мнениях относительно того, нужны ли те вещи, которые отмечены как «неопределённые».
+The list has %d with a name, %d of them done. = В списке указаны модели %d с указанием названия и %d, которые уже изготовлены.
+At least 273 different ones are known. The game does not show a total. = Известно как минимум 273 различных варианта. В игре общее количество не отображается.
+Plays = Пьесы
+For = Для
+Tip = Совет
+Sources disagree on some of this. = Источники расходятся во мнениях по некоторым из этих вопросов.
+
+# Please check: nobody who speaks this language has read this translation yet.
+A robbery only counts for the game when everything was taken. It gives the total, but not the places, so the mod can't mark them. = Ограбление засчитывается в игре, только если забрать всё. Игра даёт общее число, но не места, поэтому мод не может их отметить.
+
+The mod can't read %d of these one by one yet. = Модификация пока не может считывать значения %d по одному.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The mod sees when you open one, and marks those from before that the game still has in its list. Some may be missing there. = Мод видит, когда вы открываете контейнер, и отмечает открытые раньше, если они ещё есть в списке игры. Некоторых там может не быть.
+
+# Please check: nobody who speaks this language has read this translation yet.
+New ones are marked automatically = Новые отмечаются автоматически
+
+# Please check: nobody who speaks this language has read this translation yet.
+Some are marked automatically = Некоторые отмечаются автоматически
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game adds the watches you collected to the style magazines. The magazines in this list are marked as collected automatically. = Игра прибавляет собранные часы к журналам о стиле. Журналы в этом списке отмечаются собранными автоматически.
+
+styles and watches = аксессуары и часы
+The game doesn't say which ones. = В игре не указано, какие именно.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The mod only marks these while the single ones add up to the game's total. For some of them they don't. = Мод отмечает их, только пока сумма отдельных записей совпадает с общим числом в игре. Для некоторых она не совпадает.
+
+Navigate = Навигация
+Vehicles & Weapons = Транспортные средства и оружие
+Nature & Sea = Природа и море
+Almost done = Почти готово
+Finds any spot by its name, or by the name of its list or group. = Находит любое место по его названию или по названию списка или группы, в которую оно входит.
+Go to the matches = Перейти к матчам
+By type = По типу
+
+# Please check: nobody who speaks this language has read this translation yet.
+Puts every setting and keybind back to default. What is marked as collected stays. = Возвращает все настройки и клавиши к исходным. Отмеченное как собранное останется.
+
+Reset all settings? = Сбросить все настройки?
+
+# Please check: nobody who speaks this language has read this translation yet.
+What is marked as collected stays as it is. = Отмеченное как собранное останется без изменений.
+
+The game's number has the kinds of fish in it: %d animals and %d fish. = В номере игры указаны виды рыб: животные %d и рыбы %d.
+Misc = Разное
+No store sells it. It may come from a mission, a gift or loot. = В магазинах его не продают. Его можно получить в миссии, в качестве подарка или в качестве добычи.
+The game has these under Fast Food Joints, not on its Stick Ups list. = В игре они указаны в разделе «Заведения быстрого питания», а не в списке «Ограбления».
+The game may also count drive-throughs here: you robbed %d of them. They are under Misc. = В игре здесь также могут учитываться «драйв-сквозь»: вы лишили %d возможности их совершать. Они находятся в разделе «Разное».
+Close the map: the teleport starts then = Закройте карту: после этого начнётся телепортация
+Ready. = Готово.
+Copy link = Скопировать ссылку
+From chapter 2 on = Начиная со 2-й главы
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game marks this one itself. Is it wrong? Please send a report: Settings, Report a Problem. = Игра сама это отмечает. Ошибка? Пожалуйста, отправьте отчёт: «Настройки», «Сообщить о проблеме».
+
+Please send a report: Settings, Report a Problem. = Пожалуйста, отправьте отчет: «Настройки», «Сообщить о проблеме».
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marks as collected = Отмечается собранным автоматически
+
+Writes what a report needs to vise.log. Then run report.bat from the mod's download. = Запишите в файл vise.log, что должно содержаться в отчете. Затем запустите файл report.bat из загруженного мода.
+How it works = Как это работает
+Press the button here, then run report.bat. It puts copies into one zip, shows you what is in it, and opens the mod's page on GitHub. Nothing is sent by itself: you add the zip to your report there, or you don't. = Нажмите кнопку здесь, а затем запустите файл report.bat. Программа соберет копии в один ZIP-архив, покажет его содержимое и откроет страницу мода на GitHub. Сама по себе программа ничего не отправляет: вы сами решаете, добавлять ли этот ZIP-архив в свой отчет или нет.
+What becomes public = Что становится достоянием общественности
+
+# Please check: nobody who speaks this language has read this translation yet.
+Your newest save, vise.log, and the mod's own file with what you collected and your settings, if you leave them in. Your Windows name is taken out of the log. = Ваше последнее сохранение, vise.log и файл мода с собранным и настройками, если вы их оставите. Имя пользователя Windows из журнала удаляется.
+
+Anyone can download the zip from GitHub and keep it, even if the report is deleted later. report.bat explains each file and lets you leave any of them out. = Любой желающий может скачать архив в формате ZIP с GitHub и сохранить его у себя, даже если отчет впоследствии будет удален. В файле report.bat дано описание каждого файла, и вы можете исключить из процесса любой из них.
+Details were added to vise.log. Now run report.bat from the mod's download: it shows what it packs before anything becomes public. = В файл vise.log добавлены подробные сведения. Теперь запустите файл report.bat из загруженного мода: он покажет, что именно упаковывается, прежде чем что-либо станет общедоступным.
+Menu Guide = Руководство по меню
+What the signs and colours in this menu mean, and which version this is. = Что означают значки и цвета в этом меню, и какая это версия.
+Green numbers and bars = Зелёные цифры и столбцы
+What the game needs for 100%. = Что нужно для прохождения игры на 100 %.
+Gold numbers and bars = Золотые монеты и слитки
+Everything there is: what 100% needs, and all the rest. = Там есть всё: то, что нужно на 100 %, и всё остальное.
+Green check beside a gold number = Зеленая галочка рядом с золотым числом
+Enough for 100% already. Only completionists need the rest. = Этого уже хватит на 100 %. Остальное нужно только тем, кто стремится пройти игру на 100 %.
+Check at the end = Проверьте в конце
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected, or a list with nothing left. = Собрано, или список, в котором ничего не осталось.
+
+Map sign = Указатель на карте
+This list shows on the game's map right now. = Этот список в данный момент отображается на карте игры.
+Good to know = Полезно знать
+The numbers are right, and something about them is explained. = Цифры верны, и в них есть нечто, что поддается объяснению.
+Look here = Посмотрите сюда
+The game and the mod count differently, or something can go wrong. Open it to read why. = Игра и мод подсчитывают результаты по-разному, иначе могут возникнуть проблемы. Откройте, чтобы узнать, почему.
+Pale entries = Бледные записи
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected already, or no longer possible. = Уже собрано или больше невозможно.
+
+Version %s = Версия %s
+Looking for updates needs the mod's add-on. = Для проверки обновлений требуется дополнение мода.
+Looking for a newer version... = Ищу более новую версию...
+Couldn't check for updates. Try again later. = Не удалось проверить наличие обновлений. Попробуйте позже.
+Version %s is out: run update.bat. = Вышла версия %s: запустите файл update.bat.
+You have the newest version. = У вас установлена самая новая версия.
+The game keeps no total here. This is how many it says you have, one by one. = В игре здесь не ведётся общий счёт. Здесь просто указано, сколько у вас есть — по одному за раз.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game counts the places of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Игра считает места одной машины, но не говорит, какие именно. Все они отмечаются автоматически, когда машина собрана.
+
+The same as Variants under Collections in the game. The number under Progress, Weapons is a different count. = То же самое, что и «Варианты» в разделе «Коллекции» в игре. Число в разделах «Прогресс» и «Оружие» — это другой подсчёт.
+
+# Please check: nobody who speaks this language has read this translation yet.
+You marked some yourself = Некоторые отметили вы сами
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marked automatically = Отмечается автоматически
+
+Clothes are tracked from chapter 2 on. Luxury watches count from the start. = Одежда учитывается начиная со 2-й главы. Роскошные часы учитываются с самого начала.
+Typing is experimental = Ввод текста находится на стадии экспериментальной реализации
+Other mods also react to the keys you press here. To avoid that, give their shortcuts keys that aren't letters, or search with a controller. = Другие моды также реагируют на нажатие клавиш в этом окне. Чтобы этого избежать, назначьте для их команд горячие клавиши, не содержащие букв, или используйте для поиска игровой контроллер.
+Partly automatic = Частично автоматический
+
+# Please check: nobody who speaks this language has read this translation yet.
+Most of these are marked automatically. An entry says so when that is not certain. Mark the others yourself. = Большинство отмечается автоматически. Если это не точно, запись об этом говорит. Остальные отметьте сами.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The mod can't read these from the game, so mark the ones you have yourself. = Мод не может прочитать это из игры, поэтому отметьте сами то, что у вас есть.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d entries are marked automatically. The mod can't read the others from the game, so mark those yourself. = Автоматически отмечается %d из %d. Остальные мод не может прочитать из игры, поэтому отметьте их сами.
+
+The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (Settings, Report a Problem). = В игре для каждой записи указано, есть ли она у вас, в том числе и до установки мода. Что-то отсутствует или неверно? Это ошибка: пожалуйста, отправьте отчет (Настройки, Сообщить о проблеме).
+The closest one = Самый близкий
+Within 500 m = В пределах 500 м
+Also close = Также рядом
+%d places = %d знаков
+What Next = Что дальше?
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d more were collected before, and the game doesn't say which ones. Mark those yourself. = Раньше собрано ещё %d, но игра не говорит, что именно. Отметьте это сами.
+
+100% Checklist = Контрольный список «100%»
+Discovery = Открытия
+Optional Tasks = Дополнительные задания
+Side tasks from friends and strangers. = Побочные задания от друзей и незнакомцев.
+Narcotics Fenced = Сбыт наркотиков
+Jewelry Fenced = Сбыт украшений
+Marked Bills = Заклейменные купюры
+Vaults Hit = Попадания в хранилища
+Vehicles Fenced = Сбыт автомобилей
+Each place counts once for Jason and once for Lucia. = Каждое место учитывается один раз для Джейсона и один раз для Люсии.
+Style magazines show new looks. = В модных журналах представлены новые образы.
+Play each arcade game. = Сыграйте в каждую аркадную игру.
+All Stunts = Все трюки
+Closest To You = Ближе всего к тебе
+
+# Please check: nobody who speaks this language has read this translation yet.
+Everything still to collect or do, the closest first. = Всё, что осталось, начиная с ближайшего.
+
+Trading Cards = Коллекционные карточки
+Every single card. = Каждая карточка.
+Fishing Spots = Места для рыбалки
+Report a Problem = Сообщить о проблеме
+Clear = Очистить
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected = Собрано
+
+Back = Назад
+Show on map = Показать на карте
+Remove = Удалить
+
+# Please check: nobody who speaks this language has read this translation yet.
+To collect = Собрать
+
+All = Все
+%d of %d = %d из %d
+Left: = Слева:
+Done = Готово
+Everything Is Done = Всё готово
+Nothing left that counts for 100%. = Не осталось ничего, что имело бы значение на 100 %.
+Code: = Код:
+Codes: = Коды:
+here = здесь
+around here = здесь
+Jason still has to. = Джейсону всё ещё приходится это делать.
+Lucia still has to. = Люсии это ещё предстоит сделать.
+Set: = Набор:
+It is somewhere around here. Look for it. = Это где-то здесь. Поищи.
+It needs a code. The menu can show it. = Для этого нужен код. Его можно посмотреть в меню.
+%s is right here. = %s находится прямо здесь.
+Since last time: %s = С прошлого раза: %s
+The 200 closest spots that still count for 100%, from every list, on the game's map. = 200 ближайших точек, которые по-прежнему приносят 100 % очков, из каждого списка на карте игры.
+Clear the Map = Очистить карту
+Takes every list off the game's map. Your route stays. = Удаляет все списки с карты игры. Ваш маршрут остаётся.
+Spot = Спот
+NE = NE
+SE = SE
+Shop = Магазин
+Stone circle on Mount Kalaga. Opens after the others. = Каменный круг на горе Калага. Открывается позже остальных.
+Range = Диапазон
+Safe = Сейф
+Standout vehicle = Выдающийся автомобиль
+Weapon variant = Вариант оружия
+%d an hour = %d в час
+
+# Please check: nobody who speaks Russian has read this translation yet.
+%d days ago = Дней назад: %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d collected = Собрано: %d
+
+%d h %d min = %d ч %d мин
+
+# Please check: nobody who speaks Russian has read this translation yet.
+%d h ago = %d ч назад
+
+%d matches = Совпадения с %d
+
+# Please check: nobody who speaks Russian has read this translation yet.
+%d min ago = %d мин назад
+
+1 day ago = 1 день назад
+A name, or part of it = Имя или его часть
+Before = До
+Delete = Удалить
+
+# Please check: nobody who speaks this language has read this translation yet.
+Everything on your lists that was marked, by the game or by you. = Всё, что отмечено в ваших списках игрой или вами.
+
+Find any spot by its name, or by the name of its list. = Найдите любое место по его названию или по названию списка, в котором оно находится.
+Not done = Не завершено
+Nothing found. = Ничего не найдено.
+Progress = Прогресс
+Search = Поиск
+Sessions = Сессии
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected and Done = Собрано и выполнено
+
+The game has not given its counts yet. This takes about a minute. = Игра пока не подвела итоги. На это уходит около минуты.
+The game's own count says that this one is done. = Согласно собственному счетчику игры, эта игра завершена.
+The game's own percentage, then and now. = Процент успеха в игре: тогда и сейчас.
+This Session = Данная сессия
+Trophies = Трофеи
+Type = Тип
+Type at least two letters. = Введите не менее двух букв.
+Sort = Сортировать
+List = Список
+How long you have played in this session. = Как долго вы играли в этой сессии.
+Deck: = Палуба:
+
+# Please check: nobody who speaks this language has read this translation yet.
+Test file = Тестовый файл
+
+%d of %d done. = %d из %d выполнено.
+
+# Please check: nobody who speaks this language has read this translation yet.
+This language only shows correctly while the mod's add-on draws the menu. If the menu stays in English: set frame_gen_compat to safe in vise.ini and restart the game. That setting also counts for other mods. = Этот язык отображается правильно, только пока меню рисует дополнение мода. Если меню остаётся на английском: установите для frame_gen_compat значение safe в vise.ini и перезапустите игру. Эта настройка действует и на другие моды.
+
+Extras = Дополнительные материалы
+Styles = Стили
+NW = NW
+SW = SW
+Based on CompletionistVI = На основе CompletionistVI
+Based on Save Garage = На основе Save Garage
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM. = Создано на основе мода «Save Garage» от NotHGM (https://github.com/NotHGM/save-garage). Это модифицированная версия, а не официальная; она не была разработана, проверена или поддерживается NotHGM.
+Before the mission: buy the 7th Avenue Garage in Salton and park one of Lucia's cars in it. = Перед началом миссии: купите гараж на 7-й авеню в Солтоне и припаркуйте в нём одну из машин Люсии.
+Change your shoes. = Смени обувь.
+Closest store: = Ближайший магазин:
+Coupe = Купе
+Don't lose the police too early: that starts a cutscene, and the glitch no longer works. = Не теряйте полицию слишком рано: это запускает видеоролик, и глюк перестанет работать.
+Finish the mission. = Заверши миссию.
+Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is on the Missables page. = Подарки, трофеи и награды за выполнение миссий. Не факт, что вам удастся получить их все. То, что вы можете пропустить, указано на странице «Пропущенные предметы».
+Go back to Dre'Quan and wait for the cutscene. = Вернитесь к Дре'Куану и дождитесь появления видеоролика.
+Go to Suburban. Put any glasses on and off, then change shoes and pants. = Иди в «Suburban». Надень и сними любые очки, а затем переобуйся и переоденься.
+Go to the Eris store and buy any hat. Put it on and take it off again. = Зайдите в магазин «Эрис» и купите любую шляпу. Наденьте её, а затем снова снимите.
+Go to your garage, open the trunk of your car and change into one of the saved outfits. = Пойди в гараж, открой багажник машины и надень один из сохраненных нарядов.
+Locations = Местоположения
+Make a manual save, then play Fresh Evidence as Jason, up to the escape in the speedboat. = Сохраните игру вручную, а затем пройдите миссию «Fresh Evidence» в роли Джейсона до момента побега на скоростном катере.
+Make a manual save, then start Power Play. = Сохраните игру вручную, а затем запустите режим «Power Play».
+Make a manual save, then start Twin Flames as Jason. = Сохраните игру вручную, а затем запустите игру «Twin Flames» в роли Джейсона.
+Once you have the truck, drive it to a store with a dressing room, before you do anything else. = Как только вы получите грузовик, прежде чем делать что-либо другое, отправляйтесь на нём в магазин, где есть примерочная.
+PAGEUP = PgUp
+Piece = Пьеса
+Places = Места
+Play as = Играйте за
+Put on any glasses and take them off again. = Наденьте любые очки и снова снимите их.
+Save a few outfits to the trunk of that car. = Сложите несколько нарядов в багажник этой машины.
+Save the outfit. = Сохранить наряд.
+Save the outfit. The respirator is gone then, the vest and the gloves stay. = Сохраните комплект. Респиратор снимается, а жилет и перчатки остаются.
+Say yes and drive to the hospital. = Согласитесь и отправляйтесь в больницу.
+Switch back to Lucia, open the trunk again and put on the outfit that is not saved. = Вернитесь к Люсии, снова откройте багажник и наденьте наряд, который не был сохранен.
+TBD = Н/Д
+The icons did not load. Load your save again or restart the game. = Значки не загрузились. Загрузите сохранение заново или перезапустите игру.
+The lists are on the map, but without their own icons. A restart of the game may help. = Списки отображаются на карте, но без собственных значков. Возможно, поможет перезапуск игры.
+The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. = Меню и большинство списков: CompletionistVI от bigFloofster (MIT). Все остальные указаны в файле CREDITS.md. Гарантия не предоставляется; вы можете распространять этот файл в соответствии с лицензией GPL-3.0.
+When you are told to steal a vehicle, don't take one on the highway. Jump off the highway: now you have to lose the police. = Если тебе поручат угнать машину, не бери ту, что едет по шоссе. Сверни с шоссе: теперь тебе придётся уходить от полиции.
+Which pages this menu has, and in what order. = Какие страницы входят в это меню и в каком порядке.
+Wide = Широкий
+You still wear the outfit. Go straight to a clothing store and save it. = Ты всё ещё носишь этот наряд. Сразу же отправляйся в магазин одежды и спаси его.
+about = примерно
+chapter %d = главы %d
+not done = не выполнено
+not offered = не предлагается
+
+# Please check: the English text was reworded after this was translated.
+Robbery = Ограбление
+
+# Please check: nobody who speaks this language has read this translation yet.
+accessory = аксессуар
+
+# Please check: nobody who speaks this language has read this translation yet.
+badge or sticker = эмблема или наклейка
+
+# Please check: nobody who speaks this language has read this translation yet.
+exterior decoration = внешний декор
+
+# Please check: nobody who speaks this language has read this translation yet.
+front bumper sirens = мигалки на переднем бампере
+
+# Please check: nobody who speaks this language has read this translation yet.
+front right seat = переднее правое сиденье
+
+# Please check: nobody who speaks this language has read this translation yet.
+interior accessories = аксессуары салона
+
+# Please check: nobody who speaks this language has read this translation yet.
+interior decoration = декор салона
+
+# Please check: nobody who speaks this language has read this translation yet.
+muzzle = дульная насадка
+
+# Please check: nobody who speaks this language has read this translation yet.
+speakers = динамики
+
+# Please check: nobody who speaks this language has read this translation yet.
+wings = антикрылья
+
+# Please check: nobody who speaks this language has read this translation yet.
+All off the map = Убрать все с карты
+
+# Please check: nobody who speaks this language has read this translation yet.
+List all on map = Показать все на карте
+
+# Please check: nobody who speaks this language has read this translation yet.
+A store leaves the map once Lucia and Jason own everything it sells. = Магазин исчезает с карты, когда у Люсии и Джейсона есть всё, что в нём продаётся.
+
+# Please check: nobody who speaks this language has read this translation yet.
+They sell caps, shirts, neck gaiters, bandanas and body armor too. = Здесь также продают кепки, футболки, шарфы-трубы, банданы и бронежилеты.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Gas stations, gyms and stands: sunglasses, and often a shirt or two of their own. = Заправки, спортзалы и лотки: солнцезащитные очки и часто одна-две собственные футболки.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The number is how many are done. = Число показывает, сколько уже собрано полностью.
+
+# Please check: nobody who speaks this language has read this translation yet.
+? of %d, play as Lucia once = ? из %d, сыграйте один раз за Люсию
+
+# Please check: nobody who speaks this language has read this translation yet.
+? of %d, play as Jason once = ? из %d, сыграйте один раз за Джейсона
+
+# Please check: nobody who speaks this language has read this translation yet.
+? of %d, tracked from chapter 2 on = ? из %d, учитывается со 2-й главы
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d owned = есть: %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+nothing here = здесь ничего нет
+
+# Please check: nobody who speaks this language has read this translation yet.
+what this store has could not be read = не удалось прочитать ассортимент этого магазина
+
+# Please check: nobody who speaks this language has read this translation yet.
+Play as Lucia once: the game only shows the wardrobe of the one you play. = Сыграйте один раз за Люсию: игра показывает гардероб только того, за кого вы играете.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Play as Jason once: the game only shows the wardrobe of the one you play. = Сыграйте один раз за Джейсона: игра показывает гардероб только того, за кого вы играете.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Missing: = Не хватает:
+
+# Please check: nobody who speaks this language has read this translation yet.
+It is on a store's list, but the game does not offer it. = Есть в списке магазина, но игра это не предлагает.
+
+# Please check: nobody who speaks this language has read this translation yet.
+It does not count. = Не учитывается.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game does not offer it. = Игра это не предлагает.
+
+# Please check: nobody who speaks this language has read this translation yet.
+It may be a leftover that nobody can get. = Возможно, это остаток, который нельзя получить.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Not enough markers: %d places in view are missing. Zoom in to see them. = Не хватает меток: мест на экране без метки: %d. Приблизьте карту, чтобы их увидеть.
+
+# Please check: nobody who speaks this language has read this translation yet.
+No ratings in the game = В игре нет показателей
+
+# Please check: nobody who speaks this language has read this translation yet.
+Weapon Stats = Характеристики оружия
+
+# Please check: nobody who speaks this language has read this translation yet.
+Damage = Урон
+
+# Please check: nobody who speaks this language has read this translation yet.
+Accuracy = Точность
+
+# Please check: nobody who speaks this language has read this translation yet.
+Handling = Управляемость
+
+# Please check: nobody who speaks this language has read this translation yet.
+Range (gun) = Дальность
+
+# Please check: nobody who speaks this language has read this translation yet.
+cosmetic part = косметическая деталь
+
+# Please check: nobody who speaks this language has read this translation yet.
+Armor plating = Броневые листы
+
+Body armor, level %d of %d = Броня кузова, уровень %d из %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+Bulletproof glass = Пуленепробиваемые стёкла
+
+# Please check: nobody who speaks this language has read this translation yet.
+Bulletproof tires = Пуленепробиваемые шины
+
+# Please check: nobody who speaks this language has read this translation yet.
+Engine stage 1 = Двигатель, ступень 1
+
+# Please check: nobody who speaks this language has read this translation yet.
+Handling part = Деталь управляемости
+
+# Please check: nobody who speaks this language has read this translation yet.
+Roll cage = Каркас безопасности
+
+# Please check: nobody who speaks this language has read this translation yet.
+Only for the looks = Только внешний вид
+
+Not sold in any shop. = Не продаётся в магазинах.
+Only for the looks, not sold in any shop: %s. = Только внешний вид, не продаётся в магазинах: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+If you replace that, the look is gone. = Если заменить это, внешний вид пропадёт.
+
+# Please check: nobody who speaks this language has read this translation yet.
+about %s = около %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Best one from a shop: %s. = Лучшая из магазина: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Better: %s. = Лучше: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Worse: %s. = Хуже: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Heavy stock = Тяжёлый приклад
+
+# Please check: nobody who speaks this language has read this translation yet.
+Holographic sight = Голографический прицел
+
+# Please check: nobody who speaks this language has read this translation yet.
+Longer sawed-off barrel = Удлинённый обрез ствола
+
+# Please check: nobody who speaks this language has read this translation yet.
+Muzzle device = Дульная насадка
+
+# Please check: nobody who speaks this language has read this translation yet.
+No stock = Без приклада
+
+# Please check: nobody who speaks this language has read this translation yet.
+Red dot sight = Коллиматорный прицел
+
+# Please check: nobody who speaks this language has read this translation yet.
+Scope = Оптический прицел
+
+# Please check: nobody who speaks this language has read this translation yet.
+Short barrel = Короткий ствол
+
+# Please check: nobody who speaks this language has read this translation yet.
+Sight = Прицел
+
+# Please check: nobody who speaks this language has read this translation yet.
+Small red dot sight = Малый коллиматорный прицел
+
+# Please check: nobody who speaks this language has read this translation yet.
+Turbo = Турбонаддув
+
+# Please check: nobody who speaks this language has read this translation yet.
+No shop sells one for any car. = Ни один магазин не продаёт это ни для какой машины.
+
+# Please check: nobody who speaks this language has read this translation yet.
+No shop sells one for this car. = Ни один магазин не продаёт это для этой машины.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Shops sell none for this car, but some normal Elegys have the same one. = Магазины не продают это для этой машины, но у некоторых обычных Elegy стоит такая же деталь.
+
+# Please check: nobody who speaks this language has read this translation yet.
+No gun store sells a part for this slot. = Оружейные магазины не продают детали для этого места.
+
+# Please check: nobody who speaks this language has read this translation yet.
+No shop sells this for this car. = Магазины не продают это для этой машины.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Don't replace = Не заменяй
+
+# Please check: nobody who speaks this language has read this translation yet.
+If you replace it = Если заменить
+
+# Please check: nobody who speaks this language has read this translation yet.
+This needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Нужна новейшая версия дополнения мода. Его нет, оно заблокировано или у игры другая версия.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Active: up to 3,100 map markers. = Включено: до 3100 маркеров на карте.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The add-on can't save this switch. Check that its folder can be written to. = Дополнение не может сохранить этот переключатель. Проверьте, разрешена ли запись в его папку.
+
+# Please check: nobody who speaks this language has read this translation yet.
+VISE's setting enable_plugin_watch has to be off for this. = Для этого настройка VISE enable_plugin_watch должна быть выключена.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The limit could not be raised on this launcher. The map markers work as without it. = Не удалось повысить предел в этом лаунчере. Маркеры карты работают как обычно.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Restart the game to use it. = Перезапустите игру, чтобы это заработало.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game crashed while the higher map marker limit was in use, so it is switched off now. The crash may have had another cause. You can switch it on again in Settings. = Игра вылетела, когда был включён повышенный предел маркеров, поэтому он теперь выключен. Причина могла быть другой. Его можно снова включить в настройках.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The last start with the higher map marker limit did not get into the game, so it is switched off now. You can switch it on again in Settings. = Последний запуск с повышенным пределом маркеров не дошёл до игры, поэтому он теперь выключен. Его можно снова включить в настройках.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Full: some places are left out = Полно: часть мест не показана
+
+# Please check: nobody who speaks this language has read this translation yet.
+Map markers = Маркеры карты
+
+Loading, please wait = Загрузка, подождите
+
+# Please check: nobody who speaks this language has read this translation yet.
+The colour of this list's icons on the map. Collected ones stay grey. = Цвет значков этого списка на карте. Собранные остаются серыми.
+
+%d m above you = %d m выше вас
+%d m below you = %d m ниже вас
+
+# Please check: nobody who speaks this language has read this translation yet.
+Place %s of %s = Место %s из %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Next = Далее
+
+# Please check: nobody who speaks this language has read this translation yet.
+against the %s = сравнение: %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+best in shops: %s = лучшее в магазине: %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as done? = Отметить как выполненное?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as not done? = Отметить как невыполненное?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Press again: yes, it's done = Нажмите ещё раз: да, выполнено
+
+# Please check: nobody who speaks this language has read this translation yet.
+All done. = Всё выполнено.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d done. The done ones are grey. = Выполнено %d из %d. Выполненные показаны серым.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d done. The done ones are small and faded. = Выполнено %d из %d. Выполненные показаны мелко и бледно.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marks as done = Отмечается выполненным автоматически
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marked as done = Отмечаются выполненными автоматически
+
+# Please check: nobody who speaks this language has read this translation yet.
+Done in the mod = Выполнено в моде
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 not marked as done yet = Ещё не отмечено как выполненное: 1
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d not marked as done yet = Ещё не отмечено как выполненное: %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 too many marked as done = Лишнее в выполненном: 1
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d too many marked as done = Лишнее в выполненном: %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark the ones you did as done: %s on an entry. = Отметьте как выполненное то, что вы сделали: %s на записи.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Look through Done and remove what you haven't done. = Просмотрите «Готово» и уберите то, чего вы не делали.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d more were done before, and the game doesn't say which ones. Mark those yourself. = Раньше выполнено ещё %d, но игра не говорит, что именно. Отметьте это сами.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Can't be modified = Нельзя изменить
+
+# Please check: nobody who speaks this language has read this translation yet.
+only on this car = только у этой машины
+
+# Please check: nobody who speaks this language has read this translation yet.
+only on this weapon = только у этого оружия

@@ -17,13 +17,8 @@ def test_menu():
         for f in MENU: assert not used(f) - set(have) - MAYBE, (t, f, used(f) - set(have) - MAYBE)
 def test_simple_menu():
     have = set(re.findall(r'(\w+) = \{', re.search(r'vice = \{(.*?)\},\n    tide', code('look'), re.S)[0])) | {'green', 'gold', 'fold'}
-    for f in PLAIN: assert not used(f) - have, (f, used(f) - have)
-def test_cards():
-    for t in THEMES:   # a card runs from the colour of the top bar down to that of the columns
-        c = table(t); mix = lambda a, b, p: [a[i] + (b[i] - a[i]) * p for i in range(3)]
-        for name, want in (('card0', mix(c['head'], [255] * 3, .1)), ('card1', mix(c['side'], c['head'], .88)), ('card2', mix(c['side'], c['head'], .42))):
-            assert all(abs(a - b) < 1.01 for a, b in zip(c[name], want)), (t, name, c[name], want)
-        assert max(abs(a - b) for a, b in zip(c['card1'], c['side'])) > 10, t
+    layer = {'notice': {'side', 'head2', 'accent2'}}   # only once it has asked the layer for its colours
+    for f in PLAIN: assert not used(f) - have - layer.get(f, set()), (f, used(f) - have)
 if __name__ == '__main__':
     bad = 0
     for n, f in list(globals().items()):

@@ -1,0 +1,215 @@
+# Made by translations.py: the texts that are one line with %d in translations/.
+chapter 2
+chapter 4
+Body armor, level 1 of 4
+Body armor, level 2 of 4
+Route 1
+Route 2
+A gold doubloon on the sea floor, about 92 m under water.
+A gold doubloon on the sea floor, about 88 m under water.
+A gold doubloon on the sea floor, about 11 m under water.
+A gold doubloon on the sea floor, about 10 m under water.
+A gold doubloon on the sea floor, about 19 m under water.
+A gold doubloon on the sea floor, about 29 m under water.
+A gold doubloon on the sea floor, about 55 m under water.
+A gold doubloon on the sea floor, about 12 m under water.
+A gold doubloon on the sea floor, about 40 m under water.
+A gold doubloon on the sea floor, about 67 m under water.
+A gold doubloon on the sea floor, about 51 m under water.
+A gold doubloon on the sea floor, about 8 m under water.
+A gold doubloon on the sea floor, about 6 m under water.
+A gold doubloon on the sea floor, about 9 m under water.
+A gold doubloon on the sea floor, about 42 m under water.
+A gold doubloon on the sea floor, about 99 m under water.
+A gold doubloon on the sea floor, about 24 m under water.
+A gold doubloon on the sea floor, about 20 m under water.
+A gold doubloon on the sea floor, about 5 m under water.
+A gold doubloon on the sea floor, about 14 m under water.
+A gold doubloon on the sea floor, about 4 m under water.
+A gold doubloon on the sea floor, about 3 m under water.
+A gold doubloon on the sea floor, about 33 m under water.
+A gold doubloon on the sea floor, about 35 m under water.
+A gold doubloon on the sea floor, about 56 m under water.
+A gold doubloon on the sea floor, about 70 m under water.
+A gold doubloon on the sea floor, about 34 m under water.
+A gold doubloon on the sea floor, about 44 m under water.
+A gold doubloon on the sea floor, about 81 m under water.
+A gold doubloon on the sea floor, about 25 m under water.
+A gold doubloon on the sea floor, about 27 m under water.
+A gold doubloon on the sea floor, about 26 m under water.
+A gold doubloon on the sea floor, about 52 m under water.
+A gold doubloon on the sea floor, about 23 m under water.
+A gold doubloon on the sea floor, about 21 m under water.
+A gold doubloon on the sea floor, about 54 m under water.
+A gold doubloon on the sea floor, about 79 m under water.
+A gold doubloon on the sea floor, about 7 m under water.
+A meteorite fragment on the bottom, about 62 m under water.
+A meteorite fragment on the bottom, about 40 m under water.
+A meteorite fragment on the bottom, about 54 m under water.
+A meteorite fragment on the bottom, about 28 m under water.
+A meteorite fragment on the bottom, about 39 m under water.
+A meteorite fragment on the bottom, about 56 m under water.
+A meteorite fragment on the bottom, about 18 m under water.
+A meteorite fragment on the bottom, about 16 m under water.
+A meteorite fragment on the bottom, about 26 m under water.
+A meteorite fragment on the bottom, about 20 m under water.
+A meteorite fragment on the bottom, about 25 m under water.
+A meteorite fragment on the bottom, about 35 m under water.
+A meteorite fragment on the bottom, about 36 m under water.
+A meteorite fragment on the bottom, about 46 m under water.
+A meteorite fragment on the bottom, about 45 m under water.
+A meteorite fragment on the bottom, about 44 m under water.
+A meteorite fragment on the bottom, about 63 m under water.
+A meteorite fragment on the bottom, about 30 m under water.
+A meteorite fragment on the bottom, about 43 m under water.
+A meteorite fragment on the bottom, about 34 m under water.
+A meteorite fragment on the bottom, about 73 m under water.
+A meteorite fragment on the bottom, about 24 m under water.
+A meteorite fragment on the bottom, about 55 m under water.
+A meteorite fragment on the bottom, about 42 m under water.
+A meteorite fragment on the bottom, about 57 m under water.
+A meteorite fragment on the bottom, about 22 m under water.
+A meteorite fragment on the bottom, about 68 m under water.
+A meteorite fragment on the bottom, about 41 m under water.
+A meteorite fragment on the bottom, about 3 m under water.
+A meteorite fragment on the bottom, about 8 m under water.
+A meteorite fragment on the bottom, about 14 m under water.
+A meteorite fragment on the bottom, about 37 m under water.
+A meteorite fragment on the bottom, about 33 m under water.
+A meteorite fragment on the bottom, about 19 m under water.
+A meteorite fragment on the bottom, about 12 m under water.
+A meteorite fragment on the bottom, about 13 m under water.
+A meteorite fragment on the bottom, about 58 m under water.
+A meteorite fragment on the bottom, about 23 m under water.
+A meteorite fragment on the bottom, about 17 m under water.
+A meteorite fragment on the bottom, about 21 m under water.
+A meteorite fragment on the bottom, about 61 m under water.
+A meteorite fragment on the bottom, about 49 m under water.
+A meteorite fragment on the bottom, about 66 m under water.
+A meteorite fragment on the bottom, about 31 m under water.
+A meteorite fragment on the bottom, about 29 m under water.
+A meteorite fragment on the bottom, about 59 m under water.
+A meteorite fragment on the bottom, about 87 m under water.
+A meteorite fragment on the bottom, about 65 m under water.
+A meteorite fragment on the bottom, about 80 m under water.
+A meteorite fragment on the bottom, about 50 m under water.
+A meteorite fragment on the bottom, about 85 m under water.
+A meteorite fragment on the bottom, about 76 m under water.
+A meteorite fragment on the bottom, about 105 m under water.
+A meteorite fragment on the bottom, about 71 m under water.
+A meteorite fragment on the bottom, about 53 m under water.
+Price: $12,000; Parking spots: 1
+Price: $40,000; Parking spots: 1
+Price: $34,000; Parking spots: 1
+Price: $4,000; Parking spots: 1
+Price: $7,600; Parking spots: 1
+Price: $16,800; Parking spots: 1
+Price: $24,000; Parking spots: 1
+Price: $21,600; Parking spots: 1
+Parking spots: 2
+Parking spots: 3
+Parking spots: 1
+Style, Lucia, hair 1
+Style, Lucia, hair 7
+Style, Lucia, hair 6
+Style, Lucia, hair 5
+Style, Lucia, hair 3
+Style, Lucia, hair 2
+Style, Lucia, hair 4
+Style, Jason, hair 1
+Style, Jason, hair 7
+Style, Jason, hair 2
+Style, Jason, hair 3
+Style, Jason, hair 5
+Style, Jason, hair 6
+Style, Jason, hair 4
+Landmark 1
+Landmark 2
+Landmark 3
+Landmark 4
+Landmark 5
+Landmark 6
+Landmark 7
+Landmark 8
+Landmark 9
+Landmark 10
+Landmark 11
+Landmark 12
+Landmark 13
+Landmark 14
+Landmark 15
+Landmark 16
+Landmark 17
+Landmark 18
+Landmark 19
+Landmark 20
+Landmark 21
+Landmark 22
+Landmark 23
+Landmark 24
+Landmark 25
+Landmark 26
+Landmark 27
+Landmark 28
+Landmark 29
+Landmark 30
+Landmark 31
+Sign 1
+Sign 2
+Sign 3
+Sign 4
+Sign 5
+Sign 6
+Sign 7
+Sign 8
+Sign 9
+Sign 10
+Sign 11
+Sign 12
+Sign 13
+Sign 14
+Sign 15
+Sign 16
+Sign 17
+Sign 18
+Sign 19
+Sign 20
+Sign 21
+Sign 22
+Sign 23
+Sign 24
+Sign 25
+Sign 26
+Sign 27
+Sign 28
+Sign 29
+Sign 30
+Sign 31
+Sign 32
+Sign 33
+Sign 34
+Sign 35
+Billboard 1
+Billboard 2
+Billboard 3
+Billboard 4
+No Flusher Tag 1
+No Flusher Tag 2
+No Flusher Tag 3
+No Flusher Tag 4
+No Flusher Tag 5
+No Flusher Tag 6
+No Flusher Tag 7
+No Flusher Tag 8
+No Flusher Tag 9
+No Flusher Tag 10
+No Flusher Tag 11
+No Flusher Tag 12
+No Flusher Tag 13
+No Flusher Tag 14
+No Flusher Tag 15
+Chapter 1
+Chapter 2
+Chapter 3
+Chapter 4
+Chapter 5

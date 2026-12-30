@@ -1,0 +1,125 @@
+# Leonida Collectibles, Русский (ru): places.txt
+# Names that the mod gives to places, finds, hairstyles and tattoos. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+# Please check: a car race.
+Unnamed Race = Безымянная раса
+
+Stick Ups = Ограбления с применением оружия
+WAiNK Locations = Пункты обслуживания WAiNK
+Style, Lucia, hair %d = Стиль, Люсия, прическа %d
+Style, Jason, hair %d = Стиль, Джейсон, прическа %d
+Landmark %d = Достопримечательность № %d
+Sign %d = Знак %d
+Billboard %d = Билборд %d
+No Flusher Tag %d = Без метки «Flusher» %d
+Tequesta Condo = Кондоминиум «Текеста»
+North Balsero Lockup = Изолятор «Норт-Бальсеро»
+Balsero Trailer = Трейлер «Бальсеро»
+South Balsero Lockup = Изолятор «Саут-Бальсеро»
+North Crosstown Condo = Кондоминиум «North Crosstown»
+North Crosstown Lockup = Тюрьма «Норт Кростаун»
+Crosstown Condo = Кростаун Кондо
+Central Crosstown Lockup = Центральный изолятор «Кростаун»
+Decor Lockup = «Декор Локуп»
+East La Perle Trailer = Трейлер к фильму «Ист-ла-Перль»
+West La Perle Trailer = Трейлер фильма «West La Perle»
+Rockridge Lockup = Тюрьма Рокридж
+Central Rockridge Lockup = Центральная изоляторная камера Рокриджа
+Vice City Lockup = Тюрьма Вайс-Сити
+Rockridge Condo = Квартира в Рокридже
+East Rockridge Condo = Квартира в Ист-Рокридже
+Salton Lockup = Тюрьма «Солтон»
+Little Cuba Condo = Кондоминиум «Маленькая Куба»
+Vice-Dale Trailer = Трейлер фильма «Вайс-Дейл»
+Salton Condo = Квартира в «Салтон»
+Portal: Badger R&D Tower = Портал: Башня «Бэджер» — центр исследований и разработок
+Portal: Reactor 2 = Портал: Реактор 2
+UFO: Abandoned Car = НЛО: брошенный автомобиль
+UFO: South Gellhorn Car = НЛО: автомобиль «Саут Геллхорн»
+UFO: Hamlet Bunker = НЛО: Бункер в Гамлете
+Bunkers 1: Memorial = Бункеры 1: Мемориал
+Bunkers 2: Apartment = «Бункеры 2: Квартира»
+Bunkers 3: Sharktooth Island = «Бункеры 3: Остров Акулий Зуб»
+Bunkers 4: Big Pine = «Бункеры 4: Биг-Пайн»
+Crab Research Station = Станция по изучению крабов
+Crab Station Boathouse = Лодочный ангар «Crab Station»
+Skunk Ape: Kirk's Flyer = «Скунк-эйп»: листовка Кирка
+Skunk Ape: Hunter's Camper = «Скунк-эйп»: «Кемпер охотника»
+Moreau Watchtower = Сторожевая башня Моро
+Abandoned Mine = Заброшенная шахта
+Stone Hills Logbook = Журнал «Стоун-Хиллз»
+Ghost Cat: Marlin's Bait Shop = «Призрачная кошка»: Магазин приманок Марлина
+Ghost Cat: Ledford Motorcycles = «Призрачная кошка»: мотоциклы Ledford
+Trinity Apartments Rooftop = Крыша комплекса «Trinity Apartments»
+Dexter's Garage = Гараж Декстера
+Arthur Morgan's Hat = Шляпа Артура Моргана
+Haunted Marbelle Hotel = Отель «Хаунтед Марбелл»
+Painted Easter Egg = Раскрашенная пасхальная яйцо
+Belville Mystery House = Таинственный дом в Белвилле
+Capri's Fountain of Youth = Каприйский фонтан молодости
+SOS Island = Остров SOS
+Bird Shrine = Храм птиц
+Abandoned Narco Sub = Заброшенная «нарко-подводная лодка»
+Bay Viewing Scope = Бинокль для наблюдения за заливом
+Los Santos on the GPS = Лос-Сантос на GPS
+Flamingo Garage = Гараж «Фламинго»
+Prosthetic Leg = Протез ноги
+GTA Themes in the Garage = Темы GTA в гараже
+Classic GTA Keyboard Demos = Классические демонстрации управления в GTA с клавиатуры
+Cat Farmhouse = Ферма с кошками
+Vercetti Gnome = Гном Верчетти
+Spaceship House = «Дом-космический корабль»
+Mario Block = Марио Блок
+Hidden Party Cave = Пещера «Скрытая вечеринка»
+Frampton Island Bunker = Бункер на острове Фрамптон
+Manhunt: Hyde Island = «Охота на человека: остров Хайд»
+Beached Whale = Выброшенный на берег кит
+Prosthetic Leg: Radio Tower = Протез ноги: Радиобашня
+Fireworks Under the Bridge = Фейерверк под мостом
+Wishing Well = Колодец желаний
+Halloween House = Дом Хэллоуина
+Ghost Ship 1: Lighthouse = «Корабль-призрак» № 1: Маяк
+Ghost Ship 2: Journal = «Корабль-призрак 2»: Дневник
+Ghost Ship 3: Wreck = «Корабль-призрак 3: Крушение»
+Circles of Hell 1: House = «Круги ада», часть 1: «Дом»
+Circles of Hell 2: Campsite = «Круги ада 2: Кемпинг»
+Route = Маршрут
+Tattoo, Sandbars = Татуировка, песчаные отмели
+Tattoo, Port Gellhorn = Татуировка, Порт-Геллхорн
+Tattoo, Gellhorn = Татуировка, Геллхорн
+Tattoo, Permit Keys = Татуировка, ключи от разрешений
+Tattoo, Grayson = Татуировка, Грейсон
+Tattoo, South West Lummox County = Тату, юго-запад округа Ламмокс
+Tattoo, Okchiloha Bay = Татуировка, залив Окчилоха
+Tattoo, Kelly River = Татуировка, Келли-Ривер
+Tattoo, Frogswater = Татуировка, Фрогсвотер
+Tattoo, Mount Kalaga National Park = Татуировка, Национальный парк «Гора Калага»
+Tattoo, Washington Beach = Тату, Вашингтон-Бич
+Portal 1: L = Портал 1: L
+Portal 2: iF = Portal 2: iF
+Portal 3: Ei = Портал 3: Ei
+Portal 4: S = Портал 4: S
+Portal 5: P = Портал 5: P
+Portal 6: A = Портал 6: A
+Portal 7: Ss = Портал 7: Ss
+Portal 8: iN = Портал 8: iN
+Portal 9: G = Портал 9: G
+Portal 10: Me = Портал 10: Я
+Portal 11: B = Портал 11: B
+Portal 12: Y = Портал 12: И
+Skunk Ape: Cottonmouth Lake = «Скунк-эйп»: озеро Коттонмаут
+Scarface: Sunlite Motel = «Лицо со шрамом»: Мотель «Санлайт»
+
+# Please check: nobody who speaks this language has read this translation yet.
+Style, Lucia = Стиль, Люсия
+
+# Please check: nobody who speaks this language has read this translation yet.
+Style, Jason = Стиль, Джейсон
+
+# Please check: nobody who speaks this language has read this translation yet.
+Statue = Статуя
+
+Route %d =

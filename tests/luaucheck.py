@@ -2,7 +2,7 @@
 usage: python -I tests/luaucheck.py <file.luau>...   Prints the global names used and the most locals in one function (Luau allows 200, and does not count constants)."""
 import re, sys
 from pathlib import Path
-TOK = re.compile(r'''\s+|--\[(=*)\[.*?\]\1\]|--[^\n]*|(?P<num>0[xX][0-9a-fA-F_]+|0b[01_]+|\d[\d_]*\.?\d*(?:e[+-]?\d+)?|\.\d+)|(?P<name>[A-Za-z_]\w*)|(?P<str>"(?:[^"\\\n]|\\.|\\\n)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`|\[\[.*?\]\])|(?P<op>\.\.\.|\.\.=|\.\.|//=|//|->|::|[-+*/%^]=|==|~=|<=|>=|[-+*/%^#<>=(){}\[\];:,.?|&@])''', re.S)
+TOK = re.compile(r'''\s+|--\[(=*)\[.*?\]\1\]|--[^\n]*|(?P<num>0[xX][0-9a-fA-F_]+|0b[01_]+|\d[\d_]*\.?\d*(?:e[+-]?\d+)?|\.\d+)|(?P<name>[A-Za-z_]\w*)|(?P<str>\[(?P<eq>=*)\[.*?\](?P=eq)\]|"(?:[^"\\\n]|\\.|\\\n)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`|\[\[.*?\]\])|(?P<op>\.\.\.|\.\.=|\.\.|//=|//|->|::|[-+*/%^]=|==|~=|<=|>=|[-+*/%^#<>=(){}\[\];:,.?|&@])''', re.S)
 KW = set('and break do else elseif end false for function if in local nil not or repeat return then true until while'.split())
 PRI = {'or': (1, 1), 'and': (2, 2), **{o: (3, 3) for o in ('<', '>', '<=', '>=', '~=', '==')}, '..': (5, 4), '+': (6, 6), '-': (6, 6), '*': (7, 7), '/': (7, 7), '//': (7, 7), '%': (7, 7), '^': (10, 9)}
 class P:

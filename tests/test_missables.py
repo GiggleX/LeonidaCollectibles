@@ -19,7 +19,7 @@ class World:
         g = dict(ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), tostring=show,
             type=lambda v: 'nil' if v is None else 'boolean' if isinstance(v, bool) else 'number' if isinstance(v, (int, float)) else 'string' if isinstance(v, str) else 'table',
             table=T(insert=insert, sort=sort, clear=lambda t: t.d.clear(), concat=lambda t, s='', a=1, b=None: s.join(show(t.d[i]) for i in range(int(a), int(t.n() if b is None else b) + 1))), math=T(max=max, min=min), string=base()['string'], tonumber=base()['tonumber'])
-        src = {n: (LIB / (n + '.luau')).read_text(encoding='utf-8') for n in ('leonidacollectibles_story', 'leonidacollectibles_details', 'leonidacollectibles_tasks', 'leonidacollectibles_missables', 'leonidacollectibles_autos', 'leonidacollectibles_missed')}
+        src = {n: (LIB / (n + '.luau')).read_text(encoding='utf-8') for n in ('leonidacollectibles_story', 'leonidacollectibles_details', 'leonidacollectibles_tasks', 'leonidacollectibles_missables', 'leonidacollectibles_autos', 'leonidacollectibles_slim', 'leonidacollectibles_missed')}
         src['leonidacollectibles_missed'] = re.sub(r'(\w+): (?:any|number|string|boolean)(?=[,)])', r'\1', re.sub(r'\): (?:string|number|boolean)\n', ')\n', src['leonidacollectibles_missed'])).replace('local host: any', 'local host')
         if data: src['leonidacollectibles_missables'] = data(src['leonidacollectibles_missables'])
         g['require'] = lambda n: one(Lua(g).run(src[n], n)); w.story = [[m.get(1), m.get(2)] + [m.get(k) for k in range(3, m.n() + 1)] for m in (g['require']('leonidacollectibles_story').get(i) for i in range(1, 98))]
@@ -56,11 +56,11 @@ def test_doubts_steps_links():
         if x.get('glitch'): assert x.get('link').startswith('https://') and len(x.get('link')) < 300, i
         if x.get('link'): a = flat(w.m.get('about')(x))[-1]; assert a[0] == 'Guide' and 'https' not in a[1], a
     assert len(note('x-diablo')[0]) == 4 and note('x-diablo')[1][0] == 'i' and not note('x-couple'); assert len(note('x-bell')) == 1
-    st = flat(w.m.get('steps')(s['x-hivis'])); assert len(st) == 9 and st[0][0] == '1'; assert 'Not certain' not in one(w.m.get('text')(s['x-dumpster'])) and 'Not certain: ' in s['x-shades' if s['x-shades'].get('unsure') else 'x-repairs'].get('note')
+    st = flat(w.m.get('steps')(s['x-hivis'])); assert len(st) == 9 and st[0][0] == '1'; assert 'Not certain' not in one(w.m.get('text')(s['x-dumpster'])) and 'Not certain: ' in one(w.m.get('whole')(s['x-shades' if s['x-shades'].get('unsure') else 'x-repairs']))
     assert flat(w.m.get('about')(s['x-hivis']))[-1][1] == 'General list on Reddit: redd.it/1ytprkb'
 def test_wait():   # clothes of chapter 1: nothing by itself before chapter 2, and no 'missed' for want of a tick
     w = World(); s = w.spots(); s['x-clive'].set('item', 'thing'); w.found.set('thing', True); w.until('Swamped'); assert w.found.get('x-clive') is None
-    w.done.add(0xc14e510a); w.play(); assert s['x-clive'].get('tag') == 'not ticked' and 'tick it by hand' in s['x-clive'].get('note')
+    w.done.add(0xc14e510a); w.play(); assert s['x-clive'].get('tag') == 'not marked' and 'mark it as collected' in one(w.m.get('whole')(s['x-clive']))
     w.until('The End of the Road'); assert w.found.get('x-clive') is True and [n[0] for n in flat(w.m.get('notes')(s['x-dig']))] == ['!']
 def test_records():   # what the game records: sure ones tick, the others tick with a warning and stay off once taken back
     w = World(); s = w.spots(); worn, hand = set(), T(); have = lambda i: w.found.get(i) is True; sure = lambda i: one(w.m.get('certain')(s[i])) is True
@@ -71,7 +71,7 @@ def test_records():   # what the game records: sure ones tick, the others tick w
     assert sure('x-scooter') and not sure('x-donnieshades') and not sure('x-bell') and not sure('x-ufo')
     w.tasks |= {0x635cc097, 0x0a8dc277, 0xc9b60901}; w.until('The End of the Road')
     assert have('x-donnieshades') and sure('x-donnieshades') and not have('x-keylento'); worn.add(0x5eef21e2); w.play(); assert have('x-keylento')   # all three pieces of one of them
-    unsure = lambda i: one(w.m.get('unsure')(s[i])) is True; assert unsure('x-ufo') and not unsure('x-scooter') and 'Ticked, but not certain' in [n[1] for n in flat(w.m.get('notes')(s['x-ufo']))]
+    unsure = lambda i: one(w.m.get('unsure')(s[i])) is True; assert unsure('x-ufo') and not unsure('x-scooter') and 'Marked as collected, but not certain' in [n[1] for n in flat(w.m.get('notes')(s['x-ufo']))]
     w.m.get('by_hand')(s['x-ufo'], False, hand); w.found.set('x-ufo', None); w.play(); assert not have('x-ufo') and hand.get('not-x-ufo') is True
     w.m.get('by_hand')(s['x-ufo'], True, hand); w.play(); assert have('x-ufo') and hand.get('not-x-ufo') is None
     w.m.get('by_hand')(s['x-scooter'], False, hand); assert hand.get('not-x-scooter') is None
@@ -82,7 +82,7 @@ def test_note_fits():
     w = World(); seen = 0
     for step in (None, 'The End of the Road'):
         if step: w.until(step)
-        for i, s in w.spots().items(): seen = max(seen, len(s.get('note'))); assert len(s.get('note')) <= 200, (i, len(s.get('note')), s.get('note'))
+        for i, s in w.spots().items(): n = one(w.m.get('whole')(s)); seen = max(seen, len(n)); assert len(n) <= 200, (i, len(n), n)
     print('     longest text', seen)
 def test_nothing_read(): w = World(); assert w.go() == [] and w.m.get('known') is False
 def test_warns_early_and_last():

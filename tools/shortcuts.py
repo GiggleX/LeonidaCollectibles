@@ -55,7 +55,7 @@ local SETTINGS: { any } = {
 ''')
     # language
     put('{ id = "lang", name = "Language", start = "en", hint = "The language of this menu. Names from the game stay in English.",\n        choices = { { "en", "English" },',
-        '{ id = "lang", name = "Language", start = "auto", hint = "The language of this menu. Names from the game stay in English.",\n        choices = { { "auto", "Automatic (game language)" }, { "en", "English" },')
+        '{ id = "lang", name = "Language", start = "auto", hint = "The language of this menu. Names are the game\'s own, if it has this language and its files could be read. Otherwise many stay in English. They change with the next start of the game.",\n        choices = { { "auto", "Automatic (game language)" }, { "en", "English" },')
     put('local function choice(s: any): number\n', '''-- The language of the menu. auto: the game's, if there are texts in it, else English.
 function parts.language(): string
     return if set.lang ~= "auto" then set.lang else parts.game_lang or "en"

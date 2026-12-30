@@ -6,7 +6,7 @@ return {
 { "sbe559d13", -7452.5, 3243.5, 36.9, stat = { 0xbe559d13 }, note = "Challenge: A front flip" },
 { "s9040ae2e", -7340.2, 5074.0, 7.3, stat = { 0x9040ae2e }, note = "Challenge: On Interstate 45" },
 { "sccac12a8", -7223.4, -7161.5, 0.8, stat = { 0xccac12a8 }, note = "Challenge: With a 4-star wanted level using a Mammoth Patriot" },
-{ "s60b335d5", -6638.0, -6998.0, 0.0, stat = { 0x60b335d5 }, note = "Challenge: While listening to The Chamber 106.6" },
+{ "s60b335d5", -6638.0, -6998.0, 4.0, stat = { 0x60b335d5 }, note = "Challenge: While listening to The Chamber 106.6" },
 { "s4d933cb0", -6507.1, 4021.3, 11.0, stat = { 0x4d933cb0 }, note = "Challenge: Using a quad bike" },
 { "s44dd4183", -6498.4, 3792.3, 15.0, stat = { 0x44dd4183 }, note = "Challenge: With a 2-star wanted level using a Maibatsu Sanchez" },
 { "s539f8131", -6306.2, 1255.9, 30.7, stat = { 0x539f8131 }, note = "Challenge: A backflip over Gellhorn International Raceway" },

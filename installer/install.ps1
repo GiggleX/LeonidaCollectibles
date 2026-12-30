@@ -87,7 +87,7 @@ function Select-Loader($all) {
 }
 if ($Target) {
     if (-not (Test-Path -LiteralPath $Target -PathType Container)) { Stop-Here "There is no folder $Target." }
-    if (-not $Uninstall) { $x = Get-Right $Target.TrimEnd('\'); if ($x -ne $Target.TrimEnd('\')) { Say 'Darner loads mods from the folder above its folder native, so that one is used.'; $Target = $x } }
+    if (-not $Uninstall) { $x = Get-Right $Target.TrimEnd('\'); if ($x -ne $Target.TrimEnd('\')) { Say 'VISE never ran in this folder "native". Darner loads mods from the folder above it, so that one is used.'; $Target = $x } }
     if (-not (Test-Loader $Target)) { $Target = Add-Vise @((Resolve-Path -LiteralPath $Target).ProviderPath) | Select-Object -Last 1 }
 } elseif ($Quiet) {   # nobody to ask: only what the launchers and the folders around this one say
     $all = @($dirs | Where-Object { Test-Loader $_ })
@@ -220,7 +220,7 @@ function Clear-Was {   # the new version is complete. What can't be moved now do
         try { Move-Item -LiteralPath $f.FullName -Destination $in -Force -ErrorAction Stop } catch { Say "  $($f.Name) could not be moved away. It is not used any more, you can delete it." Yellow }
     }
     if ((Test-Path -LiteralPath $x) -and -not (Test-Path -LiteralPath (Join-Path $keepWas 'completionist_game'))) { try { Move-Item -LiteralPath $x -Destination $keepWas -ErrorAction Stop } catch {} }
-    Say "`nThe mod's files are called leonidacollectibles now. Your ticks, settings and keybinds moved along, and the old files are kept in $keepWas"
+    Say "`nThe mod's files are called leonidacollectibles now. What you marked as collected, your settings and your keybinds moved along, and the old files are kept in $keepWas"
 }
 function Remove-Empty($d) { if ((Test-Path -LiteralPath $d) -and -not (Get-ChildItem -LiteralPath $d -Force)) { Remove-Item -LiteralPath $d } }
 
@@ -231,7 +231,8 @@ if ($Uninstall) {
     foreach ($d in 'leonidacollectibles_game', 'completionist_game') { Remove-Empty (Join-Path $to $d) }
     $x = Join-Path $Target $addon
     if (Test-Path -LiteralPath $x) { try { Remove-Item -LiteralPath $x } catch { Say "The add-on could not be deleted: $x" Yellow } }
-    Say "`nThe mod is gone. Your ticks and settings are still in the folder scripts\.data, in case you come back." Green
+    Get-ChildItem -Path (Join-Path (Split-Path -Parent $x) 'leonida_collectibles_addon.*.limit.txt') -File -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue   # its switch for more map markers. An update leaves it
+    Say "`nThe mod is gone. Your collected entries and settings are still in the folder scripts\.data, in case you come back." Green
     if (Test-Path -LiteralPath (Join-Path $to 'lib\leonidacollectibles_keys.luau')) { Say 'Your keybind file is still there too: scripts\lib\leonidacollectibles_keys.luau. You can delete it.' }
     exit 0
 }
@@ -333,8 +334,14 @@ try {
         Add-Type -Path (Join-Path $here 'texts.cs')
         $null = [GameTexts]::Save((Join-Path $Game 'data.rpf'), [string[]]@(Get-Content -LiteralPath (Join-Path $here 'texts.txt') | Where-Object { $_ }), $words)
     } catch { Say "  The descriptions of the vehicles could not be read: $($_.Exception.GetBaseException().Message)" }
+    # Names that the running game can't give the mod, in all of the game's languages but English. Without them the mod shows its own.
+    try {
+        Add-Type -Path (Join-Path $here 'names.cs')
+        $said = [GameNames]::Save($Game, [string[]]@(Get-Content -LiteralPath (Join-Path $here 'names.txt')), [string[]]@(Get-Content -LiteralPath (Join-Path $here 'texts.txt') | Where-Object { $_ }), $words)
+        if ($said -match '^not read') { Say '  Some names in other languages were not found in your game, so the mod shows its own there. Your game may be another version.' }
+    } catch { Say "  The names in other languages could not be read, so the mod shows its own there: $($_.Exception.GetBaseException().Message)" }
     $about = @(Get-ChildItem -LiteralPath $words -File)
-    if (-not $about) { Say '  Without the descriptions of the vehicles: they were not found in your game.' }
+    if (-not ($about.Name -like 'leonidacollectibles_about_*')) { Say '  Without the descriptions of the vehicles: they were not found in your game.' }
 
     # ---- the files ----
     Assert-Closed $Target   # taking the pictures out took a while
@@ -364,14 +371,14 @@ try {
     [IO.File]::WriteAllLines($list, [string[]]$new)
     Clear-Was
     Say "`nDone: $($rows.Count - $bad) of $($rows.Count) pictures and $($new.Count - $rows.Count + $bad) files of the mod." Green
-    Say 'Your ticks and settings are still there. Start the game; F3 opens the menu, if you did not pick another key.'
+    Say 'Your collected entries and settings are still there. Start the game; F3 opens the menu, if you did not pick another key.'
     Say "Other keys: in the menu, or before you start the game in $keys"
     Say 'While the game runs, the mod asks GitHub if there is a newer version. You can turn that off in its Settings: Help & About, Update Notice.'
     Add-Addon
 } catch {
     if (-not $was) { throw }
     Undo-Name
-    Stop-Here "The files could not be moved to the mod's new name: $($_.Exception.GetBaseException().Message)`nThe version you had is still there, with your ticks and settings. Please restart your PC, close the game and your mod loader, and start this again.`nIf it still does not work, report.bat puts together what a bug report needs."
+    Stop-Here "The files could not be moved to the mod's new name: $($_.Exception.GetBaseException().Message)`nThe version you had is still there, with your collected entries and settings. Please restart your PC, close the game and your mod loader, and start this again.`nIf it still does not work, report.bat puts together what a bug report needs."
 } finally {
     if ($reader) { $reader.Dispose() }
     Remove-Item -LiteralPath $tmp -Recurse -Force

@@ -3,6 +3,7 @@
 Bug reports, corrections and pull requests are welcome. For a larger change, please open an issue first.
 
 - [Reporting problems](#reporting-problems)
+- [Translating](#translating)
 - [Changing the mod](#changing-the-mod)
 - [Data sources](#data-sources)
 - [Documentation](#documentation)
@@ -11,6 +12,10 @@ Bug reports, corrections and pull requests are welcome. For a larger change, ple
 ## Reporting problems
 
 See [Reporting a problem](docs/troubleshooting.md#reporting-a-problem). There is a separate form for feature requests, which does not ask for files. If tracking or a location is wrong, name the list, the entry and what you expected.
+
+## Translating
+
+[Translating Leonida Collectibles](translations/README.md) explains how to improve a translation or add a language. You need neither programming nor Git.
 
 ## Changing the mod
 

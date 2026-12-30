@@ -10,7 +10,8 @@ for f in src.rglob('*'):
         to.write_bytes(re.sub(rb'completionist(?![a-zA-Z])', b'leonidacollectibles', b) if f.suffix == '.luau' else b)
 src = named
 (out / 'lib').mkdir(parents=True, exist_ok=True)
-for f in (src / 'lib').iterdir(): shutil.copy2(f, out / 'lib' / f.name)
+for f in (src / 'lib').iterdir():
+    if '_lang_' not in f.name: shutil.copy2(f, out / 'lib' / f.name)
 # Two cards the original has no code for; the codes are from Save Garage by NotHGM (GPL-3.0). With them the game ticks these itself.
 data = (out / 'lib/leonidacollectibles_data.luau').read_text(encoding='utf-8')
 for name, code in (('Lucky', '0x3ff90023'), ('Cleo', '0x800d7c8a')):
@@ -143,6 +144,7 @@ function parts.shade_areas(cat: any, view: number)
     end
     local spots: { Spot }, at, used = {}, {}, {} :: { any }
     local kinds, more = #left, true
+    local unpacked = {} :: { any }
     while more and (#spots == 0 or #spots + kinds <= parts.area_pins) do
         more = false
         for i, s in ipairs(left) do
@@ -1204,57 +1206,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecod
 import more_lists, more_pages, wide_menu, shortcuts, mouse_side, vaults, buttons, from_before, columns, settings, findings, keys, manual, legend
 main = legend.main_script(manual.main_script(keys.main_script(findings.main_script(settings.main_script(columns.main_script(from_before.main_script(buttons.main_script(vaults.main_script(mouse_side.main_script(shortcuts.main_script(wide_menu.main_script(more_pages.main_script(main, once), once), once), once), once), once), once), once), once), once), once), once), once)
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
-import fewer_locals, after_25, after_26, stages, split, pack, pads, layer, options
+import fewer_locals, after_25, after_26, stages, split, pack, pads, layer, options, no_old_menu, languages
 main = pads.main_script(pack.main_script(after_26.main_script(after_25.main_script(main, once), once), once), once)
 main, part = split.menu(layer.main_script(stages.main_script(findings.tabs(fewer_locals.fewer(main))), once))   # last: nothing may change the main script after this
-T(out / 'leonidacollectibles.luau', options.main_script(main, once)); T(out / 'lib/leonidacollectibles_menu.luau', options.menu(part, once))
+import four_lists, crowded, fishing, menu_map, stunts, rows, ticks, limit
+T(out / 'leonidacollectibles.luau', ticks.main_script(limit.main_script(rows.main_script(fishing.main_script(crowded.main_script(four_lists.main_script(languages.main_script(no_old_menu.main_script(options.main_script(main, once), once), once), once), once), once), once), once), once)); T(out / 'lib/leonidacollectibles_menu.luau', ticks.menu(limit.menu(stunts.menu(menu_map.menu(languages.menu(no_old_menu.menu(options.menu(part, once), once), once), once), once), once), once))
 p = out / 'lib/leonidacollectibles_lines.luau'; T(p, more_pages.lines(p.read_text(encoding='utf-8'), once))
 for f in ('lines', 'trophies'): p = out / f'lib/leonidacollectibles_{f}.luau'; T(p, getattr(vaults, f)(p.read_text(encoding='utf-8'), once))
-p = out / 'lib/leonidacollectibles_data.luau'; T(p, more_lists.data(vaults.data(p.read_text(encoding='utf-8'))))
+p = out / 'lib/leonidacollectibles_data.luau'; T(p, fishing.data(more_lists.data(vaults.data(p.read_text(encoding='utf-8'))), once)); p = out / 'lib/leonidacollectibles_fishing.luau'; T(p, fishing.also((out / 'lib/leonidacollectibles_animals.luau').read_text(encoding='utf-8'), p.read_text(encoding='utf-8'), once))
 p = out / 'lib/leonidacollectibles_activities.luau'; T(p, more_lists.activities(p.read_text(encoding='utf-8')))
 p = out / 'lib/leonidacollectibles_search.luau'; T(p, columns.search_file(p.read_text(encoding='utf-8'), once))
 for f in ('trophies', 'sort'): p = out / f'lib/leonidacollectibles_{f}.luau'; T(p, getattr(more_pages, f)(p.read_text(encoding='utf-8'), once))
 import late
 for f in ('sort', 'trophies', 'search', 'lines'): p = out / f'lib/leonidacollectibles_{f}.luau'; T(p, getattr(late, f)(p.read_text(encoding='utf-8'), once))
-p = out / 'lib/leonidacollectibles_search.luau'; T(p, options.search_file(p.read_text(encoding='utf-8'), once))
+p = out / 'lib/leonidacollectibles_search.luau'; T(p, languages.search(no_old_menu.search(options.search_file(p.read_text(encoding='utf-8'), once), once), once))
 p = out / 'lib/leonidacollectibles_sort.luau'; T(p, options.sort(p.read_text(encoding='utf-8'), once))
-for f in ('lines', 'lang_de', 'lang_es', 'lang_pt', 'lang_ro'):   # nearly all of them have a place now
+for f in ('lines',):   # nearly all of them have a place now
     p = out / f'lib/leonidacollectibles_{f}.luau'; x = p.read_text(encoding='utf-8')
     lines = x.split('\n'); hits = [i for i, l in enumerate(lines) if 'Special versions out in the world. 28 of them have a known place.' in l]; assert len(hits) == 1, f
     l = lines[hits[0]].replace('Special versions out in the world. 28 of them have a known place.', 'Special versions out in the world.')
     assert l.count('of = 280') <= 1; l = l.replace('of = 280', 'of = 281')   # as many as the game's own Standout page lists
-    if f != 'lines':
-        a, b = l.split('"] = "'); l = a + '"] = "' + b[:b.index('. ') + 1] + '",'
     lines[hits[0]] = l; T(p, '\n'.join(lines))
 
-BEFORE = {
-    'de': '%d weitere wurden vorher gefunden, und das Spiel sagt nicht, welche. Hake sie von Hand ab.',
-    'es': 'Otros %d se encontraron antes, y el juego no dice cuáles. Márcalos a mano.',
-    'pt': 'Mais %d foram encontrados antes, e o jogo não diz quais. Marque-os à mão.',
-    'ro': 'Încă %d au fost găsite înainte, iar jocul nu spune care. Bifează-le manual.'}
-CHECKLIST = {'de': '100%-Checkliste', 'es': 'Lista del 100%', 'pt': 'Lista dos 100%', 'ro': 'Lista pentru 100%'}
-for f, sure in (('lists', 1), ('lang_de', 2), ('lang_es', 1), ('lang_pt', 2), ('lang_ro', 1)):   # the page they mean is called Exploration now
+for f, sure in (('lists', 1),):   # the page they mean is called Exploration now
     p = out / f'lib/leonidacollectibles_{f}.luau'; x = p.read_text(encoding='utf-8'); assert x.count('on the Extras page.') == sure, f
     x = x.replace('on the Extras page.', 'on the Nature & Sea page.')
-    if f[:5] == 'lang_':
-        new = dict(de='Natur & Meer', es='Naturaleza y mar', pt='Natureza e mar', ro='Natură și mare')[f[5:]]
-        x = re.sub(r'(auf der Seite|en la página|na página|pe pagina) Extras?\.', lambda m: f'{m[1]} {new}.', x)
-        x = once(x, '["Exploration"] =', f'["%d more were found before, and the game doesn\'t say which ones. Tick those by hand."] = "{BEFORE[f[5:]]}",\n    ["Exploration"] =')
-        x = once(x, '["Exploration"] =', f'["100% Checklist"] = "{CHECKLIST[f[5:]]}", ["Exploration"] =')
-        x = x.replace('Análise de crédito', 'Credit Check').replace('Spin On This', 'Spin on This')   # by the name the spoiler guard knows
-        have = set(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = ', x)); new = []
-        for row in (Path(__file__).resolve().parent / 'new_words.tsv').read_text(encoding='utf-8').splitlines()[1:]:   # the texts of 1.1
-            w = row.split('\t'); assert len(w) == 5 and all(re.findall('%[ds]', v) == re.findall('%[ds]', w[0]) for v in w), row
-            if w[0] not in have: new.append(f'    ["{w[0]}"] = "{w[dict(de=1, es=2, pt=3, ro=4)[f[5:]]]}",')
-        x = once(x, '\nreturn {\n', '\nreturn {\n' + '\n'.join(new) + '\n')
     T(p, x)
 
 p = out / 'lib/leonidacollectibles_look.luau'   # green: what 100% needs, gold: everything. The same in every theme, darker on paper.
 T(p, once(p.read_text(encoding='utf-8'), '    C.fold = ', '    local light = C.panel[1] > 128\n    C.green, C.gold = if light then { 29, 122, 62, 1 } else { 95, 211, 138, 1 }, if light then { 143, 92, 0, 1 } else { 255, 206, 84, 1 }\n    C.fold = '))
-T(p, once(p.read_text(encoding='utf-8'), '    cells[name] = i - 1\nend\n', '    cells[name] = i - 1\nend\ncells.vault, cells.videogame, cells.challenge, cells.drivethru = cells.safe, cells.arcade, cells.activities, cells.stickup -- the same pictures\n'))
+T(p, once(p.read_text(encoding='utf-8'), '    cells[name] = i - 1\nend\n', '    cells[name] = i - 1\nend\ncells.vault, cells.videogame, cells.challenge, cells.drivethru, cells.fishing = cells.safe, cells.arcade, cells.activities, cells.stickup, cells.fish -- the same pictures\n'))
 
 pins = change(src / 'lib/leonidacollectibles_pins.luau', [
-('local pins = {}\n', 'local pins = { live = {}, names = {}, trouble = nil } -- live: what is on the map, by pin, for the hover cards; names: of the lists\n'
+('local pins = {}\n', 'local pins = { live = require("leonidacollectibles_live") :: any, names = {}, trouble = nil } -- live: what is on the map, by pin, for the hover cards; names: of the lists\n'
  'local mode, row, sprites, colours = "story", nil, {}, {} -- the rows of the map they show in; our own row; icons made so far; a colour for each list\n'
  'local groups: { [string]: number } = {} -- the groups in our own row\n'
  'local words: { [string]: number }, quiet: { [string]: boolean }, claimed = {}, {}, 0 -- the text of each name on the map, and which are blank now\nlocal blanks = 0\n'
@@ -1398,14 +1382,17 @@ end
 -- Do found pins of this list"""),
 ('x: number, y: number, z: number, r: number): number?\n    local function area', 'x: number, y: number, z: number, r: number, about: any): number?\n    local function area'),
 ('    local id = if style ~= nil then area(style) else nil\n    if id == nil then\n        id = area(AREA_STYLE)\n    end\n    if id == nil then\n        return nil\n    end\n',
- '    local id = nil\n    local kind = "leonidacollectibles_" .. list .. (if found then "_found" else "")\n    if style ~= nil and up[kind] == false then -- hidden: the game takes no pin of it\n        local ok = pcall(pins.api.style, kind, looks[kind])\n        up[kind] = ok\n    end\n    if style ~= nil and (mode ~= "own" or not row) then\n        id = area(style)\n    elseif style ~= nil then -- without the search area as its parent it is a plain marker\n        id = GameUI.map.blip({ x = x, y = y, z = z }, { style = style })\n    end\n    if id == nil then\n        id = area(AREA_STYLE)\n    end\n    if id == nil then\n        return nil\n    end\n    pins.live[id] = about\n    about.words = nil\n'),
-('    local ok, key, why = pcall(pins.api.text, name)\n', '    local own = pins.word(name)\n    if own ~= nil then\n        about.words = name\n        pcall(vise.native.call, "MAP::_BLIP_SET_TEXT_BY_HASH", "i32,u32->", id, own)\n        return id\n    end\n    local ok, key, why = pcall(pins.api.text, name)\n'),
+ '    local id = nil\n    local kind = "leonidacollectibles_" .. list .. (if found then "_found" else "")\n    if style ~= nil and up[kind] == false then -- hidden: the game takes no pin of it\n        local ok = pcall(pins.api.style, kind, looks[kind])\n        up[kind] = ok\n    end\n    if style ~= nil and (mode ~= "own" or not row) then\n        id = area(style)\n    elseif style ~= nil then -- without the search area as its parent it is a plain marker\n        id = GameUI.map.blip({ x = x, y = y, z = z }, { style = style })\n    end\n    if id == nil then\n        id = area(AREA_STYLE)\n    end\n    if id == nil then\n        return nil\n    end\n    pins.live.put(id, about, x, y)\n'),
+('    local ok, key, why = pcall(pins.api.text, name)\n', '    local own = pins.word(name)\n    if own ~= nil then\n        pins.live.word(id, name)\n        pcall(vise.native.call, "MAP::_BLIP_SET_TEXT_BY_HASH", "i32,u32->", id, own)\n        return id\n    end\n    local ok, key, why = pcall(pins.api.text, name)\n'),
 ('x, y, z, if found then 1 else r, false)', 'x, y, z, if found then 1 else math.max(r, 1), false)'),  # 1: too small to see, only the icon
-('function pins.remove(id: number)\n', 'function pins.remove(id: number)\n    pins.live[id] = nil\n'),
+('function pins.remove(id: number)\n', 'function pins.remove(id: number)\n    pins.live.drop(id)\n'),
 ])
-T(out / 'lib/leonidacollectibles_pins.luau', options.pins(pins, once))
+T(out / 'lib/leonidacollectibles_pins.luau', crowded.pins(options.pins(pins, once), once))
 T(out / 'lib/leonidacollectibles_box.luau', change(src / 'lib/leonidacollectibles_box.luau', [('-- where: "top",', '-- Is this no time to show anything?\nfunction box.is_hidden(): boolean\n    return hidden ~= nil\nend\n\n-- where: "top",')]))
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
 import more_icons; more_icons.add(out / 'lib')
-for f in pads.WORDS: p = out / f'lib/leonidacollectibles_lang_{f}.luau'; T(p, layer.words(pads.words(p.read_text(encoding='utf-8'), f, once), f, once))
+import memory; memory.apply(out)
+import own_layer; own_layer.apply(out)
+import words; words.finish(out, once)
+import first_start; p = out / 'leonidacollectibles.luau'; T(p, first_start.main_script(p.read_text(encoding='utf-8'), once))
 print('made', len(list(out.rglob('*.luau'))), 'scripts')

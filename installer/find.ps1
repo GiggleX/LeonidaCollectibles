@@ -87,10 +87,17 @@ function Search-Loaders([string[]]$roots) {
         foreach ($x in $in) { if ([IO.Path]::GetFileName($x) -notmatch $skip) { $todo.Enqueue(@($x, ($deep - 1))) } }
     }
 }
-# Darner takes VISE and its scripts from beside darner.exe, also for its native version: nothing in Darner\native is ever loaded.
-# (Tequila is the other way round: the native version has a folder of its own.) So Darner\native means the folder above it.
+# Darner usually takes VISE and its scripts from beside darner.exe, also for its native version. But there are players whose VISE
+# runs in Darner\native. VISE writes its vise.log where it runs, so that decides: no log in "native" means the folder above it,
+# unless VISE is only in "native".
+# (Tequila is the other way round: the native version always has a folder of its own.)
+function Get-Ran($d) { if (Test-Loader $d) { (Get-Item -LiteralPath (Join-Path $d 'vise.log') -ErrorAction SilentlyContinue).LastWriteTime } }   # when VISE last ran there
+function Test-Inner($d) {   # d: Darner's folder. Did VISE run in its folder native last, not in d itself?
+    $in = Get-Ran (Join-Path $d 'native'); $out = Get-Ran $d
+    [bool](($in -and (-not $out -or $in -gt $out)) -or ((Test-Loader (Join-Path $d 'native')) -and -not (Test-Loader $d)))
+}
 function Get-Right($d) {
-    if ($d -and (Split-Path -Leaf $d) -eq 'native') { $up = Get-Parent $d; if (Test-Path -LiteralPath (Join-Path $up 'darner.exe')) { return $up } }
+    if ($d -and (Split-Path -Leaf $d) -eq 'native') { $up = Get-Parent $d; if ((Test-Path -LiteralPath (Join-Path $up 'darner.exe')) -and -not (Get-Ran $d) -and -not (Test-Inner $up)) { return $up } }
     $d
 }
 function Get-Program($d) {   # the name of the program that starts the game: vodka-continued, tequila ...
@@ -100,7 +107,7 @@ function Get-Program($d) {   # the name of the program that starts the game: vod
 # When the game was last played with it, by the logs. Nothing if they don't say.
 function Get-Played($d, $program, $native) {
     $f = @(Join-Path $d 'vise.log')
-    if ($program -eq 'darner' -and $env:LOCALAPPDATA) { $f += Join-Path $env:LOCALAPPDATA 'darner\logs\darner-play-*.log' }
+    if ($program -eq 'darner' -and -not $native -and $env:LOCALAPPDATA) { $f += Join-Path $env:LOCALAPPDATA 'darner\logs\darner-play-*.log' }
     if ($program -eq 'tequila' -and $native -and $env:APPDATA) { $f += Join-Path $env:APPDATA 'app.tequila.launcher\logs\tequila-native.log' }
     $x = foreach ($p in $f) { $w = Split-Path -Parent $p; if (Test-Path -LiteralPath $w) { Get-ChildItem -LiteralPath $w -Filter (Split-Path -Leaf $p) -File -ErrorAction SilentlyContinue } }
     ($x | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
@@ -125,7 +132,11 @@ function Get-Loaders([string[]]$roots) {
         $home_ = if ((Split-Path -Leaf $p) -in 'native', 'bin') { Get-Parent $p } else { $p }
         $program = Get-Program $home_; if (-not $program) { $program = Get-Program $p }; if (-not $program) { $program = Split-Path -Leaf $home_ }
         $both = Test-Path -LiteralPath (Join-Path $home_ 'native')
-        $when = if ($program -eq 'darner' -and $native) { 'Not this one: Darner does not load anything from here. It needs the folder above it.' }
+        $inner = $program -eq 'darner' -and (Test-Inner $home_)
+        $wrong = $program -eq 'darner' -and $native -ne $inner
+        $when = if ($wrong -and $native) { 'Not this one: Darner uses the folder above it on this PC.' }
+            elseif ($wrong) { 'Not this one: on this PC, Darner uses the folder "native" in it.' }
+            elseif ($inner) { 'Pick this if you play with Darner. VISE ran here last.' }
             elseif ($program -eq 'darner') { 'Pick this if you play with Darner. It is the right one for the normal AND the native version.' }
             elseif ($program -eq 'tequila' -and $native) { 'Pick this if "Native PC renderer" is ON in Tequila (its launcher, page Play).' }
             elseif ($program -eq 'tequila' -and $both) { 'Pick this if "Native PC renderer" is OFF in Tequila (its launcher, page Play). It is off unless you turned it on.' }
@@ -133,7 +144,7 @@ function Get-Loaders([string[]]$roots) {
             elseif ($both) { "Pick this if you play the normal version of $program, not the native one." }
             else { "Pick this if you start the game with $program from this folder." }
         $out += [pscustomobject]@{ Path = $p; Vise = $vise; Mod = $mod; Chosen = $mine -contains $key; At = $out.Count
-            Name = $program.Substring(0, 1).ToUpperInvariant() + $program.Substring(1) + $(if ((Split-Path -Leaf $home_) -ne $program) { ", in the folder $(Split-Path -Leaf $home_)" }); Home = $home_; When = $when; Played = Get-Played $p $program $native; Wrong = $program -eq 'darner' -and $native }
+            Name = $program.Substring(0, 1).ToUpperInvariant() + $program.Substring(1) + $(if ((Split-Path -Leaf $home_) -ne $program) { ", in the folder $(Split-Path -Leaf $home_)" }); Home = $home_; When = $when; Played = Get-Played $p $program $native; Wrong = $wrong }
     }
     # Those of one launcher stay together. First the launcher that was played last, and in it the one it is set to.
     $newest = @{}; foreach ($l in $out) { if ($l.Played -and (-not $newest[$l.Home] -or $l.Played -gt $newest[$l.Home])) { $newest[$l.Home] = $l.Played } }

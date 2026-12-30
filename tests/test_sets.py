@@ -51,34 +51,24 @@ def test_the_real_lists():
     assert len(codes) == len(set(codes)) and len(places) == len(set(places)); mine = {c for t in spots.values() if t.get('keys') for c in seq(t.get('keys'))}; assert not mine & set(codes)
     lists = (LIB / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8'); assert not [c for c in codes if '%x' % c in lists]
 def start(own):
-    """The part of leonidacollectibles.luau that puts the added entries and your own codes into the lists, run for real."""
-    main = whole(LIB.parent).replace('\t', '    '); cut = lambda a, b: main[main.index(a):main.index(b, main.index(a))]
-    fn = cut('function parts.added.all_keys(', '\nlocal cats').replace('(id: string, own: any): any', '(id, own)'); src = fn + '\n' + cut('-- lib/leonidacollectibles_own.luau, if', 'for id, at in pairs(parts.added.places)')
-    got = {}; lists = T(); known = {}
-    for name in ('standout', 'flamingo'): c = T(id=name, spots=T()); c.get('spots').set(1, T(**{'keys': arr([7])})); c.get('spots').get(1).set(1, 'k-old'); lists.set(lists.n() + 1, c); got[name] = c.get('spots')
-    def need(n):
-        if own is None: raise LookupError(n)
-        return own
-    def pcall(f, *a):
-        try: return [True, f(*a)]
-        except LookupError as e: return [False, str(e)]
-    def clone(t):
-        c = T()
-        for k, v in t.d.items(): c.set(k, v)
-        return c
-    parts = T(added=load('leonidacollectibles_added'), codes=T(), sets=T(use=lambda l, k: known.update(k.d)))
-    g = dict(G, parts=parts, all_data=lists, require=need, pcall=pcall, type=lambda v: 'table' if isinstance(v, T) else 'string')
-    g['table'] = T(insert=lambda t, v: t.set(t.n() + 1, v), remove=lambda t, i: None, clone=clone); Lua(g).run(src, 'start')
-    return {s.get(1): (seq(s.get('keys')) if s.get('keys') else []) for s in seq(got['standout'])}, parts.get('codes').d, known
+    """parts.added.own_codes of leonidacollectibles.luau, run for real: your own codes go to the entries that have none of ours."""
+    main = whole(LIB.parent).replace('\t', '    '); a = main.index('function parts.added.own_codes('); src = main[a:main.index('\nend\n', a) + 4].replace('(own: any): { [number]: boolean }', '(own)')
+    each = lambda k: iter([]) if k is None else ([i + 1, v] for i, v in enumerate(seq(k) if isinstance(k, T) else [k])); entry = lambda i, **more: T(id=i, **more)
+    rows = [entry('k-old', names=7), entry('s-brets-rebel', names=0xf51f064), entry('s-new'), entry('s-set')]; other = [entry('f-1'), entry('f-2', key=3)]
+    lists = arr([T(id='standout', spots=arr(rows)), T(id='flamingo', spots=arr(other))])
+    parts = T(added=T(spots=T(standout=T()), keys=T(**{'s-brets-rebel': arr([0xf51f064])})), pack=T(each=each, keys=lambda t: t if t.n() > 1 else t.get(1)))
+    g = dict(G, parts=parts, cats=lists); g['ipairs'] = lambda t: G['ipairs'](t) if isinstance(t, T) else t
+    Lua(g).run(src, 'start'); known = one(parts.get('added').get('own_codes')(own))
+    return {s.get('id'): (seq(s.get('names')) if isinstance(s.get('names'), T) else s.get('names'), s.get('key')) for s in rows + other}, known.d, lists.get(2).get('keyed')
 def test_own_codes_reach_every_entry():
-    rows, codes, known = start(None); assert rows['k-old'] == [7] and len(rows) == 82 and rows['s-brets-rebel'] == [0xf51f064] and rows['s-cheetah-1010'] == [0x35b11e27] and rows['s-ahol-blista'] == [0xa703f269] and not known
-    own = T(codes=T(), keys=T()); own.get('codes').set('f-1', 5)
-    own.get('keys').set('s-brets-rebel', arr([99]))
-    rows, codes, known = start(own); assert codes == {'f-1': 5} and known == {99: True}; assert all(k for k in rows.values()), [i for i, k in rows.items() if not k]
+    own = T(codes=T(**{'f-1': 5, 'f-2': 6}), keys=T(**{'s-brets-rebel': arr([99]), 's-new': arr([8]), 'k-old': arr([9]), 'f-1': arr([1])}))
+    rows, known, keyed = start(own); assert rows == {'k-old': ([7, 9], None), 's-brets-rebel': (0xf51f064, None), 's-new': (8, None), 's-set': (None, None), 'f-1': (None, 5), 'f-2': (None, 3)}, rows
+    assert known == {99: True, 8: True, 9: True, 1: True} and keyed is True
+    rows, known, keyed = start(T()); assert rows['k-old'] == (7, None) and not known and keyed is None
 def test_no_standout_code_by_hand():   # each link has to come from the game's files and the free sources, through build_added.py
     rows = [l.split('\t') for l in (LIB.parent.parent / 'tools/added_names.tsv').read_text(encoding='utf-8').splitlines() if l[0] != '#']
     assert sum(r[0] == 'standout' for r in rows) == 81 and not [r for r in rows if r[0] == 'standout' and r[2] != '-']
-    rows = start(None)[0]; assert sorted(i for i in rows if not rows[i]) == []
+    ids = seq(added.get('spots').get('standout')); assert len(ids) == 81 and sorted(r.get(1) for r in ids if not r.get('keys') and not added.get('keys').get(r.get(1))) == []
 def test_discovered_counts():
     main = whole(LIB.parent).replace('\t', '    '); a = main.index('function parts.met('); src = main[a:main.index('\nend\n', a) + 4].replace('(cat: any, code: number): boolean', '(cat, code)')
     asked = []; parts = T(in_its_list=lambda kind, code: asked.append(('PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP', 0, kind)) or code == 5); call = lambda n, sig, who, kind, code: asked.append((n, who, kind)) or code == 5
@@ -99,8 +89,8 @@ def test_the_count_of_the_page():
     assert 'n = parts.studied() or n' in main and 'of = 281' in (LIB / 'leonidacollectibles_lines.luau').read_text(encoding='utf-8')
 def test_the_menu_says_so():
     main = whole(LIB.parent).replace('\t', '    '); a = main.index('function parts.untold('); src = main[a:main.index('\n-- line.part', a)].replace('(l: any, cat: any, n: number?)', '(l, cat, n)')
-    parts, found = T(), T(); parts.set('linked', T(counts=lambda i, f: f.get(i) is True)); Lua(dict(G, parts=parts, found=found, F=lambda t, n: t % n)).run(src, 'untold'); f = parts.get('untold')
-    cat = T(spots=arr([T(id='a'), T(id='b'), T(id='c')])); l = T(hint='Old.'); found.set('a', True); f(l, cat, 3); assert l.get('hint').startswith('2 more were found before'), l.get('hint')
+    parts, found = T(), T(); parts.set('words', T(of=lambda i, t: t)); parts.set('linked', T(counts=lambda i, f: f.get(i) is True)); Lua(dict(G, parts=parts, found=found, F=lambda t, n: t % n)).run(src, 'untold'); f = parts.get('untold')
+    cat = T(spots=arr([T(id='a'), T(id='b'), T(id='c')])); l = T(hint='Old.'); found.set('a', True); f(l, cat, 3); assert l.get('hint').startswith('2 more were collected before'), l.get('hint')
     cat.set('seen', 1); f(l, cat, 3); assert l.get('hint') == 'Old.'; cat.set('seen', None); cat.set('waiting', True); f(l, cat, 3); assert l.get('hint') == 'Old.'; cat.set('waiting', None); f(l, cat, None); assert l.get('hint') == 'Old.'
 for n, f in list(globals().items()):
     if n.startswith('test_'): f(); print('ok', n)

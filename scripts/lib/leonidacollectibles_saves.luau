@@ -12,8 +12,8 @@ local saves = { cur = nil, active = false, fresh = false } -- fresh: a new game 
 local ACTIVE, HEADERS, ONE, SLOTS = 0x78B4880, 0x78B4AD0, 0x138, 16
 local SETTLE = 6 -- seconds after a write before its header counts as final
 
-local host = nil -- log, keep_lines, get (all lines of a key), ticks (now), unsure (ticked since the last save), load
-local ids, index = {}, {} -- every id ever ticked; only grows, so the saves can name them by number
+local host = nil -- log, keep_lines, get (all lines of a key), pack(ids, skip): the ticks there are now as text, known(ids): the list pack() goes by, unsure (ticked since the last save), load
+local ids = {} -- every id ever ticked; only grows, so the saves can name them by number
 local kept = {} -- slot -> { print, ticks, at: the progress when it was saved, in percent, or nil }
 local seen, writes, changed = nil, nil, {}
 local since_write, name_was, loading, calm = nil, nil, false, 0
@@ -21,23 +21,9 @@ local LESS = 0.02 -- percent: progress is kept with two decimals
 local DOUBT = 5 -- seconds a reading that would drop ticks has to stay the same
 local doubt, asked_for, was_at, tidy = 0, false, nil, false -- asked_for: the game said it is loading a save
 
-local HEX = "0123456789abcdef"
-local function pack(ticks)
-    local high, on = 0, {}
-    for id in pairs(ticks) do
-        if index[id] == nil then
-            table.insert(ids, id)
-            index[id] = #ids
-        end
-        on[index[id]] = true
-        high = math.max(high, index[id])
-    end
-    local out = {}
-    for from = 1, high, 4 do
-        local n = (on[from] and 1 or 0) + (on[from + 1] and 2 or 0) + (on[from + 2] and 4 or 0) + (on[from + 3] and 8 or 0)
-        out[(from + 3) / 4] = string.sub(HEX, n + 1, n + 1)
-    end
-    return table.concat(out)
+-- The ticks there are now, without those in skip, as text: a bit for each id in ids, four of them in a character.
+local function pack(skip)
+    return host.pack(ids, skip)
 end
 local function unpack_ticks(text)
     local ticks = {}
@@ -70,8 +56,8 @@ local function store()
     return host.keep_lines("save_ids", ids) and host.keep_lines("saves", lines) and host.keep_lines("save_at", ats)
 end
 
-local function put(slot, print, ticks, at)
-    kept[slot] = { print = print, ticks = pack(ticks), at = at }
+local function put(slot, print, ticks, at) -- ticks: as text, from pack()
+    kept[slot] = { print = print, ticks = ticks, at = at }
     return store()
 end
 
@@ -126,14 +112,8 @@ function saves.changed()
     elseif not saves.active or saves.cur == nil then
         return false
     end
-    local ticks, unsure = {}, host.unsure()
-    for id in pairs(host.ticks()) do
-        if not unsure[id] then
-            ticks[id] = true
-        end
-    end
     local k = kept[saves.cur]
-    return put(saves.cur, k ~= nil and k.print or print_of(saves.cur) or "?", ticks, k ~= nil and k.at or was_at)
+    return put(saves.cur, k ~= nil and k.print or print_of(saves.cur) or "?", pack(host.unsure()), k ~= nil and k.at or was_at)
 end
 
 -- Do the ticks kept for this slot belong to another playthrough? now: the game's progress, nil when it gives none.
@@ -160,7 +140,7 @@ local function loaded(slot, why, now)
         if saves.fresh then
             saves.cur = nil
         else
-            put(slot, print, {}, now)
+            put(slot, print, "", now)
         end
         return
     end
@@ -184,7 +164,7 @@ local function written(slot, how, now)
     saves.cur, saves.active, saves.fresh = slot, true, false
     host.sure()
     local print = print_of(slot) or "?"
-    host.log("saved to " .. slot .. " (" .. how .. ", " .. print .. "): ticks kept " .. tostring(put(slot, print, host.ticks(), now)))
+    host.log("saved to " .. slot .. " (" .. how .. ", " .. print .. "): ticks kept " .. tostring(put(slot, print, pack({}), now)))
 end
 
 -- Twice a second on the tick, with the player in the world. fell: the game's own counts went down, so another save is loaded.
@@ -304,9 +284,7 @@ end
 function saves.use(h)
     host = h
     ids = host.get("save_ids")
-    for i, id in ipairs(ids) do
-        index[id] = i
-    end
+    host.known(ids)
     for _, line in ipairs(host.get("saves")) do
         local slot, print, ticks = string.match(line, "^(%d+)|([^|]*)|(%x*)$")
         if slot ~= nil then

@@ -17,7 +17,8 @@ ACT = (lib / 'leonidacollectibles_activities.luau').read_text(encoding='utf-8')
 LOOSE = {i: 'This range has no medals, so it does not count.' for i in ('range--5968-4545', 'range--2321-1246', 'range--2301-1241', 'range--2397-1396')}
 LOOSE['golf--4510-3830'] = 'Only a golf challenge: this course does not count.'
 LOOSE |= {i: 'No opponent plays at this table, so it does not count.' for i in re.findall(r'(?m)^\{ "(pool-[^"]+)"', ACT) if i not in POOL}
-assert len(LOOSE) == 15 and all('"%s"' % i in ACT for i in LOOSE)
+LOOSE |= {i: 'No membership is sold here, so it does not count.' for i in ('gym-2017-405', 'gym--4--964')}
+assert len(LOOSE) == 17 and all('"%s"' % i in ACT for i in LOOSE)
 notes = {'The Sniper': 'Scan all 4 posters of this playlist.', 'The Vault R': 'Scan any 1 of the 3 posters in The Vault nightclub.'}
 q = lambda s: json.dumps(s, ensure_ascii=False)
 out = ['--!nonstrict', '-- Spots that are one and the same thing: the same watch at several places, or posters of which one is enough, or a book. Made by tools/build_linked.py.',
@@ -124,7 +125,7 @@ end
 function linked.once(list)
     local best = {}
     for _, s in ipairs(list) do
-        local g = of[s.id]
+        local g = of[s[1] or s.id]
         if g ~= nil and (best[g] == nil or s.dist < best[g].dist) then -- with a filter on, only what passed it is here
             best[g] = s
         end

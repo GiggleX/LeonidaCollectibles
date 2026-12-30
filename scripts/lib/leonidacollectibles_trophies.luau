@@ -19,7 +19,7 @@ local ALL: { any } = {
     { "vehicles", "Whip It Good", "bronze", "Discover 100 vehicles. Scanning them with WAiNK counts too.", of = 100, stat = { "studied", 722622767 }, cat = "vehicle" },
     { "challenges", "One Last Thing", "bronze", "Complete 50 of the game's challenges.", of = 50, stat = { "challengescompleted" } },
     { "races", "Earn Cash, Not Kudos", "bronze", "Win 20 different races.", of = 20, stat = { "uniqueraceswon" }, cat = "race" },
-    { "meditate", "Positive Mental Attitude", "bronze", "Meditate at every spot, as Jason and as Lucia. Stuck at 17? You missed the balcony in chapter 1: tick this by hand.", of = 18, stat = { "uniquemeditations" }, cat = "sit" },
+    { "meditate", "Positive Mental Attitude", "bronze", "Meditate at every spot, as Jason and as Lucia. Stuck at 17? You missed the balcony in chapter 1: mark this as done yourself.", of = 18, stat = { "uniquemeditations" }, cat = "sit" },
     { "bills", "Dime on the Dollar", "bronze", "Earn $250,000 by selling marked bills to fences.", of = 250000, stat = { "lifetimemoneyearned", "soldcash" }, money = true },
     -- over time
     { "strangers", "Strangers & Freaks", "silver", "Finish the missions of 8 different strangers. Not every stranger counts. Do Yago's soon after chapter 3 starts: they may run out." },
@@ -112,7 +112,7 @@ end
 local NEUTRAL = {
     strangers = "Finish the missions of 8 different strangers. Not every stranger counts, and some of them run out.",
     payday = "As Lucia and alone, rob the Payday Loans in Little Cuba again and get away on foot. Some guides are not sure about this one.",
-    meditate = "Meditate at every spot, as Jason and as Lucia. Stuck at 17? You missed one early on: tick this by hand.",
+    meditate = "Meditate at every spot, as Jason and as Lucia. Stuck at 17? You missed one early on: mark this as done yourself.",
     showroom = "Drive the blue Banshee out through the showroom window in the south of Vice City. You need the Key Cloner, which comes later in the story.",
 }
 local function dress(l: any)

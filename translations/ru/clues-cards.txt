@@ -1,0 +1,406 @@
+# Leonida Collectibles, Русский (ru): clues-cards.txt
+# Clues: where the trading cards are. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+# The English texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0. A translation keeps this credit.
+
+Inside the small safe in the office of the abandoned building. Go around the back, unlock the door and go into the next room. Break the safe open. The building is alarmed. = Внутри небольшого сейфа в офисе заброшенного здания. Обойдите здание сзади, откройте дверь и войдите в соседнюю комнату. Взломайте сейф. В здании установлена сигнализация.
+Inside the safe at the liquor store. You can also ask the clerk for the code or blow the safe open. = Внутри сейфа в винном магазине. Вы также можете попросить у продавца код или взорвать сейф.
+Grab it during the Skunk Ape / Mr. Mangrove hunt (Chapter 1). = Заберите его во время охоты на Скунк-Эйпа и Мистера Мангроува (глава 1).
+In an underground bunker next to the wooden treehouse/hunting stand: the door in the ground is on the north side, towards the water. The card is on a mattress. = В подземном бункере рядом с деревянным домиком на дереве/охотничьим вышкой: дверь в земле находится с северной стороны, со стороны воды. Карточка лежит на матрасе.
+In the rear-most room of the house, on top of a desk. = В самой дальней комнате дома, на столе.
+Inside the abandoned yellow train carriage beside the tracks, on the floor in the back left corner next to a backpack. Hard to spot. = Внутри заброшенного желтого вагона рядом с путями, на полу в левом заднем углу, рядом с рюкзаком. Его трудно заметить.
+
+# Please check: the English text was reworded after this was translated.
+On top of the billboard to the left of the building. = . Наверху рекламного щита слева от здания.
+
+Go all the way to the top, above the cockpit. = Поднимитесь на самый верх, над кабиной.
+Take an elevator to the roof, turn right twice and climb the ladder onto the roof above the elevator. = Поднимитесь на лифте на крышу, дважды поверните направо и поднимитесь по лестнице на крышу, расположенную над лифтом.
+On top of the water tower behind the building. = На крыше водонапорной башни, расположенной позади здания.
+Take the stairs on the side of the wall. Two packs of pills lie next to it. = Спуститесь по лестнице, расположенной у стены. Рядом с ней лежат две упаковки таблеток.
+Inside the gas station's break room. = В комнате отдыха на автозаправочной станции.
+On the floor inside the toilet; you need to break in. = На полу внутри туалета; туда нужно проникнуть.
+In the room behind the front counter, on the desk. = В комнате за прилавком, на столе.
+Inside the caravan, in a bedroom drawer. = Внутри фургона, в ящике спальной комнаты.
+Inside the men's bathroom. = Внутри мужского туалета.
+At the top of the spiral staircase. = Наверху винтовой лестницы.
+On top of the red shipping container. = На крыше красного транспортного контейнера.
+Take the elevator to parking level 4, go out the doors and turn left: it's up the stairs on the left. = Поднимитесь на лифте на 4-й уровень парковки, выйдите из дверей и поверните налево: это вверх по лестнице слева.
+Follow the stairs up to a ladder at the top: climb it, the card is on the roof. = Поднимитесь по лестнице до трапа наверху: поднимитесь по нему — карточка находится на крыше.
+On the roof of the building. = На крыше здания.
+In the back of the garage. = В глубине гаража.
+Upstairs, on the table under the flower painting. = Наверху, на столе под картиной с цветами.
+Upstairs, in the bedroom. = Наверху, в спальне.
+In the back yard, on the north side of the pool next to the lounge chairs. = Во дворе, с северной стороны бассейна, рядом с шезлонгами.
+At the top of the tall radio tower. = На вершине высокой радиобашни.
+In the garage, on the desk to the right, next to a bat. = В гараже, на столе справа, рядом с битой.
+On the roof of the building, next to a chair. = На крыше здания, рядом со стулом.
+On the wall in the warehouse. = На стене в складе.
+Inside a shipping container by the scrap cars. = Внутри грузового контейнера рядом с разбитыми автомобилями.
+On the bench next to the Ambrosia baseball field. = На скамейке рядом с бейсбольным полем «Амброзия».
+In the back room: the door is alarmed, so expect a quick response. A member reports a watch here too. = В задней комнате: дверь оборудована сигнализацией, поэтому будьте готовы к быстрой реакции. Один из сотрудников сообщает, что здесь тоже дежурит охранник.
+On the second-floor balcony of the large yellow apartment complex on Galerina St, central Hamlet, at the end of the railing. = На балконе второго этажа большого желтого жилого комплекса на улице Галерина в центре Хэмлета, на самом конце перил.
+On a bench on the top-floor platform. = На скамейке на платформе последнего этажа.
+In the top cabana overlooking the shopping plaza. = В верхней беседке с видом на торговый центр.
+Inside the safe in the caravan. = Внутри сейфа в автофургоне.
+At the motel: hold L3 and R3 to pick up the signal, go inside and enter the code the man in the bathroom gives you (****) into the safe. = В мотеле: удерживайте кнопки L3 и R3, чтобы принять сигнал, войдите внутрь и введите в сейф код (****), который вам сообщит мужчина в ванной.
+On the bleachers outside the basketball courts, next to a backpack and a water bottle. = На трибунах возле баскетбольных площадок, рядом с рюкзаком и бутылкой с водой.
+On the billboard behind the gas station. = На рекламном щите за заправочной станцией.
+
+# Please check: the English text was reworded after this was translated.
+In a trailer, on the nightstand in the bedroom. = В трейлерном домике на тумбочке в спальне
+
+In the middle trailer, on the fridge. = В среднем трейлере, на холодильнике.
+On the second-floor balcony: to the right from the stairs, to the left if you take the elevator. Two members report it is on the first floor, not the second. = На балконе второго этажа: справа от лестницы, слева — если подниматься на лифте. Двое участников сообщают, что он находится на первом этаже, а не на втором.
+On the roof: climb the AC unit next to the stairwell in the corner of the roof. = На крыше: заберитесь на кондиционер, расположенный рядом с лестничной клеткой в углу крыши.
+In the ground-floor apartment (room 2). = В квартире на первом этаже (комната № 2).
+At the back of the garage, by the workbench. = В задней части гаража, возле верстака.
+In the garage you can break open, next to the door. = В гараже можно взломать дверь, которая находится рядом с входом.
+Facing the apartment building, take the passage straight ahead: the card is on top of the washing machine. = Стоя лицом к многоквартирному дому, пройдите прямо по проходу: карточка лежит на стиральной машине.
+
+# Please check: the English text was reworded after this was translated.
+On a shelf at the back of the garage. = На полке в дальнем углу гаража
+
+On the roof of the pawn shop: take the ladder on the north side; the card is beside the ladder. = На крыше ломбарда: поднимитесь по лестнице с северной стороны; карточка лежит рядом с лестницей.
+On the very top floor: take the front stairs all the way up to a hangout area with a desk. A member says: run along the balcony to a gate, go through it, and the card is on a set of drawers. = На самом верхнем этаже: поднимитесь по главной лестнице до зоны отдыха с письменным столом. Один из участников говорит: пробегите по балкону до ворот, пройдите через них — карта лежит на комоде.
+At the train station, one floor above the street, on a bench. = На вокзале, на один этаж выше уровня улицы, на скамейке.
+
+# Please check: the English text was reworded after this was translated.
+Inside the building, in the office closest to the main part of the garage, in a safe. = Внутри здания, в кабинете, расположенном ближе всего к основной части гаража, в сейфе.
+
+In the safe in the bedroom of the house. = В сейфе в спальне этого дома.
+Inside the safe in the second-floor office. = В сейфе в офисе на втором этаже.
+Under the mannequin display in front of Baller World in the outdoor mall. = Под витриной с манекенами перед магазином «Baller World» в открытом торговом центре.
+Wedged into a book next to an electrical box on the highest roof of the Amphitrite Apartment building. = Зажато между книгами рядом с электрическим щитком на самой высокой крыше жилого дома «Амфитрита».
+Inside the house, on the refrigerator. = В доме, на холодильнике.
+On the bench in front of the showers. = На скамейке перед душевыми.
+On a table in the back corner between the This Grace Boutique and Antheia buildings. = На столе в дальнем углу между зданиями «This Grace Boutique» и «Antheia».
+On the edge of a bench up in the train station. = На краю скамейки на вокзале.
+
+# Please check: the English text was reworded after this was translated.
+On the rooftop basketball court. = На баскетбольных площадках на крышах
+
+In the staff area, behind an alarm-secured door, on a notice board. = В зоне для персонала, за дверью, оборудованной сигнализацией, на доске объявлений.
+On the base of the large basketball hoop sculpture in the centre of the Sahara Arena. = На постаменте большой скульптуры в виде баскетбольного кольца, расположенной в центре «Сахара-Арены».
+Inside the staff room, across from the entrance. = В учительской, напротив входа.
+In the living room, next to the TV. = В гостиной, рядом с телевизором.
+On the railing of the second-floor balcony of the pink apartment complex. = На перилах балкона второго этажа розового жилого комплекса.
+In the lifeguard hut (a second spot if the motel is closed to you). Another spot: the Starlet Motel laundry room, on the right washer. = В домике спасателей (это запасной вариант, если мотель для вас закрыт). Еще одно место: прачечная мотеля «Starlet», правая стиральная машина.
+On top of the railing on the front porch of a red house. = На перилах переднего крыльца красного дома.
+Under a folding chair on the back roof of The Ortega Rooms hotel. = Под складным стулом на задней террасе отеля «The Ortega Rooms».
+
+# Please check: the English text was reworded after this was translated.
+On the ground by the basketball court, next to the shoes and the bag. = Карточка из игры «Narcos: Vice City» лежит на земле рядом с обувью и сумкой возле баскетбольной площадки.
+
+On a black chair against the wall of the central terminal inside VCIA. = На чёрном стуле у стены центрального терминала внутри аэропорта VCIA.
+In the back room of the shop, in the larger safe. = В задней комнате магазина, в большем сейфе.
+Move the crates with the pallet jack to get into the garage. = Переместите ящики с помощью гидравлической тележки, чтобы завезти их в гараж.
+On a bench in the glass walkway. = На скамейке в стеклянном переходе.
+On top of the tower behind the restaurant. = На вершине башни за рестораном.
+Enter from the roof (there is a barking dog). = Войдите с крыши (там лает собака).
+On the second floor, on the fridge. = На втором этаже, на холодильнике.
+Hanging on the wall inside the house. = Висит на стене внутри дома.
+On top of the round roof, by the chairs. = На верхушке круглой крыши, рядом со стульями.
+
+# Please check: the English text was reworded after this was translated.
+Inside the house, on the fridge. = Карточка с изображением Джорджи Маклерат на холодильнике в доме
+
+Inside the bathroom of the house with the open door. = Внутри ванной комнаты дома с открытой дверью.
+On the wall beside the right elevator door on level 6. = На стене рядом с правой дверью лифта на 6-м этаже.
+Stuck on the wall below a decorative turtle, inside the shark's jaws in the large dome. = Прикреплено к стене под декоративной черепахой, внутри челюстей акулы в большом куполе.
+In the garage, behind the cars. = В гараже, за машинами.
+In the house, on a shelf in the trophy/sports room. Enter through the back door. = В доме, на полке в комнате с трофеями и спортивным инвентарем. Войдите через заднюю дверь.
+Near the pool table across from the gym. = Рядом с бильярдным столом напротив спортзала.
+Inside the small construction office, on a desk surrounded by sports merch. = В небольшом строительном офисе, на столе, окруженном спортивной атрибутикой.
+
+# Please check: the English text was reworded after this was translated.
+At the small house near the tent. The person who lives there attacks you when you come close. = В маленьком домике, где кто-то живёт в одиночестве, неподалёку от палатки. НПЦ настроен враждебно и попытается убить вас, как только вы приблизитесь.
+
+In the garage, by the wall. = В гараже, у стены.
+
+# Please check: the English text was reworded after this was translated.
+On the cork board at the entrance to the boatyard. = На доске для объявлений у входа в верфь
+
+Inside the locked garage, behind the gold SUV, on the framed jersey. = Внутри запертого гаража, за золотистым внедорожником, на рамке с футболкой.
+
+# Please check: the English text was reworded after this was translated.
+Inside the house with the dog, in a safe. Code: ****. = В доме, вместе с собакой, в сейфе (код: ****)
+
+Ajax Gym, 4th (top) floor: behind the treadmills a door leads to a corridor; the card is between the first two doors, on the poster/bulletin board. = Спортзал «Ajax», 4-й (верхний) этаж: за беговыми дорожками есть дверь, ведущая в коридор; карточка находится между первыми двумя дверями, на плакате/доске объявлений.
+At the top of the bleachers. = На самом верху трибун.
+On top of the Alpha Sports sign. = Над вывеской «Alpha Sports».
+On the desk in the lifeguard tower. = На столе в домике спасателя.
+On the counter of Perry's food trailer. = На прилавке фургона-кафе «Perry's».
+On the rooftop: take the ladder on the side. = На крышу: поднимитесь по лестнице сбоку.
+Break in through the garage door: it is on the table. = Взлом через гаражную дверь: это на повестке дня.
+On the hot tub in the garden. = В джакузи в саду.
+At the top of the tower on the north end of The Bitehouse roof. = На вершине башни на северном конце крыши здания «The Bitehouse».
+Upstairs in the house. =
+Inside the orange/red lifeguard hut. = Внутри оранжево-красной будки спасателя.
+Top row of the stands, next to the backpack. = Верхний ряд трибун, рядом с рюкзаком.
+Enter the fire station and go through the door behind reception: on a shelf on the right side of the hallway. = Войдите в пожарную часть и пройдите через дверь за стойкой регистрации: на полке справа от входа.
+
+# Please check: the English text was reworded after this was translated.
+Up the ladder, in an office. = По лестнице наверх, в кабинет
+
+In the back of the grocery store, pinned on the bulletin board. = В задней части продуктового магазина, прикреплённое к доске объявлений.
+On the stairs next to the driveway. = На лестнице рядом с подъездной дорожкой.
+In the alley between the buildings: go up the stairs, the card is under the second staircase. = В переулке между зданиями: поднимитесь по лестнице, карта лежит под второй лестницей.
+Up a few flights of stairs, next to the glass door. = Поднимитесь на несколько пролетов лестницы, рядом со стеклянной дверью.
+Third floor, room 16. = Третий этаж, комната № 16.
+On a chess table in front of the parking garage. = На шахматном столе перед парковкой.
+In the living room, on the shelf beside the window. = В гостиной, на полке у окна.
+Apartment 23, 3rd floor. = Квартира № 23, 3-й этаж.
+In the room at the top of the barn: climb the tractor to get in. Same room as the magazine. = В комнате на верхнем этаже сарая: чтобы попасть внутрь, нужно залезть на трактор. Это та же комната, где находится склад.
+On the ground floor, outside on the TV console. = На первом этаже, снаружи, на тумбе под телевизор.
+In the gym locker room, on a bench next to the lockers. = В раздевалке спортзала, на скамейке рядом с шкафчиками.
+On the balcony behind the elevator: 2nd floor according to the elevator (first floor in British English). = На балконе за лифтом: 2-й этаж по счету лифта (первый этаж по британской системе).
+
+# Please check: the English text was reworded after this was translated.
+On the right side of the building, near the barrels. = Находится с правой стороны здания. Рядом с бочками.
+
+On the opposite side of the structure, near the steps. = С противоположной стороны здания, рядом с лестницей.
+In the garage, which also has a usable gym. = В гараже, где также оборудован полноценный тренажерный зал.
+Climb to the very top of the building; the ladders are on the back of the tallest part. = Поднимитесь на самую вершину здания; лестницы находятся с задней стороны самой высокой части.
+In the red train car at the ecology shooting range; the way in is a hole on top. = В красном вагоне на экологическом стрельбище; вход — это отверстие сверху.
+On the second floor above Vice City Pawn. Take the yellow metal stairs outside, at the back of the building (east side), and break open the white door at the top. The card is on the shelf on the right in the storage room. = На втором этаже над ломбардом «Vice City Pawn». Спуститесь по желтой металлической лестнице снаружи, с задней стороны здания (с восточной стороны), и взломайте белую дверь наверху. Карточка лежит на полке справа в кладовой.
+On the beach by the pier, beside a dirty mattress. = На пляже у пирса, рядом с грязным матрасом.
+Climb onto the collapsed roof of the church. = Заберитесь на обрушившуюся крышу церкви.
+
+# Please check: the English text was reworded after this was translated.
+On the recliner. = Сидя в кресле La-Z-Boy
+
+Left of the shed, by the sofa. = Слева от сарая, возле дивана.
+Apartment 21, 3rd floor. = Квартира № 21, 3-й этаж.
+On the rooftop, in front of the lounge chairs. Take the lift in the ground-floor car park. = На крыше, напротив шезлонгов. Воспользуйтесь лифтом на парковке на первом этаже.
+Inside the observatory: jump on the broken truck to get on the scaffold, then jump in the hole in the dome. = Внутри обсерватории: запрыгните на сломанный грузовик, чтобы забраться на строительные леса, а затем запрыгните в отверстие в куполе.
+Run up the stairs next to the ice cream shop entrance, follow the balcony to the doors on your right and take the spiral stairs to the roof. A member found it another way: go to the back of the shopping mall, through the pair of open doors and up the stairs, then up a ladder to the highest point; the card is on a balcony railing. = Поднимитесь по лестнице рядом с входом в кафе-мороженое, пройдите по балкону до дверей справа и поднимитесь по винтовой лестнице на крышу. Один из участников нашел другой путь: пройдите в заднюю часть торгового центра, пройдите через две открытые двери и поднимитесь по лестнице, а затем по стремянке до самой высокой точки; карточка лежит на перилах балкона.
+
+# Please check: the English text was reworded after this was translated.
+On the roof: facing the water tower, on the left tower with the red flag. = . На крыше, на левой башне с красным флагом, если смотреть в сторону водонапорной башни.
+
+In a cave, with a box of shrooms. = В пещере, с коробкой грибов.
+In the abandoned house: enter from the top or from the south. = В заброшенный дом: войдите сверху или с юга.
+Inside the building: get in through the open door in the backyard. A yellow box at the same spot holds a second random item. A member reports it is in the building just north of the marker. = Внутри здания: войдите через открытую дверь во дворе. В жёлтом ящике в том же месте находится второй случайный предмет. Один из участников сообщил, что он находится в здании чуть севернее отметки.
+Inside the abandoned caravan, on a chair. = Внутри заброшенного фургона, на стуле.
+On top of the big three-sided sign in the middle of the road. A yellow box on the sign holds a second (random) card. = Над большой треугольной вывеской посреди дороги. В желтом поле на вывеске находится вторая (случайная) карточка.
+Climb the ladder to the roof of the Frayed Knot boat services building, then jump across the roof. = Поднимитесь по лестнице на крышу здания лодочной станции «Frayed Knot», а затем перепрыгните через крышу.
+In the shed at the base of the tower. = В сарае у подножия башни.
+Enter the building from the roof. = Войдите в здание через крышу.
+Climb the ladder in the alley to the roof, then drop down to the balcony. = Поднимитесь по лестнице в переулке на крышу, а затем спуститесь на балкон.
+Inside the cave, near the radio by the water, on the red carpet. = В пещере, рядом с радиоустройством у воды, на красном ковре.
+
+# Please check: the English text was reworded after this was translated.
+In the purple apartment, 4th floor on the right, on the fridge. = На холодильнике в фиолетовой квартире. Один из участников сообщил, что она находится на холодильнике в этой квартире. В фиолетовой квартире, на 4-м этаже справа, прикреплена к холодильнику.
+
+In the back room of the Xero Food Mart in La Perle. = В подсобном помещении магазина «Xero Food Mart» в Ла-Перле.
+In the control room at the top of the Badger R&D Tower, beside the small TV. = В диспетчерской на верхнем этаже башни «Badger R&D Tower», рядом с небольшим телевизором.
+On the roof of the small office: there is a ladder. = На крыше небольшого офиса: стоит лестница.
+You can reach the room directly from the roof. = В комнату можно попасть прямо с крыши.
+In a small warehouse beside a river. =
+Go through one of the office doors, take the stairs to the second floor and out onto the balcony. = Войдите в одну из дверей офиса, поднимитесь по лестнице на второй этаж и выйдите на балкон.
+Upstairs: of the four doors, the top-right room; the card is on the table on your left. = Наверху: из четырёх дверей — комната в правом верхнем углу; карточка лежит на столе слева от вас.
+In front of the house, close to the radio. = Перед домом, рядом с радиоприемником.
+Inside the garage (the house has no interior): on the edge of the white desk, next to a black filing cabinet. = В гараже (в доме нет внутренних помещений): на краю белого стола, рядом с черным картотечным шкафом.
+On the shelf in the garage that can be broken into. = На полке в гараже, в который можно вломиться.
+At the top of the radio tower. = На вершине радиобашни.
+Inside a large bird's nest on top of the Watson Bay water tower. = Внутри большого птичьего гнезда на вершине водонапорной башни в Уотсон-Бэй.
+Go in through the double white doors at the back: the card is straight ahead on a board. = Войдите через двойные белые двери сзади: карточка висит прямо перед вами на доске.
+
+# Please check: the English text was reworded after this was translated.
+On a pinboard in an office. Enter through the parking lot. = На доске объявлений в офисе. Вход со стороны парковки.
+
+At the back of the gas station, on top of the microwave in the staff break room. = В задней части автозаправочной станции, на микроволновой печи в комнате отдыха для персонала.
+Right next to the baseball bat. = Прямо рядом с бейсбольной битой.
+On a ledge of the arched opening at the end of the second-floor balcony above the E-Z Kwik. = На выступе арочного проёма в конце балкона второго этажа над магазином «E-Z Kwik».
+On the ground next to a couch under an awning, on the side of a yellow condo building at the back of the complex. = На земле рядом с диваном под навесом, сбоку от желтого многоквартирного дома в задней части жилого комплекса.
+On the edge of the bench in a dugout on the baseball field. = На краю скамейки в укрытии на бейсбольном поле.
+At the far end of the parking lot, on the right. = В самом конце парковки, справа.
+In the pink flamingo garage. = В гараже с розовыми фламинго.
+In a bedroom, on the window. = В спальне, на окне.
+Under a chair on a ledge at the top of the spiral staircase on the roof of the Penny Haus building. = Под стулом на выступе в верхней части винтовой лестницы на крыше здания «Penny Haus».
+Near the railing on the building, not on the beach. = Рядом с перилами здания, а не на пляже.
+On the top-level left balcony of an apartment at the back of the large building full of stores. = На левом балконе верхнего этажа квартиры, расположенной в задней части большого здания, в котором находятся магазины.
+In the blue house, on the front of the fridge in the kitchen. = В голубом доме, на передней панели холодильника на кухне.
+On a shelf in the garage (no alarm). = На полке в гараже (без сигнализации).
+On the very top floor of the metro, south-east seat. = На самом верхнем этаже метро, место на юго-востоке.
+On top of the green lockers. = Над зелеными шкафчиками.
+Inside the blue house covered in Buddy Krever ads, in one of the bedrooms. = Внутри голубого дома, обклеенного рекламой Бадди Кревера, в одной из спален.
+In the garage, next to an orange baseball cap. = В гараже, рядом с оранжевой бейсболкой.
+On the shelf in the garage. = На полке в гараже.
+On top of the marquee. Access via the ladder. = На крыше шатра. Попасть туда можно по лестнице.
+In the alley behind the long apartment building, on a ledge next to a baseball, against the fence. = В переулке за длинным жилым домом, на выступе рядом с бейсбольным мячом, у забора.
+At the gas station, north side. = На заправке, с северной стороны.
+In the garage. If the side entrance on the left of the building is blocked, ram the items out of the way with a truck. The luggage in front of the garage door can be kicked away. = В гараже. Если боковой вход слева от здания заблокирован, отодвиньте препятствия грузовиком. Багаж, лежащий перед воротами гаража, можно отодвинуть ногой.
+
+# Please check: the English text was reworded after this was translated.
+On a table in the luggage building. = На столе в здании багажного отделения
+
+Beside the bench at the bus stop, on the left side of the street. = Рядом со скамейкой на автобусной остановке, с левой стороны улицы.
+Enter from the back alley through the black door, go up one flight and to the back of the open-air area. On the corner of a half wall in the outdoor hallway between rooms on the second floor of the Atlantis Hotel (Shore Dr, Ocean Beach); enter from the back of the building. = Войдите с заднего переулка через чёрную дверь, поднимитесь на один пролёт лестницы и пройдите в конец открытой площадки. На углу полустены в открытом коридоре между комнатами на втором этаже отеля «Атлантис» (Shore Dr, Ocean Beach); вход с задней стороны здания.
+Go onto the roof and look for a folding chair. To get up, climb the ladder by the red door at the back of the building. A phone box on the roof holds a second (random) card. = Поднимитесь на крышу и найдите складной стул. Чтобы подняться, воспользуйтесь лестницей у красной двери с задней стороны здания. В телефонной будке на крыше лежит вторая (случайная) карточка.
+On the roof of Pollo Diablo, on the air-conditioning unit by the chairs. = На крыше ресторана «Pollo Diablo», рядом со стульями, у кондиционера.
+On the desk beside the radio as you enter the market. = На столе рядом с радиоприемником, как только вы входите на рынок.
+On a chair on the third-floor balcony, back yard side. = На стуле на балконе третьего этажа, со стороны заднего двора.
+Not on the roof: it's on the back deck of the Yellow Jack bar, behind the ATM. Walk along the propane tank on the left side of the building. The card is on an electrical box next to some crates. = Не на крыше: она находится на задней террасе бара «Yellow Jack», за банкоматом. Пройдите мимо баллона с пропаном, расположенного с левой стороны здания. Карточка лежит на электрическом щите рядом с ящиками.
+Inside the house, on the front of the fridge. = В доме, на передней панели холодильника.
+On the bleachers by the basketball court. = На трибунах возле баскетбольной площадки.
+In the garage under the bridge. = В гараже под мостом.
+On the shelf, to the left of all the supplements. = На полке, слева от всех пищевых добавок.
+In the gas station office. = В офисе автозаправочной станции.
+Reached through the parking garage, not inside the Fleeca bank building. Enter the Vice Seven Condominiums on the south-west corner and take the elevator to the bar floor. From there, go down the stairs to 1F: the card is by the stairs exit, near a charging station. = Добраться можно через парковку, а не через здание банка «Флика». Войдите в жилой комплекс «Vice Seven Condominiums» на юго-западном углу и поднимитесь на лифте на этаж, где находится бар. Оттуда спуститесь по лестнице на 1-й этаж: карта находится у выхода с лестницы, рядом с зарядной станцией.
+On the second floor of the motel, on the dresser in the back room. = На втором этаже мотеля, на комоде в задней комнате.
+In the service station's employee-only area. = В зоне, предназначенной исключительно для сотрудников автозаправочной станции.
+In the storage room at the back of the pawn shop, on the shelf. =
+In the garage with the gym, on the countertop in the back right corner. = В гараже, где находится тренажерный зал, на столешнице в правом заднем углу.
+In the storage unit all the way to the right. = В ячейке для хранения, расположенной в самом правом конце.
+Second floor, next to the TV. = На втором этаже, рядом с телевизором.
+First floor of the apartment complex (the building has only a ground floor and a first floor), below the couch outside room 16. = Первый этаж жилого комплекса (в здании только первый и второй этажи), под диваном перед комнатой № 16.
+On the highest roof: climb the ladder in the narrow alley around the building. = На самую высокую крышу: поднимитесь по лестнице в узком переулке, идущем вокруг здания.
+Inside a room on the third floor. = В комнате на третьем этаже.
+Near a bag, inside the basketball court. = Рядом с сумкой, на баскетбольной площадке.
+On the basketball court near the chair: the piece of paper on the floor. = На баскетбольной площадке рядом со стулом: листок бумаги на полу.
+On the bench in the Zenith gym changing room. = На скамейке в раздевалке спортзала «Зенит».
+Inside the unlocked flat on the upper terrace, on the fridge. = Внутри незапертой квартиры на верхней террасе, на холодильнике.
+On the roof, next to a football net and ball. = На крыше, рядом с футбольными воротами и мячом.
+On the roof of the building. Break in through a door, take the elevator to the 6th floor, then climb to the roof (there may be a guard). It is under a big satellite dish, next to a big ball. A member reports entering through the west door; the card was beside a chair near the north-facing door. = На крыше здания. Проникните через дверь, поднимитесь на лифте на 6-й этаж, а затем поднимитесь на крышу (там может быть охранник). Он находится под большой спутниковой антенной, рядом с большим шаром. Один из участников сообщил, что вошел через западную дверь; карта лежала рядом со стулом у двери, выходящей на север.
+Climb onto the table outside Fin & Farm, use the awning to reach the roof, cross it and use the air ducts to climb over the fence onto the football pitch. Follow the walkway to the second pitch: the card is on a bench beside a backpack. = Залезьте на стол возле «Fin & Farm», воспользуйтесь навесом, чтобы забраться на крышу, перейдите по ней и, используя вентиляционные каналы, перелезьте через забор на футбольное поле. Пройдите по пешеходной дорожке до второго поля: карточка лежит на скамейке рядом с рюкзаком.
+In the teal lifeguard tower. = В бирюзовой вышке спасателя.
+On the ground floor in front of the boats, on the blue jet ski stand below the stairs. = На первом этаже, напротив лодок, на синей подставке для гидроциклов под лестницей.
+In the orange lifeguard tower. = В оранжевой вышке спасателя.
+Inside the child's bedroom, at the back left of the house. = В детской спальне, в задней левой части дома.
+The cabin door only opens after a puzzle: take an in-game picture of the email at BURG facility 1, then of the email with the symbols on the PC in the back room of Popper's convenience store. Then the Evergreen cabin door opens: the card is on the shelf on the first floor. A member reports you first need to go to the Poppers convenience store and photograph the email from Marcus Fielding. = Дверь домика открывается только после решения головоломки: сфотографируйте в игре письмо на объекте BURG № 1, а затем — письмо с символами на компьютере в задней комнате магазина «Popper's». После этого дверь домика «Evergreen» откроется: карточка лежит на полке на первом этаже. Один из участников сообщал, что сначала нужно пойти в магазин «Popper's» и сфотографировать письмо от Маркуса Филдинга.
+Second floor: the room on the right at the top of the main stairs. = Второй этаж: комната справа вверху главной лестницы.
+On the top floor of an apartment. = На верхнем этаже квартиры.
+In the 1st floor apartment, in front of the living room TV. = В квартире на 1-м этаже, напротив телевизора в гостиной.
+On the cork board next to the bench. = На пробковой доске рядом со скамейкой.
+On the steps of the rear porch. = На ступеньках заднего крыльца.
+To the right of the front door, next to a stack of magazines. = Справа от входной двери, рядом со стопкой журналов.
+Inside the American-themed house. = Внутри дома, оформленного в американском стиле.
+On the grave with the soccer ball. = На могиле с футбольным мячом.
+On the steps of a ground-floor apartment, next to a portable speaker, in a garden with a kids' soccer net and ball. = На ступеньках квартиры на первом этаже, рядом с портативной колонкой, в саду с детскими футбольными воротами и мячом.
+Inside the boathouse, upstairs in the office, on the noticeboard. = В лодочном ангаре, наверху, в кабинете, на доске объявлений.
+Inside the lifeguard tower. = Внутри башни спасателя.
+In the gaming room, next to the safe. = В игровой комнате, рядом с сейфом.
+On the bleachers by the wrestling ring. = На трибунах возле борцовского ринга.
+On the porch of Boulder Cabin, next to the door and a backpack. = На крыльце домика «Боулдер», рядом с дверью и рюкзаком.
+Inside the abandoned railway car on the tracks. = Внутри заброшенного вагона на рельсах.
+In the gym behind the house, beside the punching bag. = В тренажерном зале за домом, рядом с боксерской грушей.
+In the bedroom of the trailer. = В спальне трейлера.
+From the rusty walkway at the top of the stadium, go up the ladder next to the vagrants. The card sits next to a hammer and some lawn gnomes. = С ржавого мостика наверху стадиона поднимитесь по лестнице, расположенной рядом с бродягами. Карточка лежит рядом с молотком и несколькими садовыми гномами.
+Inside the treehouse covered with a red tarp, on the ground next to a pile of magazines. = Внутри домика на дереве, накрытого красной брезентовой пленкой, на полу рядом с стопкой журналов.
+On the corner of the roof ledge above the entrance of Harper Simmons Legal Services in Rockridge. = На углу карниза крыши над входом в офис юридической фирмы «Harper Simmons Legal Services» в Рокридже.
+On a ledge under a crane, near a ladder over the water in north-western Watson Bay. = На выступе под краном, рядом с лестницей над водой в северо-западной части Уотсон-Бэй.
+
+# Please check: the English text was reworded after this was translated.
+In the wooden shed, next to the headless alligator. = Рядом с обезглавленным аллигатором в деревянном сарае
+
+On the sofa outside the trailer. = На диване возле трейлера.
+On the lower central roof of the Harmony Plaza building in Vice Beach. = На нижней центральной части крыши здания Harmony Plaza в Vice Beach.
+On a sleeping bag at a camp in the woods of Mount Kalaga National Park. = На спальном мешке в лагере в лесу национального парка «Маунт-Калага».
+
+# Please check: the English text was reworded after this was translated.
+There is also purple drank at the top of the stairs. = «Пурпл-дрэнк» тоже стоит наверху лестницы.
+
+In the trunk of a red car crushed by rocks. = В багажнике красного автомобиля, раздавленного камнями.
+Inside the back room of the gas station, on a dirty mattress (not on the roof). = В задней комнате автозаправочной станции, на грязном матрасе (а не на крыше).
+Break into the abandoned garage: the card is on the shelf between two boxes. At night an armed man may be in the garage watching TV. = Проникните в заброшенный гараж: карточка лежит на полке между двумя коробками. Ночью в гараже может находиться вооруженный человек, смотрящий телевизор.
+
+# Please check: the English text was reworded after this was translated.
+In the bathroom, next to the toilet. = В ванной комнате рядом с туалетом
+
+Next to the chair by the campfire, near the tents. = Рядом со стулом у костра, недалеко от палаток.
+On top of the tower: stand on a vehicle to reach the broken ladder. = На вершине башни: встаньте на транспортное средство, чтобы добраться до сломанной лестницы.
+Inside the warehouse: follow the robotic voice saying Daddy, and the card is next to the computer. Second spot for this card. = Внутри склада: следуйте за голосом робота, произносящим «Папа», — карточка находится рядом с компьютером. Это второе место, где можно найти эту карточку.
+In the basement, next to the bed. = В подвале, рядом с кроватью.
+On the first floor, on the floor to the left as soon as you enter (or down the steps if you enter from the second floor). = На первом этаже, слева сразу после входа (или вниз по лестнице, если вы входите со второго этажа).
+Use a car to get inside; climb the AC unit or boxes inside to get back out. You can also just jump the wall. = Чтобы попасть внутрь, воспользуйтесь автомобилем; чтобы выбраться обратно, заберитесь на кондиционер или ящики внутри. Можно также просто перепрыгнуть через стену.
+In the building at the gold mine. = В здании на золотом руднике.
+At the end of the jetty, on the left, next to the chair. = В конце причала, слева, рядом со стулом.
+On the ground floor of the Velvet Palm Executive Motel, by the chair to the right of the reception door. = На первом этаже мотеля «Velvet Palm Executive», рядом со стулом справа от двери стойки регистрации.
+Park a vehicle by one of the covered walkways between the garages and the house, climb up: it's on the roof of the house. = Припаркуйте машину у одного из крытых переходов между гаражами и домом, поднимитесь наверх: он находится на крыше дома.
+On the bench at the top of the wooden structure with the beach view. = На скамейке наверху деревянной конструкции с видом на пляж.
+Inside the garage (open it), on the middle storage shelf. = В гараже (откройте его), на средней полке для хранения.
+On the fridge in the kitchen, upstairs. = На холодильнике в кухне, наверху.
+On top of the billboard: climb the ladder. = На верху рекламного щита: поднимитесь по лестнице.
+
+# Please check: the English text was reworded after this was translated.
+On the shelves in the living room. = На полках в гостиной
+
+Go through the garage bay, take the left door, past the office on the right: it is in the main hallway on the ground floor, across from the bathroom. = Пройдите через гаражный отсек, пройдите через левую дверь, мимо офиса, расположенного справа: он находится в главном коридоре на первом этаже, напротив туалета.
+On a side table by a couch. = На столике рядом с диваном.
+At the desk on the second floor. = За столом на втором этаже.
+In the back garden, on top of the doghouse (a miniature mansion). = В заднем дворе, на крыше собачьей будки (миниатюрного особняка).
+On the toilet in the women's restroom. = В туалете в женском санузле.
+First floor, on the picnic tables outside. = На первом этаже, за столами для пикника на улице.
+Break into the house: in the main room. = Проникнуть в дом: в главную комнату.
+Inside the caravan, on a shelf in the bedroom. = Внутри фургона, на полке в спальне.
+
+# Please check: the English text was reworded after this was translated.
+In front of the enclosure next to the Leonida panther cage. = Напротив ограждения, рядом с клеткой пантеры «Лейнида».
+
+On the wooden railing of the cabin closest to the river and the dock. = На деревянных перилах домика, расположенного ближе всего к реке и причалу.
+At the top of the spaceship house. = На вершине дома в форме космического корабля.
+On a bench on the patio at the side of the shop. = На скамейке во внутреннем дворике сбоку от магазина.
+On the roof, not on the sidewalk: use the ladder round the side of Dr Froogal to get up, then drop down to the lower part of the roof. The card is by the gnome, under the painted "What is... Out There?" wall. = На крыше, а не на тротуаре: воспользуйтесь лестницей сбоку от дома доктора Фругала, чтобы подняться, а затем спуститесь в нижнюю часть крыши. Карточка находится рядом с гномом, под расписанной надписью «Что там... снаружи?» стеной.
+On the floor in front of the fallen bookshelf. = На полу перед опрокинувшейся книжной полкой.
+On the board near the computers. = На доске рядом с компьютерами.
+Under the stadium stairs: enter from the west side of the building, it is on the right. = Под лестницей стадиона: вход с западной стороны здания, находится справа.
+In the service station's employee-only section. = В зоне, предназначенной исключительно для сотрудников автозаправочной станции.
+Break into the back room of the gas station: the card is on the bathroom floor. = Проникните в подсобку автозаправки: карта лежит на полу в туалете.
+Climb the ladder onto the billboard walkway. = Поднимитесь по лестнице на проходную площадку рекламного щита.
+On the roof of the tower in Ambrosia. = На крыше башни в Амброзии.
+On the wooden porch of the bar (Anakala Sam's). = На деревянной веранде бара («Anakala Sam's»).
+On the fridge in the break room. = На холодильнике в комнате отдыха.
+On top of the washing machine. = На стиральной машине.
+On the roof, under the gnome. = На крыше, под гномом.
+On the notice board outside the store. = На доске объявлений у входа в магазин.
+South side of the trailer home, next to the steps. = Южная сторона трейлера, рядом с лестницей.
+On the fridge in the house. = На холодильнике в доме.
+First-floor apartment 006, on the fridge. = Квартира № 006 на первом этаже, на холодильнике.
+On a viewing dock on the north side of Catalan Key: on the railing at the end of the pier. = На смотровой площадке на северной стороне острова Каталан-Кей: на перилах в конце пирса.
+On top of the building, directly below the sign. = На крыше здания, прямо под вывеской.
+In the alley on the right, up the ladder. = В переулке справа, поднимитесь по лестнице.
+On the workbench next to the Albany DriveShaft Devanity. = На верстаке рядом с Albany DriveShaft Devanity.
+Under the bleachers at the start, on a metal shelf. = Под трибунами у входа, на металлической полке.
+Williams Guest House: upstairs, on the shelf. = Гостевой дом «Уильямс»: наверху, на полке.
+Inside the gas station: in the break room at the end of the hallway, through the staff door to the right of the register. = Внутри автозаправочной станции: в комнате отдыха в конце коридора, через служебную дверь справа от кассы.
+On the chess table between the buildings. = На шахматном столе между зданиями.
+On top of the toilet tank. = На крышке бачка унитаза.
+
+# Please check: the English text was reworded after this was translated.
+On the grey trash can by the gas station entrance, left of the gumball machine. = Найдено на сером мусорном баке слева от автомата с жевательной резинкой, рядом с входом в автозаправочную станцию
+
+# Please check: the English text was reworded after this was translated.
+At the top of the Ammu-Nation billboard. = В верхней части рекламного объявления Ammu-Nation
+
+In the office behind the service station. = В офисе, расположенном за автозаправочной станцией.
+On top of the tall red radio tower on the rooftop parking. = На вершине высокой красной радиобашни, расположенной на крыше парковки.
+On the roof, in a nest. Use a helicopter, or climb the three barrels to get onto the roof. = На крыше, в гнезде. Воспользуйтесь вертолётом или заберётесь на крышу, взобравшись на три бочки.
+On the shelf unit inside the gas station office. = На стеллаже в кабинете на автозаправочной станции.
+On top of a billboard sign: there is a ladder. = Наверху рекламного щита стоит лестница.
+In the bathroom of the employee area. = В туалете зоны для сотрудников.
+
+# Please check: the English text was reworded after this was translated.
+In the trailer on the far left. = В трейлере крайнем слева
+
+On the roof: the ladder is on the east side of the building (broken barbed wire on the west side). = На крыше: лестница находится с восточной стороны здания (с западной стороны — разорванная колючая проволока).
+Take the ladder to the roof: the card is on the edge of the roof directly across. = Поднимитесь по лестнице на крышу: карта находится на краю крыши прямо напротив.
+In the storage room, on the cork board. = В кладовой, на пробковой доске.
+On the roof of the gas station: jump across to the roof with the giant cup logo. There is also some weed there. = На крыше заправки: перепрыгните на крышу с логотипом в виде гигантского стакана. Там тоже есть немного травы.
+On the shelf inside the building, through the back entrance. = На полке внутри здания, через задний вход.
+
+# Please check: the English text was reworded after this was translated.
+On a shelf in the building. = На полке в зданиях.
+
+In the parking lot with a bucket and a shovel. = На парковке с ведром и лопатой.
+On top of the wooden scaffolding/staircase. = На верху деревянных лесов/лестницы.
+In the tower by hole 17 (the snake pit): take the walkway. = В башне у 17-й лунки («змеиное гнездо»): пройдите по пешеходной дорожке.
+
+# Please check: the English text was reworded after this was translated.
+On the roof between Sara's Unisex Salon and Layin' Ink, next to the chair. = Рядом со стулом, на крыше между салоном «Sara’s Unisex Salon» и тату-салоном «Layin’ Ink»
+
+Enter from the north side of the building into the homeless area, then climb the ladder: it is on the south side of the roof. = Войдите в зону для бездомных с северной стороны здания, а затем поднимитесь по лестнице: она находится на южной стороне крыши.
+On the toilet floor in the shop. = На полу в туалете магазина.
+Inside the run-down caravan, in a drawer next to the cooker. = Внутри обветшалого фургона, в ящике рядом с плитой.

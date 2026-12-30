@@ -160,6 +160,8 @@ local linked = {
         ["pool--5290--2957"] = "No opponent plays at this table, so it does not count.",
         ["pool--2489--5657"] = "No opponent plays at this table, so it does not count.",
         ["pool--2795-747"] = "No opponent plays at this table, so it does not count.",
+        ["gym-2017-405"] = "No membership is sold here, so it does not count.",
+        ["gym--4--964"] = "No membership is sold here, so it does not count.",
     },
     -- Each magazine, book and comic: the game's code, one of its places, and whether only what is left over pairs the two.
     titles = {
@@ -290,13 +292,13 @@ end
 function linked.once(list)
     local best = {}
     for _, s in ipairs(list) do
-        local g = of[s.id]
+        local g = of[s[1] or s.id]
         if g ~= nil and (best[g] == nil or s.dist < best[g].dist) then -- with a filter on, only what passed it is here
             best[g] = s
         end
     end
     for i = #list, 1, -1 do
-        local g = of[list[i].id]
+        local g = of[list[i][1] or list[i].id]
         if g ~= nil and best[g] ~= list[i] then
             table.remove(list, i)
         end

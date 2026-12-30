@@ -1,0 +1,423 @@
+# Leonida Collectibles, Русский (ru): clues-collectibles.txt
+# Clues: art, meteorites, flamingos, doubloons, jumps and similar. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+# The English texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0. A translation keeps this credit.
+
+A gold doubloon on the sea floor, about %d m under water. = Золотой дублон на дне моря, на глубине около %d м.
+A meteorite fragment on the bottom, about %d m under water. = Осколок метеорита на дне, на глубине около %d м под водой.
+At the front of the house. = Спереди дома.
+In the yard of the blue house, among a large group of flamingos: the coke flamingo is in the centre. = Во дворе голубого дома, среди большой группы фламинго: фламинго цвета кока-колы находится в центре.
+At the top of the light tower. = На вершине световой башни.
+On top of the yellow shipping container half-submerged in the water. = На верхушке желтого транспортного контейнера, наполовину погруженного в воду.
+Seen at night: a big bonfire of cocaine flamingos. Getting close makes Jason/Lucia woozy until they pass out. It was gone the next day. = Увидели ночью: огромный костёр из кокаиновых фламинго. Когда Джейсон и Люсия подошли поближе, у них закружилась голова, и они потеряли сознание. На следующий день костёр исчез.
+Standing at the corner of the building. = Стоит на углу здания.
+In the shallow water by the dock, a few steps from the other one. = В мелкой воде у причала, в нескольких шагах от другого.
+Next to the sunken ship, among a group of flamingos: use Focus to make it light up. = Рядом с затонувшим кораблём, среди стаи фламинго: используйте «Фокус», чтобы он засиял.
+On the beach near the fire, next to a dead body. = На пляже у костра, рядом с трупом.
+3 cocaine flamingos: 1 on the dock next to the dead man, the other 2 closer to the music. Use Focus to find them. = 3 фламинго с кокаином: 1 на причале рядом с мертвецом, остальные 2 — поближе к месту, где играет музыка. Воспользуйтесь навыком «Фокус», чтобы их найти.
+Lying next to the old boat. = Лежа рядом со старой лодкой.
+Take the elevator in the building up to the chess game. = Поднимитесь на лифте в этом здании на этаж, где проходит шахматная партия.
+The flamingo standing on the shore, near several flamingos drifting on the water. = Фламинго, стоящий на берегу рядом с несколькими фламинго, плывущими по воде.
+Inside a small building, on the table. = Внутри небольшого здания, на столе.
+Near the one inside the house: walk out, go straight to the damaged wall and look far right. = Рядом с тем, что находится внутри дома: выйдите, идите прямо к повреждённой стене и посмотрите в самый правый угол.
+Behind the waterfall at the wooden bridge, on a ledge to the left. = За водопадом у деревянного моста, на уступе слева.
+Right in front of the cabana, on the boardwalk. = Прямо напротив беседки, на набережной.
+
+# Please check: the English text was reworded after this was translated.
+At the corner of the house. = На углу дома.
+
+In the small cave off the side of the road. = В небольшой пещере, расположенной у обочины дороги.
+Inside the cave full of flamingos. Use Focus to find the right one. = Внутри пещеры, полной фламинго. Воспользуйтесь функцией «Фокус», чтобы найти нужного.
+On the ground outside the ruins of the ship. Use Focus to find the right one. = На земле возле обломков корабля. Воспользуйтесь способностью «Фокус», чтобы найти нужный.
+Just below the For Sale / For Lease sign. = Прямо под табличкой «Продается / Сдается».
+Floating plastic flamingos: shoot one of them to reveal packs of cocaine. = Плавающие пластиковые фламинго: стреляйте в одного из них, чтобы обнаружить пакеты с кокаином.
+On the west side of the small island. Beware of alligators. = На западной стороне небольшого острова. Остерегайтесь аллигаторов.
+A cocaine flamingo by a house with a lot of strange decoration. =
+Next to the green Makenzi Souvenirs cart. There is one on each side. = Рядом с зелёной тележкой «Makenzi Souvenirs». По одной с каждой стороны.
+Members report two flamingos here. = По сообщениям участников, здесь замечено два фламинго.
+In front of the white house. = Перед Белым домом.
+The right one of the two flamingos standing in the field of trash, top left of the road in. = Правый из двух фламинго, стоящих на поле, заваленном мусором, в левом верхнем углу дороги.
+A short distance from the yellow loot box. = Недалеко от желтого ящика с добычей.
+Standing on the small sandbar in front of the shipwreck. = Стоя на небольшой песчаной отмели перед затонувшим кораблём.
+On top of a container that fell off the shipwreck. Destroy the flamingo that is still standing. = На вершине контейнера, который упал с затонувшего корабля. Уничтожьте фламинго, которое до сих пор стоит.
+The second flamingo at the shipwreck: on its own on the right, by a rusty ship part. The other one is on top of the container. = Второй фламинго у места кораблекрушения: он стоит отдельно справа, рядом с ржавой частью корабля. Другой находится на контейнере.
+On the beach near the container. = На пляже возле контейнера.
+Half-submerged, between two shipping containers. = Наполовину погруженный в воду, между двумя грузовыми контейнерами.
+White beak, behind the grill. = Белый клюв, за решеткой.
+Use Focus to find the breakable flamingo with drugs among the plastic ones. = Воспользуйтесь функцией «Фокус», чтобы найти среди пластиковых фламинго того, который можно разбить и в котором спрятаны наркотики.
+On Bonita Court, behind the bush. = На улице Бонита-Корт, за кустом.
+$200 of cocaine. = Кокаин на сумму 200 долларов.
+At the very top of the island. Just the one flamingo. = На самой вершине острова. Там был всего один фламинго.
+Under the east side of the bridge. = Под восточной стороной моста.
+Outside the shop by the road: use Focus to see it. = Рядом с магазином, у дороги: чтобы это увидеть, воспользуйтесь функцией «Фокус».
+Right in front of the restrooms. = Прямо напротив туалетов.
+Among the flamingos on the beach. Use focus to spot the right one. = Среди фламинго на пляже. Воспользуйтесь функцией фокусировки, чтобы найти нужного.
+Lying flat on a rock next to the river. = Лежа на камне у реки.
+In front of the brick and white house with the hearts. = Перед кирпично-белым домом с сердечками.
+
+# Please check: the English text was reworded after this was translated.
+Destroy the flamingo to find two half bricks of cocaine. = Уничтожь фламинго, чтобы найти две половинки брикетов кокаина
+
+In a group of flamingos by the fence/concrete barrier on the north side, near potted plants. = В стае фламинго у забора/бетонного ограждения с северной стороны, рядом с растениями в горшках.
+Between the two water holes. = Между двумя водоемами.
+In the gap between the rocks on the shore, just south of the other one. = В щели между камнями на берегу, чуть южнее той.
+On the driveway in front of the house. = На подъездной дорожке перед домом.
+In front of the house by the highway, on the right side of the house near the sprinkler and the green gnomes. = Перед домом, рядом с шоссе, с правой стороны дома, возле дождевателя и зелёных гномов.
+At the front left corner of the house's porch. = В левом переднем углу крыльца дома.
+Two flamingos: shoot one of them for the cocaine. = Два фламинго: застрелите одного из них, чтобы достать кокаин.
+On a shelf beneath a gnome statue, in a small alley in the market. = На полке под статуэткой гнома, в небольшом переулке на рынке.
+In the back of the plant nursery. = В задней части питомника растений.
+In the garden at the hotel entrance. = В саду у входа в отель.
+Behind the car in the garage. = Позади машины в гараже.
+On the red balcony on the second floor of the building: take the stairs on the east side. On the second-floor balcony. = На красном балконе на втором этаже здания: поднимитесь по лестнице с восточной стороны. На балконе второго этажа.
+Lying on the ground in the corner between two trees, left of the fire hydrant. = Лежит на земле в углу между двумя деревьями, слева от пожарного гидранта.
+On the roof (white beak). = На крыше (белый клюв).
+On the rooftop of the Art District building with the Nola clothes shop; use the ramp to the east. Among a few other flamingos. = На крыше здания в Арт-квартале, где находится магазин одежды «Nola»; поднимитесь по пандусу с восточной стороны. Среди нескольких других фламинго.
+Several are floating in the water: only one is real (white with a black beak). = Несколько из них плавают в воде: только один из них настоящий (белый с чёрным клювом).
+To the right of the front door. = Справа от входной двери.
+Next to the palm tree in front of the house. = Рядом с пальмой перед домом.
+Two flamingos in front of the house: the right one. = Два фламинго перед домом: тот, что справа.
+Among the flamingos in the middle of the Halloween House's front yard. = Среди фламинго посреди переднего двора «Дома Хэллоуина».
+Behind the fence by the road. = За забором у дороги.
+In the backyard full of flamingos: use focus to find the right one. = На заднем дворе, полном фламинго: воспользуйтесь фокусом, чтобы найти нужного.
+You can't score until the trailer is moved away. = Забить гол можно только после того, как трейлер будет убран.
+A member reports you need a helicopter to reach it if the Y hotel is no longer your safehouse. = Один из участников сообщает, что, если отель «Y» больше не является вашим укрытием, чтобы добраться туда, понадобится вертолёт.
+Underwater, below the cluster of three huts, about 3 m down. = Под водой, ниже группы из трёх хижин, на глубине около 3 м.
+Underwater: use the metal detector. = Под водой: воспользуйтесь металлоискателем.
+
+# Please check: the English text was reworded after this was translated.
+Slightly south-west of the train trolley, at the foot of the cliff, in its shade. Use the metal detector. There is another one to the south-east. = Чуть юго-западнее железнодорожной троп, у края скалы, у подножия, в тени утеса. Воспользуйтесь металлоискателем. (Обратите внимание, что ещё один находится к юго-востоку.)
+
+# Please check: the English text was reworded after this was translated.
+60 meters south-east of the middle one of the three trolleys. Dive under the rocks from the south side. = В 60 метрах к юго-востоку от «Троллей». Точка отсчета — посередине между тремя «Троллями». Погружайтесь под скальную структуру с южной стороны.
+
+# Please check: the English text was reworded after this was translated.
+Far south-east of the train trolleys. Follow the foot of the rocks. There are other doubloons nearby. = К ДАЛЬНЕМУ ЮГО-ВОСТОКУ от железнодорожных вагонеток. Идите вдоль подножия скалы. ПРИМЕЧАНИЕ: рядом с этим местом находятся и другие дублоны.
+
+One of 5 gold doubloons around the underwater rocks near the wrecked freighter. Go to the rocks and sweep around with the metal detector to find them. = Один из пяти золотых дублонов, разбросанных вокруг подводных скал возле затонувшего грузового судна. Поднимитесь к скалам и просканируйте местность металлоискателем, чтобы их найти.
+Underwater at the base of the pier. Use the metal detector. = Под водой у основания пирса. Воспользуйтесь металлоискателем.
+
+# Please check: the English text was reworded after this was translated.
+North-west of the sunken fishing vessel, a bit more west than north, 118 meters from its bow as measured on the map. = Направляйтесь к северо-западу от затонувшего рыболовного судна. Сначала чуть дальше на запад, а затем на север. На расстоянии 118 метров от носа судна в двухмерной проекции карты.
+
+A gold doubloon in shallow water. = Золотой дублон на мелководье.
+Use the metal detector to find it. = Воспользуйтесь металлоискателем, чтобы найти его.
+Next to the white overturned rowboat. = Рядом с белой перевернутой лодкой.
+Just east of the shark cage. =
+At the campfire, under the seat. = У костра, под сиденьем.
+
+# Please check: the English text was reworded after this was translated.
+On the sand, close to the water. = Рядом с водой, на песке
+
+On St. Attaway Island. = На острове Св. Аттауэй.
+Near a campsite, partly in the water, glowing bright pink. Head towards the crashed boat. = Рядом с кемпингом, частично в воде, светится ярко-розовым светом. Направляйтесь к разбитой лодке.
+In the water next to the jagged rocks. = В воде рядом с изрезанными скалами.
+
+# Please check: the English text was reworded after this was translated.
+Two here: one at the top and one further down. = один вверху, а другой внизу
+
+Next to a bush by the shore, at the bottom of the cliff. = Рядом с кустом на берегу, у подножия утеса.
+On the ground right next to the shipwreck. = На берегу, прямо рядом с местом кораблекрушения.
+
+# Please check: the English text was reworded after this was translated.
+In a dead tree in the shallow water. = В мёртвом дереве на мелководье
+
+On the summit of the little island. = На вершине маленького острова.
+Underneath a metal panel in the middle of the C0-B8 Fairing impact crater, right next to the C0-B8 Fairing curiosity. = Под металлической панелью в центре ударного кратера обтекателя C0-B8, прямо рядом с объектом «C0-B8 Fairing Curiosity».
+Just west of the WAiNK spot (C0-B8 Engine). = Чуть западнее точки WAiNK (двигатель C0-B8).
+
+# Please check: the English text was reworded after this was translated.
+On an uprooted tree on this small island. = На этом небольшом острове метеорит лежит на выкорчеванном дереве
+
+In the crook of the rocks, partly under water. = В углублении между скалами, частично под водой.
+A meteorite fragment lying on the ground. = Осколок метеорита, лежащий на земле.
+In the middle of the C0-B8 Debris crater. = В центре кратера C0-B8, образованного падением метеорита.
+
+# Please check: the English text was reworded after this was translated.
+On the island, between a large rock and a smaller one, just right of the hook-shaped part. = Это место находится на острове, между большой и меньшей по размеру скалами, чуть правее участка в форме крючка.
+
+Behind the box, in the middle of the rocks. = За ящиком, посреди камней.
+
+# Please check: the English text was reworded after this was translated.
+Among the rocks, in a gap between the stones. = Он находится среди скал, в проходе между камнями.
+
+# Please check: the English text was reworded after this was translated.
+In the small water tunnel. = В небольшом водяном туннеле находится метеорит
+
+Under a rock on the edge of the cliff. = Под камнем на краю обрыва.
+Near the reservoir water exit at Dawson Dam. = Рядом с водоспуском водохранилища у плотины Доусон.
+In the corner of the lake. = В углу озера.
+Near the roots, under the fallen tree. = Рядом с корнями, под поваленным деревом.
+
+# Please check: the English text was reworded after this was translated.
+Right in the corner of the water. = прямо на краю воды
+
+Glowing red, on Mount Kalaga. = Светящийся красным цветом на горе Калага.
+At the tip of the rocky peninsula, hidden under a half-buried concrete pipe. = На самой оконечности скалистого полуострова, спрятанный под полузасыпанной бетонной трубой.
+
+# Please check: the English text was reworded after this was translated.
+Just to the east, by the water next to the rocks. = Чуть восточнее, у воды, рядом со скалами
+
+Right next to the base jump. = Прямо рядом с местом для бейсджампинга.
+Two meteorites in the water at the mill. = Два метеорита в воде у мельницы.
+In the water by the wooden post, next to the mill wheel. = В воде у деревянного столба, рядом с мельничным колесом.
+A second meteorite near this location. = Второй метеорит, упавший неподалеку от этого места.
+
+# Please check: the English text was reworded after this was translated.
+In the water, to the right of the object you can scan with WAiNK. = В воде, справа от сканируемого изображения WAiNK.
+
+Under the ledge below the red triangle chair. = Под выступом под красным треугольным стулом.
+
+# Please check: the English text was reworded after this was translated.
+At the edge of the small pond. = На берегу Малого пруда.
+
+# Please check: the English text was reworded after this was translated.
+Just above the train tunnel. = Это прямо над железнодорожным туннелем
+
+Near the bridge, in the rocks by the water. = Рядом с мостом, среди скал у воды.
+Two meteorites in the small pond. = Два метеорита в небольшом пруду.
+
+# Please check: the English text was reworded after this was translated.
+Behind the waterfall. = Пройдите за водопад, чтобы найти метеорит
+
+Behind a rock; it glows red. = За камнем; он светится красным.
+Inside the left trash outlet tube. = Внутри левой трубки для вывода мусора.
+In the water, near a crate. = В воде, рядом с ящиком.
+Next to a wooden box; easier to see at night. = Рядом с деревянным ящиком; ночью это лучше видно.
+Inside the globe: jump in from a helicopter or a plane. = Внутри глобуса: прыгните с вертолёта или самолёта.
+
+# Please check: the English text was reworded after this was translated.
+Under water. The exact spot is hard to find. = Под водой, трудно определить точное местонахождение.
+
+In the rocks near the shoreline. = В скалах у берега.
+In the pool outside at the back. = В бассейне на улице, сзади дома.
+In the office, next to the pool table. = В офисе, рядом с бильярдным столом.
+
+# Please check: the English text was reworded after this was translated.
+On the sea floor, just off a coral cliff. = Оно находится на дне моря, прямо у подножия кораллового утеса.
+
+On the sand, on the left side of the beach. = На песке, в левой части пляжа.
+Inside the garage, under the bed the magazine is lying on. = В гараже, под кроватью, на которой лежит журнал.
+In the tunnel in Selkie Hole. = В туннеле в Селки-Хоул.
+Go into the pool of water in the underground walkway and dive down into the dark part of the cave. = Войдите в водоём в подземном переходе и погрузитесь в тёмную часть пещеры.
+Under the water: follow the yellow cable. = Под водой: следуйте за желтым кабелем.
+In the Selkie Hole underwater cave. = В подводной пещере «Селки-Хоул».
+In the trash at the top of the second highest mountain. = В мусорном ведре на вершине второй по высоте горы.
+Go up to the roof and enter the house (best in the evening or at night). You'll see a glowing target. = Поднимитесь на крышу и войдите в дом (лучше всего вечером или ночью). Вы увидите светящуюся цель.
+On the tip of land, among the rocks. = На самом краю полуострова, среди скал.
+Between the two trees on the grass by the beach. Easier to spot from a boat. = Между двумя деревьями на лужайке у пляжа. С лодки это заметить проще.
+Inside the beached whale. Careful: when you approach it bursts, spilling a wheelchair, cocaine packages and the meteorite onto the beach. = Внутри выброшенного на берег кита. Осторожно: как только вы подойдете, он лопнет, и на пляж высыплются инвалидное кресло, пакеты с кокаином и метеорит.
+Right of the boat party, on the sand where the tide comes in. = Справа от группы на лодке, на песке, куда доходит прилив.
+Near the boat party, where the grass meets the sand. = Рядом с местом, где проходила вечеринка на лодке, там, где трава переходит в песок.
+At the abandoned campsite by the river: the meteorite is under the upside-down boat, next to the fire. Easy to see from the river. = На заброшенной стоянке у реки: метеорит находится под перевёрнутой лодкой, рядом с костром. Его легко заметить с реки.
+Under the deck, in front of the green gnome. = Под террасой, напротив зелёного гнома.
+In the same underwater trench. = В той же подводной впадине.
+
+# Please check: the English text was reworded after this was translated.
+On a dinosaur skeleton in the shallows. = На скелете динозавра на мелководье
+
+# Please check: the English text was reworded after this was translated.
+At the base of a wooden pole. = Расположен у основания деревянного столба
+
+# Please check: the English text was reworded after this was translated.
+In a cove near the Kraken. There are two, less than 100 yards apart. = Второй метеорит в бухте недалеко от района Кракена. Я нашёл два метеорита на расстоянии 100 ярдов друг от друга.
+
+Underwater, behind the Kraken. = Под водой, позади Кракена.
+Swim a few metres east from the carcass. = Проплывите несколько метров на восток от туши.
+
+# Please check: the English text was reworded after this was translated.
+In the sand, behind the "#Send Beer" sign. = Позади надписи #Send Beer, нарисованной на песке
+
+# Please check: the English text was reworded after this was translated.
+Under the metal structure, exactly in the middle. = Чуть ниже металлической конструкции, ровно посередине
+
+# Please check: the English text was reworded after this was translated.
+Next to the carcass at Goose Key. = рядом с «Goose Key Carcass»
+
+# Please check: the English text was reworded after this was translated.
+On top of a rock, far south of the train trolleys. Follow the edge of the rocks south-west. = На вершине скалы, КРАЙНЕ ЮЖНЕЕ от железнодорожных рельсов, идите вдоль края скалы в направлении ЮГО-ЗАПАДА
+
+Inside the cabin of the sunken fishing boat: use the metal detector. = Внутри кабины затонувшего рыболовного судна: воспользуйтесь металлоискателем.
+Right underneath the old shipwreck: use the metal detector. = Прямо под старым затонувшим кораблём: воспользуйтесь металлоискателем.
+Under an overturned wooden dinghy on the beach, near the half-sunken boat. = Под перевернутой деревянной лодкой на пляже, рядом с полузатонувшей лодкой.
+
+# Please check: the English text was reworded after this was translated.
+On the beach on the east side of the island, by the water, about 100 feet north of the Derelict Spy Vessel. = На пляже вдоль береговой линии, примерно в 100 футов к северу от заброшенного шпионского судна, на восточной стороне острова
+
+Two meteorite fragments west of Burg Facility 1. You need a metal detector. = Два фрагмента метеорита к западу от объекта № 1 в Бурге. Вам понадобится металлоискатель.
+Under the sunken fishing vessel. = Под затонувшим рыболовецким судном.
+
+# Please check: the English text was reworded after this was translated.
+In the sand, very close to the carcass and a few feet from the water inlet. = В непосредственной близости от «Каркаса» и всего в нескольких футах от места поступления воды в песке лежит осколок метеорита
+
+# Please check: the English text was reworded after this was translated.
+Among the corals near Coral Farm. = Среди кораллов возле «Коралловой фермы»
+
+Under the buoy: the underwater station is right below it. = Под буем: подводная станция находится прямо под ним.
+Inside the bin area, leaning against the wall. = В зоне мусорных контейнеров, прислоненный к стене.
+On an orange traffic barrel at a construction site in Southside, next to metal cages and blue portable toilets. = На оранжевом дорожном бочонке на строительной площадке в Саутсайде, рядом с металлическими клетками и синими передвижными туалетами.
+A wooden pallet painted with what look like eyes, in Southside. = Деревянный поддон, расписанный узорами, напоминающими глаза, в районе Саутсайд.
+Southside. Leaning on the side of the gas station store, next to the staff entrance. = Южная сторона. Прислонено к стене магазина при заправочной станции, рядом с входом для персонала.
+Under a telephone pole next to Logan's Machine Shop: a fridge painted blue. = Под телефонным столбом рядом с механической мастерской Логана: холодильник, окрашенный в синий цвет.
+In the grassy corner with the rubbish and green dumpsters. = В заросшем травой уголке, где лежат мусор и стоят зеленые мусорные контейнеры.
+Next to a green bin at the end of a parking space. = Рядом с зелёным мусорным контейнером в конце парковочного места.
+Behind the corner shops, in the back alley. = За угловыми магазинами, в переулке.
+A piece of Ahol street art showing buckets, in Peacock Bay. Near the banana tree. = Работа уличного художника Ахола с изображением ведер в Пекок-Бэй. Рядом с банановым деревом.
+A piece of Ahol street art showing buckets, in Salton. = Работа уличного художника Ахола с изображением ведер в Солтоне.
+Down the middle of an alleyway, between some old boxes and a green dumpster: a fridge painted blue. = Посреди переулка, между старыми коробками и зелёным мусорным контейнером, стоял холодильник, окрашенный в синий цвет.
+At the corner of the building. = На углу здания.
+Behind the fence, leaning against the wall. = За забором, прислонившись к стене.
+Behind the petrol station, under the "GAS ->" sign on the wall: a painted wheel. = За автозаправочной станцией, под надписью «GAS ->» на стене: нарисованное колесо.
+On the road next to the bus pull-over. = На дороге рядом с остановкой для автобусов.
+On the corner of VCA, propped up by a telephone pole. = На углу улицы VCA, прислоненный к телефонному столбу.
+Along the short side of the red building, next to an AC unit. = Вдоль короткой стороны красного здания, рядом с кондиционером.
+A piece of Ahol street art showing an armchair, in Little Cuba. = Работа уличного художника Ахола, изображающая кресло, в районе Литтл-Куба.
+Tucked in the alcove of the blue building next to the dirt mound: a wheel covered in striped paint. = В нише синего здания рядом с земляным холмом притаилось колесо, покрытое полосатой краской.
+A piece of Ahol street art showing a TV, in Tequesta. = Работа уличного художника Ахола с изображением телевизора в Текесте.
+A painted pallet with boxes on it, by the fence. = Раскрашенный поддон с коробками, стоящий у забора.
+In front of the stairs up to the house, on the road side. = Перед лестницей, ведущей к дому, со стороны дороги.
+Behind the Euroform van, next to the silver shutters: a wheel painted with stripes. = Позади фургона «Euroform», рядом с серебристыми ставнями: колесо, раскрашенное полосками.
+Behind the red wall of Jeff's Discount Centre: a stack of tires. = За красной стеной магазина «Jeff's Discount Centre»: стопка шин.
+Just under the overhang of some flats: a fridge painted blue. = Прямо под козырьком одного из многоквартирных домов: холодильник, покрашенный в голубой цвет.
+Just inside the gated area, next to a red skip. = Сразу за воротами, рядом с красным контейнером.
+Just inside an alleyway, next to a green cabinet and cardboard boxes: a fridge painted blue. = Сразу за поворотом переулка, рядом с зеленым шкафчиком и картонными коробками: холодильник, покрашенный в голубой цвет.
+To the left of the Food Mart entrance, Tequesta. = Слева от входа в магазин «Food Mart», Текеста.
+A piece of Ahol street art showing a chair, in Peacock Bay. = Работа уличного художника Ахола, изображающая стул, в Пекок-Бэй.
+A piece of Ahol street art showing a container, in Little Cuba. = Работа уличного художника Ахола, изображающая контейнер, в районе Литтл-Куба.
+Geographies of Trash: buckets on the corner, on a maintenance box. = География мусора: ведра на углу, на ящике для технического обслуживания.
+Down the alley, by a red concrete bollard: a wheel rim with red decoration. = В переулке, возле красного бетонного столбика: колесный диск с красным орнаментом.
+A piece of Ahol street art showing a traffic cone, in Downtown. = Работа уличного художника Ахола, изображающая дорожный конус, в центре города.
+At the corner of the Tropical Thrift: a fridge painted blue. = На углу магазина «Tropical Thrift»: холодильник, окрашенный в синий цвет.
+A piece of Ahol street art showing a traffic cone, in Starfish Island. Near the road, on the plot. = Работа уличного художника Ahol с изображением дорожного конуса на острове Старфиш. Рядом с дорогой, на участке.
+Just inside the open gated area, in front of a red skip. = Сразу за открытыми воротами, напротив красного контейнера.
+On the ground outside the store. = На земле перед входом в магазин.
+Under the overpass, by a support pillar. = Под эстакадой, у опоры.
+On the right side of the building, under the yellow graffiti. = С правой стороны здания, под жёлтым граффити.
+A piece of Ahol street art showing a chair, in Tequesta. = Работа уличного художника Ахола, изображающая стул, в Текесте.
+A piece of Ahol street art. = Одно из произведений уличного искусства Ахола.
+Up the stairs on the left side of the building. = По лестнице вверх, с левой стороны здания.
+Between an orange construction sign and a garage marked "Keep Clear". = Между оранжевым дорожным знаком и гаражом с надписью «Не заезжать».
+On the sidewalk next to a staircase: a fridge painted blue. = На тротуаре рядом с лестницей: холодильник, окрашенный в синий цвет.
+A striped black and white chair leaning against a wall. = Черно-белый стул в полоску, прислоненный к стене.
+A pallet with painted eyes, just at the start of the alleyway on the right. = Поддон с нарисованными глазами, прямо в начале переулка справа.
+A piece of Ahol street art showing a container, in La Perle. = Работа уличного художника Ахола, изображающая контейнер, в районе Ла-Перль.
+A piece of Ahol street art showing a container, in Downtown. = Работа уличного художника Ахола, изображающая контейнер, в центре города.
+On the right-hand corner of the building, under the purple graffiti. = В правом углу здания, под фиолетовым граффити.
+A piece of Ahol street art showing a wheel. = Работа уличного художника Ахола, изображающая колесо.
+A wheel cap at the entrance to the alleyway, between a yellow bollard and the wall. = Козырек над колесом у входа в переулок, между желтым столбиком и стеной.
+At the base of the Brian Bradley ad sign: a fridge with blue paint on its side. = У подножия рекламного щита Брайана Брэдли: холодильник с синей краской на боковой поверхности.
+Under the steps, by the mailboxes. = Под лестницей, возле почтовых ящиков.
+Geographies of Trash: Armchairs. = География мусора: кресла.
+A chair painted with black and white stripes, next to the dumpster in the alley. = Стул, раскрашенный в чёрно-белые полосы, стоящий рядом с мусорным контейнером в переулке.
+A piece of Ahol street art showing a TV, in Bayside. = Работа уличного художника Ахола с изображением телевизора в районе Бэйсайд.
+A piece of Ahol street art showing a pallet, in Downtown. = Работа уличного художника Ахола, изображающая поддон, в центре города.
+Crosstown: across the street from 247 - Bayside, by a wall that says "SAUTE". = Crosstown: напротив дома № 247 — Bayside, у стены с надписью «SAUTE».
+On the corner where the road comes into the lot. = На углу, где дорога выходит на стоянку.
+Across from the art museum. = Напротив художественного музея.
+Decor District: next to the dumpster by the blue and black building. = Район «Декор»: рядом с мусорным контейнером у сине-черного здания.
+A piece of Ahol street art showing an armchair, in Bayside. = Работа уличного художника Ахола, изображающая кресло, в районе Бэйсайд.
+Decor District: buckets looking out of a dumpster like eyes, under the big "Tetes" lettering on the side of the building. = Район «Декор Дистрикт»: ведра, выглядывающие из мусорного контейнера словно глаза, под большой надписью «Tetes» на боковой стене здания.
+In the front doorway of the building. = У входа в здание.
+Decor District: at the construction site entrance, on the right. = Decor District: у входа на строительную площадку, справа.
+A piece of Ahol street art showing an armchair, in Ocean Beach. = Работа уличного художника Ахола, изображающая кресло, в Оушен-Бич.
+In a parking space at the side of the buildings. = На парковочном месте сбоку от зданий.
+Leaning against a container. = Прислонившись к контейнеру.
+In the corner of the car park, by the large red skip: a stack of tires painted green. = В углу парковки, рядом с большим красным контейнером для мусора: стопка шин, окрашенных в зеленый цвет.
+A piece of Ahol street art showing a pallet, in Ocean Beach. = Работа уличного художника Ахола, изображающая поддон, в Оушен-Бич.
+A piece of Ahol street art showing a container, in Washington Beach. = Работа уличного художника Ахола, изображающая контейнер, в Вашингтон-Бич.
+A folding chair under the stairs. = Складной стул под лестницей.
+Just inside an alleyway by some rubbish: a fridge painted blue. = Прямо в переулке, рядом с мусором: холодильник, покрашенный в синий цвет.
+A piece of Ahol street art showing buckets, in Ocean Beach. = Работа уличного художника Ахола с изображением ведер в Оушен-Бич.
+A piece of Ahol street art showing a traffic cone, in Ocean Beach. = Работа уличного художника Ахола с изображением дорожного конуса в Оушен-Бич.
+Between the bank and Ammu-Nation. = Между банком и «Амму-Нэйшн».
+In the alley, next to four trash cans. = В переулке, рядом с четырьмя мусорными баками.
+Geographies of Trash: under the metal garage door. = География мусора: под металлическими воротами гаража.
+Next to a green dumpster at the end of a parking spot: a fridge painted blue. = Рядом с зелёным мусорным контейнером в конце парковочного места: холодильник, окрашенный в синий цвет.
+Geographies of Trash: Buckets. = География мусора: ведра.
+
+# Please check: the English text was reworded after this was translated.
+Around a corner, next to the green dumpster: a mattress painted with a face, leaning against a short wall. = За углом, рядом с зелёным мусорным баком и прямо за невысокой стенкой, стоит матрица, на которой нарисовано лицо
+
+A piece of Ahol street art showing buckets, in Washington Beach. = Работа уличного художника Ахола с изображением ведер в Вашингтон-Бич.
+Between a brown power pole and a window, leaning against the wall. = Между коричневой опорой линии электропередачи и окном, прислонившись к стене.
+Ocean Beach. Against the white building, between the drain spout and the power pole. = Оушен-Бич. На фоне белого здания, между водосточной трубой и электростолбом.
+On a pallet leaning on a shop door, Ocean Beach. = На поддоне, прислоненном к двери магазина, Оушен-Бич.
+In the camp next to the hovercraft crash. = В лагере рядом с местом крушения судна на воздушной подушке.
+A style from a style magazine, in Port Gellhorn. = Образ из журнала о моде, в Порт-Геллхорне.
+
+# Please check: the English text was reworded after this was translated.
+On the floor of the shack with the bug zapper, up the ramp. = На полу, вверх по пандусу, в лачуге с УФ-уничтожителем насекомых.
+
+A tattoo design from a style magazine, in Lummox County. Part of the pet cemetery easter egg: spot the black cat in Grayson several times (7-10 PM, at the Pay 'n' Spray, the bike shop or the bait store), sleeping a few days between sightings; then the abandoned shop opens. = Эскиз татуировки из модного журнала, округ Ламмокс. Часть пасхального яйца «Кладбище домашних животных»: найдите чёрную кошку в Грейсоне несколько раз (с 19:00 до 22:00 в «Pay 'n' Spray», веломагазине или магазине приманок), причём между появлениями она спит несколько дней; после этого откроется заброшенный магазин.
+A tattoo design from a style magazine, in Lummox County. = Эскиз татуировки из журнала о моде, округ Луммокс.
+On the ground around the pool. Scan it for a Lucia hairstyle. = На земле вокруг бассейна. Поищи там прическу в стиле Люсии.
+On the ground inside the container. = На полу внутри контейнера.
+Scan the book next to the chair at the back of the house. = Отсканируйте книгу, лежащую рядом со стулом в задней части дома.
+At the Plaza Island Motel. = В мотеле «Plaza Island».
+In front of the yellow tent. = Перед желтой палаткой.
+On the chair in the bedroom. = На стуле в спальне.
+Magazine on the table. Unlocks the unique Tee'd Off Dino tattoo. = Журнал на столе. Разблокирует уникальную татуировку «Tee’d Off Dino».
+
+# Please check: the English text was reworded after this was translated.
+On the mattress. Scan it with WAiNK to unlock the style. = Проведите сканером WAiNK по матрасу, чтобы разблокировать его
+
+# Please check: the English text was reworded after this was translated.
+At the top of the tower. Scan it with the WAiNK app to unlock a tattoo style. = На вершине башни: отсканируйте изображение с помощью приложения Waink, чтобы разблокировать стиль татуировки.
+
+Lying on a pew inside the abandoned church: kick down the wooden barriers at the front door to get in. Scan it with WAiNK for the tattoos. = На скамье внутри заброшенной церкви: чтобы попасть внутрь, сбейте деревянные заграждения у входной двери. Просканируйте это место с помощью WAiNK, чтобы найти татуировки.
+A tattoo design from a style magazine, in Ambrosia. = Эскиз татуировки из журнала о моде, выполненный в стиле «Амброзия».
+On the sofa by the B.A.M. flag. = На диване возле флага B.A.M.
+
+# Please check: the English text was reworded after this was translated.
+On the bed. Scan it with WAiNK. = На кровати. Можно отсканировать с помощью приложения Waink.
+
+Beside the bed in the lovers' camp. = Рядом с кроватью в лагере влюбленных.
+On the coffee table: scan it. = На журнальном столике: отсканируйте это.
+Unlocks the Gothic make-up style for Lucia. The entrance is right across the street from the police station. = Разблокирует стиль макияжа «Готика» для Люсии. Вход находится прямо напротив полицейского участка.
+On the couch in the trailer: scan it to unlock the Lumberjack facial hair style. = На диване в трейлере: отсканируйте его, чтобы разблокировать стиль бороды «Лесоруб».
+Inside the trailer, on the bed. Scan it to unlock the square goatee for Jason. = Внутри трейлера, на кровати. Отсканируйте её, чтобы разблокировать квадратную бородку для Джейсона.
+
+# Please check: the English text was reworded after this was translated.
+A magazine on top of the round building. Scan it with WAiNK to unlock a special hairstyle. = На крыше круглого здания лежит журнал. Чтобы разблокировать особую прическу, нужно отсканировать его с помощью Waink.
+
+A style from a style magazine, in Southside. = Образ из журнала о моде, в районе Саутсайд.
+A style from a style magazine, in Little Cuba. = Образ из журнала о моде в районе Литтл-Куба.
+A styling magazine that unlocks a new make-up style for Lucia. = Журнал о стиле, который открывает для Люсии новый стиль макияжа.
+A style from a style magazine, in Tequesta. On the hotel's terrace level, on an elevated wooden platform. = Стиль из журнала о моде в Текесте. На уровне террасы отеля, на приподнятой деревянной платформе.
+A style from a style magazine, in La Perle. = Образ из журнала о моде, в «La Perle».
+In the office on the second floor of the warehouse. = В офисе на втором этаже склада.
+On a bed next to the pool. Jason's magazine. = На шезлонге у бассейна. Журнал Джейсона.
+A hairstyle from a style magazine (Jason), in Bayside. = Прическа из журнала о моде (Джейсон), в Бэйсайде.
+In the middle of the shopping center, by the big round structure with stairs. = В центре торгового центра, возле большого круглого сооружения с лестницей.
+
+# Please check: the English text was reworded after this was translated.
+Unlocks a hairstyle for Lucia. = Разблокирует прическу «Люсия».
+
+In the same building as the mermaid statues: follow the door around the building. = В том же здании, где находятся статуи русалок: пройдите мимо двери, обойдя здание.
+Just behind the Neptune Rises sculpture, below the bridge support, next to the small white chair and bag. On the ground. = Сразу за скульптурой «Neptune Rises», под опорой моста, рядом с маленьким белым стулом и сумкой. На земле.
+A style from a style magazine, in Vice Beach. On the roof of the Emerald Hotel by the pool: go in the front entrance and take the elevator to the roof. = Образ из журнала о моде, в Vice Beach. На крыше отеля «Эмеральд» у бассейна: войдите через главный вход и поднимитесь на крышу на лифте.
+A style from a style magazine, in Ocean Beach. On the rooftop of the Annabelle skyscraper: enter from the side of the building on Thompson Avenue, through a white door that leads to the elevator. = Образ из журнала о моде, снятый в Оушен-Бич. На крыше небоскреба «Аннабель»: вход сбоку здания со стороны Томпсон-авеню, через белую дверь, ведущую к лифту.
+On the rooftop: drop down to the terrace, next to the small pool. = На крыше: спуститесь на террасу, рядом с небольшим бассейном.
+A member reports a weapon variant in the fireplace. = Один из участников сообщает о наличии оружия в камине.
+WAiNK Landmark. The drunk man sitting by the wall is Jose Bermudez: ask him what really happened to start the secret President Russo's Bunkers questline. He sends you to his apartment on NW 4th Avenue in Little Cuba. Next to the Catalan Blvd - F bus stop. = Достопримечательность WAiNK. Пьяный мужчина, сидящий у стены, — это Хосе Бермудес: спросите его, что на самом деле произошло, чтобы начать секретную серию заданий «Бункеры президента Руссо». Он отправит вас в свою квартиру на Северо-Западной 4-й авеню в районе Литтл-Куба. Рядом с автобусной остановкой «Catalan Blvd — F».
+A secret stash in the floor of the boat holds a special gun and a note about the Russo secret. = В тайном отсеке в полу лодки спрятаны особый пистолет и записка о секрете Руссо.
+A meteorite fragment is next to it. = Рядом с ним лежит осколок метеорита.
+The Alien Frenchie is here too. = Здесь тоже есть «Инопланетный Френчи».
+Scan it at the back of the building (it looks like a mural). = Отсканируйте его с задней стороны здания (он выглядит как настенная роспись).
+In the garage with the reptile terrariums, behind dirty plastic curtains, further in past the Style magazine. A member reports getting in through the trapdoor on the roof. = В гараже, где стоят террариумы с рептилиями, за грязными пластиковыми занавесками, дальше, за журналом «Style». Один из участников сообщает, что пробрался внутрь через люк на крыше.
+On the left side of the road. = С левой стороны дороги.
+Scan it with the WAiNK app (a path tag, not a real manhole cover). = Отсканируйте его с помощью приложения WAiNK (это метка маршрута, а не настоящая крышка люка).
+On the ground in front of the fountain. = На земле перед фонтаном.
+On Grape St., in front of the jewelry store: look at the ground near the street parking. = На Грейп-стрит, напротив ювелирного магазина: посмотрите на землю рядом с уличной парковкой.
+Across the street from the BuckMe building, in front of a parking spot. = Напротив здания BuckMe, перед парковочным местом.
+There is also a meteorite fragment on the southern edge. = На южной окраине также находится осколок метеорита.
+Look for the dead fish floating on the surface above it. = Обратите внимание на мертвую рыбу, плавающую на поверхности над ним.
+A red meteorite fragment lies below the boat. = Под лодкой лежит красный осколок метеорита.
+The shutter is behind the large gate next to the laundry van. Keypad code **** (the number on the billboard to the right). = Рольставни находятся за большими воротами рядом с фургоном прачечной. Код на клавиатуре — **** (цифры на рекламном щите справа).
+Laundry van by the plaza entrance on the south side. The lab is apartment 103: the white door on the second floor with purple cans in front. = Фургон прачечной у входа в торговый центр с южной стороны. Лаборатория находится в квартире № 103: это белая дверь на втором этаже, перед которой стоят фиолетовые мусорные баки.
+Run through the parking lot from the south and open the shutter. = Пробеги через парковку с южной стороны и открой рольставни.
+Enter the trailer park through the double gate on the east side: the last trailer on the right. The people outside open fire. = Войдите в парк трейлеров через двойные ворота с восточной стороны: это последний трейлер справа. Люди снаружи открывают огонь.
+Laundry van in a parking lot. Go round the right of the building: the lab is behind the brown shutter. = Фургон прачечной на парковке. Обойдите здание справа: лаборатория находится за коричневыми ставнями.
+The lab door (top floor, second door) is locked: go round the right side to the back, climb the green dumpster and get in through the open window. = Дверь лаборатории (на верхнем этаже, вторая дверь) заперта: обойдите здание справа с задней стороны, залезьте на зеленый мусорный контейнер и проникните внутрь через открытое окно.

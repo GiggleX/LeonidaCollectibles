@@ -2,7 +2,8 @@
 -- The mod's messages. The game's own message card cuts a long text off, so these have a box of their own that grows
 -- with the text. While the menu is open they are at its foot, until another row is picked.
 local LAYER = require("leonidacollectibles_layer")
-local notice = { L = nil, open = nil, hidden = nil }
+local LETTERS = require("leonidacollectibles_letters")
+local notice = { L = nil, open = nil, hidden = nil } -- fold: for the letters its font lacks
 
 local waiting = {}
 local drawn = false
@@ -34,9 +35,14 @@ end
 -- Like UI.notify.
 function notice.show(text, o)
     local words = tostring(text)
-    local item = { text = words, title = if o ~= nil and o.title ~= nil then tostring(o.title) else "", left = 5 + #words / 25, age = 0, about = if o ~= nil then o.about else nil }
+    local fold = notice.fold or tostring
+    local item = { text = fold(words), title = if o ~= nil and o.title ~= nil then fold(tostring(o.title)) else "", left = 5 + #words / 25, age = 0, about = if o ~= nil then o.about else nil, keep = o ~= nil and o.keep == true } -- keep: it stays when another row is picked
     if notice.open() then
-        waiting = { item } -- the answer to what was just pressed
+        local kept = nil
+        for _, w in ipairs(waiting) do
+            kept = if w.keep and w.text ~= item.text then w else kept
+        end
+        waiting = { item, kept } -- the answer to what was just pressed
         return
     end
     for _, w in ipairs(waiting) do
@@ -54,7 +60,7 @@ end
 function notice.tick(dt)
     local item = waiting[1]
     if item ~= nil and drawn then
-        item.left = item.left - dt
+        item.left = item.left - (item.wait and 0 or dt)
         item.age = item.age + dt
         if item.left <= 0 then
             table.remove(waiting, 1)
@@ -81,12 +87,72 @@ function notice.foot(row)
     end
     if item.row == nil then
         item.row = row
-    elseif item.row ~= row then
+    elseif item.row ~= row and not item.keep then
         table.remove(waiting, 1)
         return nil
     end
     drawn = true
     return item.text
+end
+
+-- A text as the lines that fit into the room. To be asked once and kept: on every frame it would make megabytes of garbage a minute.
+function notice.wrap(Draw, text, size, face, room)
+    local lines = {}
+    for part in string.gmatch(text .. "\n", "([^\n]*)\n") do
+        local line, all = "", LETTERS.pieces(part)
+        for i = 2, #all, 2 do
+            local more = line == "" and all[i] or line .. all[i - 1] .. all[i]
+            if line ~= "" and Draw.measure(more, size, face) > room then
+                table.insert(lines, line)
+                line = all[i]
+            else
+                line = more
+            end
+        end
+        table.insert(lines, line)
+    end
+    return lines
+end
+
+-- The look of all messages: a dark box with the menu's head on it. With the layer: round corners, and from one colour to another. Without: flat.
+notice.BIG = 46 -- the head of the notice of the first start
+function notice.box(Draw, C, x, y, w, h, band)
+    if Draw.shade == nil then
+        Draw.rect(x, y, w, h, { C.panel[1], C.panel[2], C.panel[3], 0.9 })
+        Draw.rect(x, y, w, band, C.head)
+        return
+    end
+    Draw.rect(x, y, w, h, { C.side[1], C.side[2], C.side[3], 0.94 }, 3)
+    Draw.shade(x, y, w, band, C.head, C.head2, 3)
+    Draw.shade(x, y + 6, w, band - 6, C.head, C.head2)
+end
+-- The name of the mod: a plate and a word. h: of the plate; size: of the letters; pad: beside them on the plate.
+function notice.logo(Draw, C, x, y, h, size, pad)
+    local face = Draw.shade == nil and "bold" or "heavy"
+    local w = Draw.measure("LEONIDA", size, face)
+    if Draw.shade == nil then
+        Draw.rect(x, y, w + pad * 2, h, C.accent)
+    else
+        Draw.shade(x, y, w + pad * 2, h, C.accent, C.accent2, 2)
+    end
+    y = y + h / 2 - size * 0.548
+    Draw.text("LEONIDA", x + pad, y, { size = size, color = C.ink, face = face })
+    Draw.text("COLLECTIBLES", x + w + pad * 2 + (pad > 8 and 10 or 8), y, { size = size, color = C.text, face = face })
+end
+
+-- A message that stays for as long as this is called with it, on every tick; nil: it goes. Not over the open menu, which says it in its own way.
+function notice.wait(text)
+    local at = nil
+    for i, w in ipairs(waiting) do
+        at = if w.wait then i else at
+    end
+    if text == nil or notice.open() then
+        if at ~= nil then
+            table.remove(waiting, at)
+        end
+    elseif at == nil then
+        table.insert(waiting, 1, { text = (notice.fold or tostring)(text), title = "", left = 1, age = 0, wait = true })
+    end
 end
 
 -- While the menu is closed.
@@ -96,21 +162,30 @@ function notice.draw(Draw, C, top)
         return
     end
     drawn = true
-    local wide = WIDTH - PAD * 2
-    local _, h1 = 0, 0
-    if item.title ~= "" then
-        _, h1 = Draw.text(item.title, 0, 0, { size = 23, face = "bold", wrap = wide, measure = true })
-        h1 = h1 + 5
+    local face = Draw.shade == nil and "bold" or "heavy" -- as the logo
+    local font = Draw.font_source() -- the game's own comes a little later
+    if item.font ~= font then
+        local wide = WIDTH - PAD * 2
+        item.font = font
+        item.head = if item.title ~= "" and item.title ~= "Leonida Collectibles" then notice.wrap(Draw, item.title, 20, face, wide) else {}
+        item.lines = notice.wrap(Draw, item.text, 20, "plain", wide)
     end
-    local _, h2 = Draw.text(item.text, 0, 0, { size = 20, wrap = wide, measure = true })
+    local band = #item.head > 0 and 12 + #item.head * 24 or 36
+    if Draw.shade ~= nil then
+        C = Draw.colours()
+    end
     local x, y = Draw.width() - 48 - WIDTH, top
     Draw.set_alpha(math.max(0, math.min(1, item.age / 0.2, item.left / 0.3)))
-    Draw.rect(x, y, WIDTH, h1 + h2 + PAD * 2 - 6, { C.panel[1], C.panel[2], C.panel[3], 0.9 })
-    Draw.rect(x, y, 4, h1 + h2 + PAD * 2 - 6, C.accent)
-    if item.title ~= "" then
-        Draw.text(item.title, x + PAD, y + PAD - 4, { size = 23, color = C.accent, face = "bold", wrap = wide })
+    notice.box(Draw, C, x, y, WIDTH, band + 12 + #item.lines * 25 + 13, band)
+    if #item.head == 0 then
+        notice.logo(Draw, C, x + PAD, y + 7, 22, 17, 8)
     end
-    Draw.text(item.text, x + PAD, y + PAD - 4 + h1, { size = 20, color = C.text, wrap = wide })
+    for i, line in ipairs(item.head) do
+        Draw.text(line, x + PAD, y + band / 2 + (i - (#item.head + 1) / 2) * 24 - 20 * 0.548, { size = 20, color = C.text, face = face })
+    end
+    for i, line in ipairs(item.lines) do
+        Draw.text(line, x + PAD, y + band + 12 + (i - 1) * 25, { size = 20, color = C.text })
+    end
     Draw.set_alpha(1)
 end
 

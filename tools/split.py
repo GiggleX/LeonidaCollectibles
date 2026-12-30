@@ -103,9 +103,9 @@ def split(text, begin, end, module, what):
     give = lambda n: ', '.join('share.' + x for x in n) + ' = ' + ', '.join(n)
     k = '\nlocal function start()\n'; assert before.count(k) == 1
     before = before.replace(k, k + 'local share: any = {} -- what this file and its parts both use (tools/split.py)\n')
-    main = (before + lines(taken, give) + f'vise.wait(0)\n;(require("{module}") :: any)(share) -- {what}\n' + lines(given, copy) + after)
-    part = (f'--!nonstrict\n-- {what}: a part of leonidacollectibles.luau, which runs it once at its start. Made by tools/split.py.\nreturn function(share: any)\n'
-        + lines(taken, copy) + body.rstrip('\n') + '\n' + lines(given, give) + 'end\n')
+    main = (before + lines(taken, give) + f'vise.wait(0)\ndo -- {what}: it only runs once, and then its code goes\n\tlocal box: any = require("{module}")\n\tlocal run = box[1]\n\tbox[1] = nil\n\trun(share)\nend\n' + lines(given, copy) + after)
+    part = (f'--!nonstrict\n-- {what}: a part of leonidacollectibles.luau, which runs it once at its start. Made by tools/split.py.\nlocal once = {{}}\nonce[1] = function(share: any)\n'
+        + lines(taken, copy) + body.rstrip('\n') + '\n' + lines(given, give) + 'end\nreturn once\n')
     print(f'{module}: {len(part) // 1024} KB, leonidacollectibles.luau: {len(main) // 1024} KB; {len(taken)} names taken, {len(given)} given, {len(live)} shared')
     return main, part
 

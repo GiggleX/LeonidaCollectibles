@@ -72,7 +72,7 @@ function near.tick()
             table.insert(some, cat)
             local now = {}
             for _, s in ipairs(few) do
-                if not host.found[s.id] and #now < left then
+                if not host.found[s[1] or s.id] and #now < left then
                     table.insert(now, s)
                 end
             end
@@ -160,7 +160,7 @@ function near.close(cat, most, far)
     return best
 end
 -- That is every entry there is, too many for one tick: again: go on with what was begun. The third value says if it is done.
-local PART = 900 -- entries in a tick
+local PART = 500 -- entries in a tick
 local begun = nil
 function near.around(skip, far, vague, again)
     local x, y = host.at()

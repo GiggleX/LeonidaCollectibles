@@ -20,10 +20,14 @@ The problem was seen with Homestead 0.5.0 and VODKA Continued 1.1.0-beta.1. It a
 ### Other limitations
 
 - Typing in the search with a keyboard is experimental, because other mods also react to the keys.
-- The ratings of standout vehicles show **TBD**, because they are not known yet.
+- Some ratings of standout vehicles and weapons show **TBD**, because they are not confirmed.
+- After a teleport with a very full map, it can take several seconds until all markers are placed again.
+- **Split Markers** and **Higher Map Marker Limit** are [experimental](user-guide.md#experimental-map-settings) and off by default. If the game crashes with one of them, turn it off.
+- For true completion, the single places of Wyman's cars are only marked once a car is complete.
 - Some entries have no known location and therefore no map icon, such as ordinary vehicles and weapons, the Assassin Nipper .38 and the Revolutionary Azure.
 - Some locations are approximate, such as those of the messages in a bottle.
-- Mission, missable and challenge texts are only available in English. The Spanish and Romanian translations are less complete than the others.
+- Many clues and many texts about missions and missables have no German, Spanish, Portuguese or Romanian translation yet and appear in English. See [Languages](user-guide.md#languages).
+- [Linux](linux.md) support is experimental and has not been tested.
 
 For limits of automatic tracking, see [Progress tracking](progress-tracking.md).
 
@@ -34,13 +38,13 @@ For limits of automatic tracking, see [Progress tracking](progress-tracking.md).
 1. Check that VISE is installed in the mod loader you start the game with, and that its version is 1.1.0 or newer.
 2. Another program or mod may use <kbd>F3</kbd>. Try R3 + D-pad down on a controller, or [change the key in the keybind file](controls-and-settings.md#in-a-file).
 3. If you have several mod loaders, run `install.bat` again and choose the one you play with. The installer shows the full path of each one and explains when to pick it. See [Choosing the right mod loader](#choosing-the-right-mod-loader).
-4. If you use version 1.2.0, [update the mod](../README.md#updating-and-uninstalling). That version can fail to load if a language other than English is selected manually, or if a very large number of entries, about 1,500 or more, were marked as found. This was only seen in tests and was fixed in 1.2.1.
+4. If you use version 1.2.0, [update the mod](../README.md#updating-and-uninstalling). That version can fail to load if a language other than English is selected manually, or if a very large number of entries, about 1,500 or more, were marked. This was only seen in tests and was fixed in 1.2.1.
 
 ### Choosing the right mod loader
 
 Some launchers have a normal and a native version, and the mod only works in the folder that the version you play with uses:
 
-- **Darner:** always the folder that contains `darner.exe`, also for the native version. Darner does not load anything from its `native` folder.
+- **Darner:** usually the folder that contains `darner.exe`, for both the normal and the native version. On some PCs, VISE runs in Darner's `native` folder instead. The installer recognises this by where VISE is installed and where it ran last, and says which folder is the right one.
 - **Tequila:** the `native` folder if **Native PC renderer** is on in the launcher, on the page **Play**. Otherwise the folder above it.
 
 `install.bat` explains this for each folder it finds, and shows which one you played with last if it can tell.
@@ -72,25 +76,34 @@ The workaround is no longer needed since version 1.3.0. If you used it, you can 
 
 This was confirmed in the game with Tequila Native. With Vodka-continued, the mod was only tested with `frame_gen_compat = off`, so `auto` is expected to work there but not confirmed.
 
-If only a simple menu appears afterwards, the add-on of the mod may be missing. See the next section.
+If a message says afterwards that the menu cannot be shown, the add-on of the mod may be missing. See the next section.
 
-### Only a simple menu appears, or the mouse does not work
+### "The menu can't be shown" appears, or the mouse does not work
 
-The mod opens the simple menu of earlier versions if it cannot draw the full menu or if an error occurs in it. Tracking still works.
+If the mod cannot draw its menu, a message explains why. Tracking still works. The simple menu of earlier versions no longer exists.
 
-The file `leonida_collectibles_addon.asi` may be missing from the `plugins` folder of your mod loader, for example because an antivirus program removed it. See [Antivirus warnings](mouse-add-on.md#antivirus-warnings).
+| Reason in the message | What to do |
+|---|---|
+| The add-on is missing or blocked, and VISE's own drawing layer is off | Close the game and run `install.bat` again. If the file disappears again, see [Antivirus warnings](mouse-add-on.md#antivirus-warnings). |
+| VISE is too old | Close the game and update VISE. |
+| Nothing draws the menu | Restart the game. If that does not help, run `install.bat` again. |
+| An error occurred | Close the message and open the menu again, or restart the game. |
 
-If the file is there and the simple menu still appears, please [report the problem](#reporting-a-problem).
+If only the mouse does not work, check that `leonida_collectibles_addon.asi` is in the `plugins` folder of your mod loader. If the problem stays, please [report it](#reporting-a-problem).
 
 ### Icons are missing on the map
 
-If the message **Some markers are missing** appears, the map is full. It names the lists that are not shown completely. There are three possible reasons:
+If the message **Some markers are missing** appears, the map is full. It names the lists that are not shown completely. There are two possible reasons:
 
-- The mod shows up to 2,000 icons at once.
-- The game has its own limit for all icons together. In one test with Darner, it took about 2,400. Other launchers were not measured.
-- The mod is close to the memory limit that VISE sets for scripts. It may then also show no new hover cards for a moment.
+- Your lists have more places than the game can hold markers, also after [combining close ones](user-guide.md#many-lists-on-the-map). The game takes about 2,450 markers in total, including its own and those of other mods. This was measured with Darner. Other launchers were not measured.
+- The mod is close to the memory limit that VISE sets for scripts. Map cards may then show only the name for a moment.
 
-Turn off lists you do not need, then turn the missing ones on again. You can also set **Settings > Map > Spots on the Map** to a lower number.
+To make room:
+
+- Turn off lists you do not need, then turn the missing ones on again.
+- Set **Settings > Map > Too Many Markers** to **Combine close ones** if you changed it.
+- Set **Settings > Map > Spots on the Map** to a lower number.
+- **Settings > Map > Higher Map Marker Limit** makes room for more markers, but is [experimental](user-guide.md#experimental-map-settings).
 
 ### The menu shows the wrong controller buttons
 
@@ -113,7 +126,7 @@ The installer checks the settings of known launchers, and searches the desktop, 
 - **Mod loader:** the folder that contains `vise_core.dll` and `scripts`, for example the one of Vodka-continued.
 - **Game:** the folder that contains `game_scarlett_master.exe`.
 
-### An entry is not marked as found
+### An entry is not marked as collected
 
 Check in [Progress tracking](progress-tracking.md#tracking-by-list) whether the list is tracked automatically. If it is, and the entry is still open after a few minutes, please report it.
 
@@ -132,11 +145,11 @@ After uninstalling, your progress remains in `scripts\.data\leonidacollectibles.
 ## Reporting a problem
 
 1. In the menu, open **Settings > Help & About** and select **Report a Problem**. This adds details to `vise.log`.
-2. Close the game and run `report.bat` from the folder you installed the mod from. It creates a zip file with your newest savegame, `vise.log` and the mod's own files.
+2. Close the game and run `report.bat` from the folder you installed the mod from. Press <kbd>Enter</kbd> to include your newest savegame, `vise.log` and the mod's own files, or type the numbers of the files you want to include. It then creates a zip file.
 3. [Open an issue](https://github.com/GiggleX/LeonidaCollectibles/issues/new/choose) with the form **Report a problem**. It asks for your launcher, the version of the mod, a description and the zip file.
 
 > [!WARNING]
-> Issues on GitHub are public, including every attached file. Anyone who downloads your savegame can probably continue playing from it. `report.bat` explains each file and lets you leave it out. If you do not want to share these files, or `report.bat` does not work, add a screenshot instead.
+> Issues on GitHub are public, including every attached file. Anyone who downloads your savegame can probably continue playing from it. `report.bat` explains each file and lets you choose which ones to include. If you do not want to share these files, or `report.bat` does not work, add a screenshot instead.
 
 See [Contents of a problem report](privacy.md#contents-of-a-problem-report) for details.
 

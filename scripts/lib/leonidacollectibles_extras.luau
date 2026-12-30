@@ -64,7 +64,7 @@ end
 -- The first page: the closest spots, the search, and the lists that are almost done: all of them, or only those 100% needs.
 local MOST = 11
 extras.first = {
-    { first = true, name = "Closest To You", cat = "near", hint = "Everything still to find, the closest first." },
+    { first = true, name = "Closest To You", cat = "near", hint = "Everything still to collect or do, the closest first." },
     { first = true, name = "Search", hint = "Find any spot by its name, or by the name of its list.", action = "search" },
 }
 function extras.next(lines, pages, needed, set, note)
@@ -143,9 +143,10 @@ end
 
 extras.KINDS = { "jump", "base", "bridge", "knife" }
 function extras.stunts(lists, folds)
-    local cat = { id = "stunt", name = "Stunts", one = "Stunt", spots = {}, found = 0, total = 0, mixed = true, kinds = true }
+    local cat = { id = "stunt", name = "Stunts", one = "Stunt", spots = {}, found = 0, total = 0, mixed = true, kinds = {} } -- kinds: the lists it is made of; each goes on the map by itself
     for _, id in ipairs(extras.KINDS) do
         folds.parents[id] = cat
+        table.insert(cat.kinds, lists[id])
         for _, s in ipairs(lists[id].spots) do
             table.insert(cat.spots, s)
         end

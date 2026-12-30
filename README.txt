@@ -3,9 +3,9 @@ LEONIDA COLLECTIBLES
 A single-player mod for GTA VI on PC that tracks 100% and true completion on the game's own map, and fills in the progress you
 made before you installed it.
 
-When you load an existing save, the mod marks what you have already found or completed. This works for 49 of the 50
-lists that count towards 100% or true completion, completely or in part. The remaining list, Kirk's effigies, and a few single
-entries have to be marked by hand. Section 6 explains the details.
+When you load an existing save, the mod marks what you have already found or completed. This works, completely or in part, for
+every list that counts towards 100% or true completion. Some single entries have to be marked by hand. Section 6 explains the
+details.
 
 Full documentation: https://github.com/GiggleX/LeonidaCollectibles
 
@@ -28,11 +28,12 @@ CONTENTS
 
 - GTA VI for PC, version 1.0.2.1
 - A mod loader with VISE 1.1.0 or newer, for example Vodka-continued.
-- Windows 10 or 11
+- Windows 10 or 11. Linux with PengVIn is experimental and was never tested there: to try it, run install-linux.sh and read
+  https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/linux.md first.
 - About 60 MB of disk space
 
-Test builds of version 1.3.0 ran on one PC with Vodka-continued, Tequila and Darner. The final build was not tested in the game
-before its release. VISE 1.1.0 was not tested with this version. Other mod loaders with VISE are untested.
+Test builds of version 1.4.0 ran in the game on one PC, with Darner and VISE 1.2.0. Vodka-continued and Tequila were last tested
+with version 1.3.0. VISE 1.1.0 was not tested with this version. Other mod loaders with VISE are untested.
 
 
 2. INSTALLATION
@@ -40,14 +41,15 @@ before its release. VISE 1.1.0 was not tested with this version. Other mod loade
 1. Close the game.
 2. Extract this folder anywhere and run install.bat. It lists the mod loaders it finds, explains when to pick which
    one, and asks: enter its number, F to choose another folder, or X to stop. If it cannot find your mod loader or the game, it
-   asks for the folder. Darner uses the same folder for its normal and its native version. Tequila has a folder of its own for
-   the native version.
-3. Start the game and press F3, or R3 + D-pad down on a controller.
+   asks for the folder. Darner usually uses the same folder for its normal and its native version. If VISE runs in Darner's
+   folder "native" on your PC, the list says so. Tequila has a folder of its own for the native version.
+3. Start the game and press F3, or R3 + D-pad down on a controller. In a new installation, a notice on the screen explains this
+   and stays until you open the menu.
 
 Keep this folder. You need it to update, uninstall or report a problem.
 
-The installer extracts the pictures and the vehicle descriptions from your own copy of the game. It only reads the game's
-files. Do not share a folder that contains the extracted files.
+The installer extracts pictures, vehicle descriptions and names in other languages from your own copy of the game. It only
+reads the game's files. Do not share a folder that contains the extracted files.
 
 If CompletionistVI is installed, it is replaced. A backup is kept in leonidacollectibles_backup in your mod loader's folder.
 
@@ -94,12 +96,12 @@ In the menu                          Keyboard       Xbox          PlayStation
   Previous or next category          Q / E          LB / RB       L1 / R1
   Open, set a route                  Enter          A             Cross
   Back, close                        Backspace      B             Circle
-  Mark as found, or remove the mark  Space          X             Square
+  Mark as collected or done, or undo Space          X             Square
   Start a tour (on a list)           Space          X             Square
   Search (in the first column)       Space          X             Square
   Go to the nearest entry            F              Y             Triangle
-  Show a list on the map, or not     M              LT            L2
-  Filter: to find, found, all        V              View          Share
+  Show a list on the map, or not     M              LT            L2            (on a category: all its lists)
+  Filter: to collect, collected, all V              View          Share
   Groups or one list, sorting        G              RS            R3
   Next location of the same entry    N              RS            R3
   Reveal a hidden mission (twice)    R              RS            R3
@@ -109,9 +111,10 @@ In the menu                          Keyboard       Xbox          PlayStation
 
 On the open map                      Keyboard       Controller
   Mark the selected entry (twice)    Y              Y / Triangle
+  Next place of a combined marker    N              X / Square
   Hover cards on or off              H              hold Y / Triangle
   Hide or show the mod's icons       J              L3 + R3
-  Teleport (twice, if turned on)     T              X / Square          (then close the map)
+  Teleport (twice, if turned on)     T              hold X / Square     (then close the map)
 
 In a vehicle, LT and RT only work while it is standing still.
 
@@ -125,7 +128,8 @@ or in the menu.
 
 6. PROGRESS TRACKING
 
-The mod can only track what the game records. The menu calls the mark of a found entry a "tick".
+The mod can only track what the game records. The menu calls such an entry "collected", or
+"done" for missions, races and other things you do.
 
 Automatic
   Most lists, usually including what you did before you installed the mod.
@@ -133,27 +137,26 @@ Automatic, checked against the game's total
   Races, challenges, video games, pool, mini golf, messages in a bottle and meteorites. If the individual records do not add up
   to the game's total, the menu says so and you mark the entries yourself.
 Partly automatic
-  Missables (78 of 118), gym memberships (8 of 10), shooting ranges (the 12 with medals), and SCOOP containers (when you open
-  them).
+  Missables (78 of 118), SCOOP containers (when you open them), and fishing spots (when you catch something there).
 Manual
-  Kirk's effigies, safes, towable ATMs, arcade machines, secrets and easter eggs, and 40 missables.
+  Kirk's effigies (the mod only sees that the whole search is finished), safes, towable ATMs,
+  arcade machines, secrets and easter eggs, and 40 missables.
 Not counted
   The lists under Misc do not count towards 100% or true completion: safes, towable ATMs, SCOOP containers, arcade machines,
-  drive-throughs, and secrets and easter eggs.
+  drive-throughs, fishing spots, Kirk's effigies, meteorites, and secrets and easter eggs.
 
 Items found before installation
-  The game may not record which gold doubloons you already have. If its total is higher than the number of marked entries, mark
-  the missing ones manually. Check earlier SCOOP containers yourself too.
+  Most of them are marked automatically, gold doubloons included. Check earlier SCOOP containers yourself.
 
 Manual marks
-  Entries that the mod tracks reliably cannot be marked manually, unless you set Manual Ticks to "Everything". Otherwise the mod
-  compares your manual marks with the game, after loading and every few minutes. If the game reports twice that you do not have
-  an entry, its mark is removed. A copy of your marks is kept first, and vise.log names each removed mark.
+  Entries that the mod tracks reliably cannot be marked manually, unless you set Manually Mark as Collected to "Everything".
+  Otherwise the mod compares your manual marks with the game, after loading and every few minutes. If the game reports twice
+  that you do not have an entry, its mark is removed. A copy of your marks is kept first, and vise.log names each removed mark.
 
 Missables
   Some information is uncertain and is marked as such, and countdowns are approximate. Do not rely on the mod alone for something
-  you do not want to miss. "Ticked, but not certain" means that the automatic mark has not been confirmed in the game yet. If you
-  remove such a mark, the mod does not set it again. You can edit the entries in
+  you do not want to miss. "Marked as collected, but not certain" means that the automatic mark has not been confirmed in the
+  game yet. If you remove such a mark, the mod does not set it again. You can edit the entries in
   scripts\lib\leonidacollectibles_missables.luau. Updates replace this file, so keep a copy.
 
 Clothing
@@ -166,14 +169,22 @@ Savegames
 
 7. SETTINGS
 
-- Language: follows the game's language, or uses the one you select: English, German, Spanish, Brazilian Portuguese or Romanian.
+- Language: follows the game's language, or uses the one you select: English, German, Spanish, Brazilian Portuguese,
+  Romanian or Russian. Names of vehicles, missions, places and more come from your own game, in the language it uses.
 - Completionist Mode: on, the menu counts everything (gold). Off, it counts only what 100% requires (green). Hide Extras then
   removes the other lists.
 - Story & Tasks and Mission Spoilers: story missions and optional tasks are hidden by default.
-- Missables: Warning: how many story missions in advance a warning appears.
+- Missables: Warning: warns you before something becomes unavailable, and sets how many story missions in advance. It is off in a
+  new installation. An update keeps your setting.
 - UI Scale: 75, 100 or 125 %.
 - Button Names: "Automatic" follows the controller in use. If the menu shows the wrong buttons, select Xbox or PlayStation.
 - Teleport: off by default.
+- Too Many Markers: the game holds about 2,450 markers. When your lists have more places, places of the same list that are close
+  together share a marker. You can choose single markers and a warning instead. The minimap always shows single markers.
+- Higher Map Marker Limit (experimental): off by default. Raises the limit to about 3,100 markers after a restart. It needs the
+  included add-on and was only tested in Darner, in short sessions.
+- Split Markers (experimental): off by default. Shared markers split up while you zoom in on the open map. It needs the included
+  add-on and was only tested in Darner, in short sessions.
 - Menu Pages: hides categories or changes their order. Hidden categories are still tracked.
 - Menu Guide: explains the colours and symbols of the menu and shows the installed version.
 - Reset Settings: restores all settings and keybinds. Your progress stays.
@@ -183,7 +194,8 @@ Savegames
 
 The mod includes a small program file, plugins\leonida_collectibles_addon.asi. It adds mouse support in the menu, a notice when a
 newer version of the mod is available, and copying of guide links. It also draws the menu and the map cards where VISE's own
-drawing layer is turned off.
+drawing layer is turned off, and with Split Markers on, it moves the mod's own markers in the game's memory while the map is
+open. With the higher marker limit on, it changes that limit in the game's memory at the start.
 
 Antivirus warnings
   Antivirus programs may wrongly report this file as harmful. It is new, has no digital signature, reads mouse input while the
@@ -191,8 +203,8 @@ Antivirus warnings
   https://github.com/GiggleX/LeonidaCollectibles/tree/main/addon
 
   If your antivirus removes the file, progress tracking, the keyboard and the controller still work. The mouse, the update notice
-  and link copying do not. Where VISE's drawing layer is off, you also only get a simple menu, without map cards and map
-  shortcuts. You do not need to turn off your antivirus to use the mod.
+  and link copying do not. Where VISE's drawing layer is off, there is no menu either: F3 then shows a message that
+  explains why. You do not need to turn off your antivirus to use the mod.
 
 Network access
   While Settings > Help & About > Update Notice is on, the add-on asks GitHub for the number of the newest version when the game
@@ -208,8 +220,14 @@ Network access
   lock of VODKA Continued; if you assigned another key to it, press that one. The problem was seen with Homestead 0.5.0 and VODKA
   Continued 1.1.0-beta.1. It appears to be caused by Homestead and has been reported to its author.
 - Typing in the search with a keyboard is experimental, because other mods also react to the keys.
-- The ratings of standout vehicles show TBD, because they are not known yet.
-- Mission, missable and challenge texts are only available in English.
+- The Arras Bullhead, the Arras Flasher and the Coil Shocker show ratings that were not compared with a card in the game.
+- Many clues and many texts about missions and missables have no German, Spanish, Portuguese or Romanian translation yet and are
+  shown in English. Russian is almost complete.
+- If a message says "Some markers are missing", the map is full. Turn off lists you do not need, or see Settings > Map >
+  Too Many Markers.
+- Split Markers and Higher Map Marker Limit in Settings > Map are experimental and off by default. A crash is possible. Both
+  were only tested in Darner, in short sessions.
+- After a teleport with a very full map, it can take several seconds until all markers are placed again.
 
 
 10. REPORTING A PROBLEM
@@ -222,8 +240,10 @@ Network access
 
 For ideas and wishes, use the form "Suggest a feature" on the same page. It does not ask for files.
 
-The zip file can contain up to four files. report.bat explains each one, and you can leave out any of them:
-- Your newest savegame: story progress, items, money and statistics. Anyone who has it can probably continue playing from it.
+The zip file can contain up to four files. report.bat explains each one, and you choose what goes in: press Enter for all of them,
+or type the numbers of the files you want to include. It shows your choice before it makes the zip file.
+- Your newest savegame (its name ends in "-save.bin"): story progress, items, money and statistics. Anyone who has it can
+  probably continue playing from it.
 - vise.log: messages of VISE and all your mods, including mod names and folders. Your Windows user name and the name of your PC
   are replaced.
 - leonidacollectibles.json: your marks, settings, owned clothing, and the times and length of your last sessions
@@ -245,6 +265,9 @@ to Off.
 Only these parts connect to GitHub: update.bat when you run it, install.bat if you agree to
 install VISE, and the included add-on while Update Notice is on or when you select the update check (section 8). As with any
 website, GitHub sees your IP address.
+
+On Linux, neither install-linux.sh nor the mod goes online. PengVIn downloads VISE, and VISE asks GitHub for its own newest
+version when the game starts.
 
 
 12. CREDITS AND LICENCE

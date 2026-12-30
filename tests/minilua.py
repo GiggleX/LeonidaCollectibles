@@ -17,6 +17,17 @@ class Table:
         i = 0
         while i + 1 in s.d: i += 1
         return i
+class Row(Table):  # one with a metatable: what it does not have itself is asked there
+    def get(s, k):
+        v = Table.get(s, k); ask = s.meta.get('__index')
+        if v is not None or ask is None: return v
+        if isinstance(ask, Table): return ask.get(k)
+        r = ask(s, k); return (r[0] if r else None) if isinstance(r, list) else r
+    def set(s, k, v):
+        put = s.meta.get('__newindex')
+        if Table.get(s, k) is not None or put is None: Table.set(s, k, v)
+        else: put(s, k, v)
+def setmetatable(t, meta): t.meta = meta; t.__class__ = Row; return t
 def norm(k): return int(k) if isinstance(k, float) and k == int(k) else k
 def truth(v): return v is not None and v is not False
 def show(v):
@@ -145,9 +156,17 @@ class Parser:
             else: return e
     def args(s):
         s.need('('); a = [] if s.op(')') else s.exprs(); s.need(')'); return a
+# These work on the bytes of a letter, which this small Lua doesn't have: tools-vise-runner/words tries the real ones in VISE's own Luau.
+def pieces(s):
+    out = []
+    for w in s.split(): out += [' ', w]
+    return Table(out)
+STAND_INS = {'leonidacollectibles_letters': Table(up=lambda s: s.upper(), low=lambda s: s.lower(), plain=lambda s: s.lower(), count=len, pieces=pieces), 'leonidacollectibles_words': Table(of=lambda s: s)}
 class Lua:
-    def __init__(s, globals_): s.g = globals_; s.line = 0; s.name = '?'
-    def run(s, src, name): s.name = name; return s.body(Parser(src, name).block(), Env())
+    def __init__(s, globals_): globals_.setdefault('setmetatable', setmetatable); s.g = globals_; s.line = 0; s.name = '?'
+    def run(s, src, name):
+        if name in STAND_INS: return [STAND_INS[name]]
+        s.name = name; return s.body(Parser(src, name).block(), Env())
     def body(s, b, env):
         for line, st in b:
             s.line = line; r = s.st(st, env)
@@ -239,7 +258,7 @@ class Lua:
             return r
         if k == 'un':
             v = s.ev(t[2], env)
-            return (not truth(v)) if t[1] == 'not' else -v if t[1] == '-' else v.n() if isinstance(v, Table) else len(v.encode())
+            return (not truth(v)) if t[1] == 'not' else (-v or -0.0) if t[1] == '-' else v.n() if isinstance(v, Table) else len(v.encode())
         o, a = t[1], s.ev(t[2], env)
         if o == 'and': return s.ev(t[3], env) if truth(a) else a
         if o == 'or': return a if truth(a) else s.ev(t[3], env)

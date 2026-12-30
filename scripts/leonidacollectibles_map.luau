@@ -11,16 +11,24 @@ local function tell(i, value)
     vise.events.emit(view.events[i], value)
 end
 
+local function tell_bit(what) -- which bit a button of the controller is
+    vise.events.emit("leonidacollectibles_map_here", what)
+end
+
 vise.events.on("leonidacollectibles_map_ask", function()
     view.again()
     if view.base ~= nil then
         vise.events.emit("leonidacollectibles_map_here", true)
     end
+    for name in pairs(view.proven) do
+        tell_bit(name .. " " .. string.format("%d", view.bits[name]))
+    end
 end)
 
 local due = 0
 vise.on_tick(function(dt)
-    texts.warm() -- one file a tick: loading them all at the first question took 30 ms
+    view.learn(tell_bit)
+    texts.warm(dt) -- one file a tick: loading them all at the first question took 30 ms
     if view.checked then
         return
     end

@@ -1,5 +1,5 @@
 # Puts what a bug report needs into one zip. Started by report.bat. It only reads your files and copies them, and sends nothing.
-# -Skip 1,3: leave these out. -Out: where the zip goes. -Quiet: no questions, and no windows at the end.
+# -Skip 1,3: leave these out (only with -Quiet; without it, you are asked what goes in). -Out: where the zip goes. -Quiet: no questions, and no windows at the end.
 param([string]$Target, [string]$Out, [string]$Skip, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -50,26 +50,26 @@ $all = @()
 if ($save) {
     $slot = $save.Directory.Parent.Name.Substring(0, 8)
     $what = if ($slot -eq 'SARC0015') { 'your autosave' } else { "save $([int]$slot.Substring(4) + 1), made by hand" }
-    $all += @{ Name = "$slot-save.bin"; From = $save.FullName; Title = "Your newest save ($what, from $($save.LastWriteTime.ToString('yyyy-MM-dd HH:mm')))"
+    $all += @{ Name = "$slot-save.bin"; What = "a copy of your savegame ($(if ($slot -eq 'SARC0015') { 'autosave' } else { 'saved by hand' }))"; From = $save.FullName; Title = "Your newest save ($what, from $($save.LastWriteTime.ToString('yyyy-MM-dd HH:mm')))"
         About = @('A copy of the whole save file: how far you are in the story, what you collected, bought and wear, your money', 'and your statistics. Whoever has it can probably play on from it. It is the game''s own format, so it can''t be read',
             'like a text. In the saves we looked through there was no player name, e-mail address or account name, but we', 'don''t know what every value in it means. The folder it comes from is not named in the zip.') }
 }
 if (Test-Path -LiteralPath $log) {
-    $all += @{ Name = 'vise.log'; From = $log; Names = $true; Title = 'vise.log, what VISE and your mods wrote down since the game last started'
+    $all += @{ Name = 'vise.log'; What = 'the log of VISE and your mods'; From = $log; Names = $true; Title = 'vise.log, what VISE and your mods wrote down since the game last started'
         About = @('The names of all your mods and scripts, the folders they are in, versions, times and errors, and what this mod', 'checked. Your Windows name and the name of your PC are replaced by "(name removed)"; other folder names stay.', 'Other mods write into this file too, and what they write is not ours: look into it if you are not sure.') }
 }
 if (Test-Path -LiteralPath $own) {
-    $all += @{ Name = 'leonidacollectibles.json'; From = $own; Names = $true; Title = 'leonidacollectibles.json, the mod''s own file'
-        About = @('Your ticks for each save, the mod''s settings, where in the game world some things were found, which clothes', 'you own, and when and how long you played your last sessions (date and time).') }
+    $all += @{ Name = 'leonidacollectibles.json'; What = 'what you marked, and the mod''s settings'; From = $own; Names = $true; Title = 'leonidacollectibles.json, the mod''s own file'
+        About = @('What you marked as collected or done for each save, the mod''s settings, where in the game world some things were found,', 'which clothes you own, and when and how long you played your last sessions (date and time).') }
 }
 if (Test-Path -LiteralPath $keys) {
-    $all += @{ Name = 'leonidacollectibles_keys.luau'; From = $keys; Names = $true; Title = 'leonidacollectibles_keys.luau, your keybind file'
+    $all += @{ Name = 'leonidacollectibles_keys.luau'; What = 'your keybind file'; From = $keys; Names = $true; Title = 'leonidacollectibles_keys.luau, your keybind file'
         About = @('The keys and buttons you set in that file, and anything else you typed into it.') }
 }
 if (-not $all) { Stop-Here "Nothing was found to report: no save, no vise.log and no file of the mod.`nNo zip was made." }
 
 Say "`nThis makes ONE ZIP for a bug report. Please read this first." White
-Say "`nWhat would go into it:" White
+Say "`nWhat can go into it:" White
 for ($i = 0; $i -lt $all.Count; $i++) {
     $f = $all[$i]
     Say "`n  $($i + 1)  $($f.Title)" Cyan
@@ -83,23 +83,42 @@ Say '    with your GitHub name on it, download the zip and open every file in it
 Say '  - GitHub takes the file the moment you drop it into the page, even before you press the button that posts the report.'
 Say '    So decide before that.'
 Say '  - You can delete a file or a report later, but others may have a copy by then, and an old link may still work.'
-Say '  - You can leave out any of the files. If you don''t want to share the zip, the form also takes a screenshot.'
+Say '  - You choose which files go in. If you don''t want to share the zip, the form also takes a screenshot.'
 
-$left = @()
-$answer = $Skip
-if (-not $Quiet) {
-    Say "`nEnter: make the zip with all of them. Numbers, for example 1 or 1,3: leave these out. N: no zip." White
-    $answer = Read-Host 'Your choice'
-    if ($answer -match '^\s*(n|no)\s*$') { Stop-Here 'No zip was made.' }
+function Read-Numbers($text) {   # "2", "2,3" or "2 3". Nothing, when one of them is no number of the list
+    $list = @()
+    foreach ($n in $text -split '[,;\s]+' | Where-Object { $_ }) {
+        if ($n -notmatch '^\d{1,2}$' -or [int]$n -lt 1 -or [int]$n -gt $all.Count) { $script:wrong = $n; return }
+        $list += [int]$n
+    }
+    , $list
 }
-if ("$answer".Trim()) {
-    foreach ($n in $answer -split '[,;\s]+' | Where-Object { $_ }) {
-        if ($n -notmatch '^\d{1,2}$' -or [int]$n -lt 1 -or [int]$n -gt $all.Count) { Stop-Here "`"$n`" is none of the numbers above. No zip was made, please start this again." }
-        $left += [int]$n
+function Say-Files($files) { foreach ($f in $files) { Say "  $($f.Name): $($f.What)" } }
+
+$no = '^\s*(n|no)\s*$'
+if ($Quiet) {
+    $left = Read-Numbers "$Skip"
+    if ($null -eq $left) { Stop-Here "`"$wrong`" is none of the numbers above. No zip was made, please start this again." }
+    $in = @(for ($i = 0; $i -lt $all.Count; $i++) { if ($left -notcontains ($i + 1)) { $all[$i] } })
+    if (-not $in) { Stop-Here 'Everything was left out. No zip was made.' }
+} else {
+    while ($true) {
+        Say "`nType the numbers of the files you want in the zip, for example 2 or 2,3. Enter: all of them. N: no zip." White
+        $answer = "$(Read-Host 'Your choice')"
+        if ($answer -match $no) { Stop-Here 'No zip was made.' }
+        $want = Read-Numbers $answer
+        if ($null -eq $want) { Say "`"$wrong`" is none of the numbers above." Yellow; continue }
+        if (-not $want) { $want = 1..$all.Count }
+        $in = @(); $rest = @()
+        for ($i = 0; $i -lt $all.Count; $i++) { if ($want -contains ($i + 1)) { $in += $all[$i] } else { $rest += $all[$i] } }
+        Say "`nThis goes into the zip:" White
+        Say-Files $in
+        if ($rest) { Say 'This stays out:' White; Say-Files $rest }
+        $answer = "$(Read-Host 'Make the zip? Enter or Y: yes. C: choose again. N: no zip')"
+        if ($answer -match $no) { Stop-Here 'No zip was made.' }
+        if ($answer -match '^\s*(y|yes)?\s*$') { break }
     }
 }
-$in = @(for ($i = 0; $i -lt $all.Count; $i++) { if ($left -notcontains ($i + 1)) { $all[$i] } })
-if (-not $in) { Stop-Here 'Everything was left out. No zip was made.' }
 
 if (-not $Out) {
     $Out = Split-Path -Parent $here
@@ -123,7 +142,7 @@ Say "`nDone. Nothing was sent. The zip is here:" Green
 Say "  $zip"
 Say 'In it:'
 $z = [IO.Compression.ZipFile]::OpenRead($zip)
-try { foreach ($e in $z.Entries) { Say ("  {0,-26} {1,7:N0} KB" -f $e.FullName, [math]::Ceiling($e.Length / 1KB)) } } finally { $z.Dispose() }
+try { foreach ($e in $z.Entries) { Say ("  {0}: {1} ({2:N0} KB)" -f $e.FullName, ($in | Where-Object { $_.Name -eq $e.FullName }).What, [math]::Ceiling($e.Length / 1KB)) } } finally { $z.Dispose() }
 Say 'It is a normal zip: open it and look, if you like.'
 if (-not $Quiet) {
     Say "`nTo report: fill in the form on the mod's page on GitHub (you need an account there), and drop the zip into its field for files."

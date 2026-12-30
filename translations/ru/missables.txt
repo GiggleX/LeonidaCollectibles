@@ -1,0 +1,466 @@
+# Leonida Collectibles, Русский (ru): missables.txt
+# The Missables page: what can be missed, until when and why. Changes with most updates.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+Any Chapter = Любая глава
+hidden = скрыто
+Other = Прочее
+Where = Где
+After = После
+Start = Начало
+Time = Время
+Time limit = Срок
+Timeline = Хронология событий
+What is still open, and before which mission it is gone. What you have or missed is left out. = Доступные объекты и миссии, после которых они исчезнут. Уже полученное или пропущенное скрыто.
+%d now = %d сейчас
+none = нет
+Do it now: the clock is running = Сделайте это сейчас: время идёт
+Before your next mission = До следующей миссии
+Before a later mission = До более поздней миссии
+Before %s = До %s
+time limit = срок
+last chance = последний шанс
+may be the last chance = последний шанс?
+1 mission left = ещё 1 миссия
+%d missions left = ещё миссий: %d
+not yet = пока нет
+after %s = после %s
+inside the mission = в рамках миссии
+open now = сейчас открыто
+Not certain = Не подтверждено
+Guide = Руководство
+General list on Reddit: %s = Общий список на Reddit: %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Not marked automatically before chapter 2. You can mark it as collected yourself. = До 2-й главы не отмечается автоматически. Можно отметить как собранное вручную.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marked as collected, but not certain = Отмечено как собранное, но не точно
+
+# Please check: nobody who speaks this language has read this translation yet.
+The mod marked this one as collected from a record of the game that fits, but nobody has seen it work yet. Not right? Remove it from Collected: the mod won't mark it again. = Мод отметил это как собранное по подходящей записи игры, но пока никто не видел, чтобы это сработало. Неверно? Уберите из собранного: мод не отметит это снова.
+
+Vehicles = Транспортные средства
+Weapons = Оружие
+Animals = Животные
+and %d more = и ещё %d
+Animal = Животное
+Weapon = Оружие
+$475 at The Siren's Chest, after Feng Shui. Early is safer. = 475 долларов в магазине «The Siren's Chest», после «Фэн-шуй». Чем раньше, тем надежнее.
+(Not certain.) = (Информация не подтверждена.)
+A day or more after Shirley's rum. Opens up her Penumbra. = Через день или больше после того, как Ширли выпила ром. Она открывает свою «Пенумбру».
+After Brother to Brother. Park or register it right away. = После «От брата к брату». Припаркуйте автомобиль или сразу же зарегистрируйте его.
+After Day Release, pick Lucia up from work by car, before 4 pm. = После дневного освобождения заезжай за Люсией на машину с работы до 16:00.
+After Dealer's Choice: check Snapmatic often, and scroll far down. = После «Dealer's Choice»: регулярно заглядывайте на Snapmatic и прокручивайте страницу вниз.
+After Party Hard, not with a Perfect Heist. Spare Felipe: his Impaler comes later. = После «Party Hard», но не после «Perfect Heist». Пощадите Фелипе: его «Impaler» появится позже.
+After Swamped: the sunken boat north of Key Lento. = После «Swamped»: затонувшая лодка к северу от Ки-Ленто.
+Agree to dance for Mario, and keep it on after the mission. = Согласись станцевать для Марио и не снимай костюм даже после завершения миссии.
+Alone: Caleb on a green tractor, between the Starlet Motel and Frogswater. Spray his old boss's house. = В одиночку: Калеб на зелёном тракторе, между мотелем «Старлет» и Фрогсвотером. Опрыскать дом его бывшего босса.
+Also: = Также:
+Andrew's stall west of Emerald Springs. Buy both on your first visit. = Ларь Эндрю к западу от Эмералд-Спрингс. При первом посещении купите и то, и другое.
+Answer Cal's text and drive him home. Buy the Rusty Anchor shirt and cap there. Some still got it a little later. = Ответь на сообщение Кэла и отвезти его домой. Купи там футболку и кепку «Rusty Anchor». У некоторых они ещё были в наличии чуть позже.
+At the end choose Stay, then go back into the room. = В конце выберите «Остаться», а затем вернитесь в комнату.
+At what hour she dances: guides name times from 3 to 6:30 pm. = В какое время она танцует: гиды указывают время с 15:00 до 18:30.
+Ayoka Jewelers, while the robbers in bikinis are there: in a glass cabinet. = Ювелирный магазин «Ayoka», а грабительницы в бикини находятся там же: в стеклянной витрине.
+Bayside, laptop: Muffins, Queen, 15. Read the message from Unknown. Then the garage in La Perle, code 92665. Register the car at once. = Бэйсайд, ноутбук: «Маффинс», «Куин», 15. Прочитай сообщение от «Неизвестного». Затем — гараж в Ла-Перль, код 92665. Сразу же зарегистрируй машину.
+Beat the Gentrifier at the wrestling ring in Hamlet. On the table in his trailer. = Победи «джентрификатора» на борцовском ринге в Гамлете. На столе в его трейлере.
+Before the mission, take all masks out of the trunk with both, so that it says 0/3. = Перед началом миссии достаньте из багажника все маски — обе, чтобы показатель стал равным 0/3.
+Behind the pawn shop in Hamlet, only while the hostage event runs. = За ломбардом в Гамлете, но только на время проведения мероприятия с заложниками.
+Beside the TV at the end of Project Rumba. = Рядом с телевизором в конце «Проекта Румба».
+Cal texts on the way to Swamped. = Кэл пишет сообщения по дороге в «Swamped».
+Circles of Hell garage, north Port Gellhorn, alone at night. By the throne; take it before you go. = Гараж «Круги ада», север Порт-Геллхорна, ночью в одиночестве. У трона; забери это, прежде чем уйти.
+Closed. = Недоступно.
+Closes later in the story. = Станет недоступно позже по сюжету.
+Closing soon = Скоро недоступно
+Clothing = Одежда
+Collect Chemicals for Kyle: pay the whole $5,000. = Собери химикаты для Кайла: заплати всю сумму в размере 5 000 долларов.
+Comes with Twist Wrist, Smash, Grab. You can hardly miss it. = В комплекте: «Twist Wrist», «Smash», «Grab». Это просто невозможно пропустить.
+Deliver all three parcels of the driver who crashed. = Доставьте все три посылки водителя, попавшего в аварию.
+Do it at once. If you do another story mission first, it is gone. = Сделайте это сразу. Если сначала выполните другую сюжетную миссию, она исчезнет.
+Dre'Quan's gift, after Photo/Shoot. Fetch it before the chapter ends, to be safe. = Подарок от Дре'Куана после фотосессии. На всякий случай заберите его до конца главы.
+Drive near Hamlet as Lucia. If you decline the call, it does not come back. Go at once. = Отправляйся в Хэмлет в роли Люсии. Если ты отклонишь звонок, он больше не повторится. Отправляйся немедленно.
+Drive the truck to a shop with a dressing room first. Glasses on and off, change shoes, T-shirts with the jacket shown: save the outfit. = Сначала отправляйтесь на грузовике в магазин, где есть примерочная. Примерьте и снимите очки, переобуйтесь, наденьте футболку под куртку, как показано на фото: сохраните этот наряд.
+Eddie texts a few days after Pool Day. = Через несколько дней после «Дня бассейна» Эдди прислал СМС.
+Emails at Poppers in Watson Bay and at BURG give the code, 7304: Evergreen Cabin, Lake Tallaloko. Scan it at once. = В письмах от «Poppers» в Уотсон-Бэй и от «BURG» указан код 7304: «Evergreen Cabin», озеро Таллалоко. Сразу же отсканируйте его.
+Expensive cars for Randy's list. Once you live there, you can't take them. = Дорогие машины для списка Рэнди. Как только ты там поселишься, их уже не заберешь.
+Finbuster's event: fish from a boat near Key Lento. = Мероприятие от Finbuster: рыбалка с лодки недалеко от Ки-Ленто.
+First: the garage on 7th Avenue in Salton, her car in it, outfits in its trunk. In the mission jump off the highway, go there and change. = Во-первых: гараж на 7-й авеню в Солтоне, в нём стоит её машина, а в багажнике — одежда. В ходе миссии съезжайте с шоссе, отправляйтесь туда и переоденьтесь.
+Five: by the bed, two in the living room, in the shed and on the back deck. Other copies exist later on. = Пять: у кровати, два в гостиной, в сарае и на задней террасе. Позже появляются и другие экземпляры.
+Fix the steps, the roof, the railing and the wall. = Закрепите ступени, крышу, перила и стену.
+Four places in the swamp, after Down to Earth. = Четыре места на болоте, после «Down to Earth».
+Free the Bear protest near Grayson: have the driver open the doors, or shoot the lock. Study it while you set it free. = Акция протеста «Освободите медведя» недалеко от Грейсона: заставьте водителя открыть двери или выбейте замок. Изучите ситуацию, пока освобождаете его.
+Free the Bear protest near Grayson: the bear attacks a protester, who drops it. = Акция протеста «Освободите медведя» недалеко от Грейсона: медведь нападает на участника акции, и тот бросает его.
+From Making Gainz until after VCIA Takedown, Jason and Lucia only meet in their hotel room. = Начиная с эпизода «Making Gainz» и вплоть до событий после «VCIA Takedown» Джейсон и Люсия встречаются исключительно в своей гостиничной комнате.
+From Three Sheets Liquor. Raises Focus. = От «Three Sheets Liquor». Повышает концентрацию.
+Get arrested by the police on Capri. As you break out, take it from the open trunk of a police car. = Попади в руки полиции на Капри. Когда будешь сбегать, забери это из открытого багажника полицейской машины.
+Get flowers for Lucia. = Купи цветы для Люсии.
+Give Halifax the statue. Refused? You can still call him until the chapter ends. The reward is a '32 Hustler. = Отдайте статую Галифаксу. Отказали? Вы всё ещё можете позвонить ему, пока глава не закончится. В награду вы получите «Hustler» 32-го года.
+Go as soon as the hourglass is on the map: some lost it well before the heist. = Отправляйтесь, как только песочные часы появятся на карте: некоторые потеряли их задолго до ограбления.
+Go to Delights straight after Girls' Trip, before any other mission. = Сразу после миссии «Девичник» отправляйтесь в «Делайтс», не выполняя никаких других миссий.
+Go when he tells you. = Иди, когда он скажет.
+He offers it only the first time he asks for the statue. Say yes then. = Он предлагает это только в первый раз, когда просит статуэтку. Тогда соглашайся.
+He pays more than Brian. = Он платит больше, чем Брайан.
+Health, Stamina and Focus. Alone, about 2 am, empty car near the Starlet Motel. Finish it and free the alien. = Здоровье, выносливость и концентрация. В одиночку, около 2 часов ночи, в пустой машине возле мотеля «Старлет». Заверши задание и освободи инопланетянина.
+Health. Radar base at Mill Station. There is a single dose, so choose who takes it. = Здоровье. Радарная база в Милл-Стейшн. Доза одна, так что решите, кому её дать.
+Help Me Help You Help Me at the reception, Children of Wizard Wang in the cafeteria. Other copies exist. = «Помоги мне помочь тебе — помоги мне» — на стойке регистрации; «Дети волшебника Ван» — в столовой. Существуют и другие экземпляры.
+House near Manatee's Rest, Key Lento, alone: the safe in the hallway. = Дом недалеко от Манати-Рест, Ки-Ленто, отдельно стоящий: сейф в прихожей.
+How long Donnie buys them: until Clear Skies or until Swamped. = Как долго Донни будет их покупать: до выхода «Clear Skies» или до выхода «Swamped».
+How long it stays: nobody has measured it. = Как долго это сохраняется: никто этого не измерял.
+How long it works: only during the mission Moses, or until Slam Dunk. = Как долго это действует: только во время миссии «Моисей» или до момента «Слэм-данка».
+How long she asks: it does not always come the next morning. = «Как долго?» — спрашивает она: это не всегда наступает на следующее утро.
+How long they stay: said to be one day. = Как долго они остаются: как говорят, один день.
+How many meetings it takes, and whether he comes back if you refuse him. = Сколько встреч для этого потребуется и вернётся ли он, если вы ему откажете.
+How much it is: one guide says about $1,000. = Сколько это стоит: по данным одного путеводителя, около 1 000 долларов.
+How the two stand is fixed from here on, and counts for the ending. = С этого момента положение дел между ними остается неизменным и определяет исход истории.
+Hyde Island, alone. Search the hunter before you leave. = Остров Хайд, в одиночку. Перед отправлением обыщи охотника.
+Hyde Island, alone: a glitch lets you keep it. = Остров Хайд — в одиночку: благодаря глюку вы можете оставить его себе.
+In Pete's hangar, before you take off. Don't leave Pete behind in Company Property: it can lock you out. = В ангаре Пита, перед взлётом. Не оставляйте Пита в «Company Property»: иначе вы не сможете вернуться.
+In the morning, alone, along the beach: Dalton Island or Ocean Beach. Follow the barking dog. = Утром, в одиночестве, вдоль пляжа: остров Долтон или Оушен-Бич. Идите за лающей собакой.
+In the morning, at the house. = Утром, дома.
+In the safe you practise on. = В сейфе, на котором вы тренируетесь.
+In the speedboat, don't lose the police yet. At Eris, buy a hat, put it on and off. Go to Dre'Quan, then save the outfit in a clothing store. = На скоростном катере пока не теряйте полицию из виду. В Эрисе купите шляпу, наденьте её, а потом снимите. Отправляйтесь к Дре'Куану, а затем сохраните этот наряд в магазине одежды.
+In the trunk of Donnie's car. Take it before you destroy the car. = В багажнике машины Донни. Забери это, пока не разбил машину.
+Jason and Lucia = Джейсон и Люсия
+Keep them on after the mission. = Не снимайте их после завершения миссии.
+Kingpin Bowling, Port Gellhorn: keep Sal alive and drive him home. = «Kingpin Bowling», Порт-Геллхорн: спасите Сэла и отвезти его домой.
+Kitchen fridge, washer in the laundry room, floor by the toilet at the reception. = Холодильник на кухне, стиральная машина в прачечной, пол возле туалета в зоне рецепции.
+Knock out the woman who shouts at the drive-thru, then talk to the manager. = Сбейте с ног ту женщину, которая кричит в окне автозаказа, а потом поговорите с менеджером.
+Last chance = Последний шанс
+Leave the mission in the suit. One of the two can have it. = Оставьте миссию в скафандре. Пусть она достанется одному из них.
+Let him live: $10,000 in chapter 4. = «Пусть он живёт»: 10 000 долларов в главе 4.
+Look behind the Storage door before you board the ship. = Прежде чем подняться на борт корабля, загляните за дверцу кладовой.
+Look for it in the mission. = Ищите это в ходе миссии.
+Mandy throws the box out. Pick it up in the street as you leave. = Мэнди выбрасывает коробку. Подними её на улице, когда будешь уходить.
+Mansion robbery event in Ocean Beach. Pay her BuckMe request now: a bug can block it later. = Ограбление особняка в Оушен-Бич. Оплатите её запрос в BuckMe прямо сейчас: из-за сбоя система может заблокировать его позже.
+Middle deck of the yacht: talk to the couple by the railing, before you go on. = Средняя палуба яхты: поговорите с молодоженами у перил, прежде чем идти дальше.
+Miramar Drive, Crosstown, 9 pm to 4 am. Keep Chase alive, and take the Furry DW-9, not the cash. = Мирамар-Драйв, Кростаун, с 21:00 до 04:00. Спасите Чейза и заберите «Фурри DW-9», а не наличные.
+Missable = Можно пропустить
+Missing Person: go back to the trophy room with both, take them as Jason, save them at a wardrobe. = Пропавший человек: вернитесь в комнату с трофеями вместе с ними обоими, возьмите их в образе Джейсона и сохраните в шкафу.
+Needs a glitch. = Требуется использование игрового бага.
+Not certain: = Нет точных сведений:
+Now possible = Теперь доступно
+Offer Lucia the ride as Building a Life ends. = По предложи Люсии подвезти её, когда закончится эпизод «Building a Life».
+On a shelf by the bathroom. Save them at a wardrobe, to be safe. = На полке возле ванной. На всякий случай лучше положить их в шкаф.
+On him, at the airstrip. = На нём, на взлётно-посадочной полосе.
+On the dock beside the empty cage, at the end of the mission. = На причале рядом с пустой клеткой, в конце миссии.
+On the floor of the photo room, before you leave the warehouse. A later chance is not reliable. = На полу в фотостудии, перед тем как выйти со склада. Позже такой возможности может не представиться.
+On the ground by the crashed truck, before you get to the van. = На земле, рядом с разбитым грузовиком, перед тем, как дойти до фургона.
+On the motel bed. Missed it? Kingpin Bowling should have it too. = На кровати в мотеле. Пропустили? В «Kingpin Bowling» это тоже должно быть.
+On the table in the first room. Take it before you leave the room: $3,500. = На столе в первой комнате. Заберите их, прежде чем выйти из комнаты: 3 500 долларов.
+On which morning it comes: it is random, more likely late in the chapter. = В какое утро это произойдет: это случайно, скорее всего — ближе к концу главы.
+One chance each, but no closing point. = На каждый объект даётся одна возможность, без фиксированного срока.
+One of the endings needs it. The amount is fixed once you go into Abe's office. = Это необходимо для одного из вариантов финала. Сумма фиксируется, как только вы войдете в кабинет Эйба.
+Only if she has the necklace: pay her for it. = Только если у неё есть это колье: заплатите ей за него.
+Orchard Avenue, with the Genuine Cowboy Hat. Buy all of it in one visit. = Орчард-авеню с подлинной ковбойской шляпой. Купите всё за один раз.
+Pick Shayna up. It shows for a short time, in chapter 3 or 4. = Забери Шейну. Это показано ненадолго, в 3-й или 4-й главе.
+Pick Up a Gun, New Look and How Do I Look? = «Возьми ружье», «Новый образ» и «Как я выгляжу?»
+Pick them up from Andy. = Забери их у Энди.
+Put $5,000 in, and spend or bank the rest: what you carry and stash is lost. = Вложите 5 000 долларов, а остальное потратьте или положите на счет: то, что вы носите с собой или прячете, будет потеряно.
+Question Monty to the end, then bag all ten big stacks. It rules out Bad Driver! later. = Допроси Монти до конца, а потом забери все десять больших стопок. Это исключит появление «Плохого водителя!» позже.
+Retest Freddie's Defenses, alone. Stay in the bunker. = Повторно проверь защитные сооружения Фредди, действуя в одиночку. Оставайся в бункере.
+Right after Tourist Trap: call Andy, and get to her car unseen. = Сразу после «Туристической ловушки»: позвони Энди и незаметно доберись до её машины.
+Rococo Rich robbery in Ocean Beach: look in the trunk of the van. = Ограбление в «Rococo Rich» в Оушен-Бич: загляните в багажник фургона.
+Say yes and drive to the hospital. If you refuse twice, the chance is gone. = Согласитесь и отправляйтесь в больницу. Если вы дважды откажетесь, шанс будет упущен.
+Search the trailer at Donnie's camp before you take the seaplane. = Прежде чем сесть на гидросамолёт, обыщите трейлер в лагере Донни.
+Shirley asks a day or more after the rum. = Ширли спрашивает об этом через день или больше после того, как выпили ром.
+Sleep at the Y Hotel and leave by the front door, every morning until it stands there. = Переночуйте в отеле «Y» и каждое утро выходите через главный вход, пока он там стоит.
+Stamina. Kyle offers it after the chemicals job: eat it then. = «Стамина». Кайл предлагает её после задания с химикатами: съешь её тогда.
+Stamina. Orange container at Lake Tallaloko; walk the maze to its end. = Выносливость. Оранжевый контейнер у озера Таллалоко; пройдите лабиринт до самого конца.
+Stamina. Scan a No Flushers poster and go into the chamber. It may work once with each of them. = Выносливость. Отсканируйте плакат «No Flushers» и войдите в камеру. Это может сработать по одному разу с каждым из них.
+Stat Upgrades = Улучшения характеристик
+Still open: = Ещё доступно:
+Strength. It is offered once, in its mission: say yes. = Сила. Она дается только один раз, в рамках своей миссии: скажи «да».
+Study it at the Oceanarium on Catalan Key, before the Dodos Rising missions set it free. = Изучите его в Океанариуме на Каталонском Кей, пока миссии «Восстание додо» не освободят его.
+Sunlite Motel, west of Muscle Sands, from 12 to 1 pm. Come alone; after the shooting it lies upstairs. = Мотель «Sunlite», к западу от Маскл-Сэндс, с 12:00 до 13:00. Приходите одни; после перестрелки он находится наверху.
+T-shirt, sneakers and glasses. Buy all of it in one visit. = Футболка, кроссовки и очки. Купите всё это за один раз.
+Talk to Lucia on the balcony of the Y Hotel before any other story mission. Don't walk away from Eddie. = Поговорите с Люсией на балконе отеля «Y» до того, как приступите к выполнению какого-либо другого сюжетного задания. Не отходите от Эдди.
+The barn east of the Starlet Motel. = Сарай к востоку от мотеля «Старлет».
+The first one is free, and a glitch lets you use it on a vehicle Moses normally refuses. = Первый вариант бесплатный, а благодаря ошибке в игре его можно использовать на транспортном средстве, которое Мозес обычно отказывается брать.
+The haircut before you pick Lucia up. = Стрижка перед тем, как забрать Люсию.
+The lawyer in the dumpster, Vice City. Help with the pills; about three meetings on, take your share from the bag. = Адвокат в мусорном контейнере, Вайс-Сити. Помоги с таблетками; примерно через три встречи забери свою долю из сумки.
+The magazine by the bathtub in the Bayside apartment. Another copy exists. = Журнал у ванны в квартире в Бэйсайде. Есть ещё один экземпляр.
+The morning after Down to Earth: say yes to Lucia. = Утро после «Down to Earth»: скажи «да» Люсии.
+The naked man in Ocean Beach, evening or night. Choose Cover for Gene. = Обнаженный мужчина в Оушен-Бич, вечером или ночью. Выберите обложку для Джина.
+The same day. Don't sleep, skip time or start a mission. = В тот же день. Не ложитесь спать, не пропускайте время и не начинайте миссию.
+The story could not be read yet. = Прогресс сюжета пока не определён.
+The van that brakes in front of you: open its doors, kill the alligator and save the driver. = Фургон, который тормозит прямо перед вами: откройте его двери, убейте аллигатора и спасите водителя.
+The wide black one, after the jump over the canal. Park it, finish the mission, then register it. = Широкая чёрная машина, которая стоит за мостом через канал. Припаркуйте её, завершите миссию, а потом зарегистрируйте.
+Two hunters southwest of Hamlet. Drive the wounded one to hospital. = Два охотника к юго-западу от Хэмлета. Отвезите раненого в больницу.
+Two pairs, and you can only take one. = Две пары, но взять можно только одну.
+Ultimate Edition. Help Wyman at the Starlet Motel, do Thrillbillies; a day later it is at Watson Bay. = «Ultimate Edition». Помогите Уайману в мотеле «Starlet», сыграйте в «Thrillbillies»; через день действие переместится в Уотсон-Бэй.
+Ultimate Edition: free at Coastal Auto Care, after Just a Scratch. Only in chapter 1. = «Ultimate Edition»: бесплатно в «Coastal Auto Care» после прохождения миссии «Just a Scratch». Только в первой главе.
+Ultimate Edition: the boat at the dock. = Ultimate Edition: лодка у причала.
+Ultimate Edition: use them now, they are only around in chapter 1. = «Ultimate Edition»: воспользуйтесь ими прямо сейчас — они доступны только в первой главе.
+Usually the day after: Lucia calls. Be at the Key Lento community center by car before 4 pm. = Обычно на следующий день: звонит Люсия. Приезжай на машине в общественный центр «Key Lento» до 16:00.
+Usually the next morning. = Обычно на следующее утро.
+Wait for the @1010 post, after Dealer's Choice. Photograph all five in one go; garage code 1010. = Дождитесь публикации @1010 после «Dealer's Choice». Сфотографируйте все пять за один раз; код гаража — 1010.
+What closes in this chapter, the soonest first. The number is how many story missions you have left, at the least. = Объекты, которые станут недоступны в этой главе, в порядке срочности. Число показывает минимальное количество оставшихся сюжетных миссий.
+What exactly it takes: one source for the details. = Что именно для этого нужно: один источник, где можно найти подробности.
+When he calls: late in chapter 3 or in chapter 4. = Когда он позвонит: в конце 3-й главы или в 4-й главе.
+When he stops buying: Clear Skies or Swamped. The earlier one is safe. = Когда он перестанет покупать: «Ясное небо» или «Затоплено». Первый вариант — беспроигрышный.
+When it closes: no guide names a mission. Before Power Play is our guess. = Когда она завершится: ни в одном руководстве не указано название этой миссии. Мы предполагаем, что она называется «Power Play».
+When it comes, chapter 3 or 4, and how long it stays. = Когда это произойдет — в 3-й или 4-й главе — и как долго это продлится.
+When it ends: before Coming Home or before Tourist Trap. The earlier one is safe. = Когда это заканчивается: до «Возвращения домой» или до «Туристической ловушки». Лучше выбрать более ранний вариант.
+When she can be asked: only as Building a Life ends, or on a later morning too. = Когда к ней можно обратиться: только по окончании спектакля «Building a Life» или же позже утром.
+When the post comes and when it goes. Some lost it before Hidden Charges, a few saw it in chapter 4. = Когда пост появляется и когда исчезает. Некоторые заметили это ещё до появления «Скрытых сборов», а некоторые — в 4-й главе.
+When you may lose the police: the list only says not too early. = Когда можно не обращаться в полицию: в списке указано лишь, что делать это не стоит слишком рано.
+Where exactly it is, and whether you can get it later. = Где именно это находится и можно ли будет приобрести это позже.
+Whether Brother to Brother still comes if you miss the race. = Будет ли трансляция «Brother to Brother» по-прежнему доступна, если вы пропустите гонку?
+Whether Kingpin Bowling has a second one. = Есть ли у «Kingpin Bowling» второй зал.
+Whether both can get it, one after the other. = Смогут ли оба получить это, один за другим.
+Whether it can be missed at all. = Можно ли это вообще пропустить?
+Whether it goes away with the chapter. = Исчезнет ли это вместе с этой главой.
+Whether it is offered again if you refuse. = Будет ли это предложено снова, если вы откажетесь.
+Whether it is there every time: one source only. = Всегда ли это так: только один источник.
+Whether it lasts: most guides say for good, one says only for a while. = Надолго ли это: в большинстве руководств говорится, что навсегда, а в одном — что лишь на время.
+Whether it still works after Swamped: some players say so. = Работает ли это после обновления «Swamped»: некоторые игроки утверждают, что да.
+
+# Please check: "roam" means to move freely around the map, and Recalibration is a mission.
+Whether money in BuckMe checking is lost too, and whether you can still roam after Recalibration. = Пропадают ли также деньги на текущем счете в BuckMe и можно ли продолжать пользоваться роумингом после перекалибровки.
+
+Whether she calls at all: not every game has it, and nobody knows why. = Будет ли она вообще звонить: не во всех играх есть такая функция, и никто не знает, почему.
+Whether the card by the toilet can be found elsewhere. The other two can. = Можно ли найти ту карточку, что лежит возле туалета, в другом месте? Две остальные — да.
+Whether the choice is really for good. = Действительно ли этот выбор к лучшему?
+Whether the sale comes back, after you buy something or in a later chapter. = Будет ли упоминание о распродаже повторяться — после того, как вы что-то купите, или в одной из последующих глав.
+Whether there is a second chance at the alligator pool. = Есть ли второй шанс у бассейна с аллигаторами?
+Whether they come back if you refuse to help. = Вернутся ли они, если вы откажетесь помочь.
+Whether they end with the motel: one source only. = Заканчиваются ли они мотелем: только один источник.
+Whether they still count after Coming Home. = Имеют ли они ещё значение после «Возвращения домой».
+Whether you can get both caps in one game. = Можно ли получить обе кепки за одну игру?
+Whether you can still find it on his back balcony if you tell on him. = Сможешь ли ты всё-таки найти это на его заднем балконе, если на него донесешь.
+Whether you can still get it without calling her: one guide says so. = Можно ли получить это, не звоня ей: об этом говорится в одном руководстве.
+Whether you can still pay in chapter 4: with BuckMe Premium a bug can block it. = Можете ли вы по-прежнему вносить платежи в соответствии с главой 4: в BuckMe Premium это может заблокировать ошибка.
+Whether you get a second chance. Few guides name it. = Получите ли вы второй шанс. Об этом упоминают лишь немногие путеводители.
+Whether you have to help him at the motel first. Do it to be safe. = Может, сначала тебе стоит помочь ему в мотеле. Сделай это на всякий случай.
+Whether you have to save them at a wardrobe to keep them. = Независимо от того, нужно ли вам хранить их в шкафу, чтобы они не испортились.
+Whether you keep it: a bug takes the keypad or the car away in some games. = Стоит ли его сохранять: в некоторых играх из-за ошибки исчезает клавиатура или автомобиль.
+Which cars stand there. The same models are found elsewhere too. = Какие там стоят машины. Такие же модели встречаются и в других местах.
+Who gets it: most guides say only the one who eats it, one says both. = Кто заразится: в большинстве руководств говорится, что только тот, кто съест это, а в одном — что оба.
+Who gets it: only the one who does it, or both. = Кто получает: только тот, кто это делает, или оба?
+Win all three golds in one Griffin challenge, then shoot Jackson only where it hurts most. De'Luge Swimwear sells them afterwards. = Завоюйте все три золотые медали в одном испытании «Грифона», а потом стреляйте в Джексона только туда, где болит сильнее всего. Потом их продает компания De'Luge Swimwear.
+Yago texts some days later. Go as soon as the hourglass is there. = Через несколько дней Яго прислал сообщение: «Отправляйся, как только появится песочные часы».
+You choose one of them, for good. = Вы выбираете одного из них — навсегда.
+You choose one of two, for good. = Вы выбираете одно из двух — навсегда.
+animal = животное
+any time = В любое время
+closed = пропущено
+closes next = скоро станет недоступно
+clothing = одежда
+may be next = возможно, следующее
+mission = миссия
+
+# Please check: nobody who speaks this language has read this translation yet.
+not marked = не отмечено
+
+open = доступно
+stat upgrade = улучшение характеристики
+vehicle = транспорт
+weapon = оружие
+
+# Please check: nobody who speaks this language has read this translation yet.
+Closed with %s. = Недоступно после миссии «%s».
+
+# Please check: nobody who speaks this language has read this translation yet.
+In %s. = Во время: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Before %s. = До: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+From chapter %d. = С главы %d.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Something may close with your next mission. = Что-то может стать недоступно с вашей следующей миссией.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Something closes with your next mission. = Что-то станет недоступно с вашей следующей миссией.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Something closes in about %d mission. = Осталось примерно %d миссия, и что-то станет недоступно.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Something closes in %d mission. = Осталась %d миссия, и что-то станет недоступно.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s may be your next mission. = %s: возможно, ваша следующая миссия.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s is your next mission. = %s: ваша следующая миссия.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s is about %d mission away. = %s: осталась примерно %d миссия.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s is %d mission away. = %s: осталась %d миссия.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Something closes in about %d missions. = Осталось миссий: примерно %d. Затем что-то станет недоступно.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Something closes in %d missions. = Осталось миссий: %d. Затем что-то станет недоступно.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s is about %d missions away. = %s: осталось миссий: примерно %d.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s is %d missions away. = %s: осталось миссий: %d.
+
+# Please check: nobody who speaks this language has read this translation yet.
+closes in %d = осталось миссий: %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+closes in ~%d = осталось миссий: ~%d
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d missables. = Можно упустить: %d.
+
+# Please check: nobody who speaks this language has read this translation yet.
+They show once you are in this chapter, or now with Later Chapters on the Settings page. = Они появятся, когда вы дойдёте до этой главы, или сразу, если включить следующие главы на странице настроек.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d closed and not marked: mark those you have. = Закрыто и не отмечено: %d. Отметьте то, что у вас есть.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d more in later chapters. = Ещё %d в следующих главах.
+
+# Please check: nobody who speaks this language has read this translation yet.
+What closes in this chapter, the soonest first. = Что станет недоступно в этой главе, сначала ближайшее.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The number is how many story missions you have left, at the least. = Число показывает, сколько сюжетных миссий осталось как минимум.
+
+Clothes from chapter 1 may be gone from the wardrobe in chapter 2: reports differ. Make a manual save first. =
+Go to the Free the Bear protest near Grayson. =
+Have the driver open the doors, or shoot the lock. =
+Study the bear while you set it free, so that it counts. =
+Go to the Sunlite Motel alone, between 12 and 1 pm. =
+Try the locked door upstairs. =
+Walk through the alley at the back, around to the front. =
+After the shooting, go up again and take the gun from the floor. =
+Go to the garage in north Port Gellhorn alone, after midnight. =
+Win the fight. =
+When you wake up, take the shotgun by the throne before you leave the camp. =
+Take the job Collect Chemicals for Kyle. =
+Pay the whole $5,000. Don't bargain. =
+Fish from a boat near Key Lento until Larry Fry shows up. =
+Help him test the Finbuster. =
+Look for a woman who shouts at a Pollo Diablo or Taco Bomb drive-thru. =
+Knock her out. =
+Go inside: the manager gives you the cap of that restaurant. =
+A van brakes right in front of you: hit it from behind, so that its doors open. =
+Kill the alligator. =
+Save the driver. =
+Go to the wrestling ring in Hamlet and knock on the trailer twice. =
+Beat the Gentrifier. =
+Take the mask from the table in his trailer before you leave. =
+Look out for a lawyer who jumps out of a dumpster in Vice City, often while the police are after you. =
+Give him pills the first time. =
+Later, carry drugs or jewelry in a stash bag and share when he asks. =
+Take the gun, usually at the third meeting. =
+Look for two hunters who argue on the dirt roads southwest of Hamlet. Not there? Come back later. =
+Get their truck and drive the wounded one to hospital. =
+He gives you the rifle. =
+Walk along the beach alone in the morning, until you hear a dog bark. =
+Follow it to what it has hidden. =
+Take the watch. =
+Cal texts you on the way to Swamped. =
+Go to the Rusty Anchor before you meet Brian. =
+Drive Cal home. =
+Get the Rusty Anchor shirt and cap at the bar. =
+Take the glasses from the shelf by the bathroom in his trailer. =
+Keep them on. =
+Go to a wardrobe and save them. =
+Go back to the trophy room with both, as Jason. Alone, it ends another way. =
+As Jason, take the glasses from Alvan's body and keep them on. =
+Go straight to a wardrobe and save them. =
+When you hear shots in Port Gellhorn, look for an old man who was hit. =
+Help him, and keep him alive in the fight at Kingpin Bowling. =
+Drive him home. =
+Register the car or park it in a garage. =
+Go to the house near Manatee's Rest as Lucia, alone. =
+If somebody plays a VR game inside, sneak past. =
+Take the watch from the safe in the hallway before you leave. =
+Photograph the emails at Poppers in Watson Bay. =
+Photograph the emails in BURG, under water west of Mile Zero Air Station. =
+Enter 7304 upstairs in the Evergreen Cabin at Lake Tallaloko. =
+The car is outside when you leave. Scan it at once, then register it or park it in a garage. =
+After Dealer's Choice, check Snapmatic often and scroll far down. =
+Open the @1010 post as soon as you see it. =
+Photograph all five murals right away. =
+Open the garage with 1010. =
+Early in chapter 3, do Join a Street Race. =
+Do Bumper to Bumper as Jason. =
+Some days later Yago texts. Go as soon as the hourglass is on the map. =
+Go around Miramar Drive between 9 pm and 4 am. =
+Quickly offer the one in the fox costume a ride. =
+Choose the gun, not the cash. =
+In the mission, take the car right after the bikes jump the canal. =
+Lose the police. =
+Park it in your own garage. =
+Finish the mission, then register the car. =
+On the laptop in Bayside, enter Muffins, Queen and 15. =
+Read the message from Unknown. =
+Go to the garage in La Perle and enter 92665. =
+Register the car at once. =
+Pick up the naked man in Ocean Beach, in the evening or at night. =
+When his wife asks, choose Cover for Gene. =
+After Party Hard, start Bad Driver! =
+Spare Felipe. =
+Later, do Collect Felipe's Gift. =
+Sleep at the Y Hotel. =
+Leave by the front door in the morning. =
+No car there? Do it again the next day. =
+Got it: register it or park it in a garage. =
+Stamina Upgrade = Повышение выносливости
+Beach Dog's Watch = Часы «Beach Dog»
+Repairs on Jason's House = Ремонт в доме Джейсона
+Lucia's Sunglasses = Солнцезащитные очки Люсии
+Lucia's Necklace = Ожерелье Люсии
+Meditate on the Balcony = Медитация на балконе
+Andy's Jacket = Куртка Энди
+Enduro and Kayak = Эндуро и каяк
+Alvan's Glasses = Очки Альвана
+Jackson's Briefs = «Джексонс Брифс»
+UFO Abduction = Похищение НЛО
+Hazmat Mask, Boots and Gloves = Защитная маска, сапоги и перчатки для работы с опасными веществами
+VR Gamer's Watch = Часы для геймеров в виртуальной реальности
+Vicki's Dance = Танец Вики
+Moses' Free Registration = Бесплатная регистрация на сайте «Моисей»
+Wyman's Dominator Buggy = Багги «Доминатор» от Wyman
+Jason's Stripper Outfit = Костюм стриптизёра Джейсона
+Pay Linda = Оплатить Линде
+Billy's Outfit and Black Gloves = Наряд Билли и чёрные перчатки
+Gene's Watch = Часы Джина
+1010 Murals and Cheetah = 1010 Фрески и гепард
+Dubious Provenance 2 and 3 = «Сомнительное происхождение» № 2 и № 3
+Pay Selina = Оплатить Селине
+The Injection = Инъекция
+Company Car = Служебный автомобиль
+Nola's Outfit = Наряд Нолы
+Nate's Slogan T-shirt = Футболка с лозунгом Нейта
+Help Mattia = Помогите Маттиа
+Relationship = Отношения
+Hi-Vis Vest and Black Gloves = Светоотражающий жилет и черные перчатки
+Cash in the Camper Trailer = Наличные деньги в автоприцепе
+Arnold's Thanks = Благодарность от Арнольда
+Sell to Donnie = Продать Донни
+Magazines in Jason's House = Журналы в доме Джейсона
+Bill's Cash = «Деньги Билла»
+Lucia's Motel Errands = Поручения в мотеле «Люсия»
+Magazines at the Starlet Motel = Журналы в мотеле «Старлет»
+Trading Cards at the Starlet Motel = Коллекционные карточки в мотеле «Старлет»
+Halifax's Watch = «Халифакс Уотч»
+Masks from Andrea's Table = Маски от «Andrea's Table»
+Boobie's Red Bag = Красная сумка Буби
+Perfect Heist = Идеальное ограбление
+Cars in Front of the Y Hotel = Автомобили перед отелем «Y»
+Passion B.C. in the Apartment = «Passion B.C.» в квартире
+Things to Do Together = Чем можно заняться вместе
+Squalo at Washington Beach = «Сквало» на Вашингтон-Бич
+Cash in the Storage Room = Наличные деньги в кладовой
+Two Million in Family Savings = Два миллиона семейных сбережений
+
+# Please check: nobody who speaks this language has read this translation yet.
+If you have it, mark it as collected. = Если это у вас есть, отметьте как собранное.

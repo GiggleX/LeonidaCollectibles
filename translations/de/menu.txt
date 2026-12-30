@@ -1,0 +1,767 @@
+# Leonida Collectibles, Deutsch (de): menu.txt
+# Buttons, headings, counters and other short texts of the menu and the map. Changes with most updates.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+Hold: Teleport = Halten: Teleport
+Off the map = Von der Karte
+Tour = Tour
+Remove route = Route löschen
+Set route = Route setzen
+Hide = Ausblenden
+Press again to reveal = Zum Aufdecken erneut drücken
+Reveal this one = Diese aufdecken
+Mark as not done = Als offen markieren
+Mark as done = Als erledigt markieren
+
+# Please check: nobody who speaks this language has read this translation yet.
+Remove from Collected = Aus Gesammelt entfernen
+
+Hide the code = Code verbergen
+Chapter %d = Kapitel %d
+place %d of %d = Ort %d von %d
+It is somewhere in a circle of %d m. = Es ist irgendwo in einem Kreis von %d m.
+Cancel = Abbrechen
+To do = Offen
+The game only keeps a count here. = Das Spiel führt hier nur eine Zahl.
+Base Model Stats = Werte des Basismodells
+Off-road = Offroad
+Street = Straße
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as collected? = Als gesammelt markieren?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Remove from Collected? = Aus Gesammelt entfernen?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark = Markieren
+
+Speed = Geschwindigkeit
+Acceleration = Beschleunigung
+Asphalt Handling = Handling auf Asphalt
+Off-Road Handling = Handling im Gelände
+Strength = Stabilität
+The game does not say if a mission is running, so this stays off. = Das Spiel sagt nicht, ob eine Mission läuft, daher bleibt das aus.
+Not during a mission. = Nicht während einer Mission.
+Not right now. = Gerade nicht.
+Story Missions = Story-Missionen
+Story mission %d = Story-Mission %d
+Optional task %d = Optionale Aufgabe %d
+Press again to reveal the name and description. = Erneut drücken, um Name und Beschreibung aufzudecken.
+Not done yet, so its name and description are hidden. = Noch offen, daher sind Name und Beschreibung verborgen.
+More without a name yet: they only show in the count = Weitere noch ohne Namen: Sie zählen nur in der Zahl
+Completionist = Komplettist
+Every piece a store sells, each colour on its own. = Jedes Teil, das ein Laden verkauft, jede Farbe einzeln.
+Open set = Set öffnen
+Close set = Set schließen
+
+# Please check: nobody who speaks this language has read this translation yet.
+Card set, %d of %d collected = Kartenset, %d von %d gesammelt
+
+%d missing = %d fehlen
+The closest: %s, %s = Die nächste: %s, %s
+(hidden mission) = (verborgene Mission)
+Jobs = Coups
+By set = Nach Sets
+All cards = Alle Karten
+Hidden to avoid spoilers. = Verborgen, um nichts zu verraten.
+Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings. = Story & Aufgaben sind verborgen, um nichts zu verraten. Einschalten kannst du sie in den Einstellungen.
+Missions are hidden and not tracked, to avoid spoilers. To track them, open the menu (%s) and turn on Story & Tasks in Settings. = Missionen sind verborgen und werden nicht verfolgt, um nichts zu verraten. Um sie zu verfolgen, öffne das Menü (%s) und schalte in den Einstellungen Story & Aufgaben ein.
+Needed for 100% = Nötig für 100 %
+Close without a change = Ohne Änderung schließen
+%s of %s sets = %s von %s Sets
+%s of %s cards = %s von %s Karten
+%s of %s doubloons = %s von %s Dublonen
+%s of %s = %s von %s
+For 100%%: %s = Für 100 %%: %s
+Part of the 300 stunts for 100% = Teil der 300 Stunts für 100 %
+Not needed for 100% = Nicht nötig für 100 %
+Without missions while they are hidden. = Ohne Missionen, solange sie versteckt sind.
+Everything this mod can track. = Alles, was dieser Mod verfolgen kann.
+Category = Kategorie
+Sort by = Sortieren nach
+Off-road number = Gelände-Wert
+Street number = Straßen-Wert
+No stats = Keine Werte
+
+# Please check: nobody who speaks this language has read this translation yet.
+What you collected and did in this session and in the ones before. = Was du in dieser und in früheren Sitzungen gesammelt und erledigt hast.
+
+The colour of each list's icons on the map. = Die Farbe der Symbole jeder Liste auf der Karte.
+Icon Colours = Symbolfarben
+Completionist: %s = Komplettist: %s
+How this list is counted = So wird diese Liste gezählt
+The game says = Das Spiel sagt
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected in the mod = In der Mod gesammelt
+
+Why = Warum
+What you can do = Was du tun kannst
+Both counts match = Beide Zahlen stimmen überein
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 not marked as collected yet = 1 noch nicht als gesammelt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d not marked as collected yet = %d noch nicht als gesammelt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 too many marked as collected = 1 zu viel als gesammelt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d too many marked as collected = %d zu viel als gesammelt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+You mark this list yourself = Diese Liste markierst du selbst
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marked as collected = Automatisch als gesammelt markiert
+
+Only a total = Nur eine Summe
+Two different counts = Zwei verschiedene Zählungen
+No count = Keine Zahl
+No list = Keine Liste
+Not read yet = Noch nicht gelesen
+The cause isn't known yet. = Die Ursache ist noch nicht bekannt.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game only gives a total here, not which ones. When it goes up, the mod marks the closest one, so those from before the mod can be missing. = Das Spiel nennt hier nur eine Summe, nicht welche. Steigt sie, markiert die Mod das nächstgelegene. Was du vor der Mod hattest, kann deshalb fehlen.
+
+The game says for each one whether you have it. = Das Spiel sagt bei jedem einzeln, ob du es hast.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark the ones you have as collected: %s on an entry. = Markiere die, die du hast, als gesammelt: %s auf einem Eintrag.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Look through Collected and remove what you don't have. = Sieh unter Gesammelt nach und entferne, was du nicht hast.
+
+# Please check: nobody who speaks this language has read this translation yet.
+You marked %d of them yourself. One of those may be wrong. = %d davon hast du selbst markiert. Eine der Markierungen könnte falsch sein.
+
+The game also counts places that are not among the 39 for 100%%: %d of yours. = Das Spiel zählt auch Orte, die nicht zu den 39 für 100%% gehören: %d von deinen.
+The mod can't tell %d of the standouts apart for certain yet. = Die Mod kann %d der besonderen Fahrzeuge noch nicht sicher unterscheiden.
+The game only keeps the amount you have earned. = Das Spiel merkt sich nur den verdienten Betrag.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game counts full decks. The animals on them are marked automatically. = Das Spiel zählt volle Decks. Die Tiere darauf werden automatisch markiert.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game counts complete sets. The cards are marked as collected automatically, one by one. = Das Spiel zählt vollständige Sets. Die Karten werden automatisch einzeln als gesammelt markiert.
+
+The game counts every task. This list only has the ones with a name. = Das Spiel zählt jede Aufgabe. Diese Liste hat nur die mit einem Namen.
+opponents = Gegner
+games = Spiele
+decks = Decks
+animals = Tiere
+tasks = Aufgaben
+tasks with a name = Aufgaben mit Namen
+magazines = Magazine
+banks = Banken
+The totals match, but the game doesn't say which ones you have. = Die Summen stimmen überein, aber das Spiel sagt nicht, welche du hast.
+The shortcuts of this mod, for keyboard and controller. = Die Tastenkürzel dieser Mod, für Tastatur und Controller.
+What shows on the game's map. = Was auf der Karte des Spiels zu sehen ist.
+Already used by "%s". This one stays off until you pick another. = Schon belegt durch "%s". Bleibt aus, bis du etwas anderes wählst.
+Standout Stats = Standout-Werte
+Also near this place = Auch in der Nähe
+Security = Sicherheit
+Take value = Beutewert
+Key valuables = Wichtigste Beute
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game marks this one itself = Das markiert das Spiel selbst
+
+Hover cards on = Karteninfos an
+Hover cards off = Karteninfos aus
+Collectibles on = Sammelobjekte an
+Collectibles off = Sammelobjekte aus
+Collectibles on once you close the map = Sammelobjekte an, sobald du die Karte schließt
+Collectibles off once you close the map = Sammelobjekte aus, sobald du die Karte schließt
+Collectibles are off. Press %s to show them = Sammelobjekte sind aus. %s zeigt sie
+Collectibles are off in the mod's settings = Sammelobjekte sind in den Einstellungen aus
+They are hidden now: press %s on the open map. = Sie sind gerade ausgeblendet: Drück %s auf der offenen Karte.
+They are hidden now, see the settings. = Sie sind gerade ausgeblendet, siehe Einstellungen.
+Ready. No list is switched on for the map. = Bereit. Keine Liste ist für die Karte eingeschaltet.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Press again: yes, I collected it = Nochmal drücken: ja, gesammelt
+
+Press again: yes, take it away = Nochmal drücken: ja, entfernen
+
+# Please check: nobody who speaks this language has read this translation yet.
+collected = gesammelt
+
+Missing = Fehlt noch
+Other kinds = Andere Arten
+Has it all = Hat alles
+Play as %s once = Spiele einmal als %s
+Could not be read = Nicht lesbar
+Nothing here = Hier nichts
+Also here: %s = Auch hier: %s
+The menu can show its code. = Das Menü kann den Code zeigen.
+Tops = Oberteile
+Jackets = Jacken
+Pants = Hosen
+Dresses = Kleider
+Swimwear = Badesachen
+Shoes = Schuhe
+Hats = Hüte
+Masks = Masken
+Glasses = Brillen
+Jewelry = Schmuck
+Clothing Stores = Kleidungsläden
+Shoe Stores = Schuhläden
+Gun Stores = Waffenläden
+Small Shops = Kleine Läden
+Needed to complete = Nötig zum Abschließen
+%d of %d taken = %d von %d genommen
+%d things = %d Dinge
+1 thing = 1 Ding
+Taken = Genommen
+Not taken = Fehlt noch
+not certain = nicht sicher
+The mod can't see which of these you have already taken. = Die Mod sieht nicht, was davon du schon genommen hast.
+It isn't clear yet what the game wants from a store. To be safe, take the register and the safe, if there is one. = Noch ist nicht klar, was das Spiel bei einem Laden verlangt. Nimm sicherheitshalber die Kasse und, falls vorhanden, den Tresor.
+Luxury watch = Luxusuhr
+Cash = Bargeld
+Cash drawer = Kasse
+Vault = Tresorraum
+Back room safe = Tresor im Hinterzimmer
+What is on display = Die Auslage
+Jewelry and goods = Schmuck und Ware
+Your VISE lacks something this mod needs. Please update VISE to 1.0.1 or newer: until then, parts of the mod may be missing or not work. = Deinem VISE fehlt etwas, das diese Mod braucht. Bitte aktualisiere VISE auf 1.0.1 oder neuer: Bis dahin fehlen vielleicht Teile der Mod oder gehen nicht.
+Not known = Nicht bekannt
+The sources disagree on whether the things marked as not certain are needed. = Bei den als nicht sicher markierten Dingen sind sich die Quellen uneinig, ob sie nötig sind.
+The list has %d with a name, %d of them done. = In der Liste stehen %d mit Namen, davon %d erledigt.
+At least 273 different ones are known. The game does not show a total. = Mindestens 273 verschiedene sind bekannt. Eine Gesamtzahl zeigt das Spiel nicht.
+Plays = Spielt
+For = Für
+Tip = Tipp
+Sources disagree on some of this. = Die Quellen sind sich nicht bei allem einig.
+
+# Please check: nobody who speaks this language has read this translation yet.
+A robbery only counts for the game when everything was taken. It gives the total, but not the places, so the mod can't mark them. = Ein Überfall zählt für das Spiel erst, wenn alles mitgenommen wurde. Es nennt die Summe, aber nicht die Orte, deshalb kann die Mod sie nicht markieren.
+
+The mod can't read %d of these one by one yet. = %d davon kann die Mod noch nicht einzeln auslesen.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The mod sees when you open one, and marks those from before that the game still has in its list. Some may be missing there. = Die Mod sieht, wenn du einen öffnest, und markiert die von früher, die noch in der Liste des Spiels stehen. Einige können dort fehlen.
+
+# Please check: nobody who speaks this language has read this translation yet.
+New ones are marked automatically = Neue werden automatisch markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+Some are marked automatically = Einige werden automatisch markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game adds the watches you collected to the style magazines. The magazines in this list are marked as collected automatically. = Das Spiel zählt die gesammelten Uhren zu den Style-Magazinen dazu. Die Magazine in dieser Liste werden automatisch als gesammelt markiert.
+
+styles and watches = Styles und Uhren
+The game doesn't say which ones. = Das Spiel sagt nicht, welche.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The mod only marks these while the single ones add up to the game's total. For some of them they don't. = Die Mod markiert diese nur, solange die einzelnen zusammen die Zahl des Spiels ergeben. Bei manchen passt das nicht.
+
+Navigate = Navigieren
+Vehicles & Weapons = Fahrzeuge & Waffen
+Nature & Sea = Natur & Meer
+Almost done = Fast fertig
+Finds any spot by its name, or by the name of its list or group. = Findet jeden Ort über seinen Namen oder den Namen seiner Liste oder Gruppe.
+Go to the matches = Zu den Treffern
+By type = Nach Typ
+
+# Please check: nobody who speaks this language has read this translation yet.
+Puts every setting and keybind back to default. What is marked as collected stays. = Setzt alle Einstellungen und Tasten auf den Anfang zurück. Was als gesammelt markiert ist, bleibt.
+
+Reset all settings? = Alles zurücksetzen?
+
+# Please check: nobody who speaks this language has read this translation yet.
+What is marked as collected stays as it is. = Was als gesammelt markiert ist, bleibt, wie es ist.
+
+The game's number has the kinds of fish in it: %d animals and %d fish. = In der Zahl des Spiels sind die Fischarten enthalten: %d Tiere und %d Fische.
+Misc = Sonstiges
+No store sells it. It may come from a mission, a gift or loot. = Kein Laden verkauft es. Es kann aus einer Mission, einem Geschenk oder Beute stammen.
+The game has these under Fast Food Joints, not on its Stick Ups list. = Das Spiel führt sie unter den Schnellrestaurants, nicht auf seiner Überfall-Liste.
+The game may also count drive-throughs here: you robbed %d of them. They are under Misc. = Das Spiel zählt hier vielleicht auch Drive-ins mit: Du hast %d davon ausgeraubt. Sie stehen unter Sonstiges.
+Close the map: the teleport starts then = Karte schließen: dann geht es los
+Ready. = Bereit.
+Copy link = Link kopieren
+From chapter 2 on = Ab Kapitel 2
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game marks this one itself. Is it wrong? Please send a report: Settings, Report a Problem. = Das markiert das Spiel selbst. Stimmt es nicht? Schick bitte einen Bericht: Einstellungen, Problem melden.
+
+Please send a report: Settings, Report a Problem. = Schick bitte einen Bericht: Einstellungen, Problem melden.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marks as collected = Automatisch als gesammelt markiert
+
+Writes what a report needs to vise.log. Then run report.bat from the mod's download. = Schreibt in vise.log, was ein Bericht braucht. Starte danach report.bat aus dem Download der Mod.
+How it works = So geht es
+Press the button here, then run report.bat. It puts copies into one zip, shows you what is in it, and opens the mod's page on GitHub. Nothing is sent by itself: you add the zip to your report there, or you don't. = Drück hier die Taste und starte dann report.bat. Es packt Kopien in eine Zip-Datei, zeigt dir, was drin ist, und öffnet die Seite der Mod auf GitHub. Nichts wird von selbst gesendet: Du fügst die Zip-Datei dort an, oder eben nicht.
+What becomes public = Was öffentlich wird
+
+# Please check: nobody who speaks this language has read this translation yet.
+Your newest save, vise.log, and the mod's own file with what you collected and your settings, if you leave them in. Your Windows name is taken out of the log. = Dein neuester Spielstand, vise.log und die Datei der Mod mit dem, was du gesammelt hast, und deinen Einstellungen, wenn du sie drin lässt. Dein Windows-Name wird aus dem Log entfernt.
+
+Anyone can download the zip from GitHub and keep it, even if the report is deleted later. report.bat explains each file and lets you leave any of them out. = Jeder kann die Zip-Datei von GitHub herunterladen und behalten, auch wenn der Bericht später gelöscht wird. report.bat erklärt jede Datei, und du kannst jede weglassen.
+Details were added to vise.log. Now run report.bat from the mod's download: it shows what it packs before anything becomes public. = Die Angaben stehen jetzt in vise.log. Starte nun report.bat aus dem Download der Mod: Es zeigt, was es einpackt, bevor etwas öffentlich wird.
+Menu Guide = Menü-Hilfe
+What the signs and colours in this menu mean, and which version this is. = Was die Zeichen und Farben in diesem Menü bedeuten und welche Version das ist.
+Green numbers and bars = Grüne Zahlen und Balken
+What the game needs for 100%. = Was das Spiel für 100% braucht.
+Gold numbers and bars = Goldene Zahlen und Balken
+Everything there is: what 100% needs, and all the rest. = Alles, was es gibt: was 100% braucht und der ganze Rest.
+Green check beside a gold number = Grüner Haken neben goldener Zahl
+Enough for 100% already. Only completionists need the rest. = Reicht schon für 100%. Den Rest brauchen nur Komplettsammler.
+Check at the end = Haken am Ende
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected, or a list with nothing left. = Gesammelt, oder eine Liste, in der nichts mehr fehlt.
+
+Map sign = Kartenzeichen
+This list shows on the game's map right now. = Diese Liste ist gerade auf der Karte des Spiels zu sehen.
+Good to know = Gut zu wissen
+The numbers are right, and something about them is explained. = Die Zahlen stimmen, und etwas daran wird erklärt.
+Look here = Hier hinsehen
+The game and the mod count differently, or something can go wrong. Open it to read why. = Spiel und Mod zählen verschieden, oder etwas kann schiefgehen. Öffne es für den Grund.
+Pale entries = Blasse Einträge
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected already, or no longer possible. = Schon gesammelt oder nicht mehr möglich.
+
+Version %s = Version %s
+Looking for updates needs the mod's add-on. = Updates suchen geht nur mit dem Add-on der Mod.
+Looking for a newer version... = Suche nach einer neueren Version...
+Couldn't check for updates. Try again later. = Suche fehlgeschlagen. Versuch es später.
+Version %s is out: run update.bat. = Version %s ist da: starte update.bat.
+You have the newest version. = Du hast die neueste Version.
+The game keeps no total here. This is how many it says you have, one by one. = Das Spiel führt hier keine Gesamtzahl. So viele hast du, wenn man es nach jedem einzeln fragt.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game counts the places of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Das Spiel zählt die Orte eines Autos, sagt aber nicht, welche. Alle werden automatisch markiert, sobald das Auto fertig ist.
+
+The same as Variants under Collections in the game. The number under Progress, Weapons is a different count. = Dasselbe wie Varianten unter Sammlungen im Spiel. Die Zahl unter Fortschritt, Waffen ist eine andere Zählung.
+
+# Please check: nobody who speaks this language has read this translation yet.
+You marked some yourself = Einige hast du selbst markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marked automatically = Wird automatisch markiert
+
+Clothes are tracked from chapter 2 on. Luxury watches count from the start. = Kleidung wird ab Kapitel 2 erfasst. Luxusuhren zählen von Anfang an.
+Typing is experimental = Tippen ist experimentell
+Other mods also react to the keys you press here. To avoid that, give their shortcuts keys that aren't letters, or search with a controller. = Andere Mods reagieren auch auf die Tasten, die du hier drückst. Um das zu vermeiden, gib ihren Kürzeln Tasten, die keine Buchstaben sind, oder suche mit einem Controller.
+Partly automatic = Teils automatisch
+
+# Please check: nobody who speaks this language has read this translation yet.
+Most of these are marked automatically. An entry says so when that is not certain. Mark the others yourself. = Die meisten werden automatisch markiert. Ein Eintrag sagt es, wenn das nicht sicher ist. Markiere die anderen selbst.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The mod can't read these from the game, so mark the ones you have yourself. = Die Mod kann diese nicht aus dem Spiel lesen, also markiere selbst, was du hast.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d entries are marked automatically. The mod can't read the others from the game, so mark those yourself. = %d von %d Einträgen werden automatisch markiert. Die anderen kann die Mod nicht aus dem Spiel lesen, markiere sie also selbst.
+
+The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (Settings, Report a Problem). = Das Spiel sagt für jeden Eintrag, ob du ihn hast, auch von vor dem Mod. Etwas fehlt oder stimmt nicht? Das ist ein Fehler: Bitte sende einen Bericht (Einstellungen, Problem melden).
+The closest one = Der nächste
+Within 500 m = Im Umkreis von 500 m
+Also close = Auch in der Nähe
+%d places = %d Orte
+What Next = Als Nächstes
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d more were collected before, and the game doesn't say which ones. Mark those yourself. = %d weitere wurden vorher gesammelt, und das Spiel sagt nicht, welche. Markiere sie selbst.
+
+100% Checklist = 100%-Checkliste
+Discovery = Entdeckung
+Optional Tasks = Optionale Aufgaben
+Side tasks from friends and strangers. = Nebenaufgaben von Freunden und Fremden.
+Narcotics Fenced = Verkaufte Betäubungsmittel
+Jewelry Fenced = Verkaufter Schmuck
+Marked Bills = Markierte Scheine
+Vaults Hit = Ausgeraubte Tresorräume
+Vehicles Fenced = Verkaufte Fahrzeuge
+Each place counts once for Jason and once for Lucia. = Jeder Ort zählt einmal für Jason und einmal für Lucia.
+Style magazines show new looks. = Stylemagazine zeigen neue Looks.
+Play each arcade game. = Spiel jedes Arcade-Spiel einmal.
+All Stunts = Alle Stunts
+Closest To You = Ganz in der Nähe
+
+# Please check: nobody who speaks this language has read this translation yet.
+Everything still to collect or do, the closest first. = Alles, was noch fehlt, das Nächste zuerst.
+
+Trading Cards = Sammelkarten
+Every single card. = Jede einzelne Karte.
+Fishing Spots = Angelstellen
+Report a Problem = Problem melden
+Clear = Löschen
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected = Gesammelt
+
+Back = Zurück
+Show on map = Auf Karte zeigen
+Remove = Weg
+
+# Please check: nobody who speaks this language has read this translation yet.
+To collect = Offen
+
+All = Alle
+%d of %d = %d von %d
+Left: = Links:
+Done = Fertig
+Everything Is Done = Alles erledigt
+Nothing left that counts for 100%. = Nichts mehr offen, was für die 100 % zählt.
+Code: = Code:
+Codes: = Codes:
+here = hier
+around here = hier in der Nähe
+Jason still has to. = Jason fehlt noch.
+Lucia still has to. = Lucia fehlt noch.
+Set: = Set:
+It is somewhere around here. Look for it. = Es ist irgendwo hier. Such danach.
+It needs a code. The menu can show it. = Es braucht einen Code. Das Menü kann ihn zeigen.
+%s is right here. = %s ist genau hier.
+Since last time: %s = Seit dem letzten Mal: %s
+The 200 closest spots that still count for 100%, from every list, on the game's map. = Die 200 nächsten Orte aus allen Listen, die noch für die 100 % zählen, auf der Spielkarte.
+Clear the Map = Karte leeren
+Takes every list off the game's map. Your route stays. = Nimmt alle Listen von der Spielkarte. Deine Route bleibt.
+Spot = Ort
+NE = NO
+SE = SO
+Shop = Laden
+Stone circle on Mount Kalaga. Opens after the others. = Steinkreis auf dem Mount Kalaga. Öffnet sich nach den anderen.
+Range = Schießstand
+Safe = Tresor
+Standout vehicle = Außergewöhnliches Fahrzeug
+Weapon variant = Waffenvariante
+%d an hour = %d pro Stunde
+%d days ago = Vor %d Tagen
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d collected = %d gesammelt
+
+%d h %d min = %d h %d min
+%d h ago = Vor %d h
+%d matches = %d Treffer
+%d min ago = Vor %d min
+1 day ago = Vor 1 Tag
+A name, or part of it = Ein Name oder Teil davon
+Before = Früher
+Delete = Löschen
+
+# Please check: nobody who speaks this language has read this translation yet.
+Everything on your lists that was marked, by the game or by you. = Alles, was auf deinen Listen markiert wurde, vom Spiel oder von dir.
+
+Find any spot by its name, or by the name of its list. = Finde jeden Ort über seinen Namen oder den Namen seiner Liste.
+Not done = Nicht fertig
+Nothing found. = Nichts gefunden.
+Progress = Fortschritt
+Search = Suche
+Sessions = Sitzungen
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collected and Done = Gesammelt und erledigt
+
+The game has not given its counts yet. This takes about a minute. = Das Spiel hat seine Zahlen noch nicht geliefert. Das dauert etwa eine Minute.
+The game's own count says that this one is done. = Das Spiel selbst zählt diese schon als fertig.
+The game's own percentage, then and now. = Der Prozentwert des Spiels, vorher und jetzt.
+This Session = Diese Sitzung
+Trophies = Trophäen
+Type = Tippen
+Type at least two letters. = Tipp mindestens zwei Buchstaben.
+Sort = Sortieren
+List = Liste
+How long you have played in this session. = Wie lange du in dieser Sitzung gespielt hast.
+Deck: = Jagdset:
+Test file = Testdatei
+%d of %d done. = %d von %d erledigt.
+This language only shows correctly while the mod's add-on draws the menu. If the menu stays in English: set frame_gen_compat to safe in vise.ini and restart the game. That setting also counts for other mods. = Diese Sprache wird nur richtig angezeigt, solange das Add-on der Mod das Menü zeichnet. Bleibt das Menü auf Englisch: Stell frame_gen_compat in der vise.ini auf safe und starte das Spiel neu. Diese Einstellung gilt auch für andere Mods.
+Extras =
+Styles =
+NW =
+SW =
+Based on CompletionistVI =
+Based on Save Garage =
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM. =
+Before the mission: buy the 7th Avenue Garage in Salton and park one of Lucia's cars in it. =
+Change your shoes. =
+Closest store: = Nächster Laden:
+Coupe =
+Don't lose the police too early: that starts a cutscene, and the glitch no longer works. =
+Finish the mission. =
+Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is on the Missables page. =
+Go back to Dre'Quan and wait for the cutscene. =
+Go to Suburban. Put any glasses on and off, then change shoes and pants. =
+Go to the Eris store and buy any hat. Put it on and take it off again. =
+Go to your garage, open the trunk of your car and change into one of the saved outfits. =
+Locations =
+Make a manual save, then play Fresh Evidence as Jason, up to the escape in the speedboat. =
+Make a manual save, then start Power Play. =
+Make a manual save, then start Twin Flames as Jason. =
+Once you have the truck, drive it to a store with a dressing room, before you do anything else. =
+PAGEUP =
+Piece =
+Places =
+Play as =
+Put on any glasses and take them off again. =
+Save a few outfits to the trunk of that car. =
+Save the outfit. =
+Save the outfit. The respirator is gone then, the vest and the gloves stay. =
+Say yes and drive to the hospital. =
+Switch back to Lucia, open the trunk again and put on the outfit that is not saved. =
+TBD =
+The icons did not load. Load your save again or restart the game. =
+The lists are on the map, but without their own icons. A restart of the game may help. =
+The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. =
+When you are told to steal a vehicle, don't take one on the highway. Jump off the highway: now you have to lose the police. =
+Which pages this menu has, and in what order. =
+Wide =
+You still wear the outfit. Go straight to a clothing store and save it. =
+about =
+chapter %d =
+not done =
+not offered = nicht im Angebot
+Robbery =
+accessory =
+badge or sticker =
+exterior decoration =
+front bumper sirens =
+front right seat =
+interior accessories =
+interior decoration =
+muzzle = Mündung
+speakers = Lautsprecher
+wings =
+All off the map = Alle von der Karte
+List all on map = Alle auf die Karte
+A store leaves the map once Lucia and Jason own everything it sells. = Ein Laden verschwindet von der Karte, sobald Lucia und Jason alles besitzen, was er verkauft.
+They sell caps, shirts, neck gaiters, bandanas and body armor too. = Sie verkaufen auch Kappen, Shirts, Halstücher, Bandanas und Schutzwesten.
+Gas stations, gyms and stands: sunglasses, and often a shirt or two of their own. = Tankstellen, Fitnessstudios und Stände: Sonnenbrillen und oft ein, zwei eigene Shirts.
+The number is how many are done. = Die Zahl sagt, wie viele fertig sind.
+? of %d, play as Lucia once = ? von %d, spiel einmal Lucia
+? of %d, play as Jason once = ? von %d, spiel einmal Jason
+? of %d, tracked from chapter 2 on = ? von %d, zählt ab Kapitel 2
+%d owned = %d im Besitz
+nothing here = hier nichts
+what this store has could not be read = das Angebot dieses Ladens war nicht lesbar
+Play as Lucia once: the game only shows the wardrobe of the one you play. = Spiel einmal Lucia: Das Spiel zeigt nur die Garderobe der Figur, die du gerade spielst.
+Play as Jason once: the game only shows the wardrobe of the one you play. = Spiel einmal Jason: Das Spiel zeigt nur die Garderobe der Figur, die du gerade spielst.
+Missing: = Es fehlen:
+It is on a store's list, but the game does not offer it. = Es steht auf der Liste eines Ladens, aber das Spiel bietet es nicht an.
+It does not count. = Es zählt nicht mit.
+The game does not offer it. = Das Spiel bietet es nicht an.
+It may be a leftover that nobody can get. = Es ist vielleicht ein Überbleibsel, das niemand bekommen kann.
+Not enough markers: %d places in view are missing. Zoom in to see them. = Zu wenige Markierungen: %d Orte im Bild fehlen. Zoome näher heran, um sie zu sehen.
+No ratings in the game = Keine Werte im Spiel
+Weapon Stats = Waffenwerte
+Damage = Schaden
+Accuracy = Präzision
+Handling = Handhabung
+Range (gun) = Reichweite
+cosmetic part = kosmetisches Teil
+
+# Please check: nobody who speaks this language has read this translation yet.
+Armor plating = Panzerplatten
+
+Body armor, level %d of %d = Karosseriepanzerung, Stufe %d von %d
+
+# Please check: nobody who speaks this language has read this translation yet.
+Bulletproof glass = Kugelsicheres Glas
+
+# Please check: nobody who speaks this language has read this translation yet.
+Bulletproof tires = Kugelsichere Reifen
+
+# Please check: nobody who speaks this language has read this translation yet.
+Engine stage 1 = Motor Stufe 1
+
+# Please check: nobody who speaks this language has read this translation yet.
+Handling part = Fahrwerksteil
+
+# Please check: nobody who speaks this language has read this translation yet.
+Roll cage = Überrollkäfig
+
+# Please check: nobody who speaks this language has read this translation yet.
+Only for the looks = Nur fürs Aussehen
+
+Not sold in any shop. = In keinem Laden zu kaufen.
+Only for the looks, not sold in any shop: %s. = Nur fürs Aussehen, in keinem Laden zu kaufen: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+If you replace that, the look is gone. = Wenn du das ersetzt, ist das Aussehen weg.
+
+# Please check: nobody who speaks this language has read this translation yet.
+about %s = etwa %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Best one from a shop: %s. = Das beste aus einem Laden: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Better: %s. = Besser: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Worse: %s. = Schlechter: %s.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Heavy stock = Schwerer Schaft
+
+# Please check: nobody who speaks this language has read this translation yet.
+Holographic sight = Holovisier
+
+# Please check: nobody who speaks this language has read this translation yet.
+Longer sawed-off barrel = Längerer abgesägter Lauf
+
+# Please check: nobody who speaks this language has read this translation yet.
+Muzzle device = Mündungsaufsatz
+
+# Please check: nobody who speaks this language has read this translation yet.
+No stock = Kein Schaft
+
+# Please check: nobody who speaks this language has read this translation yet.
+Red dot sight = Rotpunktvisier
+
+# Please check: nobody who speaks this language has read this translation yet.
+Scope = Zielfernrohr
+
+# Please check: nobody who speaks this language has read this translation yet.
+Short barrel = Kurzer Lauf
+
+# Please check: nobody who speaks this language has read this translation yet.
+Sight = Visier
+
+# Please check: nobody who speaks this language has read this translation yet.
+Small red dot sight = Kleines Rotpunktvisier
+
+# Please check: nobody who speaks this language has read this translation yet.
+Turbo = Turbo
+
+# Please check: nobody who speaks this language has read this translation yet.
+No shop sells one for any car. = Kein Laden verkauft das für irgendein Auto.
+
+# Please check: nobody who speaks this language has read this translation yet.
+No shop sells one for this car. = Kein Laden verkauft das für dieses Auto.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Shops sell none for this car, but some normal Elegys have the same one. = Kein Laden verkauft das für dieses Auto, aber manche normalen Elegys haben dasselbe Teil.
+
+# Please check: nobody who speaks this language has read this translation yet.
+No gun store sells a part for this slot. = Kein Waffenladen verkauft ein Teil für diesen Platz.
+
+# Please check: nobody who speaks this language has read this translation yet.
+No shop sells this for this car. = Kein Laden verkauft das für dieses Auto.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Don't replace = Nicht ersetzen
+
+# Please check: nobody who speaks this language has read this translation yet.
+If you replace it = Wenn du es ersetzt
+
+# Please check: nobody who speaks this language has read this translation yet.
+This needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Das braucht die neueste Version des Add-ons der Mod. Es fehlt oder ist blockiert, oder das Spiel hat eine andere Version.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Active: up to 3,100 map markers. = Aktiv: bis zu 3.100 Kartenmarker.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The add-on can't save this switch. Check that its folder can be written to. = Das Add-on kann diesen Schalter nicht speichern. Prüfe, ob in seinen Ordner geschrieben werden kann.
+
+# Please check: nobody who speaks this language has read this translation yet.
+VISE's setting enable_plugin_watch has to be off for this. = Dafür muss VISEs Einstellung enable_plugin_watch aus sein.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The limit could not be raised on this launcher. The map markers work as without it. = Die Grenze ließ sich mit diesem Launcher nicht anheben. Die Kartenmarker funktionieren wie ohne sie.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Restart the game to use it. = Starte das Spiel neu, um es zu nutzen.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game crashed while the higher map marker limit was in use, so it is switched off now. The crash may have had another cause. You can switch it on again in Settings. = Das Spiel ist abgestürzt, während die höhere Grenze für Kartenmarker aktiv war, deshalb ist sie jetzt aus. Der Absturz kann eine andere Ursache haben. Du kannst sie in den Einstellungen wieder einschalten.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The last start with the higher map marker limit did not get into the game, so it is switched off now. You can switch it on again in Settings. = Der letzte Start mit der höheren Grenze für Kartenmarker kam nicht bis ins Spiel, deshalb ist sie jetzt aus. Du kannst sie in den Einstellungen wieder einschalten.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Full: some places are left out = Voll: Einige Orte fehlen
+
+# Please check: nobody who speaks this language has read this translation yet.
+Map markers = Kartenmarker
+
+Loading, please wait = Lädt, bitte warten
+
+# Please check: nobody who speaks this language has read this translation yet.
+The colour of this list's icons on the map. Collected ones stay grey. = Die Farbe der Symbole dieser Liste auf der Karte. Gesammelte bleiben grau.
+
+%d m above you = %d m über dir
+%d m below you = %d m unter dir
+
+# Please check: nobody who speaks this language has read this translation yet.
+Place %s of %s = Ort %s von %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Next = Weiter
+
+# Please check: nobody who speaks this language has read this translation yet.
+against the %s = im Vergleich: %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+best in shops: %s = bestes im Laden: %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as done? = Als erledigt markieren?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as not done? = Als offen markieren?
+
+# Please check: nobody who speaks this language has read this translation yet.
+Press again: yes, it's done = Nochmal drücken: ja, erledigt
+
+# Please check: nobody who speaks this language has read this translation yet.
+All done. = Alles erledigt.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d done. The done ones are grey. = %d von %d erledigt. Erledigte sind grau.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d done. The done ones are small and faded. = %d von %d erledigt. Erledigte sind klein und blass.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marks as done = Automatisch als erledigt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+Automatically marked as done = Automatisch als erledigt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+Done in the mod = In der Mod erledigt
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 not marked as done yet = 1 noch nicht als erledigt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d not marked as done yet = %d noch nicht als erledigt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+1 too many marked as done = 1 zu viel als erledigt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d too many marked as done = %d zu viel als erledigt markiert
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark the ones you did as done: %s on an entry. = Markiere die, die du geschafft hast, als erledigt: %s auf einem Eintrag.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Look through Done and remove what you haven't done. = Sieh unter Erledigt nach und entferne, was du nicht gemacht hast.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d more were done before, and the game doesn't say which ones. Mark those yourself. = %d weitere wurden vorher erledigt, und das Spiel sagt nicht, welche. Markiere sie selbst.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Can't be modified = Nicht umbaubar
+
+# Please check: nobody who speaks this language has read this translation yet.
+only on this car = nur an diesem Auto
+
+# Please check: nobody who speaks this language has read this translation yet.
+only on this weapon = nur an dieser Waffe

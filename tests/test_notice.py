@@ -6,6 +6,10 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
 src = (HERE.parent / 'scripts/lib/leonidacollectibles_notice.luau').read_text(encoding='utf-8')
 IMAGE = [None]   # what leonidacollectibles_layer's image() does
+import re
+from test_wide import base
+base()
+LETTERS = T(pieces=lambda s: T([v for w in s.split() for v in (' ', w)]))
 def world():
     on = dict(open=False, hidden=False); out = []
     def remove(t, i): 
@@ -14,31 +18,36 @@ def world():
         for k, x in enumerate(v): t.set(k + 1, x)
         t.set(n, None)
     def insert(t, x): t.set(t.n() + 1, x)
-    g = dict(math=T(min=min, max=max), table=T(insert=insert, remove=remove), tostring=str, require=lambda n: T(image=lambda *a: IMAGE[0](*a)), ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)))
+    g = dict(math=T(min=min, max=max), table=T(insert=insert, remove=remove), tostring=str, string=base()['string'], require=lambda n: LETTERS if n.endswith('letters') else T(image=lambda *a: IMAGE[0](*a)), ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)))
     m = Lua(g).run(src, 'notice'); m = m[0] if isinstance(m, list) else m
     m.set('open', lambda: on['open']); m.set('hidden', lambda: on['hidden'])
-    def text(s, x, y, o):
-        if not o.get('measure'): out.append((s, o.get('wrap')))
-        return [100.0, 24.0 * (1 + len(s) // 45)]
-    draw = T(text=text, rect=lambda *a: out.append(a[:4]), width=lambda: 1920.0, set_alpha=lambda a: None)
+    asked = []
+    def text(s, x, y, o): out.append((s, o.get('size')))
+    def measure(s, size, face): asked.append(s); return len(s) * 10.0
+    m.asked = asked
+    draw = m.pen = T(text=text, measure=measure, line_height=lambda *a: 25.0, font_source=lambda: 'layer', rect=lambda *a: out.append(a[:4]), width=lambda: 1920.0, set_alpha=lambda a: None)
     colours = T(panel=T([0, 0, 0]), accent=1, text=2)
     def frame(dt=0.1): m.get('tick')(dt); out.clear(); m.get('draw')(draw, colours, 102.0); return list(out)
     return m, on, frame
-long = 'x' * 240
+long = ('x' * 23 + ' ') * 9 + 'x' * 24
 one = lambda r: r[0] if isinstance(r, list) and r else r if r != [] else None
 m, on, frame = world(); assert frame() == []
 m.get('show')(long, T(title='Chapter 4')); m.get('show')(long, T(title='Chapter 4')); m.get('show')('two', None)
-o = frame(); assert (long, 424.0) in o and ('Chapter 4', 424.0) in o, o          # nothing cut, wrapped in the box
+o = frame(); assert ' '.join(x[0] for x in o if x[1] == 20) == 'Chapter 4 ' + long, o; n = len(m.asked); frame(); assert len(m.asked) == n > 0          # nothing cut, wrapped in the box
 assert o[0][3] > 24 * 6 and o[0][0] + o[0][2] <= 1920 - 48
 on['hidden'] = True
 for _ in range(500): assert frame() == []
 on['hidden'] = False; n = 0
-while any(x[0] == long for x in frame()): n += 1
+while any(x[0] == 'x' * 23 + ' ' + 'x' * 23 or x[0] == 'x' * 23 for x in frame() if len(x) == 2): n += 1
 assert 120 < n < 170, n                                                         # 5 s and more for more text; hiding took none of it
-assert ('two', 424.0) in frame()                                                # the double one is gone, the next one comes
+assert ('two', 20) in frame()                                                # the double one is gone, the next one comes
 m, on, frame = world(); on['open'] = True
 m.get('show')('first', None); m.get('show')(long, T(title='t'))
 assert [one(m.get('foot')(n)) for n in (4, 4, 5, 4)] == [long, long, None, None]
+# first drawn in a layer with wide letters: the lines are broken anew for the ones it is read in, and only then
+m, on, frame = world(); wide = [1.6]; m.pen.set('measure', lambda s, size, face=None: (m.asked.append(s), len(s) * size * 0.5 * wide[0])[1]); m.pen.set('font_source', lambda: 100 * wide[0]); lines = lambda: [x[0] for x in frame() if len(x) == 2]
+m.get('show')('The map is full. ' * 6, None); before = lines(); wide[0] = 1.0; after = lines(); assert len(after) < len(before) and all(len(x) * 10 <= 424 for x in after) and any(len(x) * 16 > 424 for x in after), (before, after)
+many = lambda: sum(x != 'LEONIDA' for x in m.asked); n = many(); assert lines() == after and many() == n
 print('ok   notice')
 
 # pictures: said once when none can be drawn, never after one was there, nothing while there is no screen

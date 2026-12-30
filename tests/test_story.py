@@ -30,7 +30,7 @@ def test_missables():
     story = [x[1] for x in w.story] + re.findall(r'\{ \d, "([^"]+)"', (LIB / 'leonidacollectibles_tasks.luau').read_text(encoding='utf-8')); names = [n for n in story if ' ' in n and n not in ('Ocean Beach', 'Island Dreams')]
     assert said and all(t.startswith('Something ') for _, t in said), said; assert after[1:] != before[1:]
     for c in range(1, 7): r = w.rows(c, 3); assert '#Missions' not in r and 'Get the Chop' not in r
-    n = [s for s in w.spots().values() if s.get('kind') != 'Mission']; bad = [(s.get('id'), s.get('note')) for s in n if any(x in s.get('note') or x in s.get('name') for x in names) or re.search(r'\b(After|Before|During|In) (' + '|'.join(re.escape(x) for x in story if ' ' not in x) + r')\b', s.get('note'))]; assert not bad, bad
+    whole = lambda s: one(w.m.get('whole')(s)); n = [s for s in w.spots().values() if s.get('kind') != 'Mission']; bad = [(s.get('id'), whole(s)) for s in n if any(x in whole(s) or x in s.get('name') for x in names) or re.search(r'\b(After|Before|During|In) (' + '|'.join(re.escape(x) for x in story if ' ' not in x) + r')\b', whole(s))]; assert not bad, bad
     assert not [t for _, t in said if any(x in t for x in names)], said; print('     ', said[0])
 def test_trophies():
     x = (LIB / 'leonidacollectibles_trophies.luau').read_text(encoding='utf-8'); x = x.replace(' :: { [string]: { number } }', '').replace(' :: { any }', '').replace('{ [string]: boolean }', 'any').replace('ALL: { any }', 'ALL')

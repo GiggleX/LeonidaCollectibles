@@ -36,6 +36,7 @@ local MENU = { UP = true, DOWN = true, LEFT = true, RIGHT = true, RETURN = true,
 local BUTTONS = { "A", "B", "X", "Y", "LB", "RB", "LT", "RT", "View", "LS", "RS", "Up", "Down", "Left", "Right" }
 local PADS = { View = "BACK", Up = "DPAD_UP", Down = "DPAD_DOWN", Left = "DPAD_LEFT", Right = "DPAD_RIGHT" } -- VISE's names
 local ONES = { X = true, Y = true, LT = true, RT = true, View = true, LS = true, RS = true } -- what the menu and the map leave free
+local NOT = { flip_pad = { LT = true, RT = true } } -- the open map zooms with them, and its left bar has the D-pad
 local SAME = { down = "RS + Down", up = "RS + Up", left = "RS + Left", right = "RS + Right", sticks = "LS + RS" } -- as saved by the versions before
 local ALIAS = { R3 = "RS", L3 = "LS", BACK = "View", SHARE = "View", SELECT = "View", CREATE = "View", L2 = "LT", R2 = "RT", L1 = "LB", R1 = "RB", SQUARE = "X", TRIANGLE = "Y", CROSS = "A", CIRCLE = "B" }
 for _, name in ipairs(BUTTONS) do
@@ -91,7 +92,7 @@ end
 local function buttons(id, list)
     local how = kind(id)
     if #list == 1 and how ~= "two" then
-        if not ONES[list[1]] then
+        if not ONES[list[1]] or NOT[id] ~= nil and NOT[id][list[1]] then
             return nil, "The menu and the map need that button themselves. Pick another one."
         end
         return id == "map_pad" and list[1] == "Y" and true or list[1]

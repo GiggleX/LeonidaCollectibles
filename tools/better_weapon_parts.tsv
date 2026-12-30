@@ -1,0 +1,22 @@
+id	weapon	part	slot	part_name	damage	accuracy	handling	range	best_store_part	store_accuracy	store_handling	store_range	verdict	wins	loses	warning
+k-e2e00556	Scrapper VF5C	c94cf542	sight	sight, probably improved iron sights	0	+0.3	0	0	43add3e3 small red dot	+0.2	-0.2	0	better	accuracy, handling	-	yes: no gun store sells this part for this gun
+k-e2e00556	Scrapper VF5C	935a2d71	muzzle	suppressor	0	+0.2	-0.3	-0.3	ee1562e6 suppressor	+0.2	-0.3	-0.3	equal	-	-	no: a store sells the same effect
+k-38065d83	Chromium W-10	c892777a	muzzle	suppressor	0	+0.2	-0.3	-0.3	b6c0d3d7 suppressor	+0.2	-0.3	-0.3	equal	-	-	no: a store sells the same effect
+k-555e2464	Little Friend W-10	c892777a	muzzle	suppressor	0	+0.2	-0.3	-0.3	b6c0d3d7 suppressor	+0.2	-0.3	-0.3	equal	-	-	no: a store sells the same effect
+k-bfab262	Eris Fresh DSG	75a216ee	foregrip	foregrip	0	+0.2	-0.2	0	750e4d52 foregrip	+0.2	-0.2	0	equal	-	-	no: a store sells the same effect
+k-1fff4d15	Honky Tonk Mustang .357	3e5de90c	muzzle	muzzle device	0	+0.2	-0.1	0	none				none sold	accuracy	handling	yes: no gun store sells this part for this gun
+k-1fff4d15	Honky Tonk Mustang .357	74ee30e6	sight	red dot	0	+0.3	-0.3	0	b0ac74f1 small red dot	+0.2	-0.2	0	trade-off	accuracy	handling	yes: no gun store sells this part for this gun
+k-e6e3a4e2	Final Chapter Shortstraw	2ce115fa	barrel	longer sawed-off barrel	0	0	-0.4	+0.4	none				none sold	range	handling	yes: no gun store sells this part for this gun
+k-fe7650ac	Nitepower AZ1200	9345b376	barrel	short barrel	0	0	+0.4	-0.4	none				none sold	handling	range	yes: no gun store sells this part for this gun
+k-d6f81ae	Hostile Super400	27bfc105	sight	scope	0	+0.8	-0.8	+0.8	68159061 holographic	+0.4	-0.4	0	trade-off	accuracy, range	handling	yes: no gun store sells this part for this gun
+k-cfe4614a	Kingfishers Akulus	ea4d9bee	sight	scope	0	+0.8	-0.8	+0.8	3e8e8c0c small red dot	+0.2	-0.2	0	trade-off	accuracy, range	handling	yes: no gun store sells this part for this gun
+k-21c5830f	Pocketblast DSG	0f8913c2	sight	scope	0	+0.8	-0.7	+0.7	c231d23c holographic	+0.4	-0.4	0	trade-off	accuracy, range	handling	yes: no gun store sells this part for this gun
+k-d1f59b29	Cruel Huntsman's SM-69	b3d80caa	sight	scope	0	+0.8	-0.8	+0.8	dfb3d1e8 standard scope	+0.8	-0.9	+0.9	trade-off	handling	range	yes: no gun store sells this part for this gun
+k-9ba43839	Gun Nut SMS-01	b3d80caa	sight	scope	0	+0.8	-0.8	+0.8	dfb3d1e8 standard scope	+0.8	-0.9	+0.9	trade-off	handling	range	yes: no gun store sells this part for this gun
+k-9d587f85	Mister Mangrove Laird 350	84f820c8	sight	scope	0	+0.8	-0.7	+0.7	c9a22553 standard scope	+0.8	-0.9	+0.9	trade-off	handling	range	yes: no gun store sells this part for this gun
+k-639ca278	Kingfishers Laird 350	46525146	sight	small red dot	0	+0.2	-0.2	0	c9a22553 standard scope	+0.8	-0.9	+0.9	trade-off	handling	accuracy, range	yes: no gun store sells this part for this gun
+k-b042ca80	Twin's Laird 350	2d6bfe47	sight	red dot	0	+0.3	-0.3	0	c9a22553 standard scope	+0.8	-0.9	+0.9	trade-off	handling	accuracy, range	yes: no gun store sells this part for this gun
+k-811509a3	Island Poacher FF-50	1b24bf48	sight	holographic sight	0	+0.4	-0.4	0	1129278f scope	+0.8	-0.9	+0.9	trade-off	handling	accuracy, range	yes: no gun store sells this part for this gun
+k-a0bb0fa6	Gutterball Moreland 850	edf7ed88	stock	heavy stock	0	+0.7	-0.7	0	9c827970 padded wood stock	+0.3	-0.3	0	trade-off	accuracy	handling	yes: no gun store sells this part for this gun
+k-9da186b7	Crabshack VF5	aca8e4df	stock	probably no stock	0	-1.0	+1.0	0	bb150cd0 light stock	-0.7	+0.7	0	trade-off	handling	accuracy	yes: no gun store sells this part for this gun
+k-6ff3db61	Marabunta Grande KZ-59	3a32a110	stock	no stock	0	-1.0	+1.0	0	327f35e0 light stock	-0.7	+0.7	0	trade-off	handling	accuracy	yes: no gun store sells this part for this gun

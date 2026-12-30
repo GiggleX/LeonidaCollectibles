@@ -19,7 +19,7 @@ def base():
         return [True, *(r if isinstance(r, list) else [r])]
     return dict(ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]), tostring=show, next=nxt, pcall=pcall,
         type=lambda v: 'nil' if v is None else 'boolean' if isinstance(v, bool) else 'number' if isinstance(v, (int, float)) else 'string' if isinstance(v, str) else 'table',
-        tonumber=lambda v, b=10: float(v) if b == 10 else int(v, int(b)), math=T(floor=math.floor), string=T(char=lambda n: chr(int(n)), lower=str.lower, gsub=lambda s, p, r: [s.replace('-', r), 0] if p == '%-' else 1 / 0, format=lambda f, *a: f % tuple(int(x) for x in a), find=lambda s, x, i=1, plain=None: (1 if re.search({'%D': '[^0-9]', '%w': '[A-Za-z0-9]'}[x], s) else None) if x in ('%D', '%w') else (s.find(x, int(i) - 1) + 1) or None, byte=lambda s, i: ord(s[int(i) - 1]), sub=lambda s, i, j=None: s[int(i) - 1:None if j is None else int(j)],
+        tonumber=lambda v, b=10: float(v) if b == 10 else int(v, int(b)), math=T(floor=math.floor), string=T(rep=lambda s, n: s * int(n), char=lambda n: chr(int(n)), lower=str.lower, gsub=lambda s, p, r: [s.replace('-', r), 0] if p == '%-' else 1 / 0, format=lambda f, *a: f % tuple(int(x) for x in a), find=lambda s, x, i=1, plain=None: (1 if re.search({'%D': '[^0-9]', '%w': '[A-Za-z0-9]'}[x], s) else None) if x in ('%D', '%w') else (s.find(x, int(i) - 1) + 1) or None, byte=lambda s, i: ord(s[int(i) - 1]), sub=lambda s, i, j=None: s[int(i) - 1:None if j is None else int(j)],
             gmatch=lambda s, p: (list(m.groups()) or [m[0]] for m in gm(p).finditer(s))),
         table=T(find=lambda t, v: next((i for i in range(1, t.n() + 1) if t.get(i) == v), None), insert=lambda t, *a: t.set(t.n() + 1, a[0]) if len(a) == 1 else ([t.set(i + 1, t.get(i)) for i in range(t.n(), int(a[0]) - 1, -1)], t.set(int(a[0]), a[1]))[1],
             clear=lambda t: t.d.clear(), concat=lambda t, s='': s.join(show(t.d[i + 1]) for i in range(t.n()))))
@@ -31,7 +31,7 @@ class Game:
             return g.wear[int(i)]
         G['vise'] = T(wardrobe=T(count=lambda: len(g.wear), get=get))
         G['require'] = lambda n: one(Lua(G).run((LIB / (n + '.luau')).read_text(encoding='utf-8'), n))
-        g.data = G['require']('leonidacollectibles_stores'); g.hashes = [g.data.get('hashes').get(i + 1) for i in range(g.data.get('groups').n())]; g.who = [g.data.get('groups').get(i + 1).get(1) for i in range(len(g.hashes))]
+        g.data = G['require']('leonidacollectibles_stores'); codes = G['require']('leonidacollectibles_stores_codes'); g.hashes = [codes.get(i + 1) for i in range(g.data.get('groups').n())]; g.who = [g.data.get('groups').get(i + 1).get(1) for i in range(len(g.hashes))]
         g.c = G['require']('leonidacollectibles_clothes'); g.c.get('use')(T(log=g.logs.append, found=g.found, slot=lambda: g.slot, early=lambda: g.early, distance=lambda s: abs(s.get('x')) + abs(s.get('y')),
             offered=lambda h: h in g.offers, keep=lambda k, v: g.file.__setitem__(k, v) or True, get=lambda k: g.file.get(k)))
     def go(g, n=420):
@@ -128,9 +128,7 @@ def test_pages_without_a_tab():
     G = base(); m = one(Lua(G).run((LIB / 'leonidacollectibles_pages.luau').read_text(encoding='utf-8'), 'pages')); lst = T([T(name='A'), T(name='Map', sub=True), T(name='Settings')]); m.get('use')(lst, None, lambda t: None)
     assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['A', 'Settings', 'Map'] and m.get('n') == 2; m.get('toggle')('A'); assert [lst.get(i).get('name') for i in (1, 2, 3)] == ['Settings', 'A', 'Map']
 def test_page_texts():
-    assert 'L(parts.pages.title(PAGES[page_i].name))' in whole(LIB.parent).replace('\t', '    ')
-    for f in LIB.glob('leonidacollectibles_lang_*.luau'):
-        x = f.read_text(encoding='utf-8'); assert all(x.count(w) == 1 for w in ('["100% Checklist"] =', '["Exploration"] =', '["%d more were found before, and')) and 'Extras page' not in x, f.name
+    assert 'local name = parts.pages.title(page.name)' in whole(LIB.parent).replace('\t', '    ')
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'): f(); print('ok  ', n)

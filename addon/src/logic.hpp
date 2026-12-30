@@ -7,7 +7,7 @@
 
 namespace addon {
 
-inline constexpr std::string_view kVersion = "1.2.2";
+inline constexpr std::string_view kVersion = "1.4.0";
 inline constexpr int kProtocol = 1;
 inline constexpr std::string_view kGameBuild = "1.0.2.1";
 // The script asks for the mouse on every tick. Without a fresh request the mouse goes back to the game, so a script

@@ -14,3 +14,6 @@ __pycache__/
 # Codes of one player only
 leonidacollectibles_own.luau
 tools/store_data/
+
+# Built from installer/linux/extract.cpp
+installer/linux/extract

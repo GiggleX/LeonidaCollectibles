@@ -173,7 +173,7 @@ function pages.rows(list, icons)
     table.clear(list)
     for _, name in ipairs(order) do
         local i = #list + 1
-        local hint = name == ALWAYS and "This page always stays, so that you can bring the others back." or off[name] and "Hidden. Its ticks, map icons and warnings go on."
+        local hint = name == ALWAYS and "This page always stays, so that you can bring the others back." or off[name] and "Hidden. Its marking, map icons and warnings go on."
             or "Shown."
         list[i] = not gone(name) and { id = "x-page" .. i, name = pages.title(name), cat = pages.cat, x = 0, y = 0, z = 0, dist = 0, nowhere = true, page = name, icon = icons[name] or "check",
             tag = name == ALWAYS and "Always" or off[name] and "Hidden" or "Shown", state = off[name] and "closed" or "open", note = hint } or nil

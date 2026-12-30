@@ -101,10 +101,12 @@ for s in sorted(stores, key=lambda s: (s['cat'], natural(s['name']), s['pos'])):
     r = {w: [rule(a) for a in sorted(s['sets'][w], key=lambda a: (-len(a), min(index[i] for i in a)))] for w in 'LJ'}
     lines.append('        { %s, "%s", %.0f, %.0f, %.0f, { %s }, { %s }%s },' % (q(name), s['cat'], *s['pos'], ', '.join(map(str, r['L'])), ', '.join(map(str, r['J'])), ', "%s"' % s['gap'] if s['gap'] else ''))
 out = ['-- Every piece of clothing of the unmodded game and the stores that sell it: made by tools/build_stores.py from the game\'s own lists.',
-    '-- groups: who, name, icon, how many. hashes: 8 hex digits a piece, group after group. rules: what a list sells, two letters a piece.', '-- stores: name, kind, x, y, z, the lists for Lucia, the lists for Jason, and whose list is not known yet.', '-- mark: changes with the order of the pieces. hidden: what the game did not offer when it was asked.', 'return {',
+    '-- groups: who, name, icon, how many. Their codes are in leonidacollectibles_stores_codes. rules: what a list sells, two letters a piece.', '-- stores: name, kind, x, y, z, the lists for Lucia, the lists for Jason, and whose list is not known yet.', '-- mark: changes with the order of the pieces. hidden: what the game did not offer when it was asked.', 'return {',
     '    mark = "%08x",' % zlib.crc32(''.join(i for _, _, items in groups for i in items).encode()), '    hidden = "%s",' % ''.join(i for i in load('hidden.json') if i in index), '    groups = {']
 for w, k, items in groups: out.append('        { "%s", %s, "%s", %d },' % (w, q('Not Sold in Stores' if k < 0 else KINDS[k][0]), 'egg' if k < 0 else KINDS[k][1], len(items)))
-out += ['    },', '    hashes = {'] + ['        "%s",' % ''.join(items) for _, _, items in groups] + ['    },', '    rules = {']
+out += ['    },', '    rules = {']
+codes = ["-- The game's codes of the clothes in leonidacollectibles_stores: 8 hex digits a piece, a line for each group. Made by tools/build_stores.py.", '-- Only the small script reads it (leonidacollectibles_texts, kind "code").', 'return {'] + ['    "%s",' % ''.join(items) for _, _, items in groups] + ['}', '']
+(LIB / 'leonidacollectibles_stores_codes.luau').write_text('\n'.join(codes), encoding='utf-8', newline='\n')
 out += ['        "%s%s",' % (who(next(iter(a))), code(a).replace('"', '\\"')) for a in rules] + ['    },', '    stores = {'] + lines + ['    },', '}', '']
 (LIB / 'leonidacollectibles_stores.luau').write_text('\n'.join(out), encoding='utf-8', newline='\n')
 names = ['-- The names of the clothes, in the order of leonidacollectibles_stores: made by tools/build_stores.py. From Save Garage by NotHGM (GPL-3.0), which has them from the game.', 'return {']

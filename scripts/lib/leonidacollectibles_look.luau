@@ -2,7 +2,7 @@
 -- How the CompletionistVI menu looks: its colours (themes) and its picture of icons. One icon is one piece, like one
 -- letter: the game draws a limited number of pieces in a frame, so the menu has no room for shapes made of many.
 
-local UI = require("ui_kit")
+local UI = require("leonidacollectibles_ui")
 local ART: any = require("leonidacollectibles_art")
 local Draw: any = UI.draw
 
@@ -46,7 +46,7 @@ local cells: { [string]: number } = {}
 for i, name in ipairs(ART.names) do
     cells[name] = i - 1
 end
-cells.vault, cells.videogame, cells.challenge, cells.drivethru = cells.safe, cells.arcade, cells.activities, cells.stickup -- the same pictures
+cells.vault, cells.videogame, cells.challenge, cells.drivethru, cells.fishing = cells.safe, cells.arcade, cells.activities, cells.stickup, cells.fish -- the same pictures
 
 local function picture(): any
     return Draw.picture("lib/leonidacollectibles_art.png", "leonidacollectibles_art")

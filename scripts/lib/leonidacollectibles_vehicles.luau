@@ -36,7 +36,7 @@ function cars.load(saved, set)
 end
 
 function cars.kind(s)
-    return KINDS.of[s.id] or #KINDS.names -- without one: Other
+    return KINDS.of[s[1] or s.id] or #KINDS.names -- without one: Other
 end
 function cars.kind_name(s)
     return host.L(KINDS.names[cars.kind(s)])
@@ -50,13 +50,19 @@ function cars.rows(list, cat)
         out[i] = s
     end
     host.by_name(out, cat)
+    if set.car_order == 1 then -- by name: they are in order already
+        for i, s in ipairs(out) do
+            list[set.car_up and i or #out + 1 - i] = s
+        end
+        return
+    end
     local rank, value, by, up = {}, {}, cars.orders[set.car_order].by, set.car_up
     for i, s in ipairs(out) do
         rank[s] = i
         if by ~= nil then
             value[s] = STATS[s.id] ~= nil and STATS[s.id][by] or nil
         else
-            value[s] = set.car_order == 1 and i or cars.kind(s)
+            value[s] = cars.kind(s)
         end
     end
     table.sort(out, function(a, b)

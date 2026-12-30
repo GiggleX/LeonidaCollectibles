@@ -10,7 +10,7 @@ return {
         violet = { 164, 118, 255, 1 }, magenta = { 236, 72, 220, 1 }, brown = { 186, 124, 78, 1 }, white = { 244, 244, 248, 1 },
     } :: { [string]: { number } },
     start = {
-        flamingo = "pink", card = "yellow", style = "cyan", gang = "red", standout = "orange", variant = "violet", fish = "blue", animal = "green",
+        flamingo = "pink", card = "yellow", style = "cyan", gang = "red", standout = "orange", variant = "violet", fish = "blue", fishing = "cyan", animal = "green",
         hoop = "orange", doubloon = "gold", ocio = "gold", watch = "teal", book = "brown", art = "magenta", mural = "magenta", tag = "lime",
         waink = "lime", underwater = "blue", dive = "teal", meteorite = "brown", kirk = "green", wyman = "red", playlist = "violet",
         jump = "orange", base = "cyan", bridge = "teal", knife = "red", race = "white", trial = "gold", drone = "cyan", range = "red",

@@ -67,6 +67,8 @@ for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*
     d = {k for k in [with_desc(c[2])] if k in T} or {k for k in map(with_desc, named.get(m[2], ())) if k in T}
     if len(d) == 1: about.append((m[1], d.pop()))
     else: none.append(m[2])
+# Not in the lists of CompletionistVI, from the page of each in the game's own list of discoveries
+kinds += [('m-rentalbus', 18), ('m-0x865b7f60', 18), ('m-transgressor', 2), ('m-swamp', 3), ('m-216cstreamer', 12), ('m-furrowtc2350', 17)]
 (lib / 'leonidacollectibles_kinds.luau').write_text('\n'.join(['--!nonstrict', "-- The game's own category of each vehicle. Made by tools/build_about.py.", 'local kinds = {}', 'kinds.names = { ' + ', '.join(f'"{k}"' for k in KINDS) + ' }', 'kinds.of = {'] + [f'["{i}"] = {k},' for i, k in kinds] + ['}', 'return kinds', '']), encoding='utf-8', newline='\n')
 (root / 'installer/texts.txt').write_text(''.join(f'{i} {k:08x}\n' for i, k in about), encoding='utf-8', newline='\n')
 print(len(kinds), 'vehicles,', len(about), 'with a description; none:', ', '.join(none)); print(seen)

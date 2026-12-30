@@ -10,6 +10,7 @@
 -- Keys: A to Z, 0 to 9, F1 to F24 (not F4, VISE needs it, and not F5, F6, F8, F9, F10 or F11, which VODKA uses), Space, Tab, Enter, Home, End, Insert, Page Up, Page Down, Up, Down, Left, Right,
 --   Left Shift, Right Shift, Left Ctrl, Right Ctrl, Left Alt, Right Alt, Num 0 to Num 9, Num +, Num -, Num *, Num /, Mouse 3, Mouse 4, Mouse 5
 -- Buttons: X, Y, LT, RT, View, LS, RS (LS and RS: the sticks pressed in). PlayStation names work too, like L2 or Square.
+--   next_shared_button does not take LT and RT, the map zooms with them. teleport_button has to be held, so both can be the same button.
 --   Two at once: "RS + Down". Hold the first one, press the second one. A, B, LB, RB and the D-pad work there too.
 -- "off" turns a line off. That does not work for open_menu.
 
@@ -24,6 +25,8 @@ return {
     -- cards_button = "RS + Right",              -- two buttons, with the map closed
     -- tick = "Y",                               -- ticks what the card shows
     -- tick_button = "Y",
+    -- next_shared = "N",                        -- the next place of a marker that stands for several
+    -- next_shared_button = "X",                 -- a short press
     -- collectibles = "J",                       -- hides and shows your lists
     -- collectibles_button = "LS + RS",          -- one button or two
     -- teleport = "T",                           -- only with Teleport turned on in the settings

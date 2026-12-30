@@ -74,7 +74,9 @@ function sort.list(list: { any }, cat: any, how: string, L: (string) -> string)
     end
     local key: { [any]: string } = {}
     local of: { [string]: string } = {}
-    for _, s in ipairs(list) do
+    local pos: { [any]: number } = {}
+    for i, s in ipairs(list) do
+        pos[s] = i
         if how == "name" then
             key[s] = plain(s.name)
         else
@@ -88,11 +90,7 @@ function sort.list(list: { any }, cat: any, how: string, L: (string) -> string)
         if p ~= q then
             return p < q
         end
-        p, q = a[3] or a.dist, b[3] or b.dist
-        if p ~= q then
-            return p < q
-        end
-        return (a[1] or a.id) < (b[1] or b.id)
+        return pos[a] < pos[b] -- the closest first, as they came
     end)
 end
 

@@ -22,7 +22,7 @@ def menu(x, once):   # the menu has tabs by now
 """
     x = once(x, how, '')
     i = x.index('\ttable.sort(list, function(a: Spot, b: Spot)\n'); j = x.index('\tend)\n', i) + 6
-    x = x[:i] + how + '\tif cars or rank ~= nil or parts.how == "near" or share.open_cat == near_cat then -- the other orders are made below\n' + less(x[i:j], 0).replace('\t', '\t\t', 1).replace('\n\t\t', '\n\t\t\t').replace('\n\tend)', '\n\t\tend)') + '\tend\n' + x[j:]
+    x = x[:i] + how + '\tif rank ~= nil or not cars and parts.how == "near" or share.open_cat == near_cat then -- the other orders are made below\n' + less(x[i:j], 0).replace('\t', '\t\t', 1).replace('\n\t\t', '\n\t\t\t').replace('\n\tend)', '\n\t\tend)') + '\tend\n' + x[j:]
     x = once(x, 'local got = parts.linked.got(s.id, found)\n', 'local got = parts.linked.got((s :: any)[1] or s.id, found)\n')
     x = once(x, 's.dist = if rank ~= nil then math.min(distance(s), 9e6) + (rank[s.id] or 0) * 1e7 else distance(s)\n', '''local d = distance(s)
 \t\t\td = if rank ~= nil then math.min(d, 9e6) + (rank[s.id] or 0) * 1e7 else d
@@ -194,20 +194,11 @@ end
     x = once(x, '\t\tPINS.tick()\n', '\t\tif parts.keep_on then\n\t\t\tkeep_shades()\n\t\tend\n\t\tPINS.tick()\n\t\tif PINS.crowded then -- the found ones share an icon now\n\t\t\tPINS.crowded, parts.redraw, parts.redraw_hint = false, 0.3, true\n\t\tend\n')
     x = once(x, 'parts.with = { needs = parts.needs.of,', 'parts.with = { room = function(): boolean\n\treturn gcinfo() < 11000 or not parts.no_memory(14600) -- VISE counts about 2,300 more than gcinfo, but asking VISE costs memory itself\nend, needs = parts.needs.of,')
     x = once(x, '''	return PINS.add(cat.id, if on then name .. " (" .. L("Found") .. ")" else name, on, x, y, z, r, { spot = spot, cat = cat, name = name, x = x, y = y })
-''', '''	local about: any = setmetatable({ spot = spot, x = x, y = y, words = "" }, parts.of_spot) -- small: there can be 2,000 of them
-	if spot == nil or spot.cat ~= cat then
-		about.cat = cat
-	end
-	if spot == nil or spot.name ~= name then
-		about.name = name
+''', '''	local about: any = spot
+	if spot == nil or spot.cat ~= cat or spot.name ~= name then
+		about = { plain = true, spot = spot, cat = cat, name = name }
 	end
 	return PINS.add(cat.id, if on then name .. " (" .. L("Found") .. ")" else name, on, x, y, z, r, about)
-''')
-    x = once(x, "-- One pin: the icon of its list, with the name of what is there.\n", '''parts.of_spot = { __index = function(about: any, key: string): any
-	local s = if key == "name" or key == "cat" then rawget(about, "spot") else nil
-	return if s ~= nil then s[key] else nil
-end }
--- One pin: the icon of its list, with the name of what is there.
 ''')
     x = once(x, 'local MOST_AREAS = 900', """-- Markers that find no room on the map: a message says which lists they are of, once they are all known.
 parts.short = {} :: { string }

@@ -118,9 +118,9 @@ local function build_list()
     put('local function build_list()\n', 'local function build_list()\n    local cars = parts.is_cars()\n    local filter = if cars then set.car_filter else filter -- the vehicles have their own\n    parts.folds.off.card, parts.folds.off.waink = set.card_sets == false or nil, set.waink_sets == false or nil\n')
     put('or not (list[spot_i] :: any).head then', 'or not (list[spot_i] :: any).head or (list[spot_i] :: any).fold then')
     # no names of hidden missions
-    put('parts.with = { set = set, found = found,', 'parts.with = { set = set, found = found, mask = parts.missions.mask, neutral = parts.missions.neutral,')
-    put('parts.free.text(L(l.hint), tx, foot', 'parts.free.text(parts.missions.mask(L(l.hint)), tx, foot')
-    put('UI.notify(L(line.hint), { title', 'UI.notify(parts.missions.mask(L(line.hint)), { title')
+    put('parts.with = { set = set, found = found,', 'parts.with = { set = set, found = found, mask = parts.missions.say, neutral = parts.missions.neutral,')
+    put('parts.free.text(L(l.hint), tx, foot', 'parts.free.text(parts.missions.say(l.hint), tx, foot')
+    put('UI.notify(L(line.hint), { title', 'UI.notify(parts.missions.say(line.hint), { title')
     # the wide menu itself
     put('-- The pad shortcut is read through the game\'s own controls first, so every pad\n', HOOK + '-- The pad shortcut is read through the game\'s own controls first, so every pad\n')
     put('        parts.safe("menu text", parts.free.frame)\n', '        parts.safe("menu text", parts.free.frame)\n        parts.safe("wide menu", parts.wide.frame)\n')
@@ -138,7 +138,7 @@ do
             return Input.name("alt")
         end, gangs = function(): number
             return #parts.other_gangs()
-        end, stats = parts.stats, revealed = revealed, C = C, L = L, F = F, mask = parts.missions.mask, folds = parts.folds, capitals = capitals, distance = distance, where = where, vague = vague, nearest = nearest,
+        end, stats = parts.stats, revealed = revealed, C = C, L = L, F = F, mask = parts.missions.say, folds = parts.folds, capitals = capitals, distance = distance, where = where, vague = vague, nearest = nearest,
         can_map = can_map, on_map = on_map, by_set = function(on: boolean, cat: any)
             set[cat.id .. "_sets"] = on
             parts.keep_settings()
@@ -242,16 +242,21 @@ do
         picture = function(id: string): (string?, number?, number?)
             local p = seen[id]
             if p == nil then
-                local about = if PS5 then nil else parts.hover.about(id)
+                local about = if PS5 then nil else parts.hover.own(id)
                 local name, w, h = string.match(about or "", "^(%S+) (%d+) (%d+)$")
                 p = if name ~= nil then { "leonidacollectibles_game/" .. name .. ".jpg", tonumber(w), tonumber(h) } else {}
                 seen[id] = p
             end
             return p[1], p[2], p[3]
         end,
-        clue = function(id: string): string
-            local _, clue = parts.hover.about(id)
-            return parts.missions.neutral(id) or parts.missions.mask(clue)
+        unique = parts.hover.unique, also = parts.fishing.also,
+        clue = function(id: string): (string, string)
+            local _, clue, english = parts.hover.about(id)
+            local hidden = parts.missions.neutral(id)
+            if hidden ~= nil then
+                return hidden, hidden
+            end
+            return parts.missions.say(english, clue), english
         end,
         colour = function(id: string): any
             return parts.colours.rgb[set["colour_" .. id]]

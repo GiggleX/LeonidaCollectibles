@@ -20,6 +20,7 @@ struct Window {
     int way = 0; // 0: none
     HRESULT error = S_OK;
     bool shown = false;
+    bool waiting = false; // handed a picture to Windows, not yet asked whether it was taken
     RECT place{};
     Area area;
     LONG ox = 0, oy = 0; // where the drawn part is in the game's picture
@@ -63,7 +64,7 @@ struct Window {
         way = 0;
         area = {};
         ox = oy = 0;
-        shown = false;
+        shown = waiting = false;
     }
 
     bool open(int wanted, HWND game, HINSTANCE self, Painter& painter)
@@ -146,6 +147,15 @@ struct Window {
         const LONG l = static_cast<LONG>(std::floor(b.l)), t = static_cast<LONG>(std::floor(b.t));
         const LONG r = static_cast<LONG>(std::ceil(b.r)), d = static_cast<LONG>(std::ceil(b.b));
         HRESULT hr = S_OK;
+        // Not the next picture before Windows has taken the last one: otherwise the driver can pile up memory for them,
+        // also while nobody sees the window. Asked here and not right after Commit, where it would cost every second
+        // picture. Only this thread waits, never the game.
+        if (way == 1 && waiting) {
+            waiting = false;
+            hr = composer->WaitForCommitCompletion();
+            if (FAILED(hr))
+                return hr;
+        }
         if (area.fit(static_cast<unsigned>(r - l), static_cast<unsigned>(d - t)))
             hr = resize();
         if (FAILED(hr))
@@ -172,6 +182,7 @@ struct Window {
                 if (SUCCEEDED(hr)) hr = visual->SetOffsetY(static_cast<float>(t));
             }
             if (SUCCEEDED(hr)) hr = composer->Commit();
+            waiting = SUCCEEDED(hr);
         } else {
             const RECT all{0, 0, static_cast<LONG>(area.w), static_cast<LONG>(area.h)};
             hr = plain->BindDC(memory, &all);

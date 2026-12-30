@@ -183,6 +183,42 @@ local function camera()
     return c, shown
 end
 
+-- What the player moves on the open map: 2 the controller's left stick, 3 the mouse, 1 nothing. The stick stands behind the button bits, in
+-- the same object, and the game writes both in one go (its function at 0x7A4150): four numbers from -1 to 1, left stick first.
+-- Only a stick that moves counts, not one that is held or stuck. The mouse is what moves the map's cursor while the left stick rests:
+-- twice in a short time, because the game can also put the cursor somewhere, but only once.
+local STICKS = 0x9AB2178
+local FAR, NEAR = 0.35, 0.2 -- so far is on purpose. Below the second one it is at rest: a worn stick doesn't stand still in the middle
+local stick_x, stick_y, stick_at, pushed_at = 0, 0, -1000, -1000
+local cursor_x, cursor_y, cursor_at, mouse_at = nil, nil, -1000, -1000
+local function moved(cx, cy)
+    local now = vise.perf.now_ms()
+    local b = read(view.base + STICKS, 8)
+    local x, y = 0, 0
+    if b ~= nil then
+        x, y = buffer.readf32(b, 0), buffer.readf32(b, 4)
+        if not (math.abs(x) <= 1.01 and math.abs(y) <= 1.01) then
+            x, y = 0, 0
+        end
+    end
+    local far = math.max(math.abs(x), math.abs(y))
+    if far > NEAR then
+        pushed_at = now
+        if far > FAR and math.abs(x - stick_x) + math.abs(y - stick_y) > 0.01 then
+            stick_at = now
+        end
+    end
+    stick_x, stick_y = x, y
+    if cursor_x ~= nil and math.abs(cx - cursor_x) + math.abs(cy - cursor_y) > 0.0004 and now - pushed_at > 300 then
+        if now - cursor_at < 300 then
+            mouse_at = now
+        end
+        cursor_at = now
+    end
+    cursor_x, cursor_y = cx, cy
+    return now - stick_at < 100 and 2 or now - mouse_at < 100 and 3 or 1
+end
+
 -- The open map: its projection, and where its cursor is (0 to 1 over the screen).
 local function look(screen_w, screen_h)
     uses = uses + 1
@@ -195,7 +231,7 @@ local function look(screen_w, screen_h)
         if aim == nil then
             kept_map = nil
         end
-        kept_cam = nil
+        kept_cam, cursor_x, cursor_at = nil, nil, -1000
         return nil
     end
     local cam, shown = camera()
@@ -230,6 +266,7 @@ local function look(screen_w, screen_h)
     -- With a controller the cursor stays in the middle, and what the map moves to is under it.
     local steered = (cx ~= 0 or cy ~= 0) and cx >= 0 and cx <= 1 and cy >= 0 and cy <= 1
         and (math.abs(cx - 0.5) >= 0.002 or math.abs(cy - 0.5) >= 0.002)
+    v.moved = moved(cx, cy)
     if steered then
         v.x, v.y = cx, cy
     else
@@ -264,8 +301,81 @@ local function buttons()
     return b ~= nil and buffer.readu32(b, 0) or 0
 end
 
+-- Four more buttons, by the usual order of these bits: not proven until learn() has seen them. VISE sees them too, but only while scripts run.
+-- So a press while the map is closed says which bit it is: when VISE sees one of them alone and the game has a single bit, three ticks in a row.
+view.bits = { Left = 0x8000, LT = 0x1, RT = 0x2, View = 0x100 }
+view.proven = {}
+local VISE_NAMES = { Left = "DPAD_LEFT", LT = "LT", RT = "RT", View = "BACK" }
+local held_name, held_bit, held_for = nil, 0, 0
+function view.learn(tell) -- on every tick. tell("Left 32768") once for each
+    if view.base == nil then
+        return
+    end
+    local one, many = nil, 0
+    for name, called in pairs(VISE_NAMES) do
+        local ok, on = pcall(vise.input.pad_is_down, called)
+        if ok and on == true then
+            one, many = name, many + 1
+        end
+    end
+    if many ~= 1 or view.proven[one] then
+        held_for = 0
+        return
+    end
+    local bit = buttons()
+    local n = bit
+    while n > 1 do -- a single bit ends at 1
+        n = n / 2
+    end
+    if n ~= 1 or bit == 0x10 or bit == 0x80 or bit == 0x200 or bit == 0x400 then
+        held_for = 0
+        return
+    end
+    held_for = one == held_name and bit == held_bit and held_for + 1 or 1
+    held_name, held_bit = one, bit
+    if held_for >= 3 then
+        held_for = 0
+        log(string.format("the controller's %s is bit %d, expected %d", one, bit, view.bits[one]))
+        view.bits[one], view.proven[one] = bit, true
+        tell(one .. " " .. string.format("%d", bit))
+    end
+end
+
+-- One of the game's markers by its number: x, y, whether it is a fixed point, and its style. nil: it can't be read. How the game keeps
+-- them: the add-on's game_map.hpp. A marker that hangs on somebody, like the player's own, is no fixed point.
+local STORE, POINT, STRIDE = 0x7BC6828, 0x66E0090, 0x150
+function view.marker(id)
+    local store = view.sees and pointer(view.base + STORE) or nil
+    local s = store ~= nil and read(store, 0x38) or nil
+    local i = math.floor(id / 256)
+    if s == nil or buffer.readu32(s, 8) ~= STRIDE or buffer.readu32(s, 12) ~= 3300 or id <= 0 or i >= 3300 then
+        return nil
+    end
+    local records = pointer_in(s, 0)
+    local r = records ~= nil and read(records + STRIDE * i + 0x80, 0xD0) or nil
+    if r == nil or buffer.readu32(r, 0xC0) ~= id then
+        return nil
+    end
+    local x, y = buffer.readf32(r, 0x50), buffer.readf32(r, 0x54)
+    local place = pointer_in(r, 0x30)
+    if not (math.abs(x) < 40000 and math.abs(y) < 40000) then
+        return nil
+    end
+    return x, y, place ~= nil and pointer(place) == view.base + POINT, buffer.readu32(r, 8)
+end
+
 -- Every drawn frame: tell(i, value) for each number that is not what it was. again: all of them, next time.
 local last = {}
+-- How many markers the game has now, everybody's together: the number its store keeps of itself. nil: can't be read.
+function view.used()
+    local store = view.base ~= nil and pointer(view.base + 0x7BC6828) or nil
+    local b = store ~= nil and read(store, 0x40) or nil
+    if b == nil or buffer.readu32(b, 8) ~= 0x150 or buffer.readu32(b, 12) ~= 3300 then
+        return nil
+    end
+    local n = buffer.readu32(b, 0x10)
+    return n <= 3300 and n or nil
+end
 function view.again()
     last = {}
 end
@@ -293,7 +403,7 @@ function view.frame(w, h, tell)
             put(i, view.of_m[i] ~= nil and v.m[view.of_m[i]] or v[name], tell)
         end
     end
-    put(1, 1, tell)
+    put(1, v.moved, tell) -- in the same number, because a script can only listen to 64
 end
 
 return view

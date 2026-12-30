@@ -39,6 +39,7 @@ vise.on_tick(function(dt: number)
 	elseif not host.started then
 		host.started = true
 		start()
+		start = nil :: any -- it only runs once: its code goes, what it made stays
 	end
 end)
 vise.ui.on_hud(function()

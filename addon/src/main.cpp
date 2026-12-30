@@ -1,6 +1,6 @@
 // The add-on of Leonida Collectibles, a VISE plugin. It does what a VISE script cannot do: tell where the mouse is while the
-// F3 menu is open, show the mod's drawings while VISE's own layer is off, look for a newer release on GitHub, and copy a
-// guide's link.
+// F3 menu is open, show the mod's drawings while VISE's own layer is off, look for a newer release on GitHub, copy a guide's
+// link, and move markers or raise their limit in the game's memory when the player has switched that on.
 // PROTOCOL.md says how it and the script talk to each other.
 #include <winsock2.h>
 #include <initguid.h>
@@ -12,7 +12,9 @@
 #include "clipboard.hpp"
 #include "layer.hpp"
 #include "logic.hpp"
+#include "markers.hpp"
 #include "raw_mouse.hpp"
+#include "room.hpp"
 #include "updates.hpp"
 
 namespace {
@@ -361,9 +363,11 @@ void VISE_CALL on_hello(void*, vise_str_view_t, vise_str_view_t)
         return;
     stay_loaded(); // the thread that draws runs until the game ends
     layer::start(g_host, this_module(false));
-    char text[128];
-    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\",\"protocol\":%d,\"copy_link\":true,\"check_now\":true,\"layer\":true}", kVersion.data(), kProtocol);
+    room::hello();
+    char text[180];
+    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\",\"protocol\":%d,\"copy_link\":true,\"check_now\":true,\"layer\":true,\"pins\":2,\"limit\":1}", kVersion.data(), kProtocol);
     tell("leonida_collectibles:addon", std::string_view(text, static_cast<std::size_t>(n)));
+    room::tell_room(tell);
 }
 
 void VISE_CALL on_mouse_on(void*, vise_str_view_t, vise_str_view_t)
@@ -417,6 +421,43 @@ void VISE_CALL on_check_now(void*, vise_str_view_t, vise_str_view_t)
     updates::check_now();
 }
 
+// ---- the markers of the open map, only when the player has switched it on ----
+void VISE_CALL on_pins_begin(void*, vise_str_view_t, vise_str_view_t payload)
+{
+    vise_target_image_info_v1 image{};
+    image.size = sizeof(image);
+    if (!right_build() || g_host->target_image(g_host->ctx, &image) != VISE_OK)
+        return;
+    const char* why = image.coff_timestamp != 0x6AF783D4 || image.image_size < 184995840 ? "another build of the game" : game::check(image.base_address);
+    if (why) {
+        const markers::Lock lock;
+        markers::stop();
+        return markers::fail(why);
+    }
+    stay_loaded(); // the thread runs until the game ends
+    markers::begin(image.base_address, vise::view(payload));
+}
+void VISE_CALL on_pins_places(void*, vise_str_view_t, vise_str_view_t payload) { markers::places(vise::view(payload)); }
+void VISE_CALL on_pins_end(void*, vise_str_view_t, vise_str_view_t payload) { markers::end(vise::view(payload)); }
+void VISE_CALL on_pins_made(void*, vise_str_view_t, vise_str_view_t payload) { markers::made(vise::view(payload)); }
+void VISE_CALL on_pins_go(void*, vise_str_view_t, vise_str_view_t payload) { markers::go(vise::view(payload)); }
+void VISE_CALL on_pins_fixed(void*, vise_str_view_t, vise_str_view_t payload) { markers::fixed(vise::view(payload)); }
+void VISE_CALL on_pins_off(void*, vise_str_view_t, vise_str_view_t) { markers::off(); }
+
+// ---- the raised marker limit, only when the player has switched it on ----
+void VISE_CALL on_limit_set(void*, vise_str_view_t, vise_str_view_t payload)
+{
+    const std::string_view text = payload.data ? vise::view(payload) : std::string_view{};
+    const std::size_t on = text.find("\"on\"");
+    if (!right_build() || on == text.npos)
+        return;
+    const std::string_view value = text.substr(on + 4, 8);
+    if (value.find("true") != value.npos || value.find("fals") != value.npos)
+        if (!room::set(value.find("true") != value.npos))
+            vise::Host(g_host).log(VISE_LOG_WARN, "Leonida Collectibles add-on: marker limit: the switch can't be saved beside the add-on");
+    room::tell_room(tell);
+}
+
 void send_checked(bool ok)
 {
     char version[24], text[64];
@@ -431,6 +472,9 @@ void VISE_CALL on_tick(void*, double)
     const std::uint64_t start = now_us();
     const char* what = "nothing new";
     g_script_us = 0;
+    const auto log = [](const char* line) { vise::Host(g_host).log(VISE_LOG_INFO, (std::string("Leonida Collectibles add-on: ") + line).c_str()); };
+    markers::tick(tell, log);
+    room::tick(log);
     if (g_have) {
         if (fresh(GetTickCount64(), g_asked.load())) {
             what = "pointer";
@@ -457,6 +501,15 @@ void VISE_CALL on_tick(void*, double)
 
 } // namespace
 
+// Before the game has begun. VISE leaves this call out while it watches the plugins folder for changes.
+VISE_PLUGIN_START_EARLY(const vise_target_image_info_v1* image)
+{
+    if (!image)
+        return;
+    const bool right = image->coff_timestamp == 0x6AF783D4 && image->image_size >= 184995840 && vise::view(image->build) == kGameBuild;
+    room::early(this_module(false), image->base_address, right, &stay_loaded);
+}
+
 VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
 {
     vise::Host api(host);
@@ -468,12 +521,21 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         return ok;
     g_host = host;
     g_build = 0;
+    room::usual(this_module(false));
     const struct { std::string_view name; vise_event_fn fn; } asked[] = {
         {"leonida_collectibles:hello", &on_hello},
         {"leonida_collectibles:mouse_on", &on_mouse_on},
         {"leonida_collectibles:mouse_off", &on_mouse_off},
         {"leonida_collectibles:copy_link", &on_copy_link},
         {"leonida_collectibles:check_now", &on_check_now},
+        {"leonida_collectibles:pins_begin", &on_pins_begin},
+        {"leonida_collectibles:pins_places", &on_pins_places},
+        {"leonida_collectibles:pins_end", &on_pins_end},
+        {"leonida_collectibles:pins_made", &on_pins_made},
+        {"leonida_collectibles:pins_go", &on_pins_go},
+        {"leonida_collectibles:pins_fixed", &on_pins_fixed},
+        {"leonida_collectibles:pins_off", &on_pins_off},
+        {"leonida_collectibles:limit_set", &on_limit_set},
         {"leonida_collectibles:updates_on", &on_updates_on},
         {"leonida_collectibles:updates_off", &on_updates_off},
     };
@@ -486,6 +548,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
 
 VISE_PLUGIN_SHUTDOWN(const vise_host_api_v1*)
 {
+    markers::shut();
     layer::stop();
     updates::set(false);
     end_hook_thread();

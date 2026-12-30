@@ -285,5 +285,11 @@ kinds.of = {
 ["m-yosemite1500"] = 4,
 ["m-zombieb"] = 10,
 ["m-zorrusso"] = 7,
+["m-rentalbus"] = 18,
+["m-0x865b7f60"] = 18,
+["m-transgressor"] = 2,
+["m-swamp"] = 3,
+["m-216cstreamer"] = 12,
+["m-furrowtc2350"] = 17,
 }
 return kinds

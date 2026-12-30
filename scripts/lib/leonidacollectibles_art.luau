@@ -93,4 +93,5 @@ return { w = 2048, h = 140, cell = 46, cols = 44, names = {
     "hat",
     "mask",
     "hanger",
+    "map_off",
 } }

@@ -25,12 +25,12 @@ On controllers, **LS** and **RS** mean pressing the left or right stick. PlaySta
 | Previous or next category | <kbd>Q</kbd> / <kbd>E</kbd> | LB / RB | L1 / R1 |
 | Open, set a route | <kbd>Enter</kbd> | A | Cross |
 | Back, close | <kbd>Backspace</kbd> | B | Circle |
-| Mark as found, or remove the mark | <kbd>Space</kbd> | X | Square |
+| Mark as collected or done, or remove the mark | <kbd>Space</kbd> | X | Square |
 | Start a tour (on a list) | <kbd>Space</kbd> | X | Square |
 | Search (in the first column) | <kbd>Space</kbd> | X | Square |
 | Go to the nearest entry | <kbd>F</kbd> | Y | Triangle |
-| Show a list on the map, or remove it | <kbd>M</kbd> | LT | L2 |
-| Filter: to find, found, all | <kbd>V</kbd> | View | Share |
+| Show a list on the map, or remove it (on a category: all its lists) | <kbd>M</kbd> | LT | L2 |
+| Filter: to collect, collected, all | <kbd>V</kbd> | View | Share |
 | Switch between groups and one list; category and sorting of vehicles | <kbd>G</kbd> | RS | R3 |
 | Next location of the same entry | <kbd>N</kbd> | RS | R3 |
 | Reveal a hidden mission (press twice) | <kbd>R</kbd> | RS | R3 |
@@ -51,7 +51,10 @@ These work while the game's map is open.
 | Mark the selected entry, or remove the mark (press twice) | <kbd>Y</kbd> | Y / Triangle |
 | Turn hover cards on or off | <kbd>H</kbd> | Hold Y / Triangle |
 | Hide or show the mod's icons | <kbd>J</kbd> | L3 + R3 |
-| Teleport (press twice, then close the map; if turned on) | <kbd>T</kbd> | X / Square |
+| Next place of a [combined marker](user-guide.md#many-lists-on-the-map) | <kbd>N</kbd> | X / Square, short press |
+| Teleport (press twice, then close the map; if turned on) | <kbd>T</kbd> | Hold X / Square, then press it again |
+
+The game uses some buttons on its open map itself. X, Y, LS and RS work there. LT, RT and the D-pad may not work, and **Settings > Keybinds** warns you if you pick one of them. If you had assigned X to another map action before version 1.4.0, the next place of a combined marker uses another free button.
 
 With the map closed, R3 + D-pad right also turns hover cards on or off.
 
@@ -91,7 +94,7 @@ The most recent change applies, whether you made it in the file or in the menu. 
 
 ## Settings
 
-The settings are divided into groups. The pictures show example progress and were created from the mod's code.
+The settings are divided into groups. The pictures were created from the mod's code, not taken in the game.
 
 ![The General settings with the theme selected](images/menu-settings.jpg)
 
@@ -99,7 +102,7 @@ The settings are divided into groups. The pictures show example progress and wer
 
 | Setting | Default | Description |
 |---|---|---|
-| Language | Automatic | Follows the game's language, or uses the one you select. |
+| Language | Automatic | Follows the game's language, or uses the one you select. See [Languages](user-guide.md#languages). |
 | Theme | Vice | One of six colour themes. |
 | UI Scale | 100% | Size of the menu and hover cards: 75, 100 or 125%. |
 | Button Names | Automatic | Xbox or PlayStation button icons. **Automatic** follows the controller in use. |
@@ -119,9 +122,9 @@ The six themes, from left to right and top to bottom: Vice, Tide, Dusk, Paper, N
 |---|---|---|
 | Completionist Mode | On | Counts true completion, or only what 100% requires. See [Completion modes](user-guide.md#completion-modes). |
 | Hide Extras | Off | Hides lists that 100% does not require. Only works with Completionist Mode off. |
-| Manual Ticks | Where needed | Decides whether you can mark entries that the game tracks. See [Manual marks](progress-tracking.md#manual-marks). |
+| Manually Mark as Collected | Where needed | Decides whether you can mark entries that the game tracks. See [Manual marks](progress-tracking.md#manual-marks). |
 
-**Sessions** shows what you found in this and earlier sessions.
+**Sessions** shows what you collected in this and earlier sessions.
 
 ### Story & Missables
 
@@ -130,7 +133,7 @@ The six themes, from left to right and top to bottom: Vice, Tide, Dusk, Paper, N
 | Story & Tasks | Hidden | Shows story missions and optional tasks. |
 | Mission Spoilers | Hidden | Shows the names and descriptions of missions you have not completed. |
 | Missables | On | Shows the Missables category and its messages. |
-| Missables: Warning | 3 missions | How many story missions in advance a warning appears. |
+| Missables: Warning | Off | Shows a warning before something closes, and sets how many story missions in advance. The default was 3 missions before 1.4.0, and an update keeps your setting. |
 | Missables: Later Chapters | Hidden | Shows missables of chapters you have not reached. Contains spoilers. |
 
 ### Map
@@ -138,8 +141,11 @@ The six themes, from left to right and top to bottom: Vice, Tide, Dusk, Paper, N
 | Setting | Default | Description |
 |---|---|---|
 | Collectibles on Map | On | Shows your lists on the large map. |
-| Lists Show In | Story + own row | Which row of the game's map legend contains the lists. If the map flickers, choose **Story row**. |
+| Lists Show In | Story + own row | Which row of the game's map legend contains the lists. If the map flickers, choose **Story row**. **Own row only** is on trial. |
 | Spots on the Map | All of them | Limits how many open entries of a list are shown, closest first. |
+| Too Many Markers | Combine close ones | What happens if your lists have more places than the map can hold. **Single ones and a warning** combines nothing and leaves out the farthest. See [Many lists on the map](user-guide.md#many-lists-on-the-map). |
+| Split Markers (experimental) | Off | Splits combined markers up while you zoom in on the open map. See [Experimental map settings](user-guide.md#experimental-map-settings). |
+| Higher Map Marker Limit (experimental) | Off | Raises the limit from 2,350 to 3,100 markers in total, after a restart of the game. See [Experimental map settings](user-guide.md#experimental-map-settings). |
 | Hover Cards | On | Shows the cards on the map. |
 | Circle Size | 60 m | Size of the circles around entries, or off. |
 
@@ -162,4 +168,4 @@ The six themes, from left to right and top to bottom: Vice, Tide, Dusk, Paper, N
 |---|---|---|
 | Update Notice | On | Checks GitHub for a newer version. See [Network access](mouse-add-on.md#network-access). |
 
-This group also contains the **Menu Guide**, **Report a Problem** and **Reset Settings**. Resetting restores all settings and keybinds and leaves your progress unchanged.
+This group also contains the **Menu Guide**, **Report a Problem** and **Reset Settings**. Resetting restores all settings and keybinds and leaves your progress unchanged. This also turns the missables warnings off, because off is their default.

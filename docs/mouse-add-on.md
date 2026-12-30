@@ -15,8 +15,12 @@ Leonida Collectibles consists of scripts and one small program file, the add-on 
 - **Mouse support in the menu:** point, click and scroll. The camera does not move while the menu is open. A right-click goes back.
 - **Update notice:** a message in the game when a newer version of the mod is available.
 - **Link copying:** copies the link of a missables guide to the clipboard.
+- **Split Markers** (experimental, off by default): moves the mod's own markers in the game's memory while the map is open, and puts them back when it closes.
+- **Higher Map Marker Limit** (experimental, off by default): changes one instruction of the game in memory while the game starts, so that it takes 3,100 markers instead of 2,350.
 
-The add-on requires VISE 1.1.0 or newer and game version 1.0.2.1. On other versions of the game it stays off.
+The last two only run if you turn them on. They do not change the game's files or your savegames. See [Experimental map settings](user-guide.md#experimental-map-settings).
+
+The add-on requires VISE 1.1.0 or newer and game version 1.0.2.1. On other versions of the game it stays off. It does not run on [Linux](linux.md).
 
 ## Installing, updating and uninstalling
 
@@ -24,18 +28,20 @@ The add-on requires VISE 1.1.0 or newer and game version 1.0.2.1. On other versi
 
 If you installed version 1.0.0 or 1.1.0 of the add-on separately, it is replaced. If it cannot be replaced, the old file stays and `install.bat` tells you.
 
+The add-on keeps the setting **Higher Map Marker Limit** in a small text file next to it, one for each launcher, for example `leonida_collectibles_addon.darner.limit.txt`. Updates keep this file, and `uninstall.bat` removes it.
+
 ## Antivirus warnings
 
-Antivirus programs may wrongly report the add-on as harmful. The file is new and has no digital signature. It also reads mouse input while the menu is open, which some harmful programs do as well. In addition, it can write links to the clipboard and go online.
+Antivirus programs may wrongly report the add-on as harmful. The file is new and has no digital signature. It also reads mouse input while the menu is open, which some harmful programs do as well. In addition, it can write links to the clipboard, go online and, with the experimental map settings, change values in the game's memory.
 
 If your antivirus removes or blocks the file, the mod keeps working:
 
 | | Without the add-on |
 |---|---|
 | Progress tracking, and keyboard and controller support | Not affected |
-| Mouse support, update notice, link copying | Not available |
+| Mouse support, update notice, link copying, experimental map settings | Not available |
 | Menu and map cards, if VISE's drawing layer is on | Not affected |
-| Menu and map cards, if VISE's drawing layer is off | Only the simple menu, without map cards and map shortcuts |
+| Menu and map cards, if VISE's drawing layer is off | Not available. A message explains why when you open the menu. |
 
 `install.bat` tells you if the file disappears during the installation. If it disappears later, a message appears in the game, but only if VISE's drawing layer is off. The removal by an actual antivirus program has not been tested.
 

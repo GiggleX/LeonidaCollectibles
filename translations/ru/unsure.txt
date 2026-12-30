@@ -1,0 +1,69 @@
+# Leonida Collectibles, Русский (ru): unsure.txt
+# Texts that may not be used any more. Leave these for last. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+%d places, closest %s = %d мест, ближайший %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game marks this one as collected itself. = Игра сама отмечает это как собранное.
+
+What shows on the game's map, and its keys. = Что отображается на карте игры и какие у неё клавиши.
+machines = машины
+Works at any time = Работает в любое время
+Keyboard: on the open map. Controller: with it closed = Клавиатура: на открытой карте. Контроллер: при закрытой карте
+On the open map. Hold the controller button for the cards = На открытой карте. Удерживайте кнопку на контроллере, чтобы открыть карты
+In the menu. On the lists: start a tour = В меню. В списках: начать экскурсию
+The version of this mod. Newer ones are at github.com/GiggleX/LeonidaCollectibles/releases, and update.bat gets them. = Версия этого мода. Более новые версии доступны по адресу github.com/GiggleX/LeonidaCollectibles/releases, и файл update.bat их загрузит.
+In the menu. Controller: always LB = В меню. Контроллер: всегда LB
+In the menu. Controller: always RB = В меню. Контроллер: всегда RB
+On the open map. It asks once more = На открытой карте. Снова появляется запрос
+In the menu. Needs the mod's add-on = В меню. Требуется дополнение к модификации
+Tab: Story & Tasks = Сюжет и задания
+Tab: What Next = Что дальше
+Tab: Settings = Настройки
+Opens after Credit Check in chapter 3. = Открывается после проверки кредитоспособности в главе 3.
+Complete sets of trading cards. = Полные наборы коллекционных карточек.
+Read magazines, books and comics. Books are on the Nature & Sea page. = Читайте журналы, книги и комиксы. Книги можно найти на странице «Природа и море».
+Unique playlists to pick up. = Уникальные плейлисты, которые стоит добавить в избранное.
+Win different races. = Выигрывайте в различных гонках.
+Three gold medals at most ranges. = Три золотые медали на большинстве дистанций.
+Beat different opponents. = Побеждайте разных противников.
+Finish each course. = Завершите каждый курс.
+Jumps, flights and base jumps. Open for the lists. = Прыжки, полёты и прыжки с базы. Принимаются заявки.
+The game keeps no list of these that the mod can read. Pause the game: Progress, Challenges. = В игре нет списка этих элементов, доступного для мода. Поставьте игру на паузу: «Прогресс», «Задания».
+Any 300 of the 397 below. = Любые 300 из 397, приведенных ниже.
+Books & Comics = Книги и комиксы
+Where each kind of fish lives. = Где обитает каждый вид рыб.
+Nine carvings in Pelican Valley, for Kirk's search. = Девять скульптур в долине Пеликан — для поисков Кирка.
+Adds what a bug report needs to the log file. Then send that file with your report. = Добавьте в файл журнала информацию, необходимую для отчета об ошибке. Затем отправьте этот файл вместе с отчетом.
+Details were added to vise.log in your game folder. Send that file with your report. = Подробные сведения были занесены в файл vise.log, расположенный в папке с игрой. Приложите этот файл к своему отчету.
+Not found = Не найдено
+Show areas = Показать зоны
+Hide areas = Скрыть области
+Press %s to show the code. = Нажмите %s, чтобы отобразить код.
+It is somewhere in a circle of %d m. Press %s to show the exact spot. = Это где-то в круге с координатами %d м. Нажмите %s, чтобы увидеть точное местоположение.
+Closest: %s, %s = Наиболее близкие: %s, %s
+Where you got it. = Где ты это достал?
+The game's map only took %d of %d. = Карта игры занимала лишь %d из %d.
+Only if you skipped it at Jason's house in chapter 1. = Только если вы пропустили этот момент в доме Джейсона в первой главе.
+Which ones this list shows. = Именно те, что указаны в этом списке.
+The order of this list, and of the others you open. = Порядок в этом списке, а также в других списках, которые вы открываете.
+Go to the T-shirts and turn on "show jacket": the jacket is the vest. Then pick a T-shirt. = Перейдите в раздел «Футболки» и включите функцию «Показать куртку»: под курткой подразумевается жилет. Затем выберите футболку.
+Hostile Super400 Shotgun. A member reports you also need to hit the safe inside to get all key valuables = Вражевый дробовик Super400. По сообщению одного из участников, чтобы получить все важные ценности, необходимо также поразить сейф внутри
+The colour of this list's icons on the map. Found ones stay grey. = Цвет значков этого списка на карте. Найденные значки остаются серыми.
+grille =
+left front fender =
+
+# Please check: nobody who speaks this language has read this translation yet.
+Compared with %s = По сравнению с %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+Interior decoration = Украшение салона
+
+# Please check: nobody who speaks this language has read this translation yet.
+Foregrip = Передняя рукоять
+
+# Please check: nobody who speaks this language has read this translation yet.
+Suppressor = Глушитель

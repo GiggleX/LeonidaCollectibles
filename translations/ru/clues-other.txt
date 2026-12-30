@@ -1,0 +1,557 @@
+# Leonida Collectibles, Русский (ru): clues-other.txt
+# Clues: crates, safes, stores, books, garages and everything else. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+# The English texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0. A translation keeps this credit.
+
+tables = таблицы
+Gang = Банда
+Challenge: = Задача:
+High = Высокий
+Independent = Независимый
+Location = Местоположение
+Low = Низкий
+Medium = Средний
+Other Criminals = Другие преступники
+Other Criminals. A safe at the back holds cash and completes the hideout = Другие преступники. В сейфе в задней части помещения хранятся наличные деньги, что делает это укрытие полностью укомплектованным
+Ultimate Edition only. = Только в версии Ultimate Edition.
+
+# Please check: nobody who speaks this language has read this translation yet.
+barrel = ствол
+
+# Please check: nobody who speaks this language has read this translation yet.
+finish = отделка
+
+# Please check: nobody who speaks this language has read this translation yet.
+load = груз
+
+# Please check: nobody who speaks this language has read this translation yet.
+sight = прицел
+
+# Please check: nobody who speaks this language has read this translation yet.
+sign = вывеска
+
+# Please check: nobody who speaks this language has read this translation yet.
+tires = шины
+
+# Please check: nobody who speaks this language has read this translation yet.
+wheels = колёса
+
+On a table in the luggage building = На столе в здании багажного отделения
+On the shelves in the living room = На полках в гостиной
+Next to a wrecked smuggler's boat = Рядом с разбитой лодкой контрабандистов
+In a dead tree in the shallow water = В мёртвом дереве на мелководье
+Among the corals near Coral Farm = Среди кораллов возле «Коралловой фермы»
+Near the summit of Mount Kalaga = Недалеко от вершины горы Калага
+In the parking lot, in a pile of containers = На парковке, в куче контейнеров
+Contains a Dinka Donk Verus = Содержит Dinka Donk Verus
+Inside the cargo container = Внутри грузового контейнера
+Close to the blue building = Рядом с синим зданием
+A member reports the book here is Thighlander: A Tale of Two Scotsmen. = Один из участников сообщает, что речь здесь идет о книге «Thighlander: A Tale of Two Scotsmen».
+In a turtle bookcase by the road, in front of a house. Killer Prom by H.C. Griggs. = В книжном шкафу в форме черепахи у дороги, перед домом. «Убийственный выпускной» Х. К. Григгса.
+On the wooden dock by the lookout tower in the middle of Buckskin Swamp. Meditate once as Jason and once as Lucia (2 of the 18 meditations). A boat or airboat is the easiest way to get there. = На деревянном причале у смотровой башни посреди болота Бакскин. Проведите по одной медитации в образе Джейсона и Люсии (2 из 18 медитаций). Добраться туда проще всего на лодке или на аэроглиссере.
+By the old water wheel on the river, next to the ruins of the Lawton Co. Paper Mill in south Moreau. Meditate once as Jason and once as Lucia. = У старого водяного колеса на берегу реки, рядом с руинами бумажной фабрики «Lawton Co.» в южной части Моро. Помедитируйте один раз в образе Джейсона и один раз в образе Люсии.
+Northwest of Tallaloko, on a river overlooking a waterfall. Meditate once as Jason and once as Lucia. = К северо-западу от Таллалоко, на берегу реки с видом на водопад. Помедитируйте один раз в образе Джейсона и один раз в образе Люсии.
+In Manifest Canyon, near where the railway crosses the highway. Meditate once as Jason and once as Lucia. = В каньоне Манифест, недалеко от места, где железная дорога пересекает шоссе. Помедитируйте один раз в образе Джейсона и один раз в образе Люсии.
+In Mount Kalaga National Park, on a cliff by a tower overlooking a mine, north of Kalaga Reservoir. Meditate once as Jason and once as Lucia. = В национальном парке «Маунт-Калага», на утесе у башни, откуда открывается вид на шахту, к северу от водохранилища Калага. Помедитируйте один раз в образе Джейсона и один раз в образе Люсии.
+On a small sandbar off the west coast of Capri, north of Belpoint. Swim or take a boat. Meditate once as Jason and once as Lucia. = На небольшой песчаной отмели у западного побережья Капри, к северу от Белпойнта. Доплыть туда вплавь или на лодке. Помедитировать один раз в образе Джейсона и один раз в образе Люсии.
+Only if the first meditation (Jason's house) was missed: Lucia then texts Jason to meditate here.; Unlocked: Chapter 2 = Только если была пропущена первая медитация (в доме Джейсона): тогда Люсия отправляет Джейсону сообщение с просьбой провести медитацию здесь.; Разблокировано: Глава 2
+The final meditation, in the stone circle at the summit of Mount Kalaga. It only appears on the map after you have done all the other meditations, and needs both Jason and Lucia. = Заключительная медитация — в каменном круге на вершине горы Калага. Она появляется на карте только после того, как вы пройдете все остальные медитации, и для её выполнения потребуется участие как Джейсона, так и Люсии.
+
+# Please check: the English text was reworded after this was translated.
+Near the summit of Mount Kalaga. = Недалеко от вершины горы Калага
+
+A member reports the mini golf is abandoned and the club is gone after finishing the story. = Один из членов клуба сообщает, что поле для мини-гольфа заброшено, а сам клуб прекратил существование после завершения этой истории.
+
+# Please check: the English text was reworded after this was translated.
+On the side of the diner. = Найдено на стене закусочной
+
+A gym in SW 4th St, Vice Beach. = Спортзал на SW 4th St, Вайс-Бич.
+In the penthouse of Pegassi Residences. = В пентхаусе комплекса «Pegassi Residences».
+A black safe box and cocaine are also here. = Здесь также находятся черный сейф и кокаин.
+
+# Please check: the English text was reworded after this was translated.
+In the bedroom. Only available in chapter 1. = в спальне доступна только 1-я глава
+
+In the office at the back of the station. = В офисе, расположенном в задней части вокзала.
+On a small table in the library inside the building. = На небольшом столике в библиотеке внутри здания.
+On the 2nd floor, on the side railing beside the fuel stop bar. = На 2-м этаже, на боковых перилах рядом с стойкой для заправки топливом.
+On the table in the Dr. Froogal shop. = На столе в магазине «Dr. Froogal».
+
+# Please check: the English text was reworded after this was translated.
+The book Children of Wizard Wang by Brenton Marshall. = Книга «Дети волшебника Ван» Брентона Маршалла
+
+# Please check: the English text was reworded after this was translated.
+On the bedside table in the north-west bedroom. = На тумбочке у кровати в северо-западной спальне
+
+On a table next to the ladder that leads to the yellow box. = На столе рядом с лестницей, ведущей к желтому ящику.
+
+# Please check: the English text was reworded after this was translated.
+On the shelves in the bedroom. = В спальне на полках
+
+Inside the store; no need to break in. = Внутри магазина; взламывать не нужно.
+A member reports it is gone after the Cellerica missions. = Один из участников сообщает, что он исчез после выполнения миссий в Селлерике.
+Beside a metal chair leaning against the gorilla shack. = Рядом с металлическим стулом, прислонённым к хижине гориллы.
+Inside the house next door to Andy's. = В доме, расположенном по соседству с домом Энди.
+In the Payday Loans store. = В магазине «Payday Loans».
+Right side of the brochure rack under the TV in the Starlet Motel reception office. = Справа от стойки с брошюрами под телевизором в приемной мотеля «Starlet».
+On the coffee table in the messy apartment: go up one floor, first apartment on the left. = На журнальном столике в неубранной квартире: поднимись на один этаж выше, первая квартира слева.
+
+# Please check: the English text was reworded after this was translated.
+On the dining table. Only available in chapter 1. = в разделе «Обеденные столы» доступно только в главе 1
+
+Break into the apartment. =
+On the counter inside Blue Hamlet. = На прилавке внутри «Blue Hamlet».
+At the bottom of the staircase leading to the hotel gym. = Внизу лестницы, ведущей в тренажерный зал отеля.
+Book in the Blend Coffee House. = Забронируйте столик в кафе «Blend Coffee House».
+On the small yellow shelves in the bedroom. = На маленьких желтых полках в спальне.
+Break in: on a table. = Место происшествия: на столе.
+On the table next to the couches. = На столе рядом с диванами.
+Book on the sideboard in Jason's house, by the lamp and the shell. = Книга на серванте в доме Джейсона, рядом с лампой и ракушкой.
+In the motel, on the 2nd floor. = В мотеле, на 2-м этаже.
+On the corner of the bar during the escape from Jason's home in Chapter 1. = В углу бара во время побега из дома Джейсона в первой главе.
+In the Bayside apartment, on the glass table in front of the TV. Available until the end of Chapter 3. = В квартире «Бэйсайд», на стеклянном столе перед телевизором. Доступно до конца 3-й главы.
+In the books aisle of the store. = В отделе книг этого магазина.
+In the first bedroom on the left of the party house on Dolphin Dr. A luxury watch (Novak Laurent Alcazar) and some drugs are in this house too. Enter the house upstairs, by the outside stairs. Its mailbox is a seal wearing a traffic cone. = В первой спальне слева в доме для вечеринок на Долфин-драйв. В этом доме также находятся роскошные часы (Novak Laurent Alcazar) и некоторое количество наркотиков. Войдите в дом наверх по внешней лестнице. На его почтовом ящике изображен тюлень в дорожном конусе.
+
+# Please check: the English text was reworded after this was translated.
+In the magazine rack of the gas station store. = Найден в магазине на заправке в стойке с журналами
+
+On the magazine racks in the gas station shop. = На стеллажах с журналами в магазине при автозаправочной станции.
+On the table in Giorgio's penthouse (Chapter 5). = На столе в пентхаусе Джорджио (глава 5).
+Remote Strike: A Modern Military Memoir. On a table in Jackson Firearms. = «Remote Strike»: современные военные мемуары. На столе в магазине «Jackson Firearms».
+On the lamp shelf beside the bed in the bedroom. = На полке для лампы рядом с кроватью в спальне.
+On the pool table at the entrance of the Trauma Floor room. = На бильярдном столе у входа в палату травматологического отделения.
+Inside the main marina building, in the office. = Внутри главного здания пристани, в офисе.
+On the coffee table in the motel's reception. = На журнальном столике в приемной мотеля.
+Immediately right of the front door, on a shelf at head height. = Сразу же справа от входной двери, на полке на уровне головы.
+A member reports it is on the dining table in the house. = Один из участников сообщает, что она лежит на обеденном столе в доме.
+First floor, apartment 006, on the table. = Первый этаж, квартира № 006, на столе.
+On the coffee table (the same one as in Andy's first delivery mission). = На журнальном столике (том самом, что фигурировал в первой миссии Энди по доставке).
+In the bathroom of the right-most apartment you can enter on the lower level. The second door from the right, downstairs. = В ванную комнату самой правой квартиры можно попасть с нижнего уровня. Вторая дверь справа, внизу.
+In the safe inside the sunken yacht. = В сейфе внутри затонувшей яхты.
+On a table next to the safe. = На столе рядом с сейфом.
+In the morning a dog on the beach leads you to the watch. = Утром собака на пляже приведёт вас к часам.
+Inside the house. In the kitchen, next to the collectible weed. = Внутри дома. На кухне, рядом с коллекционной травой.
+Follow the dog on the beach: it leads you to a spot among the bushes with a wallet and the watch. If the dog is not there, come back later. Members report the watch only showing up when playing as Lucia. = Идите за собакой по пляжу: она приведёт вас к месту среди кустов, где лежат кошелёк и часы. Если собаки там нет, вернитесь позже. По сообщениям игроков, часы появляются только при игре за Люсию.
+In the bedroom, on the dresser across from the bed. = В спальне, на комоде напротив кровати.
+In the garage next to the Vapid Brimstone Golfer. = В гараже рядом с автомобилем Vapid Brimstone Golfer.
+In the safe of the house where the man uses VR. = В сейфе дома, где этот человек пользуется виртуальной реальностью.
+In the safe between the two bedrooms. = В сейфе, расположенном между двумя спальнями.
+In the safe at the VR gamer's house. = В сейфе в доме геймера, увлекающегося виртуальной реальностью.
+On a desk inside the house, in the La Polilla Negra operation. = На столе в доме, в рамках операции «Ла Полилья Негра».
+Stored inside a safe. The access code is on the second floor. = Хранится в сейфе. Код доступа находится на втором этаже.
+Inside the building, next to a ladder to the roof. = Внутри здания, рядом с лестницей, ведущей на крышу.
+On the table in the bedroom. = На столе в спальне.
+Upstairs, on the TV stand. = Наверху, на тумбе под телевизор.
+In one of the back rooms of the bowling alley. = В одной из задних комнат боулинга.
+In the upstairs safe (code ****). = В сейфе наверху (код ****).
+On a table in an upstairs bedroom. = На столе в спальне наверху.
+Third floor of the purple house (the one with the note on the fridge). = Третий этаж фиолетового дома (того, на холодильнике которого висит записка).
+
+# Please check: the English text was reworded after this was translated.
+Give Domestobot the finger: a secret compartment opens with a luxury watch and $1,800 in cash. = Покажите Domestobot средний палец, и он откроет секретный отсек внутри себя, в котором находятся роскошные часы и 1 800 долларов наличными.
+
+On the penthouse floor, to the right after the door. = На этаже пентхауса, справа от двери.
+In the room next to the bathroom with the cart. = В комнате рядом с ванной, где стоит тележка.
+Two men talk in a room on the right as you walk in; the safe there holds a luxury watch. = В комнате справа от входа разговаривают два мужчины; в сейфе, который там находится, лежат дорогие часы.
+On the second floor, on the south-west (pool) side. Jump in from the roof. = На втором этаже, с юго-западной стороны (со стороны бассейна). Прыгай с крыши.
+On the table in the main room of the gang hideout. = На столе в главной комнате укрытия банды.
+On top of the bed in the master bedroom. = На кровати в главной спальне.
+Pull the lever and press the button: an animation plays on the TV at the top of the tower. = Потяните за рычаг и нажмите кнопку: на телевизоре в верхней части башни запустится анимация.
+Step 2 of the secret questline. After talking to Jose Bermudez, come to this motel: take the stairs on the right and open the second door. Search the room for the clues that lead to the bunker. = Шаг 2 секретной серии заданий. После разговора с Хосе Бермудесом отправляйтесь в этот мотель: поднимитесь по лестнице справа и откройте вторую дверь. Обыщите комнату в поисках улик, ведущих к бункеру.
+A research facility where they experimented on crabs and created a monster one. A member looted $18,000 here. = Исследовательский центр, где проводили эксперименты над крабами и создали одного монстра. Один из членов банды похитил отсюда 18 000 долларов.
+Two victims lie dead in a swamp cabin; a phone on the ground shows the video of the Skunk Ape attack. = В хижине на болоте лежат тела двух погибших; на телефоне, лежащем на земле, видно видео нападения «Скунк-обезьяны».
+Part of the fire watchtowers mystery: the radio plays creepy audio at night. = Одна из загадок пожарных вышек: по ночам по радио звучит жуткий звук.
+In the mineshaft, by a broken ladder: piles of carcasses and fruit drenched in blood. = В шахтном стволе, возле сломанной лестницы: груды туш и фруктов, пропитанных кровью.
+A satanic room in the Benson real estate office. = Сатанинская комната в агентстве недвижимости «Бенсон».
+The apartment from the Dexter series, with items referencing the show. = Квартира из сериала «Декстер» с предметами, связанными с сериалом.
+A serial killer's kill room in a garage, a nod to Dexter: plastic wrap, knives, hammers, a chainsaw. = Комната для убийств серийного убийцы в гараже — отсылка к сериалу «Декстер»: пищевая пленка, ножи, молотки, бензопила.
+Climb the mast all the way up to find a nest with an egg. Nothing to keep: you can only throw it. = Поднимитесь на мачту до самого верха, чтобы найти гнездо с яйцом. Оставить его нечего: его можно только выбросить.
+Inside the garage are handwritten notes and theories by an NPC who believes he lives in a simulation, with the number 6 everywhere. = В гараже лежат рукописные заметки и теории одного из неигровых персонажей, который считает, что живёт в симуляции, — и везде встречается цифра 6.
+A water fountain under a gazebo: a quick drink fills health, stamina and the third bar to their temporary max. = Фонтан под беседкой: если быстро выпить из него, здоровье, выносливость и третий показатель наполняются до временного максимума.
+A demonic star bird in the middle of the room, part of the bird obsession in this area. Outside, left of the door, there is writing on the wall. = В центре комнаты — демоническая звездная птица, которая является частью увлечения птицами, характерного для этой местности. Снаружи, слева от двери, на стене есть надпись.
+A corpse and drugs in a hatch. = Труп и наркотики в люке.
+Insert $1 to look out over the bay, including a colony of flamingos. = Вбросьте 1 доллар, чтобы полюбоваться видом на залив, в том числе на колонию фламинго.
+The boat Michael loses in the GTA V mission Father/Son. = Лодка, которую Майкл теряет в миссии «Отец и сын» в игре GTA V.
+Break into the garage: a chill hangout with lawn flamingos hanging from the ceiling. = Загляните в гараж: уютное место для отдыха с фламинго из искусственной травы, свисающими с потолка.
+A prosthetic foot in a croc. = Протез стопы в крокодиле.
+
+# Please check: the English text was reworded after this was translated.
+Break into the garage of this house and play the piano: you hear the theme of Vice City (2002), then that of GTA IV (2008). = Взломайте дверь гаража этого дома, и вы найдете там пианино. Сыграйте на пианино — должно прозвучать музыкальное сопровождение из игры «Vice City» (2002), затем из «GTA IV» (2008), после чего цикл повторится.
+
+Open the door that can be seen from under the highway. = Откройте дверь, которую видно из-под шоссе.
+
+# Please check: the English text was reworded after this was translated.
+Go through the demos of the keyboard to hear the intro music of GTA Vice City and GTA IV. = Переключайтесь между различными демо-версиями с помощью клавиатуры, чтобы прослушать вступительные саундтреки к играм GTA Vice City и GTA IV.
+
+A house full of cats you can study for your collections, with a dead body in the living room. = Дом, полный кошек, которых можно изучать для своих коллекций, с трупом в гостиной.
+A funny garden gnome wearing underwear patterned like Tommy Vercetti's iconic Hawaiian shirt, mooning three rubber ducks on a rooftop AC unit. = Забавный садовый гном в нижнем белье с рисунком, напоминающим культовую гавайскую рубашку Томми Верчетти, показывающий задницу трем резиновым уткам, сидящим на кондиционере на крыше.
+Go to the roof of the Spaceship House at night and sit on the chair: after a few seconds you see the spaceship. = Подойдите ночью на крышу «Дома-космического корабля» и сядьте на стул: через несколько секунд вы увидите космический корабль.
+Break the Mario-style block to unlock Mario and Luigi hats. = Разбейте блок в стиле Марио, чтобы разблокировать шляпы Марио и Луиджи.
+
+# Please check: the English text was reworded after this was translated.
+A hidden cave. Crouch under the rocks to reach it. = скрытая пещера, чтобы добраться до которой, нужно присесть на корточки под какими-то камнями
+
+A prosthetic leg at the top of the radio tower. = Протез ноги на вершине радиобашни.
+Under the bridge there is a small box glowing red: shoot it and see what happens. = Под мостом находится небольшая коробка, светящаяся красным: выстрелите в неё и посмотрите, что произойдёт.
+
+# Please check: the English text was reworded after this was translated.
+At Lovers' Lookout. Both characters can throw a coin in. Later Lucia says that her wish came true. = На смотровой площадке «Lovers Lookout» оба персонажа могут бросить монетку. Позже Люсия говорит, что её желание сбылось.
+
+# Please check: the English text was reworded after this was translated.
+After the ghost event at the St. Lucia Lighthouse, look for the journal in the house here, between 10 PM and 4 AM. It starts the Ghost Ship. = После завершения события «Призрак маяка Св. Люсии» отправляйтесь сюда и найдите дневник в доме (запуск события «Призрачный корабль»). С 22:00 до 04:00
+
+At midnight, drink with the bikers; a van arrives, watch the campfire, step into the portal and kill Satan. = В полночь выпейте с байкерами; когда подъедет фургон, понаблюдайте за костром, войдите в портал и убейте Сатану.
+A member reports the code **** (codes can differ). = Участник сообщает код **** (коды могут отличаться).
+In the back office: get in through the roof hatch. The code is also on the computer after the safe room. = В подсобном помещении: проникните через люк на крыше. Код также находится на компьютере, расположенном за бронированной комнатой.
+The code is circled in red on a notepad in the lab. = Код обведён красным кружком в блокноте в лаборатории.
+In the small office in the north-east corner. = В небольшом кабинете в северо-восточном углу.
+The code is marked on the wall of a side room. = Код нанесен на стену боковой комнаты.
+The code is on a sticky note on the fridge. = Код написан на стикере, приклеенном к холодильнику.
+Two safes here, in different rooms or on different floors. The other needs no code. = Здесь два сейфа: в разных комнатах или на разных этажах. Для второго код не требуется.
+Safe inside the Fleeca bank. = В безопасности в банке «Флика».
+The safe code is in the highlighted numbers over the computers. = Код сейфа указан цифрами, выделенными подсветкой над компьютерами.
+A safe with $9,000 in it. = Сейф, в котором лежало 9 000 долларов.
+In the upstairs office of the warehouse. = В кабинете на верхнем этаже склада.
+Inside Burg Facility 1, the underwater base below the yellow buoy. It holds a meteorite fragment. = Внутри объекта «Бург-1» — подводной базы, расположенной под желтым буем. Там хранится осколок метеорита.
+Climb onto the abandoned house and go through the hole in the roof. = Залезьте на заброшенный дом и пройдите через дыру в крыше.
+The code is right under the collectible card. = Код находится прямо под коллекционной карточкой.
+Computer password: ****. = Пароль для компьютера: ****.
+It needs a code that is set in the game: look for it nearby, on a note, a computer or a person. = Для этого нужен код, который указан в игре: ищите его поблизости — на записке, компьютере или у какого-нибудь персонажа.
+Inside the caravan with the unique pistols: cash and a collectible card. = Внутри фургона с уникальными пистолетами: наличные деньги и коллекционная карточка.
+Two safes here, in different rooms or on different floors. One needs a code that is set in the game: look for it nearby, on a note, a computer or a person. The other needs no code. = Здесь есть два сейфа: в разных комнатах или на разных этажах. Для одного нужен код, заданный в игре: ищите его поблизости — на записке, компьютере или у какого-нибудь персонажа. Для другого код не требуется.
+The code (****) is on the guard. = Код (****) находится на посту.
+Two safes here, in different rooms or on different floors. No code needed. = Здесь два сейфа: в разных комнатах или на разных этажах. Код не требуется.
+Two safes here, in different rooms or on different floors. One needs a code that is set in the game: look for it nearby, on a note, a computer or a person. = Здесь два сейфа: в разных комнатах или на разных этажах. Для одного из них нужен код, заданный в игре: ищите его поблизости — на записке, на компьютере или у какого-нибудь персонажа.
+In the gaming room of the house. = В игровой комнате дома.
+
+# Please check: the English text was reworded after this was translated.
+In the back room. The code is next to the register. = Код находится рядом с кассой. Сейф — в подсобке.
+
+# Please check: the English text was reworded after this was translated.
+In the office of the paint shop. = Обнаружено в офисе малярного цеха
+
+In the corner behind the left counter. = В углу за левой стойкой.
+
+# Please check: the English text was reworded after this was translated.
+Inside the house. It needs a code. = В доме для входа нужен код.
+
+Three apartments on the second floor can be entered; the safe is in the second one. = Можно войти в три квартиры на втором этаже; сейф находится во второй из них.
+A code and a safe inside a secret room. Also a playable keyboard. = Код и сейф в тайной комнате. А также клавиатура, на которой можно играть.
+The code is next to the luxury watch. = Код находится рядом с роскошными часами.
+
+# Please check: the English text was reworded after this was translated.
+Code: ****. Upstairs in the office of the guarded house. The code is on the first floor. = Код: **** На втором этаже, в кабинете охраняемого дома, находится код.
+
+# Please check: the English text was reworded after this was translated.
+In the office of the Vice City Narcos. Go in through the loading bay. About $2,000 inside. = Хранится в офисе «Narcos» в Вайс-Сити. Вход через погрузочную площадку (~2000$)
+
+In the office. A member found $800 inside. = В офисе. Один из сотрудников обнаружил там 800 долларов.
+
+# Please check: the English text was reworded after this was translated.
+Inside the house, with some cash. The code is in the house too. = В доме, вместе с наличными, находится и PIN-код.
+
+Downstairs in the construction container. = Внизу, в строительном контейнере.
+In the lower middle of Tucker's stand. = В нижней центральной части трибуны Таккера.
+
+# Please check: the English text was reworded after this was translated.
+At the top of the ship: climb the ladder on the side and jump over the railing to the red door. = Оказавшись в безопасности на верхней палубе корабля, поднимитесь по боковой лестнице, затем перепрыгните через перила — и вы увидите красную дверь
+
+In the garage, behind the second door after the car. = В гараже, за второй дверью после машины.
+In the back office of the gas station. Cash inside. = В подсобном помещении автозаправочной станции. Внутри находятся наличные деньги.
+In the office of the warehouse where a gunfight left everyone dead. Lots to take: guns, a rare card, cocaine and cash. = В офисе склада, где в результате перестрелки погибли все. Здесь много ценного: оружие, редкая карточка, кокаин и наличные.
+A member found a watch and cash. = Один из участников нашел часы и наличные деньги.
+
+# Please check: the English text was reworded after this was translated.
+At Lake Tallaloko. No code needed. A member found cash and a purse. = На озере Таллалоко. Без указания кода: один из участников нашел наличные деньги и кошелек.
+
+# Please check: the English text was reworded after this was translated.
+No code needed. A member found cash and a health item. = Без ввода кода один из участников нашел деньги и предмет, восстанавливающий здоровье.
+
+On top of the filing cabinet in the back office of the pawn shop, on the first floor. = На шкафу для документов в подсобном помещении ломбарда, на первом этаже.
+In the room on the second floor of the building, on the shelf. = В комнате на втором этаже здания, на полке.
+In the back office of Down Town Pawn. No code needed. = В административном помещении ломбарда «Down Town Pawn». Код не требуется.
+
+# Please check: the English text was reworded after this was translated.
+At the back of the garage. A pack of drugs is on the shelf on the west wall. = В гараже в глубине стоит небольшой сейф, а на полке у западной стены лежит пачка наркотиков
+
+There are two safes inside the building. = В здании находятся два сейфа.
+Four safes here, in different rooms or on different floors. They need a code that is set in the game: look for it nearby, on a note, a computer or a person. = Здесь четыре сейфа: в разных комнатах или на разных этажах. Для их открытия нужен код, заданный в игре: ищите его поблизости — на записке, на компьютере или у кого-нибудь из персонажей.
+In the back room. The code is on a paper in the desk, also in the back room. = В задней комнате. Код написан на листе бумаги, который лежит в столе, тоже в задней комнате.
+In the house: a bit of cash and a gun. = В доме: немного наличных и пистолет.
+In the house, next to the bedroom. = В доме, рядом со спальней.
+
+# Please check: the English text was reworded after this was translated.
+In the bedroom, with a little cash. = Пару баксов в сейфе в спальне
+
+About $95 inside. = Внутри — около 95 долларов.
+
+# Please check: the English text was reworded after this was translated.
+In the back office of Ramon's Groceries, left of the computer desk, under a bookshelf. A member found $427. = Находится в подсобке магазина «Ramon's Groceries», слева от компьютерного стола, под книжной полкой. Нашёл 427 долларов во время свободного перемещения.
+
+Open the warehouse behind the store to reach it. = Чтобы попасть туда, откройте склад, расположенный за магазином.
+In the bedroom of the house. = В спальне этого дома.
+Three safes here, in different rooms or on different floors. No code needed. = Здесь три сейфа: в разных комнатах или на разных этажах. Код не требуется.
+On the bedroom drawers, with cash. = В ящиках комода в спальне, вместе с наличными.
+Motel room 103 safe ($93). = Сейф в номере 103 мотеля (93 доллара).
+In the closet of the front bedroom. = В шкафу в передней спальне.
+A man is tied to the bed. You can free him or rob the safe. The safe is in the drawer to the left of the bed. = Мужчина привязан к кровати. Вы можете освободить его или ограбить сейф. Сейф находится в ящике слева от кровати.
+In the office, with some cash. = В офисе, с небольшой суммой наличных.
+On the cabinet in the bank's office. No code needed. = На шкафу в офисе банка. Код не требуется.
+Small safe with jewelry on the first floor. = Небольшой сейф с драгоценностями на первом этаже.
+Small safe with jewelry in the garage. = Небольшой сейф с драгоценностями в гараже.
+The code is on a sticky note on the second table as you walk in. = Код написан на стикере, который прикреплён к второму столику сразу у входа.
+Open them with the Cut-Off Tool. One is blocked with wood: drive into it to get access. = Откройте их с помощью инструмента для отрезания. Один из них заблокирован куском дерева: пробейте его, чтобы получить доступ.
+
+# Please check: the English text was reworded after this was translated.
+A freight container with a vehicle inside. = Грузовой контейнер с автомобилем внутри.
+
+In the yard behind the tractors, next to the red shed. Open it with the Cut-Off Tool. = Во дворе за тракторами, рядом с красным сараем. Откройте его с помощью инструмента для отрезания.
+Open it with the Cut-Off Tool. A container full of guns on the island. = Откройте его с помощью инструмента «Отсечение». На острове находится контейнер, заполненный оружием.
+Hidden behind some large bales: move them with a vehicle. = Спрятано за несколькими большими тюками: отодвиньте их с помощью транспортного средства.
+
+# Please check: the English text was reworded after this was translated.
+A SCOOP container. Open it with the Cut-Off Tool, which you get in chapter 3. = Контейнер «Scoop Shipping» — требуется режущий инструмент из главы 3
+
+Move the green dumpster with a dozer and open the container with the Cut-Off Tool: a huge weapons cache. = Переместите зелёный мусорный контейнер с помощью бульдозера и откройте его с помощью отрезающего инструмента: там вы найдёте огромный тайник с оружием.
+Round the back of the building, in front of the van. = Сзади здания, напротив фургона.
+Next to the big building at the airport. = Рядом с большим зданием в аэропорту.
+A classic muscle car is inside. = Внутри стоит классический масл-кар.
+On top of some blue containers: you need a bigger vehicle to climb up. Can contain a retro bike, drugs and a magazine. = На верху нескольких синих контейнеров: чтобы забраться туда, понадобится более крупное транспортное средство. Внутри могут находиться ретро-велосипед, наркотики и журнал.
+Open it with the Cut-Off Tool. Boxes block the door: drive into them. = Откройте её с помощью инструмента «Отсечение». Двери загорожены ящиками: врежьтесь в них.
+Next to the building. Lots of jewelry inside. = Рядом со зданием. Внутри много украшений.
+Open it with the Cut-Off Tool; it can contain Molotov cocktails. = Откройте его с помощью инструмента «Cut-Off»; внутри могут находиться коктейли Молотова.
+Open it with the Cut-Off Tool. Scuba diving gear may be inside. = Откройте его с помощью инструмента «Отрезать». Внутри может находиться снаряжение для подводного плавания.
+Move a couple of crates with the forklift. = Переместите несколько ящиков с помощью вилочного погрузчика.
+Force it open. Can contain a Shrewsbury Hobo shotgun or a Deever Tech GLR40 grenade launcher. = Откройте его силой. Внутри может находиться дробовик «Шрусбери Хобо» или гранатомет «Deever Tech GLR40».
+Open it with the Cut-Off Tool. A yellow container on the island. = Откройте его с помощью инструмента «Отсечение». Жёлтый контейнер на острове.
+
+# Please check: the English text was reworded after this was translated.
+Acid inside. = Внутри содержатся кислотные вещества (наркотики).
+
+Behind the buildings, in the corner. Open it with the Cut-Off Tool. = За зданиями, в углу. Откройте его с помощью инструмента «Отрезать».
+A Hillinger Boomer inside. = Внутри — «Хиллингер Бумер».
+Between the two buildings behind the store. = Между двумя зданиями за магазином.
+Open it with the Cut-Off Tool. = Откройте его с помощью инструмента «Обрезка».
+Open it with the Cut-Off Tool. Can contain a Wyman kit car. = Откройте его с помощью инструмента «Cut-Off Tool». Внутри может находиться автомобиль-конструктор Wyman.
+Two containers close to each other. Open them with the Cut-Off Tool. = Два контейнера, расположенные рядом друг с другом. Откройте их с помощью инструмента «Cut-Off Tool».
+Open it with the Cut-Off Tool. Inside, in the brick shed (rightmost stall) on a server-farm shelf. Can contain the Chico Bonez card (Backyard Wrestling). = Откройте его с помощью инструмента «Cut-Off Tool». Внутри, в кирпичном сарае (самая правая кабина) на полке серверной фермы. Может содержать карту «Чико Бонез» (Backyard Wrestling).
+Use the dozer to move the other shipping containers. = Используйте бульдозер, чтобы переместить остальные грузовые контейнеры.
+Behind the building with the fireplace. Can contain rocket ammo. = За зданием с камином. Может содержать ракетные боеприпасы.
+Can contain a Monster Futo. = Может содержать «Монстр Футо».
+Hidden by abandoned buildings. = Скрыто за заброшенными зданиями.
+In the lot right next to the hideout. Open it with the Cut-Off Tool. = На участке прямо рядом с укрытием. Откройте его с помощью инструмента для обрезания.
+On top of other containers. = Сверху на другие контейнеры.
+Behind the red container. Open it with the Cut-Off Tool. = За красным контейнером. Откройте его с помощью инструмента «Cut-Off Tool».
+On the dock. Open it with the Cut-Off Tool; it can contain sticky bombs. = На причале. Откройте его с помощью инструмента «Отрезатель»; внутри могут находиться липкие бомбы.
+Open it with the Cut-Off Tool. Scuba gear and a wrench inside. Things block the door: push them away with a car. = Откройте её с помощью инструмента «Cut-Off Tool». Внутри — снаряжение для подводного плавания и гаечный ключ. Дверь заблокирована предметами: отодвиньте их с помощью автомобиля.
+Against the container across from the parking lot. Can contain frag grenades. = Рядом с контейнером напротив парковки. В нём могут находиться осколочные гранаты.
+A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = Деревянный ящик SCOOP: его можно просто разбить, инструмент для вскрытия не требуется. Содержимое подбирается случайным образом.
+Full of weapons. Near the drone racing tent. = Там полно оружия. Рядом с палаткой для гонок дронов.
+In the lumber yard. Can contain sticky bombs. = На складе пиломатериалов. Может содержать липкие бомбы.
+Behind the third boat storage bay. = За третьим отсеком для хранения лодок.
+On the dock. Can contain cocaine. = На причале. Возможно, содержит кокаин.
+
+# Please check: the English text was reworded after this was translated.
+A SCOOP container with money inside. = Контейнер для сбора с деньгами внутри
+
+# Please check: the English text was reworded after this was translated.
+In the parking lot, in a pile of containers. = На парковке, в куче контейнеров
+
+In the main warehouse: through the front roller door, by the shelves on the right. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = На главном складе: через передние рольставни, мимо стеллажей справа. Деревянный ящик SCOOP: разбейте его, инструмент для разрезания не требуется. Содержимое случайное.
+Move some things out of the way first. Inside, blow up the propane tank: the cash can then be taken from the ATMs. = Сначала уберите с дороги некоторые предметы. Внутри взорвите баллон с пропаном: после этого можно будет забрать наличные из банкоматов.
+
+# Please check: the English text was reworded after this was translated.
+A member found a grenade launcher here. = Я нашёл здесь гранатомёт.
+
+A small SCOOP crate near a cargo boat, with a small amount of money in it. = Небольшой ящик SCOOP рядом с грузовым судном, в котором лежала небольшая сумма денег.
+
+# Please check: the English text was reworded after this was translated.
+Inside the red and aluminium garage. = внутри гаража, отделанного алюминием и красным цветом
+
+In the garage. Contents are random. = В гараже. Содержимое — разное.
+
+# Please check: the English text was reworded after this was translated.
+At the back of the garage. = Нашли в глубине гаража
+
+By the Marshland sign. Can contain a protein bar. = Рядом с указателем «Marshland». Внутри может находиться протеиновый батончик.
+Jewelry inside the container. The Trigger Happy magazine is in here too. = Ювелирные изделия внутри контейнера. Здесь же находится журнал «Trigger Happy».
+
+# Please check: the English text was reworded after this was translated.
+Can contain cocaine. Move the boxes in front of it with a tractor. = Нашли кокаин, нужно убрать ящики, стоящие перед ним, с помощью трактора.
+
+# Please check: the English text was reworded after this was translated.
+Between the blue trailer and the drone challenge. = между «Синим трейлером» и «Вызовом дронов»
+
+In the yard behind the motel. = Во дворе за мотелем.
+
+# Please check: the English text was reworded after this was translated.
+Between the power pole and the green shipping container. = Между электроопорой и зелёным морским контейнером
+
+Under the overpass, near the yellow shipping containers. = Под эстакадой, рядом с желтыми транспортными контейнерами.
+In the parking lot, against the east side of the building. An Oubliette Coquette is inside. =
+
+# Please check: the English text was reworded after this was translated.
+Shoot the propane tank to clear the debris. That gives you a 3-star wanted level. $3,000 worth of acid is inside. = Вы можете выстрелить в баллон с пропаном, чтобы расчистить завалы. У вас появится 3-звездочный уровень розыска, но внутри находится кислота на сумму 3 000 долларов.
+
+Use a forklift or an excavator to move the objects out of the way. Can contain rifles and ammo. = Используйте вилочный погрузчик или экскаватор, чтобы убрать предметы с дороги. В них могут находиться винтовки и боеприпасы.
+
+# Please check: the English text was reworded after this was translated.
+Next to the water. Move the objects in front of the door, for example with the forklift. = Контейнер, расположенный рядом с водой, с несколькими предметами перед входной дверью; их необходимо переместить с помощью вилочного погрузчика или другими способами
+
+# Please check: the English text was reworded after this was translated.
+In front of the cargo containers. = Перед грузовыми контейнерами
+
+# Please check: the English text was reworded after this was translated.
+A SCOOP container with sticky bombs inside. = Контейнер SCOOP для хранения липких бомб
+
+Open it with the Cut-Off Tool. Random contents: can contain a collectible card and some cash. = Откройте его с помощью инструмента «Cut-Off Tool». Содержимое может быть различным: внутри может оказаться коллекционная карточка и немного наличных.
+
+# Please check: the English text was reworded after this was translated.
+In a container next to the Bravado. = В контейнере рядом с «Бравадо»
+
+On the left side of the hall, next to the pallets. = С левой стороны зала, рядом с поддонами.
+
+# Please check: the English text was reworded after this was translated.
+East of the Industrial Weed Grow, on top of other containers. Shoot the propane tank in front of it to clear the debris. = Находится к востоку от «Промышленного выращивания сорняков», на верху нескольких других промышленных контейнеров. Уничтожьте обломки, выстрелив в стоящий впереди баллон с пропаном.
+
+Inside the warehouse. Can contain Molotov cocktails. = Внутри склада. Возможно, там находятся бутылки с зажигательной смесью.
+On the boat right in front of the construction site. = На лодке прямо напротив строительной площадки.
+At the back of the warehouse, to the right of the reception. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = В задней части склада, справа от стойки регистрации. Деревянный ящик SCOOP: его можно вскрыть, инструмент для вскрытия не требуется. Содержимое случайное.
+
+# Please check: the English text was reworded after this was translated.
+Contains a Dinka Donk Verus. = Содержит Dinka Donk Verus
+
+Behind the blue container. = За синим контейнером.
+Only a wallet inside, but a crate with a grenade launcher is nearby. = Внутри только кошелек, но неподалеку стоит ящик с гранатометом.
+Near the big tower, blocked by crates. Use Focus. = Рядом с большой башней, заблокировано ящиками. Используйте «Фокус».
+In a warehouse. Can contain weed. = На складе. Может содержать марихуану.
+
+# Please check: the English text was reworded after this was translated.
+There is a second container between the lobster traps and the dumpster. A member found jewelry in both. = Между ловушками для омаров и мусорным контейнером стоит ещё один контейнер; в обоих контейнерах, расположенных в этой зоне, я нашёл украшения
+
+# Please check: the English text was reworded after this was translated.
+On the cargo barge, with a bed inside. Open it with the Cut-Off Tool. Can contain money. = На грузовой барже, внутри которой находится ящик. Откройте его с помощью отрезного инструмента. Внутри могут быть деньги.
+
+# Please check: the English text was reworded after this was translated.
+Security guards will attack you. A '72 Cliffhanger is inside. = Охрана не пощадит. Внутри стоит «Клиффхэнгер» 72-го года.
+
+Inside the warehouse, towards the north end. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = Внутри склада, ближе к северному концу. Деревянный ящик SCOOP: его можно вскрыть без использования инструмента Cut-Off Tool. Содержимое случайное.
+
+# Please check: the English text was reworded after this was translated.
+A SCOOP crate with cigars, right at the loading bay. = Ящик для сигар, расположенный прямо у погрузочной площадки
+
+# Please check: the English text was reworded after this was translated.
+A container with weed inside. Move the pallets in front of it with the forklift nearby or your vehicle. = В этом месте стоит контейнер, в котором лежит трава!! Перед ним стоит несколько поддонов, которые можно переместить с помощью стоящего поблизости вилочного погрузчика или вашего автомобиля
+
+# Please check: the English text was reworded after this was translated.
+A car inside the container. = Автомобиль внутри контейнера
+
+Can contain Molotov cocktails. = Может содержать коктейли Молотова.
+At the top of the building: use the construction stairs. = На верхнем этаже здания: воспользуйтесь строительной лестницей.
+At the back of the Pawn & Gun. = В задней части магазина «Pawn & Gun».
+
+# Please check: the English text was reworded after this was translated.
+Beside the stadium and the Jackals building, close to a blue container. = Рядом со стадионом и зданием «Шакалов». Недалеко от синего контейнера
+
+On the wall inside the mechanic's workshop. = На стене внутри автомастерской.
+
+# Please check: the English text was reworded after this was translated.
+On top of a pile of containers. Can contain a Western Sandblasted Cliffhanger. = На вершине стопки контейнеров. Внутри находился «Western Sandblasted Cliffhanger».
+
+Orange container with jewelry inside. = Оранжевый контейнер с украшениями внутри.
+Can contain a Cypher with a flames livery. = Может содержать «Cypher» с окраской в виде пламени.
+Inside, next to the IBC tank. = Внутри, рядом с резервуаром IBC.
+
+# Please check: the English text was reworded after this was translated.
+Behind the building, across the street from Aunt Zolas Soul Food. = За зданием напротив ресторана «Aunt Zolas Soul Food»
+
+# Please check: the English text was reworded after this was translated.
+In the sawmill, behind the logs. = На лесопилке за бревнами
+
+To the right of the big white building, inside the gated lot, next to a red container. = Справа от большого белого здания, на закрытой территории, рядом с красным контейнером.
+Near the construction workers. = Рядом со строителями.
+
+# Please check: the English text was reworded after this was translated.
+Behind the building, next to some paving stones. = За зданием, рядом с брусчаткой
+
+Behind the citrus store at the gas station. = За магазином цитрусовых на заправке.
+A SCOOP crate with two $1,200 bricks of cocaine. It is also a stop in Boobie Time: don't pick it up during that mission, it glitches and you lose it. = Ящик SCOOP с двумя «кирпичами» кокаина по 1 200 долларов. Это также одна из точек в миссии «Boobie Time»: не подбирайте его во время этой миссии, иначе возникнет глюк, и вы его потеряете.
+Yellow container: use the forklift to move the boxes and open it. = Жёлтый контейнер: переместите ящики с помощью вилочного погрузчика и откройте его.
+Next to the farm machinery. = Рядом с сельскохозяйственной техникой.
+Move the crate with a forklift: cocaine inside. = Переместите ящик с помощью вилочного погрузчика: внутри находится кокаин.
+Tucked a little behind the steps. = Спрятано чуть позади лестницы.
+Next to the row of dumpsters, against the portable building. = Рядом с рядом мусорных контейнеров, у временного здания.
+In the shopping plaza courtyard. = Во дворе торгового центра.
+On the floating platform behind all the containers. = На плавучей платформе позади всех контейнеров.
+In the greenhouse. Can contain cash. = В теплице. Может содержать наличные деньги.
+In the corner of the construction site. = В углу строительной площадки.
+
+# Please check: the English text was reworded after this was translated.
+Behind the truck closest to the building. = Найден за грузовиком, стоящим ближе всего к зданию
+
+A wooden SCOOP crate in a big garage you can enter. = Деревянный ящик SCOOP в большом гараже, в который можно зайти.
+
+# Please check: the English text was reworded after this was translated.
+Three containers, all visible from the road. The workers and security guards will attack you. = Здесь их трое, их всех видно с дороги. Все рабочие и охранники набросятся на вас.
+
+Heavy things block it: clear them with the forklift. = Его загораживают тяжелые предметы: уберите их с помощью вилочного погрузчика.
+
+# Please check: the English text was reworded after this was translated.
+Down the alley behind the building. = Вниз по переулку за зданием
+
+# Please check: the English text was reworded after this was translated.
+Inside the cargo container. = Внутри грузового контейнера
+
+# Please check: the English text was reworded after this was translated.
+On the barge, with sticky bombs inside. = На барже — липкие бомбы.
+
+Push the oil bucket out of the way to reach it. =
+On the tracks behind the boxcars. = На путях за товарными вагонами.
+
+# Please check: the English text was reworded after this was translated.
+Inside, where the drift car is. = Внутри, где стоит дрифт-кар.
+
+# Please check: the English text was reworded after this was translated.
+Open it with the Cut-Off Tool. Can contain medicine. = Откройте его с помощью инструмента «Отрезать». Внутри находится лекарство.
+
+Some stuff is blocking it: move it with a truck or a forklift. = Его что-то загораживает: переместите его с помощью грузовика или вилочного погрузчика.
+Move the object blocking the door. = Уберите предмет, загораживающий дверь.
+Inside Gellhorn International Raceway, behind the charging station. = На территории автодрома «Геллхорн Интернэшнл Рейсвей», за зарядной станцией.
+Move the excavator out of the way to clear the door. = Отодвиньте экскаватор в сторону, чтобы освободить проход к двери.
+A big SCOOP container with beers and a small box of money. = Большой контейнер SCOOP с пивом и небольшая коробка с деньгами.
+
+# Please check: the English text was reworded after this was translated.
+A SCOOP crate between the drone van and the container. = ящик для лопаты между фургоном с дронами и контейнером
+
+# Please check: the English text was reworded after this was translated.
+Close to the white car, between the two buildings. = Рядом с белой машиной, между двумя зданиями
+
+# Please check: the English text was reworded after this was translated.
+Close to the blue building. = Рядом с синим зданием
+
+# Please check: the English text was reworded after this was translated.
+A small box with a speargun inside. = Небольшая коробка с подводным ружьём внутри
+
+Full of weapons and ammunition. = Полный оружия и боеприпасов.
+A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: can contain sticky bombs and Molotov cocktails. = Деревянный ящик SCOOP: его можно разбить, инструмент для разрезания не требуется. Содержимое случайное: может содержать липкие бомбы и коктейли Молотова.
+
+# Please check: the English text was reworded after this was translated.
+Close to the parking lot. Open it with the Cut-Off Tool. = Нужен режущий круг недалеко от автостоянки
+
+To the right of the yellow excavator. = Справа от желтого экскаватора.
+
+# Please check: the English text was reworded after this was translated.
+Many weapons, ammo, frag grenades and body armor. = Много оружия, боеприпасов, осколочных гранат и бронежилетов.
+
+Round the back of the gun shop. Can contain a grenade launcher. = Сзади оружейного магазина. Может содержать гранатомет.
+
+# Please check: the English text was reworded after this was translated.
+Two bags of cocaine, worth $400 each. = 2 пакета кокаина (по 400 долларов каждый)
+
+A small SCOOP crate, not a container: break it open (e.g. with a crowbar), no Cut-Off Tool needed. = Небольшая коробка SCOOP, а не контейнер: разбейте её (например, ломом), инструмент Cut-Off Tool не требуется.
+Open the garage and walk in. = Откройте гараж и войдите внутрь.
+On the 14th floor of the building under construction. = На 14-м этаже строящегося здания.
+Inside the warehouse. Contents are random. = Внутри склада. Содержимое подбирается случайным образом.

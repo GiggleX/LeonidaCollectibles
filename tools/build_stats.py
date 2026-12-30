@@ -1,8 +1,7 @@
 """Writes scripts/lib/leonidacollectibles_stats.luau: the numbers of the game's own vehicle cards (Progress > Vehicles, "Base Model Stats").
 usage: build_stats.py <game folder> <Save Garage engine folder>. Only reads. The numbers are in common.rpf, in plain text (CVehicleBaseRatingsAndEstimatesMap);
 Save Garage's garagedata.py says which model an entry of the list is. The game cuts them to one decimal: Thrax 879.5 is 8.7 on its card.
-Standouts are not in there: the game works theirs out from their parts. They get the numbers of the model they are built on, where
-tools/standout_base.tsv is certain about it; the menu says that these are the base model's."""
+Standouts are not in there: the game works theirs out from their parts, see build_ratings.py."""
 import ast, re, sys, zlib
 import xml.etree.ElementTree as E
 from pathlib import Path
@@ -36,16 +35,9 @@ for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*
     v = base[next(iter(hit))[0]] if len(hit) == 1 else None
     if v is None or odd(v, next(iter(hit))[2]): none.append((m[2], len(hit))); continue
     rows[m[1]] = shown(v)
-standouts = (lib / 'leonidacollectibles_lists.luau').read_text(encoding='utf-8').split('id = "standout"')[1].split('\n{ id = ')[0]
-of = {int(c, 16): k for c, k in (l.split('\t') for l in (Path(__file__).resolve().parent / 'standout_base.tsv').read_text(encoding='utf-8').splitlines() if l[:1] != '#')}
-kind = {k: g for k, _, g in models.values()}; plain, left = len(rows), []
-for m in re.finditer(r'^\{ "([^"]+)",.*?"((?:[^"\\]|\\.)*)"[^\n]*keys = \{([^}]*)\}', standouts, re.M):
-    hit = {of.get(int(k, 16)) for k in re.findall('0x[0-9a-f]+', m[3])}; k = next(iter(hit)) if len(hit) == 1 else None
-    if k not in base or k not in kind or odd(base[k], kind[k]): left.append(m[2]); continue
-    rows[m[1]] = shown(base[k])
 out = ['--!nonstrict', "-- The game's own numbers of each vehicle: speed, acceleration, asphalt handling, off-road handling, strength (of 100), then its off-road and street rating.",
-    '-- Made by tools/build_stats.py from the game (build 1.0.2.1). Standouts (k-) have the numbers of the model they are built on.', '-- Vehicles with the same numbers share one row: less memory.', 'local r = {']
+    '-- Made by tools/build_stats.py from the game (build 1.0.2.1).', '-- Vehicles with the same numbers share one row: less memory.', 'local r = {']
 same = list(dict.fromkeys(tuple(v) for v in rows.values())); out += [f'    {{ {", ".join(map(str, v))} }},' for v in same] + ['}', 'return {']
 out += [f'    ["{k}"] = r[{same.index(tuple(v)) + 1}],' for k, v in rows.items()] + ['}']
 (lib / 'leonidacollectibles_stats.luau').write_text('\n'.join(out) + '\n', encoding='utf-8', newline='\n')
-print(len(rows) - plain, 'of', len(rows) - plain + len(left), 'standouts; without:', left); print(len(base), 'models,', plain, 'of', plain + len(none), 'vehicles with numbers; without:', none)
+print(len(base), 'models,', len(rows), 'of', len(rows) + len(none), 'vehicles with numbers; without:', none)

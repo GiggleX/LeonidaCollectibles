@@ -20,7 +20,10 @@ ALIAS, PICK = {}, {}
 for l in (HERE / 'standout_rows.tsv').read_text(encoding='utf-8').splitlines():
     if l and l[0] != '#': n, kind, v = l.split('\t'); (ALIAS if kind == 'name' else PICK)[n] = v
 heights = [tuple(map(float, h)) for f in lib.glob('leonidacollectibles_*.luau') for h in re.findall(r'^\{ "[^"]+", (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)', f.read_text(encoding='utf-8'), re.M)]
-ground = lambda x, y: min(heights, key=lambda h: math.hypot(h[0] - x, h[1] - y))[2]   # of the closest spot we know
+heights = [h for h in heights if h[2] > 0]   # 0: not known. Below 0: in the water or under the ground
+# Where the closest spot says nothing. The hangars of VCIA: the game itself put the player on the ground beside them, at -2470.2, -44.8, with the middle of the body at 4.5 (live test, 2026-12-30)
+MEASURED = [(-2500, -80, 150, 3.5)]   # x, y, how far around, height of the ground
+ground = lambda x, y: next((g for a, b, r, g in MEASURED if math.hypot(a - x, b - y) < r), None) or min(heights, key=lambda h: math.hypot(h[0] - x, h[1] - y))[2]   # of the closest spot we know
 several, without = [], []
 def row(name):
     if name in PICK: return next(r for r in cars if r['id'] == PICK[name])

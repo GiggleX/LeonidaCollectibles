@@ -1,0 +1,97 @@
+# Names from the game that no rule of game_texts.py finds. A heading says what they are.
+
+## clothing
+Dodos Rising Cap
+Clive's Bucket Hat
+Senator Mask
+LC Cycles Cap
+Aimtru Boonie Hat
+Luchador Mask
+Lucia's Clothes
+Donnie's Aviators
+Stanley Engines Cap
+Sahara Mirage Cap
+
+## items
+Experimental Drug
+Macizo Cigars
+Eris Fresh DSG9 SMG, Maibatsu Tropical Manchez
+Zodiac Nipper .38 Pistol
+Final Chapter Shortstraw Shotgun, Devil's Rope Gauntlet
+Kingpin Heathen Assault Rifle, Progen Royal Ruby Emerus
+La Polilla Negra VF-G1 Assault Rifle, B&G Ark Royal Quantum watch, Canis Black Moth Kamacho
+
+## missions and tasks
+Pool Day
+Flowers for a Lady
+Bad Driver!
+
+## places
+Domestobot
+Benson Rentals
+
+## gangs
+Final Chapter MC
+Kingfishers
+Kolt & Associates
+La Polilla Negra
+PTT Youngin$
+San4San
+The Guardia Brothers
+
+## items
+Dig The Truth + Hollow Earth T-shirts
+Mint 3 Hole Ski Mask
+Magic Mushroom
+Mutated Strawberry
+Pollo Diablo Cap / Taco Bomb Cap
+Gator Skin Cowboy Hat
+Bunny Pajamas
+Skull Mask
+Blue Surgical Gloves
+Trash Man Vest
+Explosive Collar
+Ganado Retro Build
+
+## races and race challenges
+Animal Crackers - Big Pine
+Animal Crackers - Grayson
+Animal Crackers - Ranchers
+Animal Crackers - Redshaw's
+Hit 'n' Run VC - Gloriana Key
+Hit 'n' Run VC - La Perle
+Hit 'n' Run VC - Ocean Beach
+Hit 'n' Run VC - Salton
+Demolition Races
+Dirt Track Races
+Elimination Races
+Keep It PG Races
+Oval Track Races
+Raceway Introduction
+Superbike Races
+Supercar Races
+
+## missions and tasks
+Clock In
+Clock Out
+Ring the Bell!
+Key Lento Yard Sale
+Get Shirley's Rum
+Steal the Scooter
+Donnie's Lost Drugs
+Family Savings
+Port Gellhorn Yard Sale
+No Paws Clause
+This Is a Free Call From...
+Race Against Yago
+Attend Eddie Acosta's Party
+Yasmani's ATM Jobs
+
+## vehicles
+Dre'Quan's Dubsta
+
+## places
+Paper Boys warehouse
+Vice City hospital
+Freddie's Bunker
+Illegal Goods Store

@@ -47,6 +47,7 @@ end
 
 missed.page = { name = "Missables", lines = {}, lists = true } -- lists: always with its chapters on the left
 missed.reached = 1 -- the chapter the player is in
+missed.said = {} -- the names in the player's language, by entry
 missed.seen = false -- the story of this save was read, not of the last one
 missed.known = false -- the story could be read
 missed.count = 0 -- missions done
@@ -57,6 +58,8 @@ missed.trouble = {} -- lines of the data file that are not used, and why
 -- steps: drawn as a timeline, in the order in which things are gone. Only what is still open and not ticked.
 local soon = { id = "x-soon", name = "Timeline", one = "Missable", spots = {}, found = 0, total = 0, placed = false, fixed = true, steps = true, icon = "clock" }
 
+local record = require("leonidacollectibles_slim").kind({ x = 0, y = 0, z = 0, dist = 0, nowhere = true, tag = "any time", state = "open", far = 900, name = "" },
+    { "cat", "name", "real", "kind", "what", "from", "icon", "n", "gate", "last", "closes", "tag", "far" }, #DATA.list)
 local entry = {} -- the id of a line, by its name
 -- Reads the data file. A line with a mistake in it is left out, the rest stays.
 local function build()
@@ -93,16 +96,12 @@ local function build()
             seen[id] = true
             local n = if closes ~= nil then at[closes] else nil
             local cat = missed.cats[if n ~= nil then chapter else ANY]
-            local s = { id = id, name = name, cat = cat, x = 0, y = 0, z = 0, dist = 0, nowhere = true, note = e[5] or "", tag = "", state = "open", far = 900, from = chapter,
+            local s = { id = id, name = name, cat = cat, x = 0, y = 0, z = 0, dist = 0, nowhere = true, tag = "", state = "open", far = 900, from = chapter,
                 kind = if NAMES[kind] ~= nil then kind else "Other", what = e[5] or "", closes = closes, n = n, gate = if n ~= nil then gate(n) else nil, door = if n ~= nil and e.door ~= nil then gate(at[e.door]) else nil, last = if n ~= nil then gate(n) else nil, opens = e.opens, clock = e.clock, spot = e.spot, inside = e.during ~= nil, till = e.till,
                 side = if n == nil and closes ~= nil then DATA.side[closes] else nil,
                 real = name, plain = e.plain, who = e.who, glitch = e.glitch, unsure = e.unsure, doubt = e.doubt, worn = e.worn, wait = e.wait, link = e.link, post = e.post, part = e.part, steps = DATA.steps[id], item = e.item, done = e.done, task = e.task, all = e.all, eaten = e.eaten, order = i }
             s.icon = ICONS[s.kind]
-            local all = s -- its table has room for all these fields, and most are empty: only the ones it has are kept
-            s = {}
-            for field, value in pairs(all) do
-                s[field] = value
-            end
+            s = record(s)
             table.insert(cat.spots, s)
             table.insert(missed.spots, s)
         end
@@ -177,39 +176,49 @@ end
 local function off(): boolean
     return host.set.story == false
 end
+-- In the player's language too.
 local function masked(text: string): string
     return if host.mask ~= nil then host.mask(text) else text
 end
--- short: without what the menu shows in boxes of its own (the steps, what is uncertain).
+local function english(text: string): string
+    return text
+end
+-- The words around an entry's own text: in the player's language only if that text is. Half a sentence in each helps nobody.
+local function words_of(s: any)
+    local L = host.L
+    return if L ~= nil and L(s.what) ~= s.what then L else english
+end
+-- All of it; short: without what the menu shows in boxes of its own (the steps, what is uncertain).
 local function about(s: any, short: any): string
-    local out = ""
+    local out, L = "", words_of(s)
     if off() then
-        out = if s.state == "closed" then "Closed. " elseif s.closes ~= nil then "Closes later in the story. " else ""
+        out = if s.state == "closed" then L("Closed.") .. " " elseif s.closes ~= nil then L("Closes later in the story.") .. " " else ""
     elseif s.state == "closed" then
-        out = "Closed with " .. called(s.closes) .. ". " .. (if s.wait ~= nil then "If you have it, tick it by hand. " else "")
-        return out .. (if short and s.steps ~= nil then "" else s.what)
+        out = string.format(L("Closed with %s."), called(s.closes)) .. " " .. (if s.wait ~= nil then L("If you have it, mark it as collected.") .. " " else "")
+        return out .. (if short and s.steps ~= nil then "" else masked(s.what))
     elseif s.closes ~= nil then
         -- the row says in how many missions it closes, this says with which
-        out = (if s.inside then "In " else "Before ") .. (if s.till ~= nil then s.till else called(s.closes)) .. ". "
+        out = string.format(L(if s.inside then "In %s." else "Before %s."), if s.till ~= nil then L(s.till) else called(s.closes)) .. " "
     elseif s.from > 1 then
-        out = "From chapter " .. s.from .. ". "
+        out = string.format(L("From chapter %d."), s.from) .. " "
     end
     if s.who ~= nil then
-        out ..= (if s.who == "both" then "Jason and Lucia" else s.who) .. ". "
+        out ..= L(if s.who == "both" then "Jason and Lucia" else s.who) .. ". "
     end
     if s.glitch then
-        out ..= "Needs a glitch. "
+        out ..= L("Needs a glitch.") .. " "
     end
     if short then
         return out .. (if s.steps ~= nil then "" else masked(s.what))
     end
     out ..= masked(s.what)
-    local doubt = if s.unsure then " Not certain: " .. masked(s.doubt) else ""
-    return out .. (if #out + #doubt > 200 then " (Not certain.)" else doubt)
+    local doubt = if s.unsure then " " .. L("Not certain:") .. " " .. masked(s.doubt) else ""
+    return out .. (if #out + #doubt > 200 then " " .. L("(Not certain.)") else doubt)
 end
 function missed.text(s: any): string
     return about(s, true)
 end
+missed.whole = about
 
 -- Does the game have a record of it?
 local function every(list, ok): boolean
@@ -366,14 +375,14 @@ function missed.look()
         s.state, s.tag, s.far = "open", "any time", 900
         if s.n ~= nil then
             if s.part ~= nil and host.read("highestmedal", 0, s.part) >= 1 or s.part == nil and done[s.n] then
-                s.state, s.tag, s.far = "closed", if s.wait ~= nil then "not ticked" else "closed", 999
+                s.state, s.tag, s.far = "closed", if s.wait ~= nil then "not marked" else "closed", 999
             else
                 s.gate = if s.door ~= nil and not past[s.door] then s.door else s.last -- the door is shut, and it is still open: until it closes
                 s.far, s.about = ahead(s.gate)
                 s.tag = if s.far == 0 then (if s.about then "may be next" else "closes next") else "closes in " .. (if s.about then "~" else "") .. s.far
             end
         elseif s.side ~= nil and host.read("highestmedal", 0, s.side) >= 1 then
-            s.state, s.tag, s.far = "closed", if s.wait ~= nil then "not ticked" else "closed", 999
+            s.state, s.tag, s.far = "closed", if s.wait ~= nil then "not marked" else "closed", 999
         end
         if s.opens ~= nil then
             local now_open = is_done(s.opens)
@@ -381,8 +390,7 @@ function missed.look()
             s.since = s.since or s.fresh -- it opened while playing, so a limit in game time still counts
             s.ready = now_open
         end
-        s.note = about(s)
-        s.name = if off() and s.plain ~= nil then s.plain else s.real
+        s.name = if off() and s.plain ~= nil then (if host.L ~= nil then host.L(s.plain) else s.plain) else missed.said[s] or s.real
     end
     missed.fill()
 end
@@ -455,7 +463,7 @@ function missed.fill()
         else
             local hint = if c == ANY then "One chance each, but no closing point." else "What closes in this chapter, the soonest first. The number is how many story missions you have left, at the least."
             if gone > 0 then
-                hint ..= " " .. gone .. " closed without a tick: tick those you have."
+                hint ..= " " .. gone .. " closed and not marked: mark those you have."
             end
             if later > 0 then
                 hint ..= " " .. later .. " more in later chapters."
@@ -520,7 +528,7 @@ local function stop(text) -- a name can end in ! or ?
 end
 -- For a message: what kind of thing it is, for whom, and what to do, in at most two sentences.
 local function brief(s: any): string
-    local what = if host.mask ~= nil then host.mask(s.what) else s.what
+    local what = masked(s.what)
     local out, n = "", 0
     for one in string.gmatch(what .. " ", "(.-[%.!%?])%s+") do
         if n < 2 and (n == 0 or #out + #one < 200) then
@@ -531,12 +539,13 @@ local function brief(s: any): string
         end
     end
     out = if out ~= "" then out else what
-    return if s.unsure and #out + #s.doubt < 260 then out .. " Not certain: " .. masked(s.doubt) else out
+    return if s.unsure and #out + #s.doubt < 260 then out .. " " .. words_of(s)("Not certain:") .. " " .. masked(s.doubt) else out
 end
 local ONE = { Mission = "mission", Stat = "stat upgrade", Weapon = "weapon", Vehicle = "vehicle", Clothing = "clothing", Animal = "animal" }
 local function sort_of(s: any): string
-    local who = if s.who == "both" then "Jason and Lucia" else s.who
-    local kind = ONE[s.kind]
+    local L = words_of(s)
+    local who = if s.who == "both" then L("Jason and Lucia") elseif s.who ~= nil then L(s.who) else nil
+    local kind = if ONE[s.kind] ~= nil then L(ONE[s.kind]) else nil
     return if kind ~= nil and who ~= nil then " (" .. kind .. ", " .. who .. ")" elseif kind ~= nil or who ~= nil then " (" .. (kind or who) .. ")" else ""
 end
 local function now_possible(): boolean
@@ -546,7 +555,7 @@ local function now_possible(): boolean
             s.fresh = nil
         elseif s.fresh and s.clock ~= nil then
             s.fresh = nil
-            host.notify(stop(s.name) .. " " .. (if host.mask ~= nil then host.mask(s.clock) else s.clock), "Now possible", s)
+            host.notify(stop(s.name) .. " " .. masked(s.clock), "Now possible", s)
             host.log("missables: now possible: " .. s.id)
             return true
         end
@@ -558,7 +567,7 @@ local function now_possible(): boolean
         end
     end
     if #names > 0 then
-        local list = table.concat(names, ", ", 1, math.min(4, #names)) .. (if #names > 4 then " and " .. #names - 4 .. " more" else "")
+        local list = table.concat(names, ", ", 1, math.min(4, #names)) .. (if #names > 4 then string.format(if host.L ~= nil then host.L(" and %d more") else " and %d more", #names - 4) else "")
         host.notify(stop(list) .. (if #names == 1 then " " .. brief(about) else ""), "Now possible", about)
         host.log("missables: now possible: " .. list)
     end
@@ -571,14 +580,14 @@ function missed.about(s: any)
     local job = if off() or s.kind ~= "Mission" then nil else JOBS(s.real)
     for _, l in ipairs(if job ~= nil then { { "Where", job.place }, { "Start", job.how }, { "Time", job.time } } else {}) do
         if l[2] ~= nil then
-            table.insert(out, { l[1], if host.mask ~= nil then host.mask(l[2]) else l[2] })
+            table.insert(out, { l[1], masked(l[2]) })
         end
     end
     if s.opens ~= nil and not s.ready and not off() then
         table.insert(out, { "After", called(s.opens) })
     end
     if s.clock ~= nil then
-        table.insert(out, { "Time limit", if host.mask ~= nil then host.mask(s.clock) else s.clock })
+        table.insert(out, { "Time limit", masked(s.clock) })
     end
     if s.link ~= nil then
         local short = missed.short(s.link)
@@ -616,10 +625,10 @@ function missed.notes(s: any)
         table.insert(out, one)
     end
     if missed.unsure(s) then
-        table.insert(out, { "!", "Ticked, but not certain", "The mod ticked this one from a record of the game that fits, but nobody has seen it work yet. Not right? Take the tick away: the mod won't set it again." })
+        table.insert(out, { "!", "Marked as collected, but not certain", "The mod marked this one as collected from a record of the game that fits, but nobody has seen it work yet. Not right? Remove it from Collected: the mod won't mark it again." })
     end
     if s.wait ~= nil and missed.reached < s.wait and not host.found[s.id] then
-        table.insert(out, { "i", false, "Not ticked by itself before chapter 2. You can tick it by hand." })
+        table.insert(out, { "i", false, "Not marked automatically before chapter 2. You can mark it as collected yourself." })
     end
     return out
 end
@@ -696,10 +705,19 @@ function missed.warn(dt: number)
         told[first.gate .. "!"] = true
     end
     pause = 20
-    local list = names[1] .. ": " .. brief(first) .. (if #names > 1 then " Also: " .. table.concat(names, ", ", 2) else "") .. (if more > 0 then " and " .. more .. " more" else "")
-    host.notify((if off() then "Something " .. (if first.far == 0 then (if first.about then "may close" else "closes") .. " with your next mission. "
-        else "closes in " .. (if first.about then "about " else "") .. first.far .. (if first.far == 1 then " mission. " else " missions. ")) elseif first.far == 0 then called(name) .. (if first.about then " may be" else " is") .. " your next mission. " else called(name) .. " is " .. (if first.about then "about " else "") .. first.far .. (if first.far == 1 then " mission" else " missions") .. " away. ")
-        .. "Still open: " .. (if string.find(list, "[%.!%?]$") ~= nil then list else list .. "."), if first.far == 0 then "Last chance" else "Closing soon", first)
+    local L, n = words_of(first), first.far
+    local list = names[1] .. ": " .. brief(first) .. (if #names > 1 then " " .. L("Also:") .. " " .. table.concat(names, ", ", 2) else "") .. (if more > 0 then string.format(L(" and %d more"), more) else "")
+    local lead = nil
+    if off() then
+        lead = if n == 0 then L(if first.about then "Something may close with your next mission." else "Something closes with your next mission.")
+            else string.format(L(if n == 1 then (if first.about then "Something closes in about %d mission." else "Something closes in %d mission.")
+                elseif first.about then "Something closes in about %d missions." else "Something closes in %d missions."), n)
+    else
+        lead = if n == 0 then string.format(L(if first.about then "%s may be your next mission." else "%s is your next mission."), called(name))
+            else string.format(L(if n == 1 then (if first.about then "%s is about %d mission away." else "%s is %d mission away.")
+                elseif first.about then "%s is about %d missions away." else "%s is %d missions away."), called(name), n)
+    end
+    host.notify(lead .. " " .. L("Still open:") .. " " .. (if string.find(list, "[%.!%?]$") ~= nil then list else list .. "."), if first.far == 0 then "Last chance" else "Closing soon", first)
     host.log("missables: " .. name .. ", " .. first.far .. " missions away: " .. list)
 end
 

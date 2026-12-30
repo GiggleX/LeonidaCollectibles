@@ -24,18 +24,18 @@ local function type_of(s)
         GROUPS[id].of = nil
     end
     local names = GROUPS[id].names
-    return names[types[id][s.id] or #names]
+    return names[types[id][s[1] or s.id] or #names]
 end
 local FIXED = { vehicle = KINDS.names, standout = GROUPS.standout.names, weapon = GROUPS.weapon.names, variant = GROUPS.variant.names, animal = GROUPS.animal.names }
 
 folds.ids = { "waink", "race", "challenge", "stunt", "vehicle", "standout", "weapon", "variant", "animal", "watch" } -- each with its switch in the settings, as "card"
 local BY = {
     vehicle = function(s)
-        return KINDS.names[KINDS.of[s.id] or #KINDS.names]
+        return KINDS.names[KINDS.of[s[1] or s.id] or #KINDS.names]
     end,
     standout = type_of, weapon = type_of, variant = type_of, animal = type_of,
     watch = function(s) -- the brand
-        return string.match(s.name, "^(%S+)")
+        return string.match(folds.english[s] or s.name, "^(%S+)")
     end,
     stunt = function(s)
         return KIND[s.cat.id][1]
@@ -44,7 +44,7 @@ local BY = {
         return string.match(s.note or "", "^Set: ([^.]+)")
     end,
     waink = function(s)
-        return s.group or folds.group(s.name)
+        return s.group or folds.group(folds.english[s] or s.name)
     end,
     race = function(s)
         return s.group
@@ -59,10 +59,10 @@ function folds.group(name)
     return WAINK[string.match(name or "", "^%a+")]
 end
 -- Words of a list that has groups, not sets.
-local GROUP = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By group", ["All cards"] = "One list", ["Card set, %d of %d found"] = "Group, %d of %d done" }
-local TYPE = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By type", ["All cards"] = "All", ["Card set, %d of %d found"] = "Group, %d of %d found" }
+local GROUP = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By group", ["All cards"] = "One list", ["Card set, %d of %d collected"] = "Group, %d of %d done" }
+local TYPE = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By type", ["All cards"] = "All", ["Card set, %d of %d collected"] = "Group, %d of %d collected" }
 local WORDS = { vehicle = TYPE, standout = TYPE, weapon = TYPE, variant = TYPE, animal = TYPE, watch = TYPE, waink = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By group", ["All cards"] = "All places",
-    ["Card set, %d of %d found"] = "Group, %d of %d found" }, race = GROUP, challenge = GROUP, stunt = GROUP }
+    ["Card set, %d of %d collected"] = "Group, %d of %d done" }, race = GROUP, challenge = GROUP, stunt = GROUP }
 function folds.say(cat, text)
     return cat ~= nil and WORDS[cat.id] ~= nil and WORDS[cat.id][text] or text
 end
@@ -75,7 +75,9 @@ function folds.about(head)
     end
     return head.name == "Peewees Billboards" and "Only there once you have seen the Snapmatic post." or nil
 end
+folds.english = {} -- the English names of entries that are shown in another language
 local groups = {} -- by list: { order, by name }
+local opened = {} -- by list, for those that are not in groups: the names of the headings that are open
 folds.last = nil -- the entry the player is on: it stays picked when the list is made again
 folds.off = {} -- lists the player wants without sets
 
@@ -87,15 +89,26 @@ local function of(cat)
     local g = groups[cat.id]
     if g == nil then
         g = { order = {}, by = {} }
+        local low, high = math.huge, 0
         for _, s in ipairs(cat.spots) do
             local name = BY[cat.id](s) or "?"
             local head = g.by[name]
             if head == nil then
-                head = { id = "x-fold-" .. name, head = true, fold = true, open = false, name = name, cat = cat, nowhere = true, spots = {}, kind = cat.kinds and s.cat or nil }
+                head = { id = "x-fold-" .. name, head = true, fold = true, open = opened[cat.id] ~= nil and opened[cat.id][name] == true, name = name, cat = cat, nowhere = true, spots = {}, kind = cat.kinds and s.cat or nil }
                 g.by[name] = head
                 table.insert(g.order, head)
+                head.no = #g.order
             end
             table.insert(head.spots, s)
+            low, high = math.min(low, s[2] or -1), math.max(high, s[2] or 0)
+        end
+        if low >= 0 and high >= low and #g.order < 256 then -- which heading each entry has, by where its place starts: to work it out again costs too much for hundreds
+            g.low, g.no, g.all = low, buffer.create((high - low) / 20 + 1), table.clone(g.order)
+            for _, head in ipairs(g.order) do
+                for _, s in ipairs(head.spots) do
+                    buffer.writeu8(g.no, (s[2] - low) / 20, head.no)
+                end
+            end
         end
         if FIXED[cat.id] ~= nil then
             g.order = {}
@@ -110,21 +123,41 @@ local function of(cat)
     return g
 end
 
+-- The menu closed: the headings of all lists but this one (or nil) go, and are made again when they are needed.
+function folds.rest(cat)
+    for id, g in pairs(groups) do
+        if cat == nil or id ~= cat.id then
+            opened[id] = {}
+            for name, head in pairs(g.by) do
+                opened[id][name] = head.open or nil
+            end
+            if folds.last ~= nil and folds.last.fold and folds.last.cat.id == id then
+                folds.last = nil
+            end
+            groups[id] = nil
+        end
+    end
+end
+
 -- Puts the headings into a list that is filtered and sorted already. The counts are of the whole set, whatever the filter;
 -- a set without an entry to show is left out, and only an open one shows its entries. Card sets: the fewest missing come first, full ones last. The others stay where they are.
 -- Gives back where the entry that was picked is now; if it is gone, the one that took its place in the set.
 function folds.rows(cat, list, found)
     local g, mine = of(cat), {}
     for _, s in ipairs(list) do
-        local head = g.by[BY[cat.id](s) or "?"]
-        mine[head] = mine[head] or {}
-        table.insert(mine[head], s)
+        local head = if g.no ~= nil then g.all[buffer.readu8(g.no, (s[2] - g.low) / 20)] else g.by[BY[cat.id](s) or "?"]
+        local own = mine[head]
+        if own == nil then
+            own = {}
+            mine[head] = own
+        end
+        own[#own + 1] = s
     end
     table.clear(list)
     for _, head in ipairs(g.order) do
         head.n, head.all, head.next = 0, #head.spots, nil
         for _, s in ipairs(head.spots) do
-            head.n = head.n + (found[s.id] == true and 1 or 0)
+            head.n = head.n + (found[s[1] or s.id] == true and 1 or 0)
         end
         head.part, head.value = head.n / head.all, head.n .. "/" .. head.all
     end
@@ -185,7 +218,7 @@ function folds.count(s, found)
     end
     local spots, n = of(list_of(s)).by[name].spots, 0
     for _, o in ipairs(spots) do
-        n = n + (found[o.id] == true and 1 or 0)
+        n = n + (found[o[1] or o.id] == true and 1 or 0)
     end
     return name, n, #spots
 end

@@ -176,8 +176,16 @@ end, button_width = function(h: number, id: string): number
     a = x.index('        teleport = function(s: any): string?\n'); b = x.index('        end,\n', a) + len('        end,\n')
     x = x[:a] + '        teleport = function(s: any): string? -- it is only made further down\n            return parts.go_there(s)\n        end,\n' + x[b:]
     put('parts.notice.hidden = parts.box.is_hidden\n', '''function parts.go_there(s: any): string?
-    return parts.teleport.go(s.x, s.y, s.z, function(there: boolean)
-        log((if there then "teleported to " else "no teleport, the place did not load: ") .. s.id)
+    return parts.teleport.go(s.x, s.y, if s.z == 0 then parts.added.heights[s.id] or 0 else s.z, function(there: boolean, how: any) -- 0: its height is not known
+        if there and how then
+            log("teleport: back where it started, from " .. s.id)
+        elseif not there and how then
+            log(string.format("teleport: no ground at %s, fell %.1f m, going back", s.id, how))
+            UI.notify(L("There is no ground at this place, so you go back to where you were."), { title = L("Teleport") })
+            return
+        else
+            log((if there then "teleported to " else "no teleport, the place did not load: ") .. s.id)
+        end
         if not there then
             UI.notify(L("The place did not load, so you stay where you are."), { title = L("Teleport") })
         end

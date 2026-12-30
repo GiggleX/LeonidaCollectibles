@@ -8,7 +8,7 @@ from minilua import Lua, Table as T
 def one(r): return r[0] if isinstance(r, list) else r
 src = whole(HERE.parent / 'scripts').replace('\t', '    ')
 i = src.index('function parts.mark(s: Spot)'); code = src[i:src.index('\nend\n', src.index('function parts.locked')) + 5]
-code = re.sub(r'\(s: (?:any|Spot)\)', '(s)', re.sub(r'\): (?:string\?|boolean)', ')', code)).replace('local own: any', 'local own')
+code = re.sub(r'\(s: (?:any|Spot)\)', '(s)', re.sub(r'\): (?:string\?|boolean)', ')', code)).replace('local own: any', 'local own').replace('(s :: any)', 's')
 def world(manual=False, recorded=True, read=True, ticked=(), found=(), unsure=(), sure=False, likely=False):
     p = T(linked=T(loose=T(), group=lambda i: T(['w1', 'w2']) if i in ('w1', 'w2') else None), unsure=T(**{i: True for i in unsure}), is_read=lambda i: read, recorded=lambda s: recorded, missed=T(certain=lambda s: sure, unsure=lambda s: likely))
     g = dict(parts=p, set=T(manual=manual), ticked=T(**{i: True for i in ticked}), found=T(**{i: True for i in found}), string=T(gmatch=lambda s, _: iter([[w] for w in re.findall(r'[A-Za-z]+', s)])), ipairs=lambda t: iter([[k, t.get(k)] for k in range(1, t.n() + 1)]))

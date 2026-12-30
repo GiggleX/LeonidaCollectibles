@@ -51,7 +51,7 @@ end
 -- The first page: what still counts for 100%, the closest to done first.
 ''')
     # Counts that are on no page any more, but still go up "since last time" and in a session.
-    put('    table.insert(PAGES, 1, next_page)\n', '''    parts.unlisted = { name = "", lines = { { name = "Trading Cards", cat = "card", hint = "Every single card." }, { name = "Gold Doubloons", cat = "doubloon", hint = "Most of them are under water." } } } :: any
+    put('    table.insert(PAGES, 1, next_page)\n', '''    parts.unlisted = { name = "", lines = { { name = "Trading Cards", cat = "card", hint = "Every single card." } } } :: any
     table.insert(PAGES, 1, next_page)
 ''')
     put('    table.insert(PAGES, parts.trophies.page)\n', '')
@@ -93,13 +93,13 @@ end
     # the missions
     put('for _, cat in ipairs(parts.clothes.lists) do\n    by_id[cat.id] = cat\n', 'for _, cat in ipairs(parts.missions.cats) do\n    by_id[cat.id] = cat\n    PINS.names[cat.id] = L(cat.name)\nend\nfor _, cat in ipairs(parts.clothes.lists) do\n    by_id[cat.id] = cat\n')
     put('        elseif open_cat.wear ~= nil then\n            parts.clothes.rows(', '        elseif open_cat.missions then\n            parts.missions.rows(open_cat, filter, list)\n        elseif open_cat.wear ~= nil then\n            parts.clothes.rows(')
-    put('    parts.missed.use({ set = set, found = found, log = log, F = F, spot = parts.spot_of, task = function', '''    parts.missions.use({ found = found, set = set, F = F, task = function(id: number): boolean
+    put('    parts.missed.use({ set = set, found = found, log = log, F = F, spot = parts.spot_of, task = function', '''    parts.missions.use({ found = found, set = set, F = F, L = L, task = function(id: number): boolean
         local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", id)
         return ok and type(flags) == "number" and bit32.band(flags, 0x80) ~= 0
     end, read = function(base: any, qualifier: any, owner: any): number
         return math.max(parts.mark_value({ base, hash(qualifier), hash(owner), 1 }), stat(base, qualifier, owner) or 0)
     end })
-    parts.missed.use({ set = set, found = found, log = log, F = F, spot = parts.spot_of, name = parts.missions.name, mask = parts.missions.mask, task = function''')
+    parts.missed.use({ set = set, found = found, log = log, F = F, L = L, spot = parts.spot_of, name = parts.missions.name, mask = parts.missions.say, task = function''')
     put('    parts.story_age += 1\n    if parts.story_age >= 10 then\n', '''    parts.story_age += 1
     if parts.story_age == 9 or parts.story_age > 10 then -- the missions in a tick of their own, but for the first time
         parts.safe("missions", parts.missions.look)
@@ -188,9 +188,9 @@ PAGES = [   # what is on which page. +: 100% needs it, -: it does not
     ("Crime", "+Gang Operations +Bank Jobs +Payday Loan Jobs +Smash 'n' Grabs +Stick Ups +Vaults Hit +Narcotics Fenced +Jewelry Fenced +Marked Bills +Vehicles Fenced -Drug Labs -Kitty Litter Labs"),
     ("Activities", "+Races Won +Race Challenges +Drone Trials +Stunts +Shooting Ranges +Video Games +Pool +Mini Golf +Hoops +Challenges +Meditation Spots -Gym Memberships"),
     ("Vehicles & Weapons", "+Vehicles +Weapons -Standout Vehicles -Weapon Variants -Wyman's Cars -Garages"),
-    ("Nature & Sea", "+Animals +Bret's Decks +Underwater Finds +Kenton's Treasures -Fish Species -Fishing Spots -Kenton's Dive Sites -Ocio Wreck -Messages in a Bottle -Meteorites -Kirk's Effigies"),
+    ("Nature & Sea", "+Animals +Bret's Decks +Underwater Finds +Kenton's Treasures -Fish Species -Kenton's Dive Sites -Ocio Wreck -Messages in a Bottle -Gold Doubloons"),
     ("Collectibles", "+Card Sets +Magazines & Books +Styles +Flamingos +Playlists +WAiNK Locations -Luxury Watches -Book Swaps -Ahol Street Art -1010 Murals -No Flusher Tags"),
-    ("Misc", "*Arcade Machines *SCOOP Containers *Safes With a Code *Other Safes *Towable ATMs *Drive-Throughs *Secrets & Easter Eggs"),   # *: counts for nothing
+    ("Misc", "*Arcade Machines *SCOOP Containers *Safes With a Code *Other Safes *Towable ATMs *Drive-Throughs *Fishing Spots *Kirk's Effigies *Meteorites *Secrets & Easter Eggs"),   # *: counts for nothing
 ]
 def lines(x, once):
     x = once(x, 'hint = "Opens after Credit Check in chapter 3."', 'hint = "Opens later in the story."')   # no mission names
@@ -205,10 +205,13 @@ def lines(x, once):
     head, rest = x[:x.index('return {')], x[x.index('return {'):]; more = rest[rest.index('{ name = "More", lines = {'):]
     all_ = {}
     for l in re.findall(r'^        (\{ name = "(?:[^"]+)".*\}),$', rest, re.M): all_[re.match(r'\{ name = "([^"]+)"', l)[1]] = l
-    for k in ('Secrets & Easter Eggs', 'Safes With a Code', 'Other Safes', 'SCOOP Containers', 'Fishing Spots', 'Book Swaps', 'Towable ATMs', 'Garages', "Kenton's Dive Sites", "Wyman's Cars", "Kirk's Effigies"):
-        assert k in more; all_[k] = once(all_[k], '{ name', '{ more = true, name')   # a session counts them, "since last time" does not
+    for k in ('Secrets & Easter Eggs', 'Safes With a Code', 'Other Safes', 'SCOOP Containers', 'Fishing Spots', 'Book Swaps', 'Towable ATMs', 'Garages', "Kenton's Dive Sites", "Wyman's Cars", "Kirk's Effigies", "Meteorites"):
+        assert k in more or k == "Meteorites"; all_[k] = once(all_[k], '{ name', '{ more = true, name')   # a session counts them, "since last time" does not
     all_['Card Sets'] = once(all_['Card Sets'], '"Card Sets",', '"Trading Cards", since = "Card Sets", units = { "sets", "cards" },').replace('Complete sets of trading cards.', 'Every single card.')
-    all_["Kenton's Treasures"] = once(all_["Kenton's Treasures"], '"Kenton\'s Treasures",', '"Gold Doubloons", since = "Kenton\'s Treasures", units = { "sets", "doubloons" },').replace('Complete treasure sets for Kenton.', 'Most of them are under water.')
+    all_["Kenton's Treasures"] = once(all_["Kenton's Treasures"], 'cat = "doubloon"', 'cat = "dive"')
+    import fishing; all_['Fishing Spots'] = fishing.LINE
+    all_['Gold Doubloons'] = '{ name = "Gold Doubloons", of = 99, cat = "doubloon", hint = "Most of them are under water." }'
+    all_["Kirk's Effigies"] = '{ more = true, name = "Kirk\'s Effigies", of = 3, cat = "kirk", hint = "Nine carvings in Pelican Valley. Any three are enough to finish Kirk\'s search." }'
     all_['Secrets & Easter Eggs'] = once(all_['Secrets & Easter Eggs'], '"Secrets & Easter Eggs",', '"Secrets & Easter Eggs", short = "Secrets",')
     all_['WAiNK Locations'] = once(all_['WAiNK Locations'], '"WAiNK Locations",', '"WAiNK Locations", short = "WAiNK",')
     all_['Video Games'] = once(once(all_['Video Games'], 'cat = "arcade"', 'cat = "videogame"'), 'Play each arcade game.', 'Play each arcade game once.')
@@ -231,7 +234,7 @@ def lines(x, once):
             assert ('pct = ' in l) == (mark == '+'), name
             out.append('        ' + l.replace('{ ', '{ ' + g + ', ', 1) + ',')
         out.append('    } },')
-    left = set(all_) - used; assert left == {'Closest To You', 'Stunt Jumps', 'Base Jumps', 'Under the Bridge', 'Knife Flights', 'All Stunts', 'Trading Cards', 'Gold Doubloons', 'Books & Comics'}, left
+    left = set(all_) - used; assert left == {'Closest To You', 'Stunt Jumps', 'Base Jumps', 'Under the Bridge', 'Knife Flights', 'All Stunts', 'Trading Cards', 'Books & Comics'}, left
     return head + '\n'.join(out) + '\n} :: { any }\n'
 
 def trophies(x, once):   # story trophies and hints without what the story gives away, while it is hidden

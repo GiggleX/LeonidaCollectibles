@@ -4,6 +4,7 @@ Also makes the places of the weapon variants (leonidacollectibles_places.luau), 
 With the JPEG folder, only pictures that exist there are named. Places, texts: Open GTA 6 Map (CC BY 4.0)."""
 import json, math, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from better_english import better
 lib, rows_file, todo = map(Path, sys.argv[1:4])
 have = {p.stem for p in Path(sys.argv[4]).glob('*.jpg')} if len(sys.argv) > 4 else None
 OUT = Path(__file__).resolve().parent.parent / 'scripts/lib'
@@ -76,6 +77,11 @@ def no_codes(t):
     keep = [x for x in re.split(r'(?<=[.!?])\s+|;\s*', t) if not re.fullmatch(rf"(?:(?:the|a|an|one|two|three|four|five|members?|reports?|safe|garage|barn|door|vault|code|codes|combination|combo|password|computer|is|are|of|or|and|in)\b|{part}|[\s:,.()'~-])+", x, re.I) or not re.search(part, x)]
     t = re.sub(part, '****', ' '.join(keep))
     return re.sub(r'(password:?\s*)[A-Z]{4,}\b', r'\1****', t).strip()
+# Mixed up in the source: the game's own description of these four places says it the other way round
+GAME = {'r-03aa7058': ('Small bank with', 'Large bank with'),
+    'r-1dcac6d7': ('Large bank with', 'Small bank with'),
+    'r-16ac21b3': ('Large, low-end jewelry store with a range of merchandise.', 'Large, high-end jewelry store with luxury pieces for wealthy clientele.'),
+    'r-827f773c': ('Large, high-end jewelry store with luxury pieces for wealthy clientele.', 'Large, low-end jewelry store with a range of merchandise.')}
 cards, pics, seen = [], [], set()
 for lid, spots in lists.items():
     n = p = t = 0
@@ -84,6 +90,8 @@ for lid, spots in lists.items():
         clue = (r.get('description') or '').translate(PLAIN).strip()
         clue = no_codes(clue)
         if DULL.match(clue) or words(clue) in (words(s['name']), words(s['note'])): clue = ''
+        clue = better(clue)
+        if s['id'] in GAME: a, b = GAME[s['id']]; assert a in clue; clue = clue.replace(a, b)
         pic = re.sub(r'[^A-Za-z0-9-]', '_', s['id']) if r.get('screenshot') else None
         if pic: pics.append((r['screenshot'], pic))
         if pic and have is not None and pic not in have: pic = None
@@ -95,7 +103,7 @@ for lid, spots in lists.items():
 half = (len(cards) + 1) // 2
 for k, part in enumerate((cards[:half], cards[half:]), 1):
     f = OUT / f'leonidacollectibles_cards{k}.luau'
-    f.write_text('-- Made by tools/build_cards.py. One text, a line for each spot: its id, "+" with a picture or "-" without, then the clue. Small ones take twice the memory.\n-- Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0, shortened in places.\nreturn { text = "\\n' + ''.join(part) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
+    f.write_text('-- Made by tools/build_cards.py. One text, a line for each spot: its id, "+" with a picture or "-" without, then the clue. Small ones take twice the memory.\n-- Texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0, shortened and reworded in places.\nreturn { text = "\\n' + ''.join(part) + '" } :: { [string]: string }\n', encoding='utf-8', newline='\n')
     print(f.name, f.stat().st_size, 'bytes')
 dedupe = {}
 for a, b in pics: dedupe.setdefault(b, a)

@@ -25,9 +25,9 @@ def test_before_the_map_is_there():
     e = load('leonidacollectibles_extras'); e.get('lines')(T(), T(complete=False, hide_extras=True)); e.get('map')()
 def test_keys():   # the rows of the menu's own keys: behind the other shortcuts, each with the choice it starts with
     b = load('leonidacollectibles_binds'); l = T([T(id='a'), T(id='icons_pad'), T(id='size')]); b.get('add')(l); r = vals(l); ids = [x.get('id') for x in r]
-    assert ids[:4] == ['a', 'icons_pad', 'extra_key', 'extra_pad'] and ids[-1] == 'size' and len(ids) == 27 and 'map_list_pad' in ids
-    start = {x.get('id'): x.get('start') for x in r[2:-1]}; assert start == dict(extra_key='F', extra_pad='Y', alt_key='SPACE', alt_pad='X', map_key='M', map_list_pad='LT', show_key='V', show_pad='View', sets_key='G', sets_pad='RS', next_key='N', next_pad='RS', reveal_key='R', reveal_pad='RS', code_key='C', code_pad='LS', copy_key='L', copy_pad='RS', left_key='Q', right_key='E', tele_key='T', tele_pad='X', teleport_key='T', teleport_pad='RT')
-    for x in r[2:-1]: c = [vals(q) for q in vals(x.get('choices'))]; assert x.get('start') in [q[0] for q in c] and c[-1] == ['off', 'Off'] and (x.get('spoils') is True) == x.get('id').startswith('tele') and len(c) == (17 if x.get('id').endswith('key') else 8), x.get('id')
+    assert ids[:4] == ['a', 'icons_pad', 'extra_key', 'extra_pad'] and ids[-1] == 'size' and len(ids) == 29 and 'map_list_pad' in ids
+    start = {x.get('id'): x.get('start') for x in r[2:-1]}; assert start == dict(extra_key='F', extra_pad='Y', alt_key='SPACE', alt_pad='X', map_key='M', map_list_pad='LT', show_key='V', show_pad='View', sets_key='G', sets_pad='RS', next_key='N', next_pad='RS', reveal_key='R', reveal_pad='RS', code_key='C', code_pad='LS', copy_key='L', copy_pad='RS', left_key='Q', right_key='E', tele_key='T', tele_pad='X', flip_key='N', flip_pad='X', teleport_key='T', teleport_pad='RT')
+    for x in r[2:-1]: c = [vals(q) for q in vals(x.get('choices'))]; assert x.get('start') in [q[0] for q in c] and c[-1] == ['off', 'Off'] and (x.get('spoils') is True) == x.get('id').startswith('tele') and len(c) == (17 if x.get('id').endswith('key') else 6 if x.get('id') == 'flip_pad' else 8), x.get('id')
 
 if __name__ == '__main__':
     bad = 0

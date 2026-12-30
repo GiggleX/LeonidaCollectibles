@@ -8,7 +8,7 @@ src = (HERE.parent / 'scripts/lib/leonidacollectibles_hover.luau').read_text(enc
 cut = lambda a, b: src[src.index(a):src.index(b)]
 near = float(re.search(r'^local NEAR = ([\d.]+)', src, re.M)[1])
 code = f'local names = {{}}\nlocal NEAR = {near}\n' + cut('local function project(', 'local function look(') + cut('local DOWN, UP, LIFT', '-- The card ---') + '\nreturn { near = names_near, names = names }\n'
-g = dict(math=T(abs=abs, min=min, max=max), table=T(clear=lambda t: t.d.clear()), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]))
+g = dict(buffer=T(readf32=lambda b, o: b[int(o) // 4]), math=T(abs=abs, min=min, max=max), table=T(clear=lambda t: t.d.clear()), pairs=lambda t: iter([[k, v] for k, v in list(t.d.items())]))
 lib = Lua(g).run(code, 'near')[0]
 def project(m, v, x, y, z):
     w = m[3] * x + m[7] * y + m[11] * z + m[15]
@@ -38,7 +38,7 @@ for round_ in range(120):
     pins = [(random.uniform(-6000, 6000), random.uniform(-6000, 6000), f'n{i}' if i % 9 else None) for i in range(400)]
     want = slow(m, v, pins, w, h); behind += sum(project(m, v, p[0], p[1], v['z'] - 30) is None for p in pins)
     lv = T(m=T(**{}), **v); [lv.get('m').set(i + 1, x) for i, x in enumerate(m)]
-    at = T(); [at.set(i + 1, T(x=p[0], y=p[1], **({'words': p[2]} if p[2] else {}))) for i, p in enumerate(pins)]
+    at = T(n=len(pins), xy=[v for p in pins for v in p[:2]], name=lambda i: pins[int(i) - 1][2] or None)
     lib.get('near')(lv, at, w, h); got = {k for k in lib.get('names').d}
     assert got == want, (round_, got ^ want); found += len(want)
 assert found > 100 and behind > 100, (found, behind)

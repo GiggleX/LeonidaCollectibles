@@ -6,7 +6,8 @@ import test_wide as W
 from test_wide import T, LIB, vals, one, load
 SRC = (LIB / 'leonidacollectibles_options.luau').read_text(encoding='utf-8'); LANGS = ('de', 'es', 'pt', 'ro')
 GROUPS = [[vals(g)[0], vals(g)[1], *[vals(q) for q in vals(g)[2:]]] for g in vals(load('leonidacollectibles_options').get('GROUPS'))]
-words = lambda l: dict(re.findall(r'\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"', (LIB / f'leonidacollectibles_lang_{l}.luau').read_text(encoding='utf-8')))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools')); import texts as TEXTS
+words = lambda l: TEXTS.language(l)
 def tr(l): w = words(l) if l != 'en' else {}; return lambda t: w.get(t.replace('"', '\\"'), t).replace('\\"', '"')
 def at(group, **k): lang = k.pop('lang', 'en'); m = W.Menu(lang=tr(lang), **k); m.press('tab_left', *['down'] * group); return m   # the settings are the last page
 about = lambda m: m.wide.get('model').get('options').get('about')
@@ -33,10 +34,10 @@ def test_keys():
 def test_behind_a_line():
     m = at(3); m.pages.set(m.pages.n() + 1, T(name='Icon Colours', sub=True, lines=T([T(name=f'List {i}', icon='card', set=T(id=f'colour_{i}', list=f'l{i}', start='pink', hint='The colour.', choices=T([T([c, c.capitalize()]) for c in ('pink', 'blue', 'green', 'red', 'white', 'black', 'grey', 'teal', 'gold', 'lime', 'sand', 'rose', 'plum', 'mint')])), value='') for i in range(40)])))
     pass
-    [m.set.set(f'colour_{i}', 'pink') for i in range(40)]; m.press('right', 'down', 'down', 'down'); assert about(m) is None; m.press('accept'); t = m.texts(); assert 'Icon Colours' in t and 'List 0' in t and about(m).get('group') == 'Icon Colours'; m.inside()
+    [m.set.set(f'colour_{i}', 'pink') for i in range(40)]; m.press('right', 'down', 'down', 'down', 'down', 'down', 'down'); assert about(m) is None; m.press('accept'); t = m.texts(); assert 'Icon Colours' in t and 'List 0' in t and about(m).get('group') == 'Icon Colours'; m.inside()
     for _ in range(25): m.press('down'); m.inside()
     assert 'List 25' in m.texts() and 'List 0' not in m.texts(); m.press('accept', 'up'); assert about(m).get('pick') == 14 and 'Mint' in m.texts() and 'Blue' not in m.texts(); m.inside(); m.press('accept'); assert did(m) == [('set', 'colour_25', 'mint')]
-    m.press('back'); assert 'Lists Show In' in m.texts() and 'List 25' not in m.texts() and m.wide.get('model').get('options').get('rows').get(5).get('on') is True, m.texts(); m.press('left'); assert m.wide.get('focus') == 'lists'
+    m.press('back'); assert 'Lists Show In' in m.texts() and 'List 25' not in m.texts() and m.wide.get('model').get('options').get('rows').get(8).get('on') is True, m.texts(); m.press('left'); assert m.wide.get('focus') == 'lists'
     m = at(0); q = T(id='x-pages', name='Menu Pages', bare=True, spots=T(), one='Page'); m.lists.set('x-pages', q); [q.get('spots').set(i + 1, T(id=f'p{i}', name=f'Page {i}', cat=q, page=f'Page {i}', x=0, y=0, z=0, dist=0, nowhere=True)) for i in range(9)]
     m.press('right', *['down'] * 4); assert 'Page 0' not in m.texts(); m.press('accept'); t = m.texts(); assert m.cat is q and 'Page 0' in t and 'Move' in t; m.inside(); m.press('down', 'down'); assert m.spot == 3; n = len(m.log); m.press('right'); assert ('old', 'right') in m.log[n:]; m.press('accept'); assert ('old', 'accept') in m.log[n:]
 def test_every_group_fits():
@@ -69,6 +70,14 @@ def test_all_binds():   # every action has a row, they scroll, and only what cou
     for _ in range(int(one(b.get('count')()))): names |= set(m.texts()); m.inside(); m.press('down')
     want = [r.get('name') for r in vals(b.get('rows'))]; assert set(want[:-2]) <= names and want[-1] == 'Teleport' not in names, set(want) - names; m.set.set('teleport', True); m.press('up'); assert 'Teleport' in m.texts()
     live = lambda **k: ([m.set.set(i, v) for i, v in k.items()], b.get('refresh')(), {i: b.get('live').get(i) for i in k})[2]; assert all(b.get('live').get(i) == v for i, v in W.BINDS.items()) and b.get('live').get('icons_pad') == 'sticks'
+    assert live(flip_pad='LS', icons_pad='sticks')['flip_pad'] == 'LS' and live(icons_pad='LS')['icons_pad'] == 'LS' and live(flip_pad='LS')['flip_pad'] == 'off' and live(icons_pad='sticks', flip_pad='LS')['flip_pad'] == 'LS'   # alone it is let go before, but not the same one twice
+    x = live(flip_pad='X', tele_pad='X'); assert x == dict(flip_pad='X', tele_pad='X'), x; assert live(map_pad='X')['map_pad'] == 'X' and b.get('live').get('flip_pad') == b.get('live').get('tele_pad') == 'off'; live(map_pad=True)
+    def begin(**k): q = W.load('leonidacollectibles_binds'); l = T(); q.get('add')(l); s = T(); s.d.update({'key': 'F3', 'pad': 'down', 'icons_pad': 'sticks', **{x.get('id'): x.get('start') for x in vals(l)}, 'map_pad': True, 'mark_key': 'Y', **k}); q.get('use')(T(set=s, settings=l)); return s.get('flip_pad'), q.get('live').get('flip_pad'), one(q.get('text')('flip_pad'))
+    assert begin(teleport=True) == ('X', 'X', 'X') and begin(teleport=True, map_pad='X', tele_pad='Y') == ('Y', 'Y', 'Y') and begin(map_pad='X') == ('Y', 'Y', 'Y')   # the next place came later: whoever has the mark on X gets the teleport's button for it, or a free one
+    assert begin(map_pad='X', teleport=True, tele_pad='off')[1] == 'Y' and begin(map_pad='X', flip_pad='LS')[:2] == ('LS', 'LS') and begin(map_pad='LS')[:2] == ('X', 'X') and begin(flip_pad='off')[:2] == ('off', 'off')
+    u = at(5); u.press('right'); say = lambda: ' '.join(u.texts()); assert 'take X, Y, LS, RS. LT, RT and the D-pad may not work' in say() and "may not work on the game's map" not in say()   # what the open map leaves for the mod
+    for i, v, n in (('map_pad', 'LT', 'LT'), ('icons_pad', 'LS + Up', 'Up')): u = at(5, **{i: v}); u.press('right'); assert f"{n} may not work on the game's map" in say(), (i, say())
+    read = lambda v: b.get('listen').get('read')('flip_pad', v, None); assert all((one(read(v)) is None) for v in ('Left', 'LT', 'RT')) and one(read('X')) == 'X'
     assert live(map_pad='LS')['map_pad'] == 'LS' and b.get('live').get('icons_pad') == 'off'; assert live(map_pad=False, icons_pad='LS')['icons_pad'] == 'LS'   # the menu's own LS is another time
     assert live(alt_pad='Y')['alt_pad'] == 'off' and live(alt_pad='X', code_pad='RS')['code_pad'] == 'off'; assert live(sets_key='J')['sets_key'] == 'J'; assert live(next_key='F')['next_key'] == 'off'; assert live(key='F12', hover_key='F12')['hover_key'] == 'off'
 if __name__ == '__main__':

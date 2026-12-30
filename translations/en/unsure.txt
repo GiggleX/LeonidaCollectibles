@@ -1,0 +1,58 @@
+# Leonida Collectibles, template: unsure.txt
+# Texts that may not be used any more. Leave these for last. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+%d places, closest %s =
+The game marks this one as collected itself. =
+What shows on the game's map, and its keys. =
+machines =
+Works at any time =
+Keyboard: on the open map. Controller: with it closed =
+On the open map. Hold the controller button for the cards =
+In the menu. On the lists: start a tour =
+The version of this mod. Newer ones are at github.com/GiggleX/LeonidaCollectibles/releases, and update.bat gets them. =
+In the menu. Controller: always LB =
+In the menu. Controller: always RB =
+On the open map. It asks once more =
+In the menu. Needs the mod's add-on =
+Tab: Story & Tasks =
+Tab: What Next =
+Tab: Settings =
+Opens after Credit Check in chapter 3. =
+Complete sets of trading cards. =
+Read magazines, books and comics. Books are on the Nature & Sea page. =
+Unique playlists to pick up. =
+Win different races. =
+Three gold medals at most ranges. =
+Beat different opponents. =
+Finish each course. =
+Jumps, flights and base jumps. Open for the lists. =
+The game keeps no list of these that the mod can read. Pause the game: Progress, Challenges. =
+Any 300 of the 397 below. =
+Books & Comics =
+Where each kind of fish lives. =
+Nine carvings in Pelican Valley, for Kirk's search. =
+Adds what a bug report needs to the log file. Then send that file with your report. =
+Details were added to vise.log in your game folder. Send that file with your report. =
+Not found =
+Show areas =
+Hide areas =
+Press %s to show the code. =
+It is somewhere in a circle of %d m. Press %s to show the exact spot. =
+Closest: %s, %s =
+Where you got it. =
+The game's map only took %d of %d. =
+Only if you skipped it at Jason's house in chapter 1. =
+Which ones this list shows. =
+The order of this list, and of the others you open. =
+Go to the T-shirts and turn on "show jacket": the jacket is the vest. Then pick a T-shirt. =
+Hostile Super400 Shotgun. A member reports you also need to hit the safe inside to get all key valuables =
+The colour of this list's icons on the map. Found ones stay grey. =
+grille =
+left front fender =
+Compared with %s =
+Interior decoration =
+Foregrip =
+Suppressor =

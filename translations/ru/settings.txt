@@ -1,0 +1,327 @@
+# Leonida Collectibles, Русский (ru): settings.txt
+# The settings with their explanations, and the shortcuts. Changes with most updates.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+List on map = Показать на карте
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as collected = Отметить как собранное
+
+Next place = Следующее место
+Show the code = Показать код
+Move = Переместить
+Reset = Сброс
+Sort Lists = Сортировка списков
+The order of the entries in a list. By group: sets and decks, where a list has them. = Порядок элементов в списке. По группам: наборы и колоды, если они присутствуют в списке.
+Group = Группа
+No teleport anywhere in this menu. = В этом меню нет возможности телепортации никуда.
+A key in the lists takes you to the picked entry at once. Not during missions. = Нажатие клавиши в списках позволяет сразу перейти к выбранной записи. За исключением миссий.
+Mission Spoilers = Спойлеры по миссии
+Hidden = Скрыто
+Shown = Показано
+Missions you have not done yet show no name and no description. You can still show them one at a time. = Задания, которые вы ещё не выполнили, отображаются без названия и описания. Но вы всё равно можете просматривать их по одному.
+Every mission shows its name and description. This gives away parts of the story. = В каждой миссии указаны её название и описание. Это раскрывает некоторые детали сюжета.
+Nothing about the story's missions and the optional tasks is shown, not even how many there are. = О миссиях и дополнительных заданиях в этой истории ничего не сообщается — даже их количество не указано.
+The story's missions and the optional tasks have their own lists and count on the pages. = Миссии сюжетной линии и дополнительные задания имеют свои собственные списки и учитываются на страницах.
+Choose = Выберите
+cards = карточки
+Automatic (game language) = Автоматически (язык игры)
+General = Общие сведения
+Keyboard = Клавиатура
+Controller = Контроллер
+Open and close the menu = Открыть и закрыть меню
+Go to the nearest one = Отправляйтесь в ближайший
+Hover cards on and off = Включение и отключение всплывающих карточек
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark what the card shows = Отметить показанное на карточке
+
+Collectibles on and off = Предметы коллекционирования: в коллекции и вне коллекции
+With the menu closed = При закрытом меню
+On the open map = На открытой карте
+In the menu = В меню
+
+# Please check: nobody who speaks this language has read this translation yet.
+To collect / Collected / All = Собрать / Собрано / Все
+
+By set, categories and sorting = По наборам, категориям и сортировке
+Reveal a mission = Показать задание
+The key for this in the menu. = Соответствующая клавиша находится в меню.
+The controller button for this in the menu. = Соответствующая кнопка в меню.
+Collectibles on Map: Controller = Предметы коллекции на карте: Контроллер
+Hides and shows your lists while the map is open. The game's own icons stay. = Скрывает и отображает ваши списки, когда карта открыта. Иконки самой игры остаются на месте.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as Collected on the Map: Controller = Отметить собранным на карте: контроллер
+
+# Please check: nobody who speaks this language has read this translation yet.
+On the open map: press it to mark what the card shows as collected, press again to confirm. Hold it: hover cards on and off. = На открытой карте: нажмите, чтобы отметить собранным то, что показано на карточке, и ещё раз, чтобы подтвердить. Удерживайте: карточки вкл. и выкл.
+
+Update Notice = Уведомление об обновлении
+The mod's add-on looks on GitHub for a newer version when the game starts and every 30 minutes, and a message tells you. Nothing about you is sent. = Дополнение к модификации при запуске игры и каждые 30 минут проверяет наличие более новой версии на GitHub, после чего вы получаете соответствующее уведомление. Никакие ваши данные не передаются.
+Nothing looks for newer versions. = Ничто не ищет более новые версии.
+titles = названия
+Everything = Всё
+Completionist Mode = Режим «Полное прохождение»
+Counts everything there is, in gold. Off: only what 100% needs, in green. = Подсчитывает всё, что есть, в золоте. Выключено: только то, что необходимо на 100 %, в зелёном цвете.
+Hide Extras = Скрыть дополнительные элементы
+Hides the lists that 100% doesn't need. Only works with Completionist Mode off. = Скрывает списки, которые 100% doesn't не нужны. Работает только при отключенном режиме «Completionist».
+UI Scale = Масштаб интерфейса
+How large the wide menu and the hover cards are. Never larger than the screen. = Какой размер должны иметь расширенное меню и всплывающие карточки. Они никогда не должны превышать размер экрана.
+Missables = Пропускаемые
+The Missables page, and messages before something closes for good. = Страница «Missables» и сообщения, появляющиеся перед тем, как что-то закроется навсегда.
+No page and no messages. The mod still follows them, so all is up to date when you turn this on again. = Ни страниц, ни сообщений. Мод по-прежнему следит за ними, поэтому при повторном включении все данные будут актуальными.
+Press a key = Нажмите любую клавишу
+Press a button = Нажмите кнопку
+Hold, then press = Удерживайте, а затем нажмите
+Again: %s = Еще раз: %s
+Press %s once more to use it from now on. If nothing happens, the old one stays. = Нажмите %s ещё раз, чтобы использовать его в дальнейшем. Если ничего не произойдёт, останется прежнее значение.
+Backspace or B: leave it as it is. = Клавиша «Backspace» или «B»: оставить как есть.
+Backspace or B: leave it as it is. Delete, or LB alone: off. = Клавиша «Backspace» или «B»: оставить без изменений. Клавиша «Delete» или только «LB»: выключить.
+The menu and the map need that button themselves. Pick another one. = Эта кнопка нужна для меню и карты. Выберите другую.
+The menu needs that key itself. Pick another one. = Для этого меню нужна именно эта клавиша. Выберите другую.
+VISE needs F4 itself. Pick another one. = VISE требует наличие самого F4. Выберите другой вариант.
+The game needs LB + RB itself. Pick something else. = В этой игре нужны именно LB и RB. Выбери что-нибудь другое.
+Only one button here. = Здесь только одна кнопка.
+Hold one button and press a second one. = Удерживайте одну кнопку и нажмите вторую.
+That was another one. The old one stays. = Вот и ещё один. Старый остаётся.
+It was not pressed again. The old one stays. = Его больше не нажимали. Старая версия осталась.
+Nothing was changed. = Ничего не изменилось.
+Category to the left = Категория слева
+Category to the right = Категория справа
+Teleport to what the card shows = Телепортироваться туда, что изображено на карте
+On the open map: takes you to what the card shows, once you close the map. It asks once more. On the controller, hold the button. = На открытой карте: после закрытия карты вы попадаете туда, что показано на карте. Появится повторный запрос. На геймпаде удерживайте кнопку.
+Teleport on the Map: Key = Телепортация на карте: легенда
+Teleport on the Map: Controller = Телепортация на карте: контроллер
+Copy the guide's link = Скопируйте ссылку на руководство
+
+# Please check: nobody who speaks this language has read this translation yet.
+Manually Mark as Collected = Отмечать собранное вручную
+
+Where needed = При необходимости
+
+# Please check: nobody who speaks this language has read this translation yet.
+Entries that are surely marked automatically can't be marked by you: a wrong one would hide what is still missing. If one of them isn't marked, please send a report: Report a Problem, further down. What you already marked stays. = То, что точно отмечается автоматически, нельзя отметить вручную: ошибочная отметка скрыла бы то, чего ещё не хватает. Если что-то из этого не отмечается, отправьте отчёт: «Сообщить о проблеме», ниже. Уже сделанные отметки останутся.
+
+# Please check: nobody who speaks this language has read this translation yet.
+You can mark every entry yourself, also those that are marked automatically. = Можно отметить любую запись самому, даже если она отмечается автоматически.
+
+Check for updates = Проверить наличие обновлений
+VODKA uses that key itself. Pick another one. = VODKA использует именно этот ключ. Выберите другой.
+Counting = Счёт
+Nearby & Routes = Объекты рядом и маршруты
+Help & About = Справка и информация
+Look = Внешний вид
+Order = Сортировка
+While you play = Пока вы играете
+What counts = Что учитывается
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marking = Отметки
+
+Your lists = Ваши списки
+Cards and circles = Карточки и круги
+Do now = Сделать сейчас
+Nearby = Поблизости
+Routes = Маршруты
+Help = Справка
+Updates = Обновления
+About = О моде
+Choices = Варианты
+Default = По умолчанию
+Where your lists are on the big map. = Где на большой карте находятся ваши списки.
+Any time = В любое время
+Controller: with the map closed = Контроллер: при закрытой карте
+Controller: hold for the cards = Контроллер: удерживай карты
+On the lists: start a tour = В списках: начать экскурсию
+Needs the mod's add-on = Требуется дополнение мода
+Controller: always LB = Контроллер: всегда LB
+Controller: always RB = Контроллер: всегда RB
+Controller: hold it. It asks once more = Геймпад: удерживайте. Появится повторный запрос
+Set a new key = Назначить клавишу
+Already used by "%s" = Уже используется «%s»
+A message when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. = Сообщение о том, что то, чего у вас ещё нет, скоро исчезнет навсегда: осталось столько сюжетных миссий, и ещё одно сообщение — когда наступит очередь этой миссии.
+1 mission = 1 миссия
+2 missions = 2 миссии
+3 missions = 3 миссии
+5 missions = 5 миссий
+8 missions = 8 миссий
+Missables: Later Chapters = Что можно пропустить: последующие главы
+The Missables page only shows chapters you have reached. = На странице «Пропущенные» отображаются только те главы, до которых вы уже дошли.
+The Missables page shows every chapter. This gives away parts of the story. = На странице «Missables» представлены все главы. Это раскрывает некоторые детали сюжета.
+All of them = Все они
+Lists Show In = Показать списки в
+Story row = Ряд историй
+Your lists show on the map as it opens, in the game's Story row. = Ваши списки отображаются на карте сразу при её открытии, в строке «Сюжет» игры.
+Story + own row = История + отдельная строка
+A Collectibles row too, with an entry for each list. If the map flickers, go back to Story row. = Также есть строка «Коллекционные предметы», в которой для каждого списка есть своя запись. Если карта мигает, вернитесь к строке «Сюжет».
+Own row only = Только собственная строка
+On trial: your lists only show in a Collectibles row of the map. If the map flickers, go back to Story row. = В тестовом режиме: ваши списки отображаются только в строке «Коллекционные предметы» на карте. Если карта мерцает, вернитесь в строку «Сюжет».
+Collectibles on Map = Предметы коллекционирования на карте
+Your lists on the big map. A key turns them on and off there. The minimap keeps them. = Ваши списки отображаются на большой карте. С помощью клавиши их можно включать и выключать на карте. На мини-карте они сохраняются.
+Hover Cards = Всплывающие карточки
+On the map, the icon under the cursor shows its picture and clue. = На карте значок под курсором отображает его изображение и подсказку.
+Only the icons, no circles around them. The hint area has its own size. = Только значки, без кружков вокруг них. Область подсказок имеет собственный размер.
+Story & Tasks = Сюжет и задания
+Language = Язык
+The language of this menu. Names are the game's own, if it has this language and its files could be read. Otherwise many stay in English. They change with the next start of the game. = Язык этого меню. Названия берутся из игры, если в ней есть этот язык и её файлы удалось прочитать. Иначе многие останутся на английском. Они сменятся при следующем запуске игры.
+Keyboard Shortcut = Клавиша меню
+The key that opens and closes this menu. = Клавиша, с помощью которой открывается и закрывается это меню.
+Controller Shortcut = Горячая клавиша контроллера
+Opens and closes this menu. Hold the stick in, then press the second button. = Открывает и закрывает это меню. Удерживайте джойстик нажатым, а затем нажмите вторую кнопку.
+R3 + Down = R3 + вниз
+R3 + Up = R3 и выше
+R3 + Left = R3 + влево
+R3 + Right = R3 + вправо
+Hint Area = Область подсказок
+Exact spot = Точное место
+Hidden things only get a wide circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Для поиска скрытых предметов доступен только широкий круг. Застряли? Нажмите справа на точку в списке, чтобы увидеть, где именно он находится.
+Hidden things only get a circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Для поиска скрытых предметов используется только кружок. Застряли? Нажмите справа на точку в списке, чтобы увидеть, где именно он находится.
+Hidden things only get a small circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Скрытые предметы отображаются лишь в виде небольшого кружка. Застряли? Нажмите справа на точку в списке, чтобы увидеть, где именно он находится.
+Routes and distances lead to the exact spot. = Маршруты и расстояния приведут вас прямо к месту назначения.
+Nearby on Minimap = Рядом на мини-карте
+Nearby Messages = Сообщения поблизости
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collectibles you have not collected yet show on the minimap, and on the map, when you are this close. Short: you still do the searching. = Ещё не собранное появляется на мини-карте и на карте, когда вы настолько близко. Малое расстояние: искать придётся самим.
+
+A message too, when one of them comes on the minimap. = А также появляется сообщение, когда один из них появляется на мини-карте.
+Only the minimap, no messages. = Только мини-карта, без сообщений.
+Off = Выкл.
+On = Вкл.
+Auto Next Destination = Автоматический выбор следующего пункта назначения
+When you find the spot you were sent to, the closest one of the same kind becomes your new destination. = Как только вы найдёте место, куда вас направили, ближайшее место того же типа станет вашим новым пунктом назначения.
+When you find the spot you were sent to, the route ends. You pick the next one yourself. = Как только вы найдёте место, куда вас направили, маршрут заканчивается. Следующее место вы выбираете сами.
+Tour Length = Продолжительность тура
+A tour leads you past the closest spots of one kind, one after the other. This is how many stops it has. = Экскурсия проходит мимо ближайших достопримечательностей одного типа, одна за другой. Именно столько в ней остановок.
+5 stops = 5 остановок
+10 stops = 10 остановок
+15 stops = 15 остановок
+20 stops = 20 остановок
+Spots on the Map = Точки на карте
+
+# Please check: nobody who speaks this language has read this translation yet.
+"Show on map" in a list draws its spots on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = «Показать на карте» наносит места списка на карту игры. Столько ещё не собранных показывается, начиная с ближайших. «Собрано» и «Все» показывают каждое.
+
+12 spots = 12 мест
+24 spots = 24 места
+48 spots = 48 мест
+Circle Size = Размер круга
+How far the circles of tours and "Show on map" reach around a spot. The hint area has its own size. = На какое расстояние от точки простираются круги маршрутов и кнопка «Показать на карте». Область подсказки имеет свой собственный размер.
+Open = Открыть
+Change = Изменить
+Nearest = Ближайший
+right = правильно
+Theme = Тема
+The colours of this menu. = Цвета этого меню.
+Map = Карта
+Tide = Прилив
+Dusk = Сумерки
+Paper = Бумага
+Night = Ночь
+Ember = Эмбер
+E = E
+Button Names = Названия кнопок
+The names of the controller buttons in this menu. = Названия кнопок контроллера в этом меню.
+Automatic = Автоматический
+It follows the controller you use. = Названия кнопок соответствуют подключённому контроллеру.
+A small box on the screen: your percentage, and the count of the list you are busy with. It hides in cutscenes. = Небольшое окно на экране: ваш процент и номер в списке, над которым вы сейчас работаете. Во время видеороликов оно скрывается.
+Bottom right = Внизу справа
+Nearest: Controller = Ближайший: Контроллер
+Nearest: Keyboard = Ближайшее: Клавиатура
+Progress Box = Панель прогресса
+Show = Показать
+Top = Наверх
+Top left = Вверху слева
+Top right = Вверху справа
+Closest = Ближайший
+Name = Имя
+Sort Pages = Сортировать страницы
+Standard = Стандартный
+Closest to done = Почти готово
+The order of the lines on a page. Finished ones go last when the closest to done come first. = Порядок строк на странице. Завершённые строки идут последними, а те, которые почти готовы, — первыми.
+
+# Please check: nobody who speaks this language has read this translation yet.
+A key that sends you to the closest spot still to collect or do: of your lists on the map, or else of all that counts for 100%. Press it again for the next one. = Клавиша ведёт к ближайшему оставшемуся месту: из ваших списков на карте, а если их нет, из всего, что идёт в 100%. Нажмите ещё раз для следующего.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Sends you to the closest spot still to collect or do, with this menu closed: of your lists on the map, or else of all that counts for 100%. Press it again for the next one. = При закрытом меню ведёт к ближайшему оставшемуся месту: из ваших списков на карте, а если их нет, из всего, что идёт в 100%. Нажмите ещё раз для следующего.
+
+Space = Космос
+Story = История
+W = W
+Collectibles on Map: Key = Предметы коллекционирования на карте: легенда
+DPAD_LEFT = DPAD_LEFT
+English = English
+Hides and shows your lists while the map is open. = Скрывает и отображает ваши списки, когда карта открыта.
+Hover Cards: Controller = Всплывающие карточки: Контроллер
+Hover Cards: Keyboard = Всплывающие карточки: клавиатура
+INPUT_PLAYER_MENU = INPUT_PLAYER_MENU
+LEFT = ВЛЕВО
+NUMPAD = Цифровая клавиатура
+RS + Left = RS + влево
+Turns the hover cards on and off while the map is closed. = Включает и выключает всплывающие карточки, когда карта закрыта.
+Turns the hover cards on and off while the map is open. = Включает и выключает всплывающие карточки при открытой карте.
+both = Оба
+
+# Please check: nobody who speaks this language has read this translation yet.
+Too Many Markers = Слишком много меток
+
+# Please check: nobody who speaks this language has read this translation yet.
+What happens when your lists have more places than the game can hold markers. = Что происходит, когда в ваших списках больше мест, чем игра может показать меток.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Combine close ones = Объединять близкие
+
+# Please check: nobody who speaks this language has read this translation yet.
+Places of the same list that are at most 100 m apart share a marker, and its card lists them. Within 2 km of you, and on the minimap, every marker stays a single one. What still doesn't fit is left out, the farthest first, and a message tells you. = Места одного списка не дальше 100 м друг от друга получают общую метку, а её карточка их перечисляет. В радиусе 2 км от вас и на мини-карте каждая метка остаётся отдельной. Что всё равно не помещается, не показывается, начиная с самых дальних, и об этом сообщит уведомление.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Single ones and a warning = Отдельные и предупреждение
+
+# Please check: nobody who speaks this language has read this translation yet.
+Every marker is one place. The farthest are left out and a message tells you. = Каждая метка — одно место. Самые дальние не показываются, и об этом сообщит уведомление.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The markers on the open map stay as they are. = Метки на открытой карте остаются как есть.
+
+# Please check: nobody who speaks this language has read this translation yet.
+While the big map is open, your markers move to the places in view: zoom in and combined ones split up, zoom out and they join again. Experimental: this has not been tested over longer periods. A crash is unlikely, but possible. It needs the mod's add-on, and Circle Size and Hint Area without circles. = Пока открыта большая карта, ваши метки переходят к местам на экране: при приближении объединённые разделяются, при отдалении снова сходятся. Экспериментально: долго это не проверялось. Вылет игры маловероятен, но возможен. Нужно дополнение мода, а размер круга и область подсказки — без кругов.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Next place on a shared marker = Следующее место общей метки
+
+# Please check: nobody who speaks this language has read this translation yet.
+Controller: a short press = Геймпад: короткое нажатие
+
+# Please check: nobody who speaks this language has read this translation yet.
+On the open map: when the marker under the cursor stands for several places, its card goes on to the next one. = На открытой карте: если метка под курсором обозначает несколько мест, её карточка переходит к следующему.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Next Place on the Map: Key = Следующее место на карте: клавиша
+
+# Please check: nobody who speaks this language has read this translation yet.
+Next Place on the Map: Controller = Следующее место на карте: контроллер
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game takes up to 2,350 map markers. What doesn't fit is combined or left out, as set above. = Игра принимает до 2350 маркеров на карте. Лишние объединяются или не показываются, как настроено выше.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game takes up to 3,100 map markers, so fewer are combined or left out. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = Игра принимает до 3100 маркеров на карте, поэтому объединяется или пропускается меньше. Дополнение мода меняет предел игры в памяти во время её запуска. Экспериментально: проверено только в коротких сессиях, возможен вылет. Этот переключатель отдельный для каждого лаунчера.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Hover Cards: Mark as Collected Key = Карточки: клавиша «Отметить как собранное»
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marks what the card shows as collected, or removes it from Collected. It asks once more. = Отмечает собранным то, что показано на карточке, или убирает из собранного. Спрашивает ещё раз.
+
+# Please check: nobody who speaks this language has read this translation yet.
+done = выполнено
+
+# Please check: nobody who speaks this language has read this translation yet.
+On its open map, the game uses some keys and buttons itself, and those may not work here. On a controller, take %s. %s and the D-pad may not work. = На открытой карте игра сама использует некоторые клавиши и кнопки, и здесь они могут не работать. На контроллере берите %s. %s и крестовина могут не работать.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s may not work on the game's map. = %s может не работать на карте игры.

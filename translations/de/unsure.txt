@@ -1,0 +1,65 @@
+# Leonida Collectibles, Deutsch (de): unsure.txt
+# Texts that may not be used any more. Leave these for last. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+%d places, closest %s = %d Orte, nächster %s
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game marks this one as collected itself. = Das markiert das Spiel selbst als gesammelt.
+
+What shows on the game's map, and its keys. = Was auf der Karte des Spiels erscheint, und die Tasten dafür.
+machines = Automaten
+Works at any time = Geht jederzeit
+Keyboard: on the open map. Controller: with it closed = Tastatur: auf der Karte. Controller: ohne Karte
+On the open map. Hold the controller button for the cards = Auf der Karte. Controller-Taste halten: Karteninfos
+In the menu. On the lists: start a tour = Im Menü. Auf den Listen: Tour starten
+The version of this mod. Newer ones are at github.com/GiggleX/LeonidaCollectibles/releases, and update.bat gets them. = Die Version dieser Mod. Neuere gibt es auf github.com/GiggleX/LeonidaCollectibles/releases, und update.bat holt sie.
+In the menu. Controller: always LB = Im Menü. Controller: immer LB
+In the menu. Controller: always RB = Im Menü. Controller: immer RB
+On the open map. It asks once more = Auf der offenen Karte. Fragt noch einmal nach
+In the menu. Needs the mod's add-on = Im Menü. Braucht das Add-on der Mod
+Tab: Story & Tasks = Story
+Tab: What Next = Als Nächstes
+Tab: Settings = Einstellungen
+Opens after Credit Check in chapter 3. = Verfügbar nach der Mission Credit Check in Kapitel 3.
+Complete sets of trading cards. = Vervollständige Sets mit Sammelkarten.
+Read magazines, books and comics. Books are on the Nature & Sea page. = Lies Magazine, Bücher und Comics. Bücher stehen auf der Seite Natur & Meer.
+Unique playlists to pick up. = Einzigartige Playlists zum Einsammeln.
+Win different races. = Gewinne verschiedene Rennen.
+Three gold medals at most ranges. = Drei Goldmedaillen an den meisten Schießständen.
+Beat different opponents. = Besiege verschiedene Gegner.
+Finish each course. = Spiel jeden Platz zu Ende.
+Jumps, flights and base jumps. Open for the lists. = Sprünge, Flüge und Basejumps. Öffne die Seite für die Listen.
+The game keeps no list of these that the mod can read. Pause the game: Progress, Challenges. = Das Spiel führt dazu keine Liste, die der Mod lesen kann. Sieh im Pausenmenü unter Fortschritt, Herausforderungen nach.
+Any 300 of the 397 below. = Beliebige 300 der 397 unten.
+Books & Comics = Bücher & Comics
+Where each kind of fish lives. = Wo welche Fischart lebt.
+Nine carvings in Pelican Valley, for Kirk's search. = Neun Schnitzereien in Pelican Valley, für Kirks Suche.
+Adds what a bug report needs to the log file. Then send that file with your report. = Schreibt alles für einen Fehlerbericht ins Log. Schick diese Datei dann mit.
+Details were added to vise.log in your game folder. Send that file with your report. = Die Details stehen jetzt in der vise.log im Spielordner. Schick diese Datei mit deinem Bericht.
+Not found = Offen
+Show areas = Gebiete zeigen
+Hide areas = Gebiete ausblenden
+Press %s to show the code. = Drück %s, um den Code zu zeigen.
+It is somewhere in a circle of %d m. Press %s to show the exact spot. = Es liegt irgendwo in einem Kreis von %d m. Drück %s, um den genauen Ort zu zeigen.
+Closest: %s, %s = Am nächsten: %s, %s
+Where you got it. = Hier hast du es bekommen.
+The game's map only took %d of %d. = Die Spielkarte hat nur %d von %d übernommen.
+Only if you skipped it at Jason's house in chapter 1. = Nur, wenn du es in Kapitel 1 bei Jasons Haus ausgelassen hast.
+Which ones this list shows. = Was diese Liste zeigt.
+The order of this list, and of the others you open. = Die Reihenfolge dieser Liste und aller anderen, die du öffnest.
+Go to the T-shirts and turn on "show jacket": the jacket is the vest. Then pick a T-shirt. =
+Hostile Super400 Shotgun. A member reports you also need to hit the safe inside to get all key valuables =
+The colour of this list's icons on the map. Found ones stay grey. =
+grille =
+left front fender =
+Compared with %s = Verglichen mit %s
+Interior decoration = Innendekoration
+
+# Please check: nobody who speaks this language has read this translation yet.
+Foregrip = Vordergriff
+
+# Please check: nobody who speaks this language has read this translation yet.
+Suppressor = Schalldämpfer

@@ -64,6 +64,10 @@ def pins(text):
         out += '    %s = "%s",\n' % (name, ''.join(AB[v[i] * 16 + v[i + 1] * 4 + v[i + 2]] for i in range(0, 48 * 48, 3)))
     out += '    guns = "%s",\n' % re.search(r'^    weapon = "([^"]+)"', text, re.M)[1]
     assert text.rstrip().endswith('}'); return text.rstrip()[:-1] + out + '}\n'
+def outline(a, n=44, r=3.7): # of a drawn icon: its edge, as wide as r, and nothing in the middle
+    near = [(i, j) for i in range(-4, 5) for j in range(-4, 5) if i * i + j * j <= r * r]
+    get = lambda x, y: a[y * n + x] if 0 <= x < n and 0 <= y < n else 0
+    return [a[y * n + x] * (1 - min(get(x + i, y + j) for i, j in near)) if a[y * n + x] else 0 for y in range(n) for x in range(n)]
 def art(png, luau):
     b = png.read_bytes(); at, data, w, h = 8, b'', 0, 0
     while at < len(b):
@@ -81,9 +85,10 @@ def art(png, luau):
         rows.append(r); last = r
     t = luau.read_text(encoding='utf-8'); names = re.findall(r'^    "([^"]+)",', t, re.M); cell, cols = 46, 44; assert 'cell = 46, cols = 44' in t
     h += cell; rows += [bytearray(w * 4) for _ in range(cell)]; t = t.replace('h = 94', f'h = {h}'); assert f'h = {h}' in t   # one more line
-    for name in [*SHAPES, 'guns', *BUTTONS, *KINDS]:
+    for name in [*SHAPES, 'guns', *BUTTONS, *KINDS, 'map_off']:   # map_off: can go on the map, and is not
         k = len(names); assert name not in names and k < cols * 3; names.append(name); X, Y = k % cols * cell + 1, k // cols * cell + 1
-        v = None if name == 'guns' else draw({**SHAPES, **BUTTONS, **KINDS}[name], 44)
+        mx, my = names.index('map') % cols * cell + 1, names.index('map') // cols * cell + 1
+        v = None if name == 'guns' else outline([rows[my + y][(mx + x) * 4 + 3] / 255 for y in range(44) for x in range(44)]) if name == 'map_off' else draw({**SHAPES, **BUTTONS, **KINDS}[name], 44)
         fx, fy = names.index('weapon') % cols * cell + 1, names.index('weapon') // cols * cell + 1
         for y in range(44):
             for x in range(44):

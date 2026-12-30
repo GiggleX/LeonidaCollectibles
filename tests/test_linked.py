@@ -41,7 +41,7 @@ def test_tabs():
         g = [l.get('group') or 0 for l in vals(p.get('lines'))]; assert g == sorted(g), p.get('name')   # the parts of a page stand together
         for l in vals(p.get('lines')):
             assert l.get('name') not in home, l.get('name'); home[l.get('name')] = p.get('name'); assert l.get('name') == 'Closest To You' or (l.get('pct') is not None) == (l.get('group') == 1), l.get('name')
-    assert [p.get('name') for p in vals(pages)] == ['Story & Tasks', 'Crime', 'Activities', 'Vehicles & Weapons', 'Nature & Sea', 'Collectibles', 'Misc'] and len(home) == 2 + 16 + 13 + 6 + 11 + 13, len(home)
+    assert [p.get('name') for p in vals(pages)] == ['Story & Tasks', 'Crime', 'Activities', 'Vehicles & Weapons', 'Nature & Sea', 'Collectibles', 'Misc'] and len(home) == 2 + 12 + 12 + 6 + 11 + 11 + 8, len(home)
 def test_two_counts():
     m = load('leonidacollectibles_whole'); L = lambda n, of, **k: T(found=n, total=of, waiting=False, **k); lists = T(race=L(9, 28), card=L(336, 480), watch=L(9, 34), jump=L(50, 120), base=L(5, 60), vehicle=L(214, 282), arcade=L(0, 4), art=L(0, 10, )); lists.get('art').set('waiting', True)
     lua = T(name='Clothing'); m.get('use')(T(lists=lists, found=T(a=True), read=lambda i: i != 'arcade', missed=T(spots=arr([T(id='a'), T(id='b')]), gone=lambda s: False), trophies=T(done=1, page=T(lines=arr([1, 2, 3, 4]))), clothes=T(sum=lambda who: [10, 40, who == 'L'])))

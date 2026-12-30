@@ -1,12 +1,18 @@
 -- How a card on the map looks. make() does all the measuring, wrapping and counting once and gives a finished list of
 -- pieces; draw() only walks through them. Sizes are for a screen 1080 high. In plain Lua, for tests/test_mapcard.py.
 local LAYER = require("leonidacollectibles_layer")
+local LETTERS = require("leonidacollectibles_letters")
 local card = {}
 
 local W, PAD, GAP = 460, 16, 12
 local INNER = W - PAD * 2
 local DARK, LIGHT = { 24, 16, 32 }, { 250, 247, 252 }
-local LINE = { 178, 140, 214 } -- between the picture and the name
+-- How round a card is: itself, the boxes in it, the keys. The menu is sharp (LOOK in leonidacollectibles_wide), the cards are not.
+local ROUND, BOX, KEY = 14, 9, 7
+local EDGE = 1.5 -- its frame
+local function mix(a, b, part)
+    return { a[1] + (b[1] - a[1]) * part, a[2] + (b[2] - a[2]) * part, a[3] + (b[3] - a[3]) * part }
+end
 
 -- Dark or light, whatever can be read on this colour.
 local function on(c)
@@ -37,9 +43,10 @@ local function fit(text, size, weight, room)
 end
 -- The lines of a text, at most `most`; what is cut ends in "...".
 local function wrap(text, size, weight, room, most)
-    local out, line = {}, ""
-    for word in string.gmatch(text, "%S+") do
-        local try = line == "" and word or line .. " " .. word
+    local out, line, all = {}, "", LETTERS.pieces(text)
+    for i = 2, #all, 2 do
+        local word = all[i]
+        local try = line == "" and word or line .. all[i - 1] .. word
         if line ~= "" and width(try, size, weight) > room then
             table.insert(out, line)
             line = word
@@ -57,13 +64,95 @@ local function wrap(text, size, weight, room, most)
     return out
 end
 
--- d: name, under, found, colour, icon, texts, facts { { label, value } }, bars { name, text, part, gold, done, enough },
+-- d: name, list, far (where it is), high (above or below), found (the word) or nil, colour, icon, texts, facts { { label, value } }, bars { name, text, part, gold, done, enough },
 -- needs: leonidacollectibles_jobs.of, with the words needed, open ("Not taken"), dark ("Not known") and rest ("and %d more"),
--- shop { { name, count, part, state, kinds, names } }, foot { how, text, key, pad }, picture { file, w, h }.
+-- parts, looks: leonidacollectibles_hover.unique, "card" and "looks", shop { { name, count, part, state, kinds, names } }, foot { how, text, key, pad }, flip { count, text, key, pad, id, wide, at, marks = { true: found, false } }, picture { file, w, h }.
 function card.make(d, k, C)
+    local c = card.sized(d, k, C, 23)
+    for size = 21, 17, -2 do -- smaller letters where it gets too high
+        if c.high <= 600 then
+            break
+        end
+        c = card.sized(d, k, C, size)
+    end
+    return c
+end
+-- The frame and the ground. Returns the place of the last of them in ops: its height, and the frame's, are known at the end.
+local function ground(ops, w, C)
+    ops[1] = { "rect", 0, 0, w, 0, C.edge or C.s2, ROUND }
+    ops[2] = { "run", EDGE, EDGE, w - 2 * EDGE, 0, C.col1 or C.side, ROUND - EDGE, C.col2 or C.side, 1 }
+end
+-- Only two lines, for when there is no memory left for a whole card: no wrapping, no picture. The open map never cleans up.
+function card.small(name, under, k, C)
+    scale = k
+    local c = { k = k, ops = {} }
+    name, under = fit(name, 25, 2, W - PAD * 2), fit(under, 21, 0, W - PAD * 2)
+    c.wide, c.high = math.max(width(name, 25, 2), width(under, 21, 0)) + PAD * 2, 74
+    ground(c.ops, c.wide, C)
+    c.ops[1][5], c.ops[2][5] = c.high, c.high - 2 * EDGE
+    c.ops[3] = { "text", name, PAD, 10, 25, C.text, 2, 0 }
+    c.ops[4] = { "text", under, PAD, 39, 21, C.soft, 0, 0 }
+    return c
+end
+-- The parts of a standout or a weapon variant: the name, what it changes, and what shops have. Those that all say the same about
+-- shops get one line each, and that sentence once. Returns where it ends.
+local function parts_box(parts, y, ops, C, size, rect, text)
+    local left, room, big, less = PAD + 12, INNER - 24, size - 1, size - 3
+    local same = #parts > 1
+    for _, p in ipairs(parts) do
+        same = same and not p.own and p.below == parts[1].below
+    end
+    rect(PAD, y, INNER, 0, C.s1, BOX)
+    local back, from = #ops, y
+    y = y + 9
+    local function pairs_at(list, wide, right)
+        local x = right and left + room - wide or left
+        for _, one in ipairs(list) do
+            if x > left and x + one.w > left + room + 0.5 then
+                x, y = left, y + big + 3
+            end
+            text(one[1], x, y, big, C.text)
+            text(one[2], x + one.name, y, big, one[3] and C.gold or C.loss, 2)
+            x = x + one.w + 14
+        end
+        y = y + big + 3
+    end
+    local function below(what)
+        for _, line in ipairs(wrap(what, less, 0, room, 2)) do
+            text(line, left, y, less, C.soft)
+            y = y + less + 2
+        end
+    end
+    for i, p in ipairs(parts) do
+        y = y + (i == 1 and 0 or same and 4 or 8)
+        local wide = -14
+        for _, one in ipairs(p.pairs) do
+            one.name = width(one[1] .. " " .. one[2], big, 0) - width(one[2], big, 0)
+            one.w = one.name + width(one[2], big, 2)
+            wide = wide + one.w + 14
+        end
+        text(fit(p.name, big, 2, room), left, y, big, C.text, 2)
+        local beside = same and width(p.name, big, 2) + 14 + wide <= room
+        if not beside then
+            y = y + big + 3
+        end
+        pairs_at(p.pairs, wide, beside)
+        if not same then
+            below(p.below)
+        end
+    end
+    if same then
+        below(parts[1].below)
+    end
+    ops[back][5] = y + 10 - from
+    return y + 10
+end
+-- size: of its texts, as the height of a line.
+function card.sized(d, k, C, size)
     scale = k
     local c = { k = k, wide = W, ops = {} }
     local ops, y = c.ops, 0
+    local less, step = size - 2, size + 3
     local function rect(x, top, w, h, colour, round)
         table.insert(ops, { "rect", x, top, w, h, colour, round or 0 })
     end
@@ -79,63 +168,130 @@ function card.make(d, k, C)
             rect(x, top, math.max(h, w * math.min(1, part)), h, colour, h / 2)
         end
     end
-    -- The card itself, in one run from top to bottom; its height is known at the end. A picture lies on it without a plate
-    -- of its own, so there is no edge: the top is only somewhat lighter then.
-    local first, box = d.picture ~= nil and C.card0 or C.card1 or C.side, C.box or C.s1
-    ops[1] = { "shade", 0, 0, W, 0, first, 14, C.card2 or C.side }
+    local function pressed(x, top, w, h, round) -- in the colours of the menu's cursor
+        table.insert(ops, { "run", x, top, w, h, C.accent, round, C.accent2 or C.accent, 0 })
+    end
+    ground(ops, W, C)
+    local box = C.s1
+
+    -- the head: the colour of the list runs into the ground, on it the marker, the name, the list and where it is
+    local name, weight = 28, 2
+    local names = wrap(d.name, name, weight, INNER - 64, 2)
+    if #names > 1 then
+        name = 25
+        names = wrap(d.name, name, weight, INNER - 64, 2)
+    end
+    local bright = mix(d.colour, C.text, C.text[1] > 128 and 0.35 or 0.6)
+    local rest = (d.found and " · " .. d.found or "") .. (d.far ~= nil and d.far ~= "" and " · " .. d.far or "")
+    local small = 22
+    while small > 18 and width(d.list, small, 1) + width(rest, small, 0) > INNER - 64 do
+        small = small - 1
+    end
+    local all = #names * (name + 2) + small + 2 + (d.high ~= nil and 22 or 0)
+    local high = math.max(76, all + 16)
+    local ground_c = C.col1 or C.side
+    local from = mix(ground_c, d.colour, 0.42)
+    ops[#ops + 1] = { "rect", EDGE, EDGE, ROUND * 2, ROUND * 2, from, ROUND - EDGE }
+    ops[#ops + 1] = { "rect", EDGE, EDGE + ROUND, ROUND, high - ROUND - EDGE, from, 0 }
+    ops[#ops + 1] = { "run", EDGE + ROUND, EDGE, W - 2 * (EDGE + ROUND), high - EDGE, from, 0, ground_c, 0 }
+    y = (high - 48) / 2
+    rect(PAD - 3, y - 3, 54, 54, DARK, 13)
+    rect(PAD, y, 48, 48, d.colour, 10)
+    icon(d.icon, PAD + 8, y + 8, 32, on(d.colour))
+    if d.found then
+        rect(PAD + 33, y - 7, 24, 24, C.good, 12)
+        icon("check", PAD + 37, y - 3, 16, on(C.good))
+    end
+    y = (high - all) / 2 - 1
+    for _, line in ipairs(names) do
+        text(line, PAD + 64, y, name, C.text, weight)
+        y = y + name + 2
+    end
+    local list = fit(d.list, small, 1, INNER - 64)
+    local far = width(list, small, 1)
+    text(list, PAD + 64, y, small, bright, 1)
+    if rest ~= "" and far + 20 < INNER - 64 then
+        text(fit(rest, small, 0, INNER - 64 - far), PAD + 64 + far, y, small, C.soft)
+    end
+    if d.high ~= nil then
+        text(fit(d.high, 20, 0, INNER - 64), PAD + 64, y + small + 2, 20, C.soft)
+    end
+    y = high
 
     if d.picture ~= nil then
         local p = d.picture
         if p.h > p.w then -- upright: all of it
-            local high = 246
-            table.insert(ops, { "picture", p.file, (W - high * p.w / p.h) / 2, 12, high * p.w / p.h, high })
-            -- a thin line under it, as far from the picture as from the name. A filled picture has an edge of its own
-            table.insert(ops, { "line", PAD, 273, INNER, 2, LINE })
-            y = 278
-        else -- filled. A picture has no round corners: a little further in, it stays inside the card's
-            local x, wide, high = 5, W - 10, 220
-            local s = math.max(wide / p.w, high / p.h)
-            table.insert(ops, { "picture", p.file, x + (wide - p.w * s) / 2, x + (high - p.h * s) / 2, p.w * s, p.h * s, x, x, wide, high })
-            y = 225
+            local tall = 246
+            table.insert(ops, { "picture", p.file, (W - tall * p.w / p.h) / 2, y + GAP, tall * p.w / p.h, tall })
+            y = y + GAP + tall
+        else -- from edge to edge
+            local x, wide, tall = EDGE, W - 2 * EDGE, 200
+            local s = math.max(wide / p.w, tall / p.h)
+            table.insert(ops, { "picture", p.file, x + (wide - p.w * s) / 2, y + (tall - p.h * s) / 2, p.w * s, p.h * s, x, y, wide, tall })
+            y = y + tall
         end
     end
 
-    -- the head
-    y = y + (d.picture ~= nil and GAP or PAD)
-    local names = wrap(d.name, 24, 2, INNER - 64, 2)
-    local high = #names * 29 + 24
-    local off = math.max(0, (52 - high) / 2)
-    rect(PAD, y, 52, 52, d.colour, 12)
-    icon(d.icon, PAD + 9, y + 9, 34, on(d.colour))
-    if d.found then
-        rect(PAD + 38, y - 10, 24, 24, C.good, 12)
-        icon("check", PAD + 42, y - 6, 16, on(C.good))
+    local flip = d.flip
+    if flip ~= nil then -- a marker for several places: which one this is, and the key for the next
+        y = y + GAP
+        rect(PAD, y, INNER, 42, box, BOX)
+        local right, said = W - PAD - 10, flip.key ~= nil or flip.pad
+        if said then
+            local free = INNER - 20 - width(flip.count, 21, 2) - 16
+            local wide = flip.pad and flip.wide or width(flip.key, 18, 1) + 20
+            local word = fit(flip.text, 20, 0, free - wide - 8)
+            right = right - width(word, 20, 0)
+            text(word, right, y + 10, 20, C.soft)
+            right = right - 8 - wide
+            if flip.pad then
+                table.insert(ops, { "button", right, y + 6, 30, flip.id })
+            else
+                rect(right, y + 6, wide, 30, C.bar, KEY)
+                text(flip.key, right + 10, y + 9, 18, C.text, 1)
+            end
+        end
+        text(flip.count, PAD + 12, y + 9, 21, C.text, 2)
+        local x, n = PAD + 12 + width(flip.count, 21, 2) + 14, #(flip.marks or {})
+        if n > 1 and n <= 12 and x + n * 18 < right then -- a dot each: found, this one, the others
+            for i, found in ipairs(flip.marks) do
+                local now = i == flip.at
+                rect(x, y + (now and 13 or 15), now and 16 or 12, now and 16 or 12, now and C.accent or found and C.good or C.bar, now and 8 or 6)
+                if now then
+                    rect(x + 5, y + 18, 6, 6, found and C.good or DARK, 3)
+                end
+                x = x + (now and 22 or 18)
+            end
+        end
+        y = y + 42
     end
-    for i, line in ipairs(names) do
-        text(line, PAD + 64, y + off + (i - 1) * 29 - 2, 24, C.text, 2)
-    end
-    text(fit(d.under, 18, 0, INNER - 64), PAD + 64, y + off + #names * 29, 18, d.found and C.good or C.accent)
-    y = y + math.max(52, high)
 
     -- what is known about it
     local most, lines = d.needs ~= nil and #d.needs.rows > 2 and 2 or (d.picture ~= nil or d.needs ~= nil) and 3 or 5, {}
     for i, one in ipairs(d.texts or {}) do
-        for n, line in ipairs(wrap(one, 18, 0, INNER - 24, i == 1 and most or 2)) do
+        for n, line in ipairs(wrap(one, size, 0, INNER, i == 1 and (d.long and math.max(most, 5) or most) or d.long and 8 or 3)) do
             table.insert(lines, { line, n == 1 and #lines > 0 })
         end
     end
     if #lines > 0 then
-        y = y + GAP
-        local top, at = y, #ops + 1
-        rect(PAD, top, INNER, 0, box, 10)
-        y = y + 9
+        y = y + GAP - 2
         for _, line in ipairs(lines) do
             y = y + (line[2] and 6 or 0)
-            text(line[1], PAD + 12, y, 18, C.text)
-            y = y + 24
+            text(line[1], PAD, y, size, C.text)
+            y = y + step
         end
-        y = y + 9
-        ops[at][5] = y - top
+    end
+    if d.parts ~= nil and #d.parts > 0 then -- what its parts do for the ratings
+        y = parts_box(d.parts, y + GAP - 2, ops, C, size, rect, text)
+    end
+    if d.looks ~= nil then
+        y = y + GAP - 2
+        local note = wrap(d.looks, less, 0, INNER - 24, 4)
+        rect(PAD, y, INNER, #note * (less + 1) + 15, box, BOX)
+        for n, line in ipairs(note) do
+            text(line, PAD + 12, y + 7 + (n - 1) * (less + 1), less, C.soft)
+        end
+        y = y + #note * (less + 1) + 15
     end
     -- what has to be taken here: one line for each thing
     if d.needs ~= nil then
@@ -143,7 +299,7 @@ function card.make(d, k, C)
         local shown = math.min(#n.rows, most)
         local note = n.note ~= nil and wrap(n.note, 16, 0, INNER - 24, 3) or {}
         y = y + GAP
-        rect(PAD, y, INNER, (#n.rows > 0 and 40 + shown * 30 or 32) + (#n.rows > most and 24 or 0) + #note * 21 + 6, box, 10)
+        rect(PAD, y, INNER, (#n.rows > 0 and 40 + shown * 30 or 32) + (#n.rows > most and 24 or 0) + #note * 21 + 6, box, BOX)
         local right = W - PAD - 12
         if n.head ~= nil then
             text(n.head, right, y + 8, 17, n.done and C.good or n.got ~= nil and C.gold or C.soft, 1, 2)
@@ -188,7 +344,7 @@ function card.make(d, k, C)
         local w = (INNER - (#d.facts - 1) * 8) / #d.facts
         for i, f in ipairs(d.facts) do
             local x = PAD + (i - 1) * (w + 8)
-            rect(x, y, w, 60, box, 10)
+            rect(x, y, w, 60, box, BOX)
             text(fit(f[1], 16, 0, w - 24), x + 12, y + 7, 16, C.soft)
             text(fit(f[2], 18, 2, w - 24), x + 12, y + 29, 18, C.text, 2)
         end
@@ -202,7 +358,7 @@ function card.make(d, k, C)
         for i, one in ipairs(d.shop) do
             local x, at = PAD + (i - 1) * (w + 8), y
             table.insert(boxes, #ops + 1)
-            rect(x, y, w, 0, box, 10)
+            rect(x, y, w, 0, box, BOX)
             local count = width(one.count, 18, 1)
             text(one.count, x + w - 12, at + 11, 18, C.gold, 1, 2)
             text(fit(one.name, 20, 2, w - 32 - count), x + 12, at + 9, 20, C.text, 2)
@@ -251,17 +407,16 @@ function card.make(d, k, C)
         y = y + GAP
         local b, right = d.bars, W - PAD
         local colour = b.gold and C.gold or C.green
-        text(b.text, right, y, 17, colour, 1, 2)
-        right = right - width(b.text, 17, 1) - 8
+        text(b.text, right, y, less, colour, 2, 2)
+        right = right - width(b.text, less, 2) - 8
         if b.done or b.enough then -- all of it, or enough for 100%: as in the menu
-            icon("check", right - 18, y + 2, 18, b.done and C.good or C.green)
+            icon("check", right - 18, y + 3, 18, b.done and C.good or C.green)
             right = right - 26
         end
-        text(fit(b.name, 17, 0, right - PAD - 8), PAD, y, 17, C.soft)
-        y = y + 26
+        text(fit(b.name, less, 0, right - PAD - 8), PAD, y, less, C.soft)
+        y = y + less + 6
         bar(PAD, y, INNER, 5, b.part, colour)
-        y = y + 8
-        y = y - 3
+        y = y + 5
     end
 
     local foot = d.foot
@@ -271,9 +426,9 @@ function card.make(d, k, C)
         local t = foot.more -- the teleport, on the right
         if t ~= nil then
             local w = (t.pad and t.wide or width(t.key, 18, 1) + 20) + 10
-            local said = fit(t.text, 17, 0, INNER - w) -- measured once: it is never cut to the room it was measured for
-            local all = w + width(said, 17, 0)
-            local mine = foot.text == nil and 0 or foot.how == "auto" and 30 + width(foot.text, 17, 0) or (foot.pad and 46 or width(foot.key, 18, 1) + 30) + width(foot.text, 18, 0)
+            local said = fit(t.text, 20, 0, INNER - w) -- measured once: it is never cut to the room it was measured for
+            local all = w + width(said, 20, 0)
+            local mine = foot.text == nil and 0 or foot.how == "auto" and 30 + width(foot.text, 20, 0) or (foot.pad and 46 or width(foot.key, 18, 1) + 30) + width(foot.text, 21, 0)
             local top = y
             if mine > 0 and mine + 18 + all > INNER then -- no room beside it: a line of its own
                 top, high = y + 36, 66
@@ -284,37 +439,41 @@ function card.make(d, k, C)
             if t.pad then
                 table.insert(ops, { "button", at, top, 30, t.id })
             else
-                rect(at, top, w - 10, 30, C.s2, 7)
+                rect(at, top, w - 10, 30, C.bar, KEY)
                 text(t.key, at + 10, top + 3, 18, C.text, 1)
             end
-            text(said, at + w, top + 3, 17, C.text)
+            text(said, at + w, top + 2, 20, C.text)
         end
         if foot.text == nil then
             colour = nil
         elseif foot.how == "auto" then
             icon("check", x, y + 4, 20, C.good)
-            text(fit(foot.text, 17, 0, right - x - 30), x + 30, y + 3, 17, C.soft)
+            text(fit(foot.text, 20, 0, right - x - 30), x + 30, y + 2, 20, C.soft)
         else
-            local size, weight = 18, 0
+            local size, weight = 21, 0
             if foot.how == "ask" then
                 high, colour, x, weight = 46, C.ink, x + 10, 2
-                rect(PAD, y, INNER, 46, C.accent, 10)
+                pressed(PAD, y, INNER, 46, BOX)
             end
             local mid, room = y + (high == 66 and 30 or high) / 2, right - x
             if foot.pad then
                 table.insert(ops, { "button", x, mid - 15, 30, foot.id })
-                text(fit(foot.text, size, weight, room - 44), x + 10, mid - 12, size, colour, weight, 0, true)
+                text(fit(foot.text, size, weight, room - 44), x + 10, mid - size * 0.67, size, colour, weight, 0, true)
             else
                 local w = width(foot.key, 18, 1) + 20
-                rect(x, mid - 15, w, 30, C.s2, 7)
-                text(foot.key, x + 10, mid - 12, 18, C.text, 1)
-                text(fit(foot.text, size, weight, room - w - 10), x + w + 10, mid - 12, size, colour, weight)
+                if foot.how == "ask" then
+                    rect(x, mid - 15, w, 30, C.s1, KEY)
+                else
+                    pressed(x, mid - 15, w, 30, KEY)
+                end
+                text(foot.key, x + 10, mid - 12, 18, foot.how == "ask" and C.text or C.ink, 1)
+                text(fit(foot.text, size, weight, room - w - 10), x + w + 10, mid - size * 0.67, size, colour, weight)
             end
         end
         y = y + high
     end
     c.high = y + PAD
-    ops[1][5] = c.high
+    ops[1][5], ops[2][5] = c.high, c.high - 2 * EDGE
     return c
 end
 
@@ -323,23 +482,20 @@ function card.draw(c, x, y, with)
     local ui, k, shift = vise.ui, c.k, 0
     for _, o in ipairs(c.ops) do
         local what = o[1]
-        if what == "shade" then -- round corners: an end of each colour, and VISE's own from one to the other in between
-            local a, b, r, w, h = o[6], o[8], o[7], o[4] * k, o[5] * k
-            local on = ui.draw_rect_gradient ~= nil
-            ui.draw_rect(x, y, w, on and r * 2 * k or h, a[1] / 255, a[2] / 255, a[3] / 255, 1, r * k)
-            if on then
-                ui.draw_rect(x, y + h - r * 2 * k, w, r * 2 * k, b[1] / 255, b[2] / 255, b[3] / 255, 1, r * k)
-                if ui.draw_rect_gradient(x, y + r * k, w, h - r * 2 * k, a[1] / 255, a[2] / 255, a[3] / 255, 1, b[1] / 255, b[2] / 255, b[3] / 255, 1, 1) ~= true then
-                    ui.draw_rect(x, y + r * k, w, h - r * 2 * k, a[1] / 255, a[2] / 255, a[3] / 255, 1, 0)
+        if what == "run" then -- from one colour to another: down (1) or across (0). Round corners: an end of each colour, and VISE's own in between
+            local a, b, r, down = o[6], o[8], o[7] * k, o[9] == 1
+            local px, py, w, h = x + o[2] * k, y + o[3] * k, o[4] * k, o[5] * k
+            if r > 0 then
+                ui.draw_rect(px, py, down and w or r * 2, down and r * 2 or h, a[1] / 255, a[2] / 255, a[3] / 255, 1, r)
+                ui.draw_rect(down and px or px + w - r * 2, down and py + h - r * 2 or py, down and w or r * 2, down and r * 2 or h, b[1] / 255, b[2] / 255, b[3] / 255, 1, r)
+                if down then
+                    py, h = py + r, h - r * 2
+                else
+                    px, w = px + r, w - r * 2
                 end
             end
-        elseif what == "line" then -- fades out towards both ends
-            local p, half, h = o[6], o[4] * k / 2, math.max(1, o[5] * k)
-            local r, g, b = p[1] / 255, p[2] / 255, p[3] / 255
-            if ui.draw_rect_gradient == nil or ui.draw_rect_gradient(x + o[2] * k, y + o[3] * k, half, h, r, g, b, 0, r, g, b, 0.75, 0) ~= true then
-                ui.draw_rect(x + o[2] * k, y + o[3] * k, half * 2, h, r, g, b, 0.4, 0)
-            else
-                ui.draw_rect_gradient(x + o[2] * k + half, y + o[3] * k, half, h, r, g, b, 0.75, r, g, b, 0, 0)
+            if ui.draw_rect_gradient == nil or ui.draw_rect_gradient(px, py, w, h, a[1] / 255, a[2] / 255, a[3] / 255, 1, b[1] / 255, b[2] / 255, b[3] / 255, 1, o[9]) ~= true then
+                ui.draw_rect(px, py, w, h, a[1] / 255, a[2] / 255, a[3] / 255, 1, 0)
             end
         elseif what == "rect" then
             local p = o[6]

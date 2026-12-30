@@ -1,0 +1,10 @@
+# Names from the game, translated before translations/ had only our own words. Not for translators: they go when the mod reads them from the game.
+Backroom Weed Front = Tapadera de hierba en la trastienda
+Combat = Combate
+Criminal = Crimen
+Fitness = Fitness
+Shopping = Compras
+Sports = Deportes
+Survival = Supervivencia
+Exploration = Exploración
+Vehicle = Vehículo

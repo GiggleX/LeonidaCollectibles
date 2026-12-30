@@ -1,6 +1,130 @@
 # Changes
 
-Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your ticks or settings.
+Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your marks or settings.
+
+## 1.4.0
+
+The mod now tracks everything the game requires for 100%, and covers the permanent collections beyond it for true completion. All lists can be on the map at the same time, and the mod needs less memory. Standout vehicles and weapon variants show their unique parts and ratings, the menu and the map cards have a new look, and the mod is available in Russian.
+
+**To update:** close the game and run `update.bat` if you have 1.1.0 or newer, or the new `install.bat` from any version. What you collected, your settings and your keybinds are kept.
+
+### Added
+
+**Map**
+
+- All lists can be on the map at the same time. The game can draw about 2,450 icons in total, including its own. When your lists have more places than that, places of the same list that are at most 100 m apart are combined into one marker, and its card lists them. Within 2 km of you, and on the minimap, every place keeps its own icon. What still doesn't fit is left out, the farthest first, and a message says so.
+- **Settings > Map > Too Many Markers** turns the combining off. The farthest places are then left out instead.
+- On a combined marker, N or a short press of X on the map goes to its next place. Both can be changed under **Settings > Keybinds**. If you already use X on the map for something else, another free button is chosen.
+- **Higher Map Marker Limit** in **Settings > Map** raises the game's limit to 3,100 markers, so fewer are combined or left out. It is experimental and off by default, because it changes the game's limit in memory while the game starts, and it was only tested in short sessions. It needs the mod's add-on and a restart of the game, and is set separately for each launcher. If the game crashes with more than 2,400 markers on the map, the add-on turns the setting off at the next start.
+- **Split Markers** in **Settings > Map** splits combined markers up while you zoom in on the open map, and joins them again when you zoom out. It is experimental and off by default, because it was only tested in Darner, in short sessions. It needs the mod's add-on, and **Circle Size** and **Hint Area** without circles.
+- **Map markers** in the menu shows how many of the mod's markers are in use and how many there is room for. While markers are being placed, it says "Loading, please wait", and the count changes once at the end.
+- **List all on map** turns all lists of a category on at once, or off again.
+- Every category and list that can go on the map has a map sign behind its count. It is filled when the list is on the map, a bright outline when only a part of it is on, and a pale outline when it is off.
+- **Stunts** can go on the map, all together or each of the four kinds.
+- Cards and nearby messages say how far something is above or below you, for example "12 m above you", from a difference of about 5 m. This is left out where the exact height of a place isn't known.
+- If memory runs short, a card with only the name is shown instead of none.
+
+**Vehicles and weapons**
+
+- Standout vehicles and weapon variants list each part that no shop sells, what it does to the ratings, and how that compares with the best part you can buy. Parts that only change the looks are listed separately.
+- Standout vehicles have a warning that says which parts you shouldn't replace. Weapon variants can't be modified, so they have none.
+- Ratings for the 240 standout vehicles that have any, with both overall ratings, and for weapons and weapon variants. A variant also shows how it differs from its normal gun. Values that aren't confirmed say "TBD".
+
+**Lists and languages**
+
+- **Fishing Spots** is a list of its own under Misc. Fish you caught there before can't be filled in.
+- **Anyone can now translate the mod.** The texts are plain text files, so you need neither programming nor Git, and you can translate as little as one file. [How to contribute a translation](https://github.com/GiggleX/LeonidaCollectibles#translations)
+- Russian, translated by neoskynet89.
+- Names of vehicles, weapons, clothing, cards, missions, places and more are read from your own game, in every language the game comes in, even if the menu isn't translated to that language. The installer reads some of these names out of your game files, so run `install.bat` or `update.bat` once.
+- Search finds both the English and the translated name.
+- Translations can also cover descriptions, place names and clothing, and the number of languages is no longer limited.
+
+**Installer**
+
+- A first installer for Linux with PengVIn. It has not been tested on Linux.
+
+### Changed
+
+- In a new installation, a notice explains how to open the menu and stays on the screen until you do. It replaces the short welcome message.
+- In a new installation, the warnings before a missable closes are off. You can turn them on with **Settings > Story & Missables > Missables: Warning**. If you update, your setting is kept.
+- New look of the menu and the map cards, in all six color themes, with the mod's logo at the top left of the menu. The layout and the keys are the same.
+- Messages and the progress box have the look of the menu.
+- The mod no longer shows a message at the start when everything has loaded. If loading takes longer while you already play, it says "Loading, please wait".
+- **Settings > Keybinds** says which controller buttons may not work on the open map, because the game uses them itself.
+- The mod needs less memory. In tests outside the game, with 3,100 markers and everything on, it used at most about 13.2 MB of the 16 MB VISE allows. 1.3.0 needed up to 15.8 MB with 2,000 markers.
+- If the menu can't be drawn, a message explains why and how to report it. The old, simple menu has been removed.
+- Places, vehicles and other things you found are now "collected". Missions, races, stunts and trophies are "done". The setting for marking entries by hand is now called **Manually Mark as Collected**.
+- **Gold Doubloons** and **Kenton's Treasures** are separate lines. Before, the doubloon line showed Kenton's treasures. The 99 doubloons don't count for 100%.
+- Gyms, shooting ranges and Kirk's effigies are counted the way the game counts them. The effigies and Meteorites are now under Misc and don't count towards true completion.
+- On a controller, teleporting from a map card now starts by holding X for about half a second instead of pressing it, because a short press goes to the next place of a combined marker. It still asks once more before it teleports, and Teleport is still off by default.
+- The notes on where the standard weapons come from have been corrected. 11 of them say that every gun shop sells them. Both bats, the molotov and the Arras Flasher are random pickups that can't be bought. Both grenades and the sticky bomb are sold at Ammu-Nation and other gun shops.
+- Planes, boats and bicycles among the standout vehicles say "No ratings in the game".
+- The Rental Bus and one unnamed vehicle are listed under Transport Vehicles, and six vehicles moved to the category the game puts them in.
+- More than 150 clues have clearer wording.
+- In `report.bat`, you now type the numbers of the files you want to include. Before, the numbers were the files to leave out, which was easy to misread. Enter still includes all of them. It shows your choice before it makes the zip, and `-save.bin` in a file's name means that it is your savegame.
+- `install.bat` finds Darner setups where VISE runs in the `native` folder, also when it has never run there.
+- All occurrences of the word "tick" have been replaced. Tick.
+
+### Fixed
+
+- After a few teleports in a row, or with many markers on the map, the map cards could disappear until the map had been closed for a while.
+
+  <details>
+  <summary>Cause</summary>
+
+  VISE allows a script 16 MB of memory. With many markers, the mod was close to that. VISE only frees memory while the map is closed, so with the map open, the mod had no room left and made no new cards. The mod now reads its lists from compact files, keeps less in memory, and has a smaller card for the case that memory still runs short. In a test outside the game, with every list on and everything collected, the card was there after each of 18 teleports.
+
+  </details>
+
+- With **Language** set to **Automatic**, the mod stayed in English in games set to another language.
+
+  <details>
+  <summary>Cause</summary>
+
+  The game gives its language as a number. The mod expected a short name such as "de", so it recognized nothing and stayed in English.
+
+  </details>
+
+- The Rental Bus, the Furrow TC 2350 and the Calder could stay open although the game counts them.
+
+  <details>
+  <summary>Cause</summary>
+
+  The game uses more than one code for each of these vehicles, and the mod only knew one.
+
+  </details>
+
+- With **Teleport** on, which is off by default, you could fall through the ground after teleporting to some places. If there is still no ground, you are now put back where you came from.
+
+  <details>
+  <summary>Cause</summary>
+
+  Some places had no known height, or a wrong one, so the teleport could put you below the ground. The heights have been corrected as far as they are known. Many of them are estimated from the closest place with a known height.
+
+  </details>
+
+- With many places on the map, a marker could stay on the map after its place had been collected.
+- On the open map, the button hints on the cards stayed on the keyboard after a key was pressed. They now follow the device you used last. Moving the left stick or the mouse is enough.
+- Controller button pictures disappeared when VISE switched to its compatibility mode.
+- Four clues belonged to another entry.
+- Some lines on the Missables and Clothing pages stayed in English.
+
+### Known issues
+
+- Races, challenges, video games, pool, mini golf and messages in a bottle are only marked while the single records add up to the game's total. Pool, mini golf and messages in a bottle have not been seen working in the game.
+- For true completion, the single places of Wyman's Cars are only marked once a car is complete.
+- After a teleport with a very full map, it can take several seconds until all markers are placed again.
+- **Higher Map Marker Limit** and **Split Markers** were only tested in Darner, in short sessions. Turn them off if the game crashes.
+- Many texts in German, Portuguese, Spanish and Romanian are still shown in English, above all clues and the texts about missions and missables. These languages cover the menu, the settings and part of the other texts. Russian is almost complete. The names of the clothing groups stay in English in all languages. You can [help to translate them](https://github.com/GiggleX/LeonidaCollectibles#translations).
+- Test builds of this version ran in the game with Darner and VISE 1.2.0. The final build was tested by hand with Vodka-continued and Tequila, in short sessions.
+- After closing the Homestead mod, the mouse may no longer turn the camera. Press F6 once.
+- The known issues of 1.3.0 still apply, except for the memory with many markers. See [Troubleshooting](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#known-issues).
+
+### Planned for 1.5
+
+This is a plan and not part of 1.4.0.
+
+**A map overhaul.** When the map is zoomed out, icons that are close together will be combined, and they will expand step by step as you zoom in. The combined icon will show what is inside. This makes the map clearer, and less is drawn at once. If it works as planned, the limits on how much can be on the map at the same time will no longer apply, however many lists you track.
 
 ## 1.3.0
 

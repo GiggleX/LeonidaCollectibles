@@ -1,0 +1,53 @@
+# Checks the translations in a pull request. It reads them as text and has no access to secrets or releases.
+# The tool and the English texts come from the main branch, so a pull request can't change its own check.
+name: Check translations
+
+on:
+  pull_request:
+    paths: ["translations/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Look for changes outside the language folders
+        run: |
+          git -C pr diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed"
+          if grep -vE '^"?translations/[a-z]{2,3}(-[a-z0-9]{2,4})?/[a-z-]+\.txt"?$' "$RUNNER_TEMP/changed" || grep -E '^translations/en/' "$RUNNER_TEMP/changed"; then
+            echo "::warning::This pull request also changes the files listed above, not only translations. Look at them before merging."
+          fi
+
+      - name: Check the translations
+        run: |
+          rm -rf pr/translations/en
+          cp -r translations/en pr/translations/en
+          python3 -X utf8 -I tools/translations.py check pr/translations
+
+      - name: Make files to try in the game
+        run: |
+          rm -rf translations
+          cp -r pr/translations translations
+          sed -nE 's#^translations/([a-z]{2,3}(-[a-z0-9]{2,4})?)/.*#\1#p' "$RUNNER_TEMP/changed" | sort -u | while read -r code; do
+            if [ "$code" != en ] && [ -d "translations/$code" ]; then python3 -X utf8 -I tools/translations.py test "$code" "dist/translation-test/$code"; fi
+          done
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: translation-test
+          path: dist/translation-test/
+          if-no-files-found: ignore
+          retention-days: 14

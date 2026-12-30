@@ -1,0 +1,125 @@
+# Leonida Collectibles, Deutsch (de): messages.txt
+# Messages on the screen while you play. Changes with most updates.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+Press again to teleport = Zum Teleportieren erneut drücken
+Teleport = Teleportieren
+Route removed = Route gelöscht
+Route set to %s = Route gesetzt: %s
+The place did not load, so you stay where you are. = Der Ort wurde nicht geladen, also bleibst du, wo du bist.
+There is no ground at this place, so you go back to where you were. = An diesem Ort ist kein Boden, deshalb geht es zurück dorthin, wo du warst.
+sets = Sets
+Keybinds = Tastenbelegung
+Hover cards on the map are on. = Die Karteninfos sind an.
+Hover cards on the map are off. = Die Karteninfos sind aus.
+Update for Leonida Collectibles available = Update für Leonida Collectibles verfügbar
+Areas shown on the map, route to the closest one = Gebiete auf der Karte, Route zum nächsten
+Reset Settings = Einstellungen zurücksetzen
+All settings are back to default. = Alle Einstellungen sind wieder am Anfang.
+Pictures can't be shown with your current VISE setting. Set frame_gen_compat to off in vise.ini and restart the game. This may turn off frame generation. = Mit deiner jetzigen VISE-Einstellung können keine Bilder gezeigt werden. Setze frame_gen_compat = off in vise.ini und starte das Spiel neu. Frame Generation kann dadurch ausgehen.
+The full menu and the map cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on. = Das volle Menü und die Karten auf der Map können nicht gezeigt werden: Das Add-on der Mod fehlt oder ist blockiert, und VISEs eigene Zeichenebene ist aus. Schließe das Spiel und starte install.bat noch einmal. In der Readme steht, was hilft, wenn ein Virenscanner das Add-on entfernt.
+Press %s now to read more. = Drücke jetzt %s, um mehr zu lesen.
+Not used from your keybind file, leonidacollectibles_keys.luau: %s. The keybinds in the menu's settings still work. = Nicht benutzt aus deiner Tastendatei leonidacollectibles_keys.luau: %s. Die Tasten in den Einstellungen des Menüs gelten weiter.
+Link copied = Link kopiert
+The link could not be copied = Der Link konnte nicht kopiert werden
+This mod runs twice: another copy of it is installed too. Close the game and start install.bat again. It finds the copy and moves it away. = Dieser Mod läuft doppelt: Eine weitere Kopie ist auch installiert. Schließe das Spiel und starte install.bat noch einmal. Es findet die Kopie und räumt sie weg.
+VODKA uses %s itself, so your shortcut on it is back to its first key. The menu opens with %s. You can pick other keys in the settings. = VODKA benutzt %s selbst, darum liegt dein Kürzel wieder auf seiner ersten Taste. Das Menü öffnet sich mit %s. Andere Tasten kannst du in den Einstellungen wählen.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Removed from Collected because the game says no: %d. vise.log names them. = Aus Gesammelt entfernt, weil das Spiel Nein sagt: %d. vise.log nennt sie.
+
+Menu Pages = Menüseiten
+Some markers are missing = Einige Markierungen fehlen
+The map is full. Not all markers are shown for: %s. Turn off lists you don't need in the menu (%s), then turn the missing ones on again. = Die Karte ist voll. Nicht alle Markierungen sind zu sehen für: %s. Schalte im Menü (%s) Listen aus, die du nicht brauchst, und dann die fehlenden wieder ein.
+The menu can't be shown = Menü nicht verfügbar
+The mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. = Das Add-on der Mod fehlt oder ist blockiert, und VISEs eigene Zeichenebene ist aus. Schließe das Spiel und starte install.bat noch einmal.
+Your VISE is too old for this menu. Close the game, update VISE and start the game again. = Dein VISE ist zu alt für dieses Menü. Schließe das Spiel, aktualisiere VISE und starte das Spiel neu.
+Nothing draws the menu at the moment. Restart the game. If that doesn't help, start install.bat again. = Gerade zeichnet nichts das Menü. Starte das Spiel neu. Hilft das nicht, starte install.bat noch einmal.
+The menu stopped because of an error. Close this and open the menu again, or restart the game. = Das Menü wurde wegen eines Fehlers beendet. Schließe das hier und öffne das Menü erneut, oder starte das Spiel neu.
+Still not working? Please report it: = Geht es immer noch nicht? Bitte melde es:
+1. Close the game and run report.bat. It makes a zip file. = 1. Schließe das Spiel und starte report.bat. Es erstellt eine Zip-Datei.
+2. Open a bug report on GitHub and add the zip file: = 2. Melde den Fehler auf GitHub und füge die Zip-Datei an:
+Details were added to /data/leonidacollectibles/log.txt. Send that file with your report. = Die Details stehen jetzt in /data/leonidacollectibles/log.txt. Schick diese Datei mit deinem Bericht.
+Close = Zu
+
+# Please check: nobody who speaks this language has read this translation yet.
+All collected. = Alles gesammelt.
+
+Nothing here yet. = Hier ist noch nichts.
+The game did not take the destination. = Das Spiel hat das Ziel nicht übernommen.
+Next: %s, %s. = Als Nächstes: %s, %s.
+%s done = %s erledigt
+That was the last stop. = Das war der letzte Stopp.
+Stop %d of %d: %s = Stopp %d von %d: %s
+Nothing here has a place to go to. = Hier gibt es keinen Ort, zu dem du gehen kannst.
+%s is close. Look around. = %s ist ganz in der Nähe. Sieh dich um.
+It lives around here. = Es lebt hier in der Gegend.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d collected entries were brought over from your other copy of the mod. = %d gesammelte Einträge wurden aus deiner anderen Kopie der Mod übernommen.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marked in this list. The count on the page is the game's own: it goes up when the game counts it. = In dieser Liste markiert. Die Zahl auf der Seite kommt vom Spiel: Sie steigt erst, wenn das Spiel es zählt.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d collected. The collected ones are grey. = %d von %d gesammelt. Gesammelte sind grau.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%d of %d collected. The collected ones are small and faded. = %d von %d gesammelt. Gesammelte sind klein und blass.
+
+Everything for 100% = Alles für 100 %
+
+# Please check: nobody who speaks this language has read this translation yet.
+What you marked could not be saved. = Deine Markierungen konnten nicht gespeichert werden.
+
+That was the last one. Press again to start over. = Das war der letzte. Drück noch mal, um neu anzufangen.
+
+# Please check: nobody who speaks this language has read this translation yet.
+This one is counted from what is collected in your lists. = Das wird aus dem gezählt, was in deinen Listen gesammelt ist.
+
+This page always stays, so that you can bring the others back. = Diese Seite bleibt immer, damit du die anderen zurückholen kannst.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game keeps this itself: it is marked as collected once you own it. = Das Spiel merkt sich das selbst: Es wird als gesammelt markiert, sobald du es besitzt.
+
+Leonida Collectibles =
+Too many places for the map. Neighbouring ones more than 2 km from you share an icon. = Zu viele Orte für die Karte. Benachbarte, die mehr als 2 km von dir entfernt sind, teilen sich ein Symbol.
+The map is full = Die Karte ist voll
+Splitting markers needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Zum Aufteilen der Markierungen braucht es die neueste Version des Add-ons der Mod. Es fehlt oder ist blockiert, oder das Spiel hat eine andere Version.
+Split Markers (experimental) = Markierungen aufteilen (experimentell)
+Splitting markers stopped and stays off until you restart the game. The markers work as without it. = Das Aufteilen der Markierungen hat angehalten und bleibt bis zum Neustart des Spiels aus. Die Markierungen funktionieren wie ohne.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Higher Map Marker Limit (experimental) = Mehr Kartenmarker (experimentell)
+
+Story & Missables = Story & Verpassbares
+Missables: Warning = Verpassbares: Warnung
+Settings = Einstellungen
+# Please check: nobody who speaks this language has read this translation yet.
+Open the menu = Öffne das Menü
+# Please check: nobody who speaks this language has read this translation yet.
+Pick the lists for your map and see what is left to collect. = Wähle die Listen für deine Karte und sieh, was noch zu sammeln ist.
+# Please check: nobody who speaks this language has read this translation yet.
+Hold the first button, then press the second. = Halte die erste Taste und drücke dann die zweite.
+# Please check: nobody who speaks this language has read this translation yet.
+The user guide on GitHub shows all features and how to use them: = Die Anleitung auf GitHub zeigt alle Funktionen und wie du sie nutzt:
+# Please check: nobody who speaks this language has read this translation yet.
+A warning before it is gone = Eine Warnung, bevor es weg ist
+# Please check: nobody who speaks this language has read this translation yet.
+Some things close for good as the story goes on. The mod can tell you a few missions before. This is off at first. Turn it on here: = Manches ist im Lauf der Story für immer weg. Die Mod kann dich ein paar Missionen vorher warnen. Am Anfang ist das aus. Hier schaltest du es ein:
+# Please check: nobody who speaks this language has read this translation yet.
+You see this once, on your first start. It stays until you open the menu. = Das siehst du nur einmal, beim ersten Start. Es bleibt, bis du das Menü öffnest.
+# Please check: nobody who speaks this language has read this translation yet.
+The menu can't be shown yet = Das Menü geht noch nicht
+# Please check: nobody who speaks this language has read this translation yet.
+Press this key to see why and what helps. = Drücke diese Taste: Sie zeigt, warum und was hilft.
+# Please check: nobody who speaks this language has read this translation yet.
+Press these buttons to see why and what helps. = Drücke diese Tasten: Sie zeigen, warum und was hilft.
+# Please check: nobody who speaks this language has read this translation yet.
+User guide on GitHub: = Anleitung auf GitHub:
+# Please check: nobody who speaks this language has read this translation yet.
+Shown once. It stays until you press the key. = Kommt nur einmal. Bleibt, bis du die Taste drückst.
+# Please check: nobody who speaks this language has read this translation yet.
+Shown once. It stays until you press them. = Kommt nur einmal. Bleibt, bis du sie drückst.

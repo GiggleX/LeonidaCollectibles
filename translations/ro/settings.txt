@@ -1,0 +1,301 @@
+# Leonida Collectibles, Română (ro): settings.txt
+# The settings with their explanations, and the shortcuts. Changes with most updates.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+
+List on map = Lista pe hartă
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as collected = Marchează ca fiind colectat
+
+Next place = Locul următor
+Show the code = Arată codul
+Move = Mută
+Reset = Resetează
+Sort Lists = Sortează listele
+The order of the entries in a list. By group: sets and decks, where a list has them. = Ordinea elementelor dintr-o listă. Pe grupe: seturi și pachete, unde există.
+Group = Grupă
+No teleport anywhere in this menu. = Fără teleportare în acest meniu.
+A key in the lists takes you to the picked entry at once. Not during missions. = O tastă din liste te duce imediat la elementul ales. Nu în timpul misiunilor.
+Mission Spoilers = Spoilere misiuni
+Hidden = Ascunse
+Shown = Afișate
+Missions you have not done yet show no name and no description. You can still show them one at a time. = Misiunile nefăcute nu arată numele sau descrierea. Le poți dezvălui totuși una câte una.
+Every mission shows its name and description. This gives away parts of the story. = Fiecare misiune arată numele și descrierea. Asta dezvăluie părți din poveste.
+Nothing about the story's missions and the optional tasks is shown, not even how many there are. = Nu se arată nimic despre misiunile poveștii și sarcinile opționale, nici măcar câte sunt.
+The story's missions and the optional tasks have their own lists and count on the pages. = Misiunile poveștii și sarcinile opționale au liste proprii și se numără pe pagini.
+Choose = Alege
+cards = cărți
+Automatic (game language) = Automat (limba jocului)
+General = General
+Keyboard = Tastatură
+Controller = Controler
+Open and close the menu = Deschide și închide meniul
+Go to the nearest one = Mergi la cel mai apropiat
+Hover cards on and off = Fișe pe hartă da și nu
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark what the card shows = Marchează ce arată cardul
+
+Collectibles on and off = Colecționabile da și nu
+With the menu closed = Cu meniul închis
+On the open map = Pe harta deschisă
+In the menu = În meniu
+
+# Please check: nobody who speaks this language has read this translation yet.
+To collect / Collected / All = De colectat / Colectate / Toate
+
+By set, categories and sorting = Pe seturi, categorii și sortare
+Reveal a mission = Arată o misiune
+The key for this in the menu. = Tasta pentru asta în meniu.
+The controller button for this in the menu. = Butonul de controler pentru asta în meniu.
+Collectibles on Map: Controller = Colecționabile pe hartă: controler
+Hides and shows your lists while the map is open. The game's own icons stay. = Ascunde și arată listele cât timp harta e deschisă. Pictogramele jocului rămân.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Mark as Collected on the Map: Controller = Marchează drept colectat pe hartă: controler
+
+# Please check: nobody who speaks this language has read this translation yet.
+On the open map: press it to mark what the card shows as collected, press again to confirm. Hold it: hover cards on and off. = Pe harta deschisă: apasă pentru a marca drept colectat ce arată cardul, încă o dată pentru a confirma. Ține apăsat: carduri pornite sau oprite.
+
+Update Notice = Anunț de actualizare
+The mod's add-on looks on GitHub for a newer version when the game starts and every 30 minutes, and a message tells you. Nothing about you is sent. = Extensia modului caută pe GitHub o versiune mai nouă la pornirea jocului și la fiecare 30 de minute, iar un mesaj te anunță. Nu se trimite nimic despre tine.
+Nothing looks for newer versions. = Nimic nu caută versiuni mai noi.
+titles = titluri
+Everything = Totul
+Completionist Mode = Modul completist
+Counts everything there is, in gold. Off: only what 100% needs, in green. = Numără tot ce există, cu auriu. Oprit: doar ce cere 100%, cu verde.
+Hide Extras = Ascunde extrasele
+Hides the lists that 100% doesn't need. Only works with Completionist Mode off. = Ascunde listele de care 100% nu are nevoie. Merge doar cu modul completist oprit.
+UI Scale = Mărimea meniului
+How large the wide menu and the hover cards are. Never larger than the screen. = Cât de mari sunt meniul lat și cardurile. Niciodată mai mari decât ecranul.
+Missables = Ratabile
+The Missables page, and messages before something closes for good. = Pagina cu ce poți rata și mesaje înainte ca ceva să se închidă definitiv.
+No page and no messages. The mod still follows them, so all is up to date when you turn this on again. = Fără pagină și fără mesaje. Modul le urmărește în continuare, deci totul e la zi când o pornești din nou.
+Press a key = Apasă o tastă
+Press a button = Apasă un buton
+Hold, then press = Ține și apasă
+Again: %s = Încă o dată: %s
+Press %s once more to use it from now on. If nothing happens, the old one stays. = Apasă %s încă o dată ca să îl folosești de acum. Dacă nu se întâmplă nimic, rămâne cel vechi.
+Backspace or B: leave it as it is. = Backspace sau B: rămâne cum este.
+Backspace or B: leave it as it is. Delete, or LB alone: off. = Backspace sau B: rămâne cum este. Delete sau doar LB: oprit.
+The menu and the map need that button themselves. Pick another one. = Meniul și harta au nevoie de acel buton. Alege altul.
+The menu needs that key itself. Pick another one. = Meniul are nevoie de acea tastă. Alege alta.
+VISE needs F4 itself. Pick another one. = VISE are nevoie de F4. Alege alta.
+The game needs LB + RB itself. Pick something else. = Jocul are nevoie de LB + RB. Alege altceva.
+Only one button here. = Aici doar un buton.
+Hold one button and press a second one. = Ține un buton și apasă altul.
+That was another one. The old one stays. = Acela a fost altul. Rămâne cel vechi.
+It was not pressed again. The old one stays. = Nu a fost apăsat din nou. Rămâne cel vechi.
+Nothing was changed. = Nu s-a schimbat nimic.
+Category to the left = Categoria din stânga
+Category to the right = Categoria din dreapta
+Teleport to what the card shows = Teleportare la ce arată cardul
+On the open map: takes you to what the card shows, once you close the map. It asks once more. On the controller, hold the button. = Pe harta deschisă: te duce la ce arată cardul după ce închizi harta. Întreabă încă o dată. Pe controller, ține butonul apăsat.
+Teleport on the Map: Key = Teleportare pe hartă: tastă
+Teleport on the Map: Controller = Teleportare pe hartă: controller
+Copy the guide's link = Copiază linkul ghidului
+
+# Please check: nobody who speaks this language has read this translation yet.
+Manually Mark as Collected = Marcare manuală drept colectat
+
+Where needed = Unde e nevoie
+
+# Please check: nobody who speaks this language has read this translation yet.
+Entries that are surely marked automatically can't be marked by you: a wrong one would hide what is still missing. If one of them isn't marked, please send a report: Report a Problem, further down. What you already marked stays. = Ce se marchează sigur automat nu poate fi marcat de tine: o marcare greșită ar ascunde ce mai lipsește. Dacă ceva nu se marchează, trimite un raport: Raportează o problemă, mai jos. Ce ai marcat deja rămâne.
+
+# Please check: nobody who speaks this language has read this translation yet.
+You can mark every entry yourself, also those that are marked automatically. = Poți marca orice intrare, și cele care se marchează automat.
+
+Check for updates = Caută actualizări
+VODKA uses that key itself. Pick another one. = VODKA folosește tasta asta. Alege alta.
+Counting = Numărare
+Nearby & Routes = Aproape și rute
+Help & About = Ajutor și info
+Look = Aspect
+Order = Ordine
+While you play = În timp ce joci
+What counts = Ce contează
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marking = Marcare
+
+Your lists = Listele tale
+Cards and circles = Carduri și cercuri
+Do now = Fă acum
+Nearby = În apropiere
+Routes = Rute
+Help = Ajutor
+Updates = Actualizări
+About = Despre
+Choices = Opțiuni
+Default = Implicit
+Where your lists are on the big map. = Unde sunt listele tale pe harta mare.
+Any time = Oricând
+Controller: with the map closed = Controller: cu harta închisă
+Controller: hold for the cards = Controller: ține apăsat pentru carduri
+On the lists: start a tour = Pe liste: pornește un tur
+Needs the mod's add-on = Are nevoie de add-onul modului
+Controller: always LB = Controller: mereu LB
+Controller: always RB = Controller: mereu RB
+Controller: hold it. It asks once more = Controller: ține apăsat. Întreabă încă o dată
+Set a new key = Setează altă tastă
+Already used by "%s" = Folosit deja de "%s"
+A message when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. = Un mesaj când ceva ce nu ai încă se închide definitiv: cu atâtea misiuni înainte și încă o dată chiar înainte.
+1 mission = 1 misiune
+2 missions = 2 misiuni
+3 missions = 3 misiuni
+5 missions = 5 misiuni
+8 missions = 8 misiuni
+Missables: Later Chapters = Ratabile: capitole viitoare
+The Missables page only shows chapters you have reached. = Pagina arată doar capitolele la care ai ajuns.
+The Missables page shows every chapter. This gives away parts of the story. = Pagina arată toate capitolele. Asta dezvăluie părți din poveste.
+All of them = Toate
+Lists Show In = Listele apar în
+Story row = Rândul Poveste
+Your lists show on the map as it opens, in the game's Story row. = Listele tale apar la deschiderea hărții, în rândul Poveste al jocului.
+Story + own row = Poveste + rând propriu
+A Collectibles row too, with an entry for each list. If the map flickers, go back to Story row. = În plus, un rând Collectibles cu o intrare pentru fiecare listă. Dacă harta pâlpâie, revino la rândul Poveste.
+Own row only = Doar rând propriu
+On trial: your lists only show in a Collectibles row of the map. If the map flickers, go back to Story row. = De probă: listele apar doar într-un rând Collectibles. Dacă harta pâlpâie, revino la rândul Poveste.
+Collectibles on Map = Colecționabile pe hartă
+Your lists on the big map. A key turns them on and off there. The minimap keeps them. = Listele tale pe harta mare. O tastă le pornește și le oprește acolo. Minimapa le păstrează.
+Hover Cards = Carduri pe hartă
+On the map, the icon under the cursor shows its picture and clue. = Pe hartă, pictograma de sub cursor își arată imaginea și indiciul.
+Only the icons, no circles around them. The hint area has its own size. = Doar pictogramele, fără cercuri. Zona indiciului are mărimea ei.
+Story & Tasks = Poveste și sarcini
+Language = Limbă
+The language of this menu. Names are the game's own, if it has this language and its files could be read. Otherwise many stay in English. They change with the next start of the game. = Limba acestui meniu. Numele sunt cele din joc, dacă jocul are această limbă și fișierele lui au putut fi citite. Altfel, multe rămân în engleză. Se schimbă la următoarea pornire a jocului.
+Keyboard Shortcut = Tastă rapidă
+The key that opens and closes this menu. = Tasta care deschide și închide acest meniu.
+Controller Shortcut = Combinație pe controller
+Opens and closes this menu. Hold the stick in, then press the second button. = Deschide și închide acest meniu. Ține stickul apăsat, apoi apasă al doilea buton.
+R3 + Down = R3 + jos
+R3 + Up = R3 + sus
+R3 + Left = R3 + stânga
+R3 + Right = R3 + dreapta
+Hint Area = Zona indiciilor
+Exact spot = Locul exact
+Hidden things only get a wide circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Lucrurile ascunse au doar un cerc mare de căutat. Te-ai blocat? Apasă dreapta pe un loc din listă ca să vezi exact unde e.
+Hidden things only get a circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Lucrurile ascunse au doar un cerc de căutat. Te-ai blocat? Apasă dreapta pe un loc din listă ca să vezi exact unde e.
+Hidden things only get a small circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Lucrurile ascunse au doar un cerc mic de căutat. Te-ai blocat? Apasă dreapta pe un loc din listă ca să vezi exact unde e.
+Routes and distances lead to the exact spot. = Traseele și distanțele duc la locul exact.
+Nearby on Minimap = Apropiate pe minihartă
+Nearby Messages = Mesaje din apropiere
+
+# Please check: nobody who speaks this language has read this translation yet.
+Collectibles you have not collected yet show on the minimap, and on the map, when you are this close. Short: you still do the searching. = Obiectele pe care nu le-ai colectat încă apar pe minihartă și pe hartă când ești atât de aproape. Scurt: tot tu cauți.
+
+A message too, when one of them comes on the minimap. = Și un mesaj când unul dintre ele apare pe minihartă.
+Only the minimap, no messages. = Doar miniharta, fără mesaje.
+Off = Oprit
+On = Pornit
+Auto Next Destination = Următoarea destinație automat
+When you find the spot you were sent to, the closest one of the same kind becomes your new destination. = Când găsești locul, cel mai apropiat de același fel devine noua ta destinație.
+When you find the spot you were sent to, the route ends. You pick the next one yourself. = Când găsești locul, traseul se termină. Alegi tu următorul.
+Tour Length = Lungimea turului
+A tour leads you past the closest spots of one kind, one after the other. This is how many stops it has. = Un tur te duce pe la cele mai apropiate locuri de un fel, unul după altul. Atâtea opriri are.
+5 stops = 5 opriri
+10 stops = 10 opriri
+15 stops = 15 opriri
+20 stops = 20 de opriri
+Spots on the Map = Locuri pe hartă
+
+# Please check: nobody who speaks this language has read this translation yet.
+"Show on map" in a list draws its spots on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = "Arată pe hartă" desenează locurile unei liste pe harta jocului. Atâtea din cele rămase, cele mai apropiate primele. La Colectat și Toate apar toate.
+
+12 spots = 12 locuri
+24 spots = 24 de locuri
+48 spots = 48 de locuri
+Circle Size = Mărimea cercului
+How far the circles of tours and "Show on map" reach around a spot. The hint area has its own size. = Cât de mari sunt cercurile turelor și ale "Arată pe hartă". Zona indiciilor are mărimea ei.
+Open = Deschide
+Change = Schimbă
+Nearest = Aproape
+right = dreapta
+Theme = Temă
+The colours of this menu. = Culorile acestui meniu.
+Map = Hartă
+Tide = Maree
+Dusk = Amurg
+Paper = Hârtie
+Night = Noapte
+Ember = Jar
+E =
+Button Names = Numele butoanelor
+The names of the controller buttons in this menu. = Numele butoanelor de pe controller în acest meniu.
+Automatic = Automat
+It follows the controller you use. = Se potrivesc cu controllerul pe care îl folosești.
+A small box on the screen: your percentage, and the count of the list you are busy with. It hides in cutscenes. = O casetă mică pe ecran: procentul tău și cât ai găsit din lista de care te ocupi. Se ascunde în scenele cinematice.
+Bottom right = Dreapta jos
+Nearest: Controller = Aproape: controller
+Nearest: Keyboard = Aproape: tastatură
+Progress Box = Casetă de progres
+Show = Arată
+Top = Sus
+Top left = Stânga sus
+Top right = Dreapta sus
+Closest = Distanță
+Name = Nume
+Sort Pages = Sortare în pagini
+Standard = Standard
+Closest to done = Aproape gata
+The order of the lines on a page. Finished ones go last when the closest to done come first. = Ordinea rândurilor dintr-o pagină. La Aproape gata, cele terminate trec la urmă.
+
+# Please check: nobody who speaks this language has read this translation yet.
+A key that sends you to the closest spot still to collect or do: of your lists on the map, or else of all that counts for 100%. Press it again for the next one. = O tastă care te trimite la cel mai apropiat loc rămas: din listele tale de pe hartă sau, altfel, din tot ce contează pentru 100%. Apas-o din nou pentru următorul.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Sends you to the closest spot still to collect or do, with this menu closed: of your lists on the map, or else of all that counts for 100%. Press it again for the next one. = Cu meniul închis, te trimite la cel mai apropiat loc rămas: din listele tale de pe hartă sau, altfel, din tot ce contează pentru 100%. Apasă din nou pentru următorul.
+
+Space = Spațiu
+Story = Povestea
+W = V
+Collectibles on Map: Key =
+DPAD_LEFT =
+English =
+Hides and shows your lists while the map is open. =
+Hover Cards: Controller =
+Hover Cards: Keyboard =
+INPUT_PLAYER_MENU =
+LEFT =
+NUMPAD =
+RS + Left =
+Turns the hover cards on and off while the map is closed. =
+Turns the hover cards on and off while the map is open. =
+both =
+Too Many Markers = Prea multe marcaje
+What happens when your lists have more places than the game can hold markers. = Ce se întâmplă când listele tale au mai multe locuri decât marcaje poate afișa jocul.
+Combine close ones = Grupează-le pe cele apropiate
+Places of the same list that are at most 100 m apart share a marker, and its card lists them. Within 2 km of you, and on the minimap, every marker stays a single one. What still doesn't fit is left out, the farthest first, and a message tells you. = Locurile din aceeași listă aflate la cel mult 100 m unul de altul au un singur marcaj, iar fișa lui le enumeră. Pe o rază de 2 km în jurul tău și pe minihartă, fiecare marcaj rămâne separat. Ce tot nu încape este omis, începând cu cele mai îndepărtate, și un mesaj te anunță.
+Single ones and a warning = Separate și un avertisment
+Every marker is one place. The farthest are left out and a message tells you. = Fiecare marcaj este un loc. Cele mai îndepărtate sunt omise și un mesaj te anunță.
+The markers on the open map stay as they are. = Marcajele de pe harta deschisă rămân cum sunt.
+While the big map is open, your markers move to the places in view: zoom in and combined ones split up, zoom out and they join again. Experimental: this has not been tested over longer periods. A crash is unlikely, but possible. It needs the mod's add-on, and Circle Size and Hint Area without circles. = Cât timp harta mare este deschisă, marcajele tale se mută la locurile din imagine: când apropii, cele grupate se despart, când depărtezi, se unesc la loc. Experimental: nu a fost testat pe perioade lungi. O blocare a jocului este puțin probabilă, dar posibilă. Are nevoie de suplimentul modului și de dimensiunea cercului și zona de indiciu fără cercuri.
+Next place on a shared marker = Următorul loc al unui marcaj comun
+Controller: a short press = Controller: apăsare scurtă
+On the open map: when the marker under the cursor stands for several places, its card goes on to the next one. = Pe harta deschisă: dacă marcajul de sub cursor ține locul mai multor locuri, cardul lui trece la următorul.
+Next Place on the Map: Key = Următorul loc pe hartă: tastă
+Next Place on the Map: Controller = Următorul loc pe hartă: controller
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game takes up to 2,350 map markers. What doesn't fit is combined or left out, as set above. = Jocul acceptă până la 2.350 de marcaje pe hartă. Ce nu încape se grupează sau se omite, după setarea de mai sus.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The game takes up to 3,100 map markers, so fewer are combined or left out. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = Jocul acceptă până la 3.100 de marcaje pe hartă, deci mai puține se grupează sau se omit. Suplimentul modului schimbă limita jocului în memorie în timp ce jocul pornește. Experimental: testat doar în sesiuni scurte, iar jocul se poate închide neașteptat. Acest comutator e separat pentru fiecare launcher.
+
+# Please check: nobody who speaks this language has read this translation yet.
+Hover Cards: Mark as Collected Key = Carduri: tasta pentru marcare drept colectat
+
+# Please check: nobody who speaks this language has read this translation yet.
+Marks what the card shows as collected, or removes it from Collected. It asks once more. = Marchează drept colectat ce arată cardul sau îl scoate din Colectate. Mai întreabă o dată.
+
+# Please check: nobody who speaks this language has read this translation yet.
+done = făcut
+
+# Please check: nobody who speaks this language has read this translation yet.
+On its open map, the game uses some keys and buttons itself, and those may not work here. On a controller, take %s. %s and the D-pad may not work. = Pe harta deschisă, jocul folosește el însuși unele taste și butoane, iar acelea s-ar putea să nu meargă aici. Pe controler, alege %s. %s și D-pad s-ar putea să nu meargă.
+
+# Please check: nobody who speaks this language has read this translation yet.
+%s may not work on the game's map. = %s s-ar putea să nu meargă pe harta jocului.

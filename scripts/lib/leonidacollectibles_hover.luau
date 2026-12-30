@@ -48,6 +48,13 @@ if vise.events ~= nil then
         vise.events.on(VIEW.events[i], VIEW.take[i])
     end
     vise.events.on("leonidacollectibles_map_here", function(here)
+        if type(here) == "string" then -- "Left 32768": which bit a button is. In the same event, because a script can only listen to 64
+            local name, bit = string.match(here, "^(%a+) (%d+)$")
+            if name ~= nil and VIEW.bits[name] ~= nil then
+                VIEW.bits[name], VIEW.proven[name] = tonumber(bit), true
+            end
+            return
+        end
         if helped ~= here then
             log(here and "the map is read by leonidacollectibles_map" or "leonidacollectibles_map stopped: the map is read here")
         end
@@ -56,6 +63,9 @@ if vise.events ~= nil then
 end
 
 -- On the tick, where natives work: where the game is, and that it is the build we know.
+function hover.used()
+    return VIEW.used()
+end
 function hover.find_game()
     if hover.checked then
         return
@@ -80,7 +90,7 @@ local function look(w, h)
     if not helped then
         VIEW.frame(w, h, VIEW.tell_here)
     end
-    return V.open == 1 and V or nil
+    return V.open ~= 0 and V or nil -- 1, or 2 while the left stick moves, 3 while the mouse does
 end
 
 -- The marker the game has selected: 0 for none.
@@ -88,6 +98,10 @@ end
 local BITS = { Y = 0x10, X = 0x80, LS = 0x200, RS = 0x400 } -- seen in the game. The others: what VISE says
 local function pad_down(bit)
     return math.floor(V.buttons / bit) % 2 == 1
+end
+-- The bit of a button. Of the four that are not proven yet, only the one that goes on to the next place may count: it marks nothing and moves nobody.
+local function bit_of(name, id)
+    return BITS[name] or (id == "flip_pad" or VIEW.proven[name]) and VIEW.bits[name] or nil
 end
 
 -- Are the button, or both buttons, of this setting down? nil: it has none.
@@ -101,7 +115,8 @@ local function pad_held(id, with)
         return nil
     end
     for _, name in ipairs(held_by[id]) do
-        if not (BITS[name] ~= nil and pad_down(BITS[name]) or BITS[name] == nil and with.pad_down ~= nil and with.pad_down(name)) then
+        local bit = bit_of(name, id)
+        if not (bit ~= nil and pad_down(bit) or bit == nil and with.pad_down ~= nil and with.pad_down(name)) then
             return false
         end
     end
@@ -148,14 +163,15 @@ local function names_near(v, pins, w, h)
     local top, low = v.y - 500 * k / h, v.y + 500 * k / h
     local xx, xy, x0 = m[1] / v.w, m[5] / v.w, (m[9] * z + m[13]) / v.w
     local yx, yy, y0 = m[2] / v.h, m[6] / v.h, (m[10] * z + m[14]) / v.h
-    for _, p in pairs(pins) do
-        local px, py = p.x, p.y
+    local spots, name_at = pins.xy, pins.name
+    for i = 1, pins.n do
+        local px, py = buffer.readf32(spots, i * 8 - 8), buffer.readf32(spots, i * 8 - 4)
         local deep = wx * px + wy * py + w0
         local ax = xx * px + xy * py + x0
         if deep > 0.0001 and ax > left * deep and ax < right * deep then
             local ay = yx * px + yy * py + y0
             local bx, by = nil, nil
-            if ay > top * deep and ay < low * deep and p.words ~= nil then
+            if ay > top * deep and ay < low * deep and name_at(i) then
                 bx, by = project(v, px, py, UP)
             end
             if bx ~= nil then
@@ -167,7 +183,7 @@ local function names_near(v, pins, w, h)
                 u = math.max(0, math.min(1, u))
                 local far = (x - ax - u * dx) ^ 2 + (y - ay - u * dy) ^ 2
                 if far < near * near then
-                    names[p.words] = true
+                    names[name_at(i)] = true
                 end
             end
         end
@@ -176,8 +192,122 @@ end
 
 -- The card ----------------------------------------------------------------------------------
 
-function hover.about(id)
-    return own(id), TEXTS.get("clue", (string.gsub(id, "^vault%-", "r-"))) or ""
+hover.own = own
+function hover.about(id) -- its picture, its clue, and the clue in English
+    local clue = TEXTS.get("clue", (string.gsub(id, "^vault%-", "r-"))) or ""
+    local at = string.find(clue, "\1", 1, true)
+    if at ~= nil then
+        return own(id), string.sub(clue, 1, at - 1), string.sub(clue, at + 1)
+    end
+    return own(id), clue, clue
+end
+-- What is unique about a standout car or a weapon variant, from leonidacollectibles_unique (tools/build_unique.py says how its lines are written).
+-- what: "keep" - what not to replace, as notes for the page { mark, heading, text, ... };
+-- "gain" - the same as numbers for the bars: { own = { [number of the rating] = what its parts add }, shop = the same for the best from a shop or nil,
+-- parts = { { name, number } } (the number only with several), said = what the numbers do not say, about = only an estimate };
+-- "card" - its parts for the card on the map: { { name = , pairs = { { rating, value, is it good } }, below = the line about shops, own = its own line } };
+-- "looks" - the parts that only change how it looks: as a sentence, only their names, and whether it is a gun. nil: nothing.
+local RATED = { ["1"] = "Speed", ["2"] = "Acceleration", ["3"] = "Asphalt Handling", ["4"] = "Off-Road Handling", ["5"] = "Strength", a = "Damage", b = "Accuracy", c = "Handling", d = "Range (gun)" }
+local THAN = { a = "No shop sells one for any car.", n = "No shop sells one for this car.", e = "Shops sell none for this car, but some normal Elegys have the same one.",
+    ["0"] = "No gun store sells a part for this slot." }
+function hover.unique(id, L, what)
+    local rest = TEXTS.get("unique", id)
+    if rest == nil then
+        return nil
+    end
+    local first = string.find(rest, "|", 1, true) or #rest + 1
+    if what == "looks" then
+        local out, gun = {}, string.sub(rest, 1, 1) == "~" -- unique guns can't be modified
+        for one in string.gmatch(string.sub(rest, gun and 2 or 1, first - 1), "[^,]+") do
+            out[#out + 1] = L(one)
+        end
+        if out[1] == nil then
+            return nil
+        end
+        local all = table.concat(out, ", ")
+        return string.format(L("Only for the looks, not sold in any shop: %s."), all) .. (gun and "" or " " .. L("If you replace that, the look is gone.")), all, gun
+    end
+    local function rated(k)
+        return (string.gsub(L(RATED[k]), " %([^%)]*%)$", ""))
+    end
+    local function numbers(text)
+        local out = {}
+        for k, about, n in string.gmatch(text, "([%w])(~?)([^ ]+)") do
+            out[#out + 1] = rated(k) .. " " .. (about ~= "" and string.format(L("about %s"), n) or n)
+        end
+        return table.concat(out, ", ")
+    end
+    local function names(text)
+        local out = {}
+        for k in string.gmatch(text, "[%w]") do
+            out[#out + 1] = rated(k)
+        end
+        return table.concat(out, ", ")
+    end
+    if what == "gain" then
+        local g = { own = {}, parts = {}, about = string.find(rest, "~[+-]") ~= nil }
+        local said, sums = {}, {}
+        local function add(to, text)
+            local first = nil
+            for k, n in string.gmatch(text, "([%w])~?([^ ]+)") do
+                local at = string.find("abcd", k, 1, true) or tonumber(k)
+                to[at] = (to[at] or 0) + tonumber(n)
+                first = first or n
+            end
+            return first
+        end
+        for name, effect, than, shop, better, worse, warn in string.gmatch(string.sub(rest, first), "|([^;]*);([^;]*);([^;]*);([^;]*);([^;]*);([^;]*);([^|]*)") do
+            g.parts[#g.parts + 1] = { L(name), (add(g.own, effect)) }
+            local line = nil
+            if than == "s" then
+                g.shop = g.shop or {}
+                add(g.shop, shop)
+                g.sold = (g.sold and g.sold .. ", " or "") .. L(name)
+                line = worse ~= "" and string.format(L("Better: %s."), names(better)) .. " " .. string.format(L("Worse: %s."), names(worse)) or nil
+            elseif than == "e" or than == "0" then
+                line = L(THAN[than])
+            end
+            if line ~= nil and not sums[line] then
+                sums[line] = true
+                said[#said + 1] = line
+            end
+        end
+        if #g.parts == 0 then
+            return nil
+        elseif #g.parts == 1 then
+            g.parts[1][2] = nil
+        end
+        g.said = table.concat(said, " ")
+        return g
+    end
+    local out, keep, taste, unsure = {}, {}, {}, false
+    local never = true
+    for name, effect, than, shop, better, worse, warn in string.gmatch(string.sub(rest, first), "|([^;]*);([^;]*);([^;]*);([^;]*);([^;]*);([^;]*);([^|]*)") do
+        if what == "card" then
+            local one = { name = L(name), pairs = {}, own = than == "s", below = than == "s" and string.format(L("Best one from a shop: %s."), numbers(shop)) or L(THAN[than]) }
+            for k, about, n in string.gmatch(effect, "([%w])(~?)([^ ]+)") do
+                one.pairs[#one.pairs + 1] = { rated(k), about ~= "" and string.format(L("about %s"), n) or n, string.sub(n, 1, 1) == "+" }
+            end
+            out[#out + 1] = one
+        elseif warn == "!" or warn == "!!" then -- !!: maybe a shop sells it for this car
+            keep[#keep + 1] = L(name)
+            never = never and than == "a"
+            unsure = unsure or warn == "!!"
+        elseif warn == "?" then
+            taste[#taste + 1] = L(name)
+        end
+    end
+    if what == "card" then
+        return out[1] ~= nil and out or nil
+    end
+    local none = "No shop sells this for this car."
+    if keep[1] ~= nil then
+        out[1] = { "!", "Don't replace", table.concat(keep, ", ") .. ".", not unsure and (never and THAN.a or none) or nil }
+    end
+    if taste[1] ~= nil then
+        out[#out + 1] = { "!", "If you replace it", table.concat(taste, ", ") .. ".", none }
+    end
+    return out[1] ~= nil and out or nil
 end
 
 local card = nil -- { pin, k, asks, pad, ready, look }
@@ -191,13 +321,16 @@ local pictures, drawn, tries = 0, {}, {}
 -- Animals share their places: the others that live where this one does.
 local function also(p, pins)
     local names, more, seen = {}, 0, { [p.name] = true }
-    for _, o in pairs(pins) do
-        if not seen[o.name] and o.cat == p.cat and math.abs(o.x - p.x) < 40 and math.abs(o.y - p.y) < 40 then
-            seen[o.name] = true
-            if #names < 8 then
-                table.insert(names, o.name)
-            else
-                more = more + 1
+    for i = 1, pins.n do
+        if math.abs(buffer.readf32(pins.xy, i * 8 - 8) - p.x) < 40 and math.abs(buffer.readf32(pins.xy, i * 8 - 4) - p.y) < 40 then
+            local cat, name = pins.who(i)
+            if not seen[name] and cat == p.cat then
+                seen[name] = true
+                if #names < 8 then
+                    table.insert(names, name)
+                else
+                    more = more + 1
+                end
             end
         end
     end
@@ -207,6 +340,69 @@ local function also(p, pins)
     return names, more
 end
 
+-- A marker for several places: its card shows one, and a key goes on to the next. Those to find come first, and the order stays
+-- while the cursor is on it. Only the one that shows gets a table of its own.
+local group = nil -- { base, list, at, one }
+local told_flips, told_jumps = 0, 0
+local function current(with)
+    local g = group
+    if g.one == nil then
+        local s = g.list[g.at]
+        g.one = { id = g.base.id, spot = s, cat = g.base.cat, name = s == g.base.spot and g.base.name or s.name, x = g.base.x, y = g.base.y, words = g.base.words, group = g, nth = g.at }
+        if told_flips < 12 then
+            told_flips = told_flips + 1
+            log(string.format("shared marker: %.0f of %.0f, %s", g.at, #g.list, tostring(s.id)))
+        end
+    end
+    return g.one
+end
+local function member(p, with)
+    if p == nil then
+        return nil
+    elseif group ~= nil and group.base == p then
+        return group.list ~= nil and current(with) or p
+    end
+    local was = group
+    group = { base = p, at = 1 }
+    local others = with.shared ~= nil and p.id ~= nil and p.spot ~= nil and with.shared(p.id) or nil
+    if others == nil then
+        return p
+    end
+    local list, seen = {}, {}
+    for round = 1, 2 do -- to find, then found
+        for i = 0, #others do
+            local s = i == 0 and p.spot or others[i]
+            if (with.found[s[1] or s.id] == true) == (round == 2) and not seen[s.id] then
+                seen[s.id] = true
+                table.insert(list, s)
+            end
+        end
+    end
+    if #list < 2 then
+        return p
+    end
+    group.list = list
+    if was ~= nil and was.list ~= nil and was.base.id == p.id then -- it split up a little under the cursor: the same place still shows
+        for i, s in ipairs(list) do
+            if s == was.list[was.at] then
+                group.at = i
+            end
+        end
+    end
+    return current(with)
+end
+local function go_on(open, with) -- to the next one. open: to one that is still to find, if there is one
+    local g = group
+    for step = 1, #g.list - 1 do
+        local at = (g.at + step - 1) % #g.list + 1
+        if not open or with.found[g.list[at].id] ~= true then
+            g.at, g.one = at, nil
+            return
+        end
+    end
+end
+
+local say
 local function L(with, text)
     return with.L ~= nil and with.L(text) or text
 end
@@ -267,12 +463,12 @@ local function wardrobe(info, with)
     return one
 end
 
--- The key that ticks: its name, and whether it is the controller's. The one of what was pressed last, if it has one.
+-- The key that ticks: its name (a button is drawn by its setting instead), and whether it is the controller's. The one of what was pressed last, if it has one.
 local function tick_key(with, pad)
     local key = (with.keys or with.set).mark_key
     key = key ~= "off" and key or nil
     if pad_held("map_pad", with) ~= nil and with.button ~= nil and (pad or key == nil) then
-        return "Y", true
+        return true, true
     end
     return key ~= nil and with.key_name ~= nil and with.key_name("mark_key") or key, false
 end
@@ -291,27 +487,38 @@ local function more(with, p, pad)
     if not by and key == "off" then
         return nil
     end
-    return { id = "tele_pad", key = not by and (with.key_name ~= nil and with.key_name("tele_key") or key) or nil, pad = by, text = L(with, "Teleport"), wide = by and with.button_width(30, "tele_pad") or nil }
+    return { id = "tele_pad", key = not by and (with.key_name ~= nil and with.key_name("tele_key") or key) or nil, pad = by, text = L(with, by and "Hold: Teleport" or "Teleport"), wide = by and with.button_width(30, "tele_pad") or nil }
+end
+
+-- "2 of 4" and the key for the next one.
+local function flip_of(with, p, pad)
+    if p.group == nil then
+        return nil
+    end
+    local key = (with.keys or with.set).flip_key
+    key = key ~= "off" and key or nil
+    local by = pad_held("flip_pad", with) ~= nil and with.button ~= nil and (pad or key == nil)
+    local marks = {}
+    for i, s in ipairs(#p.group.list <= 12 and p.group.list or {}) do
+        marks[i] = with.found[s[1] or s.id] == true
+    end
+    return { count = string.format(L(with, "Place %s of %s"), tostring(math.floor(p.nth)), tostring(math.floor(#p.group.list))), at = p.nth, marks = marks, id = "flip_pad", pad = by, text = L(with, "Next"),
+        key = not by and key ~= nil and (with.key_name ~= nil and with.key_name("flip_key") or key) or nil, wide = by and with.button_width(30, "flip_pad") or nil }
 end
 
 local function make(p, k, with, pad, picture)
     local s = p.spot
-    local clue = ""
+    local clue, english = "", ""
     if s ~= nil then
-        local _, words = hover.about(s.id)
-        clue = with.neutral ~= nil and with.neutral(s.id) or with.mask ~= nil and with.mask(words) or words -- no names of hidden missions
+        local _, words, own_words = hover.about(s.id)
+        english = own_words or words
+        clue = with.neutral ~= nil and with.neutral(s.id) or with.mask ~= nil and with.mask(english, words) or words -- no names of hidden missions
     end
-    local found = s ~= nil and with.found[s.id] == true
-    local under = { L(with, p.cat.name) }
-    if found then
-        table.insert(under, L(with, "found"))
-    end
+    local found = s ~= nil and with.found[s[1] or s.id] == true
     local far = s ~= nil and with.where ~= nil and with.where(s) or ""
-    if far ~= "" then
-        table.insert(under, far)
-    end
-    local d = { name = p.name, under = table.concat(under, ", "), found = found, icon = p.cat.icon or p.cat.id or "", texts = {}, picture = picture,
+    local d = { name = p.name, list = L(with, p.cat.name), far = far, high = s ~= nil and with.above ~= nil and with.above(s) or nil, found = found and L(with, say(with, p.cat, "collected")) or nil, icon = p.cat.icon or p.cat.id or "", texts = {}, picture = picture,
         colour = with.colour ~= nil and with.colour(p.cat.id) or { 255, 120, 209 } }
+    d.flip = flip_of(with, p, pad)
     if s ~= nil and s.shop and with.clothes ~= nil then
         d.missing, d.shop = L(with, "Missing"), { wardrobe(with.clothes(s, "L"), with), wardrobe(with.clothes(s, "J"), with) }
     elseif s ~= nil then
@@ -319,7 +526,7 @@ local function make(p, k, with, pad, picture)
         local needs = with.needs ~= nil and with.vague(s) == false and with.needs(s) or nil
         if needs ~= nil then
             d.needs, d.needed, d.open, d.dark, d.rest = needs, L(with, "Needed to complete"), L(with, "Not taken"), L(with, "Not known"), L(with, "and %d more")
-            clue = string.gsub(clue, "%s*Robbery: %a+;?", "")
+            clue = string.gsub(clue, "%s*Robbery: [^;]*;?", "")
         end
         local facts, rest = nil, clue
         if with.facts ~= nil then
@@ -338,16 +545,36 @@ local function make(p, k, with, pad, picture)
                 table.insert(d.texts, text)
             end
         end
-        add(rest)
-        if s.note ~= nil and string.find(whole, s.note, 1, true) == nil and with.vague(s) == false then
+        add((string.gsub(rest, "Robbery: ", L(with, "Robbery") .. ": ")))
+        if p.cat.id == "standout" or p.cat.id == "variant" then
+            local function say(text)
+                return L(with, text)
+            end
+            d.long = true -- what not to replace is never cut
+            for _, n in ipairs(hover.unique(s.id, say, "keep") or {}) do
+                add(say(n[2]) .. ": " .. n[3] .. (n[4] ~= nil and " " .. say(n[4]) or ""))
+            end
+            d.parts = hover.unique(s.id, say, "card")
+            d.looks = hover.unique(s.id, say, "looks")
+        end
+        if s.note ~= nil and english ~= "\2" and string.find(english, s.note, 1, true) == nil and string.find(whole, s.note, 1, true) == nil and with.vague(s) == false then
             add(L(with, s.note))
         end
         add(s.left ~= nil and (needs == nil or #needs.rows == 0) and L(with, s.left) or nil) -- the list of what is needed says more
         add(s.code ~= nil and L(with, "The menu can show its code.") or nil)
-        if p.cat.areas == true then
-            local others, more = also(p, with.pins)
+        local others, rest_n = nil, 0
+        if p.group ~= nil then -- close places that share this marker, from the next one on
+            others, rest_n = {}, math.max(#p.group.list - 9, 0)
+            for step = 1, math.min(#p.group.list - 1, 8) do
+                table.insert(others, p.group.list[(p.nth + step - 1) % #p.group.list + 1].name)
+            end
+        end
+        if p.cat.areas == true or others ~= nil then
+            if others == nil then
+                others, rest_n = also(p, with.pins)
+            end
             if others ~= nil then
-                add(string.format(L(with, "Also here: %s"), table.concat(others, ", ")) .. (more > 0 and " +" .. tostring(more) or ""))
+                add(string.format(L(with, "Also here: %s"), table.concat(others, ", ")) .. (rest_n > 0 and " +" .. tostring(rest_n) or ""))
             end
         end
         d.bars = with.count ~= nil and with.count(s) or nil
@@ -360,9 +587,9 @@ local function make(p, k, with, pad, picture)
         elseif with.mark ~= nil and key ~= nil then
             d.foot = { how = asking == p and "ask" or "hand", key = key, pad = on_pad, id = "map_pad" }
             if asking == p then
-                d.foot.text = L(with, found and "Press again: yes, take it away" or "Press again: yes, I found it")
+                d.foot.text = L(with, found and "Press again: yes, take it away" or say(with, p.cat, "Press again: yes, I collected it"))
             else
-                d.foot.text = L(with, found and "Take the tick away" or "Tick as found")
+                d.foot.text = L(with, say(with, p.cat, found and "Remove from Collected" or "Mark as collected"))
             end
         end
         local far = asking ~= p and more(with, p, pad) or nil
@@ -457,6 +684,33 @@ local function card_for(p, k, with, x, y)
     return c
 end
 
+-- "collected", or "done" for a list of things to do.
+function say(with, cat, text)
+    return with.words ~= nil and with.words(cat.id, text) or text
+end
+-- Two lines in its place while there is no memory for a new card: what it is, and its list or what the next press does. Kept until one of them changes.
+local lite = nil -- { pin, k, asks, look }
+local function lite_for(p, k, with)
+    local s = p.spot
+    local asks = asking == p and 1 or jump == p and 2 or s ~= nil and hover.to == s and 3 or 0
+    local found = s ~= nil and with.found[s[1] or s.id] == true
+    if lite == nil or lite.pin ~= p or lite.k ~= k or lite.asks ~= asks or lite.found ~= found then
+        local under = L(with, p.cat.name)
+        if asks == 1 then
+            under = L(with, found and "Press again: yes, take it away" or say(with, p.cat, "Press again: yes, I collected it"))
+        elseif asks == 2 then
+            under = L(with, "Press again to teleport")
+        elseif asks == 3 then
+            under = L(with, "Close the map: the teleport starts then")
+        elseif found then
+            under = under .. " · " .. L(with, say(with, p.cat, "collected"))
+        end
+        lite = { pin = p, k = k, asks = asks, found = found, look = LOOK.small(p.name, under, k, with.C()) }
+        hover.small = (hover.small or 0) + 1
+    end
+    return lite
+end
+
 local function draw(c, x, y, w, h, with)
     local k = c.k
     local wide, high = c.look.wide * k, c.look.high * k
@@ -484,7 +738,11 @@ local function icons(on, with)
         say_once("icons on the open map", "only change after it closes")
     end
 end
+local me_x, me_y, me_free = nil, nil, false -- where the player is and whether no mission runs, as of the last tick
 function hover.icons_on_tick(with)
+    if with.me ~= nil then
+        me_x, me_y, me_free = with.me()
+    end
     if hover.later then
         with.show(with.set.icons ~= false)
         hover.hidden = with.set.icons == false
@@ -500,14 +758,73 @@ end
 
 -- On the open map VISE does not look at the controller: any change of the game's own button bits is the controller, a key
 -- is the keyboard. A key can reach the game as a button as well, so the bits only count a moment after the last one.
-local bits_was, key_at = nil, -1
+-- The left stick and the mouse count as soon as they move, without a button (moved() in _mapview). A held key can reach the game as a stick too,
+-- so it waits like the buttons.
+local bits_was, key_at, told_bits = nil, -1, 0
+local OURS = { "flip_key", "mark_key", "tele_key", "hover_key", "icons_key" }
+local function our_key(with)
+    for _, id in ipairs(OURS) do
+        local key = (with.keys or with.set)[id]
+        if key ~= nil and key ~= "off" and vise.input.is_down(key) then
+            return true
+        end
+    end
+    return false
+end
 local function device(now, with)
-    if with.any_key ~= nil and with.any_key() then
+    if with.any_key ~= nil and with.any_key() or our_key(with) then
         key_at, by_pad = now, false
     elseif bits_was ~= nil and V.buttons ~= bits_was and now - key_at > 0.3 then
         by_pad = true
+    elseif V.open == 2 and now - key_at > 0.3 then
+        by_pad = true
+        say_once("the left stick on the open map", "seen")
+    elseif V.open == 3 then
+        by_pad = false
+        say_once("the mouse on the open map", "seen")
+    end
+    if V.buttons ~= 0 and bits_was ~= nil and V.buttons ~= bits_was and told_bits < 24 then
+        told_bits = told_bits + 1
+        log(string.format("buttons on the open map: %d", V.buttons))
     end
     bits_was = V.buttons
+end
+
+-- The player's own icon lies over ours, as in a shop: the game selects that one then, and ours would have no card. Ours counts all the same when
+-- the selected marker hangs on somebody (no fixed point, as shops and places are), is where the player stands, no mission runs, and ours is on
+-- that spot as well. Only the card comes: the name the game shows stays.
+local ON_IT, SAME_SPOT = 2, 8 -- metres: between the selected marker and the player, and between the player and ours
+local under_id, under_row, told_under = 0, nil, 0
+local function under_player(with)
+    if V.pick == 0 or me_x == nil or not me_free then
+        return nil
+    end
+    local pins = with.pins
+    if under_id ~= V.pick then
+        under_id, under_row = V.pick, nil
+        local x, y, point, style = VIEW.marker(V.pick)
+        local off = x ~= nil and math.sqrt((x - me_x) ^ 2 + (y - me_y) ^ 2) or nil
+        if off ~= nil and not point and off <= ON_IT then
+            local best = SAME_SPOT
+            for i = 1, pins.n do
+                local dx, dy = buffer.readf32(pins.xy, i * 8 - 8) - me_x, buffer.readf32(pins.xy, i * 8 - 4) - me_y
+                local d = math.sqrt(dx * dx + dy * dy)
+                if d <= best then
+                    best, under_row = d, pins.id(i)
+                end
+            end
+        end
+        if told_under < 6 and (off == nil or off <= 30) then
+            told_under = told_under + 1
+            log(string.format("a marker of the game is selected: %d, %s, %s m from the player, style %d, ours below: %s", V.pick, off == nil and "can't be read" or point and "a fixed point" or "on somebody",
+                off ~= nil and string.format("%.1f", off) or "?", style or 0, tostring(under_row)))
+        end
+    end
+    local p = under_row ~= nil and (with.at or pins.at)(under_row) or nil
+    if p and (p.x - me_x) ^ 2 + (p.y - me_y) ^ 2 <= SAME_SPOT ^ 2 then
+        return p
+    end
+    return nil
 end
 
 -- Every drawn frame. with: set, found, pins, L, where, vague, show, quiet, colour.
@@ -515,6 +832,54 @@ local was_shut, stay = true, 0
 local icons_pad_was = true
 local key_was, told_at, icons_was, mark_was, told = false, -10, false, false, ""
 local jump_was = true
+local tele_since, tele_ready = nil, false
+-- Its key was pressed, or its button let go after a short press with no other of ours: LS + RS is something else.
+local flip_was, flip_since, flip_ready = true, nil, false
+-- The controller's button for the teleport counts once it is held, as a short press of the same one goes to the next place. asked: any press says yes.
+local function tele_press(now, with, asked)
+    if pad_held("tele_pad", with) ~= true then
+        tele_since, tele_ready = nil, true
+        return false
+    elseif not tele_ready then
+        return false -- it was down when the map opened, or did its work already
+    end
+    tele_since = tele_since or now
+    if not asked and now - tele_since < HOLD then
+        return false
+    end
+    tele_since, tele_ready = nil, false
+    flip_since, flip_ready = nil, false -- letting go of it is not a short press
+    return true
+end
+local function flip_press(now, with)
+    local key = (with.keys or with.set).flip_key
+    local down = key ~= nil and key ~= "off" and vise.input.is_down(key)
+    local pressed = down and not flip_was
+    flip_was = down
+    if pressed then
+        by_pad = false
+    end
+    local held = pad_held("flip_pad", with)
+    if held == true and flip_ready then
+        flip_since = flip_since or now
+        local many = 0
+        for _, bit in pairs(BITS) do
+            many = many + (pad_down(bit) and 1 or 0)
+        end
+        for name, bit in pairs(VIEW.bits) do
+            many = many + (BITS[name] == nil and pad_down(bit) and 1 or 0)
+        end
+        if many > math.max(1, #held_by.flip_pad) then
+            flip_ready = false
+        end
+    elseif held ~= true then
+        if flip_ready and flip_since ~= nil and now - flip_since < HOLD then
+            pressed, by_pad = true, true
+        end
+        flip_since, flip_ready = nil, true
+    end
+    return pressed
+end
 function hover.frame(with)
     if hover.base == nil then
         return
@@ -525,17 +890,20 @@ function hover.frame(with)
     end
     local v = look(w, h)
     if v == nil then
-        over, card, asking, by_pad, jump = nil, nil, nil, nil, nil
+        over, card, asking, by_pad, jump, group = nil, nil, nil, nil, nil, nil
+        told_flips, flip_was, flip_since, flip_ready = 0, true, nil, false
         hover.open = false
+        lite = nil
         kept = {} -- by the next time the map opens, distances and counts are others
         was_shut = true
         mark_was, jump_was = true, true
+        tele_since, tele_ready = nil, false
         icons(true, with) -- the minimap keeps them
         quiet(NONE, with)
         icons_was, icons_pad_was = true, true
         pad_since, pad_ready = nil, false
         key_was = true -- a key that is still down when the map opens does nothing
-        bits_was = nil
+        bits_was, under_id = nil, 0
         return
     end
     hover.open = true
@@ -588,18 +956,39 @@ function hover.frame(with)
         vise.ui.draw_rect((w - ui_w) / 2 - 18 * k, h - 96 * k, ui_w + 36 * k, 40 * k, 0.09, 0.09, 0.14, 0.95, 8 * k)
         vise.ui.draw_text_px(w / 2, h - 87 * k, text, 20 * k, 1, 1, 1, 1, 1, 1)
     end
+    local missing = with.split ~= nil and with.split.on() and not hover.hidden and with.split.missing() or 0
+    if missing > 0 and now - told_at >= 1.5 + stay then
+        local text = string.format(L(with, "Not enough markers: %d places in view are missing. Zoom in to see them."), missing)
+        local ui_w = vise.ui.measure_text_px(text, 20 * k, 1)
+        vise.ui.draw_rect((w - ui_w) / 2 - 18 * k, h - 96 * k, ui_w + 36 * k, 40 * k, 0.09, 0.09, 0.14, 0.95, 8 * k)
+        vise.ui.draw_text_px(w / 2, h - 87 * k, text, 20 * k, 1, 1, 1, 1, 1, 1)
+    end
     if not with.set.hover or hover.hidden then
         over, card, asking, jump = nil, nil, nil, nil
         mark_was, jump_was = true, true
+        tele_since, tele_ready = nil, false
+        flip_was, flip_since, flip_ready = true, nil, false
         quiet(NONE, with)
+        if with.split ~= nil and with.split.on() then
+            with.split.name(hover.sees and not hover.hidden and V.pick or nil)
+        end
         return
     end
     names_near(v, with.pins, w, h)
-    local p = with.pins[hover.sees and V.pick or 0]
+    local p = hover.sees and V.pick ~= nil and (with.at or with.pins.at)(V.pick) or nil
+    if with.split ~= nil and with.split.on() then
+        with.split.name(nil) -- the card says it
+    end
     if p ~= nil and p.words ~= nil then
         names[p.words] = true
     end
-    quiet(names, with)
+    p = p or hover.sees and under_player(with) or nil
+    quiet(names, with) -- a marker of ours always gets a card, or two lines, so its name is never missing
+    p = member(p, with)
+    if flip_press(now, with) and p ~= nil and p.group ~= nil then
+        go_on(false, with)
+        p = current(with)
+    end
     local tick = (with.keys or with.set).mark_key
     down = tick ~= nil and tick ~= "off" and vise.input.is_down(tick)
     local pressed = down and not mark_was or pad == "short"
@@ -608,13 +997,17 @@ function hover.frame(with)
     end
     mark_was = down
     local jump_key = (with.keys or with.set).tele_key
-    local jump_pad = pad_held("tele_pad", with) == true
+    local jump_pad = tele_press(now, with, p ~= nil and over == p and jump == p)
     down = jump_key ~= nil and jump_key ~= "off" and vise.input.is_down(jump_key)
-    local go = (down or jump_pad) and not jump_was and p ~= nil and can_jump(with, p.spot)
+    local go = (down and not jump_was or jump_pad) and p ~= nil and can_jump(with, p.spot)
     if go then
         by_pad = jump_pad
+        if told_jumps < 12 then
+            told_jumps = told_jumps + 1
+            log(string.format("teleport on the map: %s, %s", jump_pad and "button" or "key", hover.to == p.spot and "taken back" or jump == p and over == p and "yes" or "asks"))
+        end
     end
-    jump_was = down or jump_pad
+    jump_was = down
     if over ~= p then
         asking, jump = nil, nil -- off the icon: no
     elseif go then
@@ -629,13 +1022,18 @@ function hover.frame(with)
     elseif pressed and p ~= nil and p.spot ~= nil and with.mark ~= nil and with.mark(p.spot) ~= "auto" and with.mark(p.spot) ~= "none" then
         if asking == p then
             asking = nil
-            with.tick(p.spot, not with.found[p.spot.id])
+            local on = not with.found[p.spot.id]
+            with.tick(p.spot, on)
             kept = {} -- the counts on them are old now
+            if on and p.group ~= nil then
+                go_on(true, with)
+                p = current(with)
+            end
         else
             asking, jump = p, nil
         end
     elseif pressed and p ~= nil and p.spot ~= nil and with.mark ~= nil and with.mark(p.spot) == "auto" then
-        told_at, stay, told = now, 0, L(with, "This one ticks itself")
+        told_at, stay, told = now, 0, L(with, "Marked automatically")
     end
     if p == nil then
         over, card = nil, nil
@@ -648,10 +1046,9 @@ function hover.frame(with)
             log(string.format("card %.0f: %s, cursor %.3f %.3f", shown, tostring(p.name), v.x, v.y))
         end
     end
-    card = card_for(p, k * (tonumber(with.set.scale) or 100) / 100, with, v.x * w, v.y * h)
-    if card ~= nil then
-        draw(card, v.x * w, v.y * h, w, h, with)
-    end
+    local size = k * (tonumber(with.set.scale) or 100) / 100
+    card = card_for(p, size, with, v.x * w, v.y * h) or lite_for(p, size, with)
+    draw(card, v.x * w, v.y * h, w, h, with)
 end
 
 return hover

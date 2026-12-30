@@ -3,6 +3,7 @@ keys	k-99f63944	0x5cec17e
 keys	m-mobility	0xa9cd7aa5	
 keys	m-svolito	0x2a54c47d	
 keys	m-bus2	0xd7855a4d 0xac0ebe9c	
+keys	m-calder	0x1eec0540	
 drop	k-58aa0cbe	-	
 drop	k-7d619dc5	-	
 drop	k-5f3a5be2	-	
@@ -89,10 +90,10 @@ standout	s-verdant-buccaneer	-	Verdant Buccaneer
 standout	s-yagos-elegy	-	Yago's Elegy
 vehicle	m-transgressor	0x59b35f0c 0x31ff82bb	'67 Transgressor
 vehicle	m-216cstreamer	0x8316534f 0xd88841ab	Streamer 216-C
-vehicle	m-furrowtc2350	0x375e35b9	Furrow TC 2350
+vehicle	m-furrowtc2350	0x375e35b9 0x35d92731	Furrow TC 2350
 vehicle	m-swamp	0x12516aec 0x1c09f715	Swamp Blaster
-vehicle	m-rentalbus	0xbe819c63	Rental Bus
-vehicle	m-0x865b7f60	0x865b7f60	Unnamed utility vehicle
+vehicle	m-rentalbus	0xbe819c63 0x0df7de53	Rental Bus
+vehicle	m-0x865b7f60	0x865b7f60	Unnamed public transport vehicle
 animal	a-tuna_atlanticbluefin	0xc4e9b61a	Atlantic Bluefin Tuna
 animal	a-sailfish_atlantic	0x6949e56c	Atlantic Sailfish
 animal	a-cat_blotchedtabby	0x27d25e3a	Blotched Tabby

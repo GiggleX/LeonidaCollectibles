@@ -1,7 +1,7 @@
 #include <winver.h>
 1 VERSIONINFO
-FILEVERSION 1,2,2,0
-PRODUCTVERSION 1,2,2,0
+FILEVERSION 1,4,0,0
+PRODUCTVERSION 1,4,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_DLL
 BEGIN
@@ -11,10 +11,10 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Leonida Collectibles"
       VALUE "FileDescription", "Add-on of Leonida Collectibles (menu and map cards, mouse, update notice, copying links)"
-      VALUE "FileVersion", "1.2.2"
+      VALUE "FileVersion", "1.4.0"
       VALUE "OriginalFilename", "leonida_collectibles_addon.asi"
       VALUE "ProductName", "Leonida Collectibles"
-      VALUE "ProductVersion", "1.2.2"
+      VALUE "ProductVersion", "1.4.0"
     END
   END
   BLOCK "VarFileInfo"

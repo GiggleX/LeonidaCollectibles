@@ -6,6 +6,8 @@ local TASKS = require("leonidacollectibles_tasks")
 local TEXT = require("leonidacollectibles_mission_text")
 local NEUTRAL = require("leonidacollectibles_neutral")
 local DETAILS = require("leonidacollectibles_details")
+local entry = require("leonidacollectibles_slim").kind({ name = "", note = "", x = 0, y = 0, z = 0, dist = 0, nowhere = true, tag = "", mission = true },
+    { "cat", "nth", "chapter", "real", "owners", "name" }, #STORY + #TASKS)
 
 local host = nil
 local shown = {} -- the ones the player asked for, until the game is closed
@@ -25,8 +27,8 @@ local function list(id, name, one, rows, details)
         for k = 3, #r do
             table.insert(owners, r[k])
         end
-        cat.spots[i] = { id = id .. "-" .. (r.id or number), cat = cat, mission = true, nth = i, chapter = r[1], real = r[2], owners = owners, name = "", note = "",
-            x = 0, y = 0, z = 0, dist = 0, nowhere = true, tag = "" } -- 15 fields: from 17 on Luau keeps room for 32
+        cat.spots[i] = entry({ id = id .. "-" .. (r.id or number), cat = cat, mission = true, nth = i, chapter = r[1], real = r[2], owners = owners, name = "", note = "",
+            x = 0, y = 0, z = 0, dist = 0, nowhere = true, tag = "" })
         local more = details(r[2])
         local at = more ~= nil and more.at
         if at then
@@ -56,7 +58,7 @@ table.sort(names, function(a, b)
     return #a > #b
 end)
 
--- with: found, read (a statistic), task (the game's own mark), set, F.
+-- with: found, read (a statistic), task (the game's own mark), set, F, L.
 function missions.use(with)
     host = with
 end
@@ -111,12 +113,36 @@ local function called(s)
 end
 
 -- A mission's name for other pages and messages: its number while it is hidden.
+local function L(text)
+    return host.L ~= nil and host.L(text) or text
+end
+local own = {} -- id = { the game's name, its description }, in the game's language
+local function title(s)
+    return own[s.id] ~= nil and own[s.id][1] or L(s.real)
+end
 function missions.name(real)
     local s = by_name[real]
     if s == nil or missions.open(s) then
-        return real
+        return s ~= nil and title(s) or L(real)
     end
     return called(s)
+end
+-- many, told: leonidacollectibles_speak. When the game told its names, or another language was picked.
+function missions.words(many, told)
+    own = {}
+    for _, cat in ipairs(missions.cats) do
+        local list, ids = {}, {}
+        for i, s in ipairs(cat.spots) do
+            list[i], ids[i] = s.real, string.format("%08x", s.owners[1] or 0)
+        end
+        local got, says = many(list, ids) or {}, told(ids) or {}
+        for i, s in ipairs(cat.spots) do
+            local name, about = got[i] ~= L(s.real) and got[i], says[i]
+            if name or about then
+                own[s.id] = { name or nil, about or nil }
+            end
+        end
+    end
 end
 
 local function swap(text, from, new)
@@ -130,7 +156,7 @@ end
 
 -- What an entry says instead while story and tasks are hidden. nil: its own text gives nothing away.
 function missions.neutral(id)
-    return host.set.story ~= true and NEUTRAL[id] or nil
+    return host.set.story ~= true and NEUTRAL[id] ~= nil and L(NEUTRAL[id]) or nil
 end
 
 -- The names by their first word, so a text is only searched for those that can be in it: VISE stops a script that does too much in one tick.
@@ -199,6 +225,13 @@ function missions.mask(text)
     return text
 end
 
+-- The same in the player's language. A text with a hidden name in it stays in English: in a translation nobody could find the name.
+-- known: the translation, if the caller has it.
+function missions.say(text, known)
+    local safe = missions.mask(text)
+    return safe ~= text and safe or known or L(text)
+end
+
 -- What is known about one, as lines: { label, text }. nil while its name is hidden.
 function missions.about(s)
     local m = (s.cat == missions.story and DETAILS.story or DETAILS.task)(s.real)
@@ -236,7 +269,7 @@ end
 
 local function dress(s, cat)
     if missions.open(s) then
-        s.name, s.note, s.tag = s.real, TEXT[s.real] or "", "not done"
+        s.name, s.note, s.tag = title(s), own[s.id] ~= nil and own[s.id][2] or TEXT[s.real] or "", "not done"
     else
         s.name, s.tag = called(s), "hidden"
         s.note = asked == s.id and "Press again to reveal the name and description." or "Not done yet, so its name and description are hidden."

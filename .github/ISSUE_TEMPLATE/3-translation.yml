@@ -1,0 +1,45 @@
+name: Translate the mod
+description: Start a language, choose files to translate, or send in translated files. No Git needed.
+labels: [translation]
+title: "Translation: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If your language already has an issue, please comment there instead. How it works: [Translating Leonida Collectibles](https://github.com/GiggleX/LeonidaCollectibles/blob/main/translations/README.md)
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: French
+    validations:
+      required: true
+  - type: input
+    id: which
+    attributes:
+      label: Files
+      description: The files you want to translate, or have translated.
+      placeholder: menu.txt, settings.txt
+    validations:
+      required: true
+  - type: upload
+    id: files
+    attributes:
+      label: Translated files
+      description: Leave this empty if you have not started yet. You can also add files in a comment later. Unfinished files are welcome.
+    validations:
+      accept: ".txt,.zip"
+  - type: input
+    id: credit
+    attributes:
+      label: Name for the credits
+      description: Leave this empty if you do not want to be named.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I write these translations myself or have permission to share them. They are not copied from the game's official translation.
+          required: true
+        - label: All translations I send in here may be published and changed under the GPL-3.0, the licence of the mod.
+          required: true

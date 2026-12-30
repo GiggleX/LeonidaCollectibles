@@ -1,0 +1,13 @@
+id	car	part	slot	part_name	effect	effect_status	best_shop_part	best_shop_effect	sold_for_any_car	status	note
+s-bourbon-windsor	Bourbon Windsor	814a5969	tires armor	bulletproof tires	strength +1.0	exact, measured in the game	none		no	ready	
+s-bourbon-windsor	Bourbon Windsor	b8f23806	window armor	bulletproof glass	strength +0.5	exact, measured in the game	none		no	ready	
+s-bourbon-windsor	Bourbon Windsor	cdfb47ab	body armor	body armor, level 1 of 4	strength +0.25	exact, measured in the game	none		no	ready	
+s-tsunami-zorrusso	Tsunami Zorrusso	814a5969	tires armor	bulletproof tires	strength +1.0	exact, measured in the game	none		no	ready	
+k-c7833a34	Monster Futo	db37e224	body armor	body armor, level 2 of 4	strength +0.5	exact, measured in the game	none		no	ready	
+s-devils-rope-gauntlet	Devil's Rope Gauntlet	b8f23806	window armor	bulletproof glass	strength +0.5	exact, measured in the game	none		no	ready	
+s-smuggler-caracara	Smuggler Caracara	cdfb47ab	body armor	body armor, level 1 of 4	strength +0.25	exact, measured in the game	none		no	ready	
+s-truth-justice-caracara	Truth & Justice Caracara	2b0b1fab	unnamed slot 57f3c1f7	armor plating	strength about +2.5	estimate	none		no	ready	the game calculates +3.27 but the card shows less; where it sits on the car is inferred (front and rear)
+k-fdc63d86	Venturas BLVD Elegy	c1bd206d	roll cage	roll cage	strength about +0.7	estimate	none		same kind only, for other cars	not exclusive	some normal Elegys have the same cage from the factory; the game calculates +0.98 but the card shows less
+s-sals-chino	Sal's Chino	03b0dbd7	turbo	turbo	speed +1.07, acceleration +1.49, off-road +0.52	calculated, matches a measured car	supercharger b64631a2	speed +1.00, acceleration +1.39, off-road +0.45	yes, for other cars	open	waiting for the author to check a normal Chino at Euroform
+k-b18f7182	Punk Putter Caddy	13910c13	engine	engine stage 1	speed +0.05, acceleration +0.43, off-road +0.39	calculated	none		same effect only, for other cars	ready	
+k-7bad172a	Murica Dominator	bf8a46da	handling	handling part	speed +0.22, acceleration +0.09, asphalt +0.88, off-road -1.66	calculated, matches a measured car	handling part 7d4602ed	speed +0.15, acceleration +0.10, asphalt +1.06, off-road -1.42	no	trade-off	more speed, but less asphalt and off-road handling than the shop part

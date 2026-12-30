@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from minilua import Lua, Table as T
 src = whole(HERE.parent / 'scripts').replace('\t', '    ')
 cut = lambda a, b: src[src.index(a):src.index(b, src.index(a))]
-code = cut('function parts.past_head(', '-- The page as rows') + cut('function parts.fold()', 'local function keep_in_view') + cut('local function step(', 'local function go_nearest')
+code = cut('function parts.past_head(', '-- The page as rows') + cut('function parts.fold()', 'function parts.fold_in()') + cut('local function step(', 'local function go_nearest')
 code = re.sub(r'\): (?:\(number, number\)|number)\n', ')\n', re.sub(r'(\w+): (?:number|any)(?=[,)])', r'\1', code)).replace(' :: any', '')
 move = cut('    local from = parts.row()', '    if Input.pressed("tab_left")')
 code += 'function parts.build() ' + cut('        parts.sorts, parts.how, parts.tops = { "name" }', '        return\n').replace('parts.missed.rows(open_cat, filter, list)', '') + ' end\nfunction parts.press()\nlocal _, more = parts.fold()\n' + move + '\nend\nfunction parts.now() return parts.at, spot_i, line_i end\n'

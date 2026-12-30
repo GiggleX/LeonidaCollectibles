@@ -29,8 +29,16 @@ class Game:
                  math=T(max=max, floor=math.floor), string=T(match=match, sub=lambda s, i, j: s[int(i) - 1:int(j)], byte=lambda s, i: ord(s[int(i) - 1]), format=lambda f, *a: f % a),
                  table=T(insert=lambda t, v: t.set(t.n() + 1, v), concat=lambda t: ''.join(t.d[i + 1] for i in range(t.n()))))
         G['string'].set('len', len)
+        g.at_place = {}
+        def pack(ids, skip): # as in lib/leonidacollectibles_ticks.luau
+            on = set()
+            for i in g.ticked.d:
+                if i not in skip.d:
+                    if i not in g.at_place: g.at_place[i] = ids.n() + 1; ids.set(g.at_place[i], i)
+                    on.add(int(g.at_place[i]) - 1)
+            return ''.join('%x' % sum(1 << b for b in range(4) if i + b in on) for i in range(0, max(on, default=-1) + 1, 4))
         g.m = Lua(G).run(SRC, 'saves')[0]
-        g.m.get('use')(T(log=g.logs.append, keep_lines=keep, get=lambda k: T(g.file.get(k, [])), ticks=lambda: g.ticked, unsure=lambda: g.unsure, sure=lambda: g.unsure.d.clear(), load=load, progress=lambda: g.at))
+        g.m.get('use')(T(log=g.logs.append, keep_lines=keep, get=lambda k: T(g.file.get(k, [])), known=lambda ids: g.at_place.update({v: i for i, v in ids.d.items()}), pack=pack, unsure=lambda: g.unsure, sure=lambda: g.unsure.d.clear(), load=load, progress=lambda: g.at))
     def go(g, sec=12, fell=False):
         for _ in range(sec * 2): g.m.get('look')(0.5, BASE, fell)
     def load(g, slot, seen=True):

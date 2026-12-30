@@ -2,10 +2,7 @@
 -- The progress box of CompletionistVI: the game's percentage and the count of the list you are busy with, small, on the
 -- screen while you play. Also the real time, for the sessions.
 
-local UI = require("ui_kit")
 local LOOK: any = require("leonidacollectibles_look")
-local Draw: any = UI.draw
-local C = LOOK.colours
 
 local box = {}
 
@@ -49,7 +46,9 @@ function box.is_hidden(): boolean
 end
 
 -- where: "top", "top_left", "top_right" or "bottom_right".
-function box.draw(where: string, pct: number, L: (string) -> string)
+-- Draw: VISE's layer (leonidacollectibles_wide), or ui_kit_draw where there is none.
+function box.draw(where: string, pct: number, L: (string) -> string, Draw: any, C: any)
+    local pill, icon = Draw.pill or LOOK.pill, Draw.icon or LOOK.icon
     if hidden ~= nil then
         return
     end
@@ -71,16 +70,16 @@ function box.draw(where: string, pct: number, L: (string) -> string)
         x, y = Draw.width() - 48 - w, Draw.height() - 48 - H
     end
     Draw.set_alpha(shown)
-    LOOK.pill(x, y, w, H, { C.panel[1], C.panel[2], C.panel[3], 0.82 })
+    pill(x, y, w, H, { C.panel[1], C.panel[2], C.panel[3], 0.82 })
     x += 14
-    LOOK.icon("nextup", x, y + 9, 20, C.gold)
+    icon("nextup", x, y + 9, 20, C.gold)
     x += 27
     Draw.text(left, x, y + 7, { size = 21, color = C.text, face = "bold" })
     if cat ~= nil then
         x += w1 + 12
         Draw.rect(x, y + 9, 1, H - 18, C.soft)
         x += 12
-        LOOK.icon(cat.id, x, y + 8, 22, C.accent)
+        icon(cat.id, x, y + 8, 22, C.accent)
         x += 30
         Draw.text(name, x, y + 8, { size = 20, color = C.text })
         Draw.text(count, x + w2 + 9, y + 8, { size = 20, color = C.good, face = "bold" })

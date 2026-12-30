@@ -1,0 +1,168 @@
+# Leonida Collectibles, Русский (ru): clues-vehicles.txt
+# Descriptions of the special vehicles and weapons, and where they are. Rarely changes.
+#
+# Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
+# Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
+# The English texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0. A translation keeps this credit.
+
+Parking spots: %d = Парковочных мест: %d
+Price: $%d; Parking spots: %d =
+The GTA+ garage: GTA+ members claim it together with the Annis Venturas BLVD Elegy, which is parked here. = Гараж GTA+: участники GTA+ получают его вместе с автомобилем «Annis Venturas BLVD Elegy», который здесь припаркован.
+Unlocks in chapter 3. The laptop in the Vice City apartment needs the password ****. The messages on it give the garage code ****. It then becomes a property you own. =
+A garage you can buy. Price and parking spots not confirmed yet. = Гараж, который можно купить. Цена и количество парковочных мест пока не подтверждены.
+Randy gives you this garage, together with the Tempesta, when you finish his questline (Randy's Wish List). 1 parking spot. = Рэнди дарит вам этот гараж вместе с «Темпестой» после того, как вы завершите его серию квестов («Список желаний Рэнди»). 1 парковочное место.
+Ultimate Edition content; Parking spots: 1 = Содержимое версии «Ultimate Edition»; Парковочные места: 1
+Reward for finding all 5 1010 Murals: the garage comes with the unique 1010 Cheetah inside. 1 parking spot. = Награда за обнаружение всех 5 граффити «1010»: в комплекте с гаражом идет уникальная модель «1010 Cheetah». 1 парковочное место.
+East Gellhorn, north of Leonida State Prison: open the garage of the grey farmhouse. = Ист-Геллхорн, к северу от государственной тюрьмы «Леонида»: откройте гараж серого фермерского дома.
+Ambrosia, in the alley south of the Xero gas station: open the grey garage door of the green building. = «Амброзия», в переулке к югу от заправки «Xero»: откройте серые гаражные ворота зеленого здания.
+Broken bridge in north Moreau, north of Buck Creek Country Store: take the path down to the water. = Разрушенный мост в северной части Моро, к северу от магазина «Buck Creek Country Store»: спуститесь по тропинке к воде.
+In the pond east of the Thrillbilly Mud Club dirt track: the car is in the water. = В пруду к востоку от грунтовой трассы «Thrillbilly Mud Club»: машина стоит в воде.
+Trailer park on Tanglewood Ln, north of Sarena's Bargain Store: a paved spot in the field with the pigs. = Парк для трейлеров на Тэнглвуд-Лейн, к северу от магазина «Sarena's Bargain Store»: асфальтированная площадка на поле, где пасутся свиньи.
+North Port Gellhorn, Gellhorn Ave: go down the right side of the blue house with the sunflower garden to the garage at the back. = Норт-Порт Геллхорн, Геллхорн-авеню: пройдите по правой стороне синего дома с садом подсолнухов до гаража сзади.
+Southern tip of Port Gellhorn: behind a wooden hut next to a broken fence. = Южная оконечность Порт-Геллхорна: за деревянной хижиной рядом с разбитым забором.
+Sunset Dr, Key Lento, opposite the police impound: under the house, in front of a shed. = Сансет-Драйв, Ки-Ленто, напротив полицейского штрафного парка: под домом, напротив сарая.
+Southwind, at the end of Cangrejo St (west of the Xero gas station): in the carport. = «Southwind», в конце улицы Кангрехо (к западу от заправки «Xero»): под навесом.
+Old Fort Rd, Shoreless Keys, north of Grassrivers Cafe & Deli: behind the abandoned gas station. = Олд-Форт-Роуд, Шорлесс-Кис, к северу от кафе-дели «Grassrivers»: за заброшенной заправочной станцией.
+Salton, Willie's Service Center on SW 7th Ave: break into the garage. = Салтон, сервисный центр «Willie's» на Юго-Западной 7-й авеню: взлом гаража.
+North Casanova Island: behind the wooden gate of a house next to an empty plot. = Северный остров Казанова: за деревянными воротами дома, расположенного рядом с пустырем.
+Wild Hog Point coast, far west of Port Gellhorn: open the SCOOP container. = Побережье Уайлд-Хог-Пойнт, к западу от Порт-Геллхорна: откройте контейнер SCOOP.
+Watson Bay, Donnie's Auto Repair next to the Pay 'n' Spray: in the alley behind, in front of the shutters. = Уотсон-Бэй, автосервис «Донни» рядом с «Pay 'n' Spray»: в переулке сзади, напротив ставен.
+North-west Capri: the house with two bins opposite a building site. Break into the garage down the right-hand driveway. = Северо-запад Капри: дом с двумя мусорными баками напротив строительной площадки. Проникните в гараж, подъехав по правой подъездной дорожке.
+Unique weapon, sold only at Zenon's Pawn Shop. = Уникальное оружие, которое можно купить только в ломбарде Зенона.
+Unique baseball bat, reward for the main mission Cooties (Chapter 3). You get it automatically at the end of the mission. = Уникальная бейсбольная бита, награда за прохождение основной миссии «Cooties» (глава 3). Вы получаете её автоматически по завершении миссии.
+Unique Micro SMG, reward for the main mission Photo/Shoot (Chapter 4). You get it automatically at the end of the mission. = Уникальный пистолет-пулемёт «Micro SMG» — награда за прохождение основной миссии «Фото/Стрельба» (глава 4). Вы получаете его автоматически по завершении миссии.
+For sale at Pawn & Gun in Port Gellhorn. = Продается в магазине «Pawn & Gun» в Порт-Геллхорне.
+
+# Please check: the English text was reworded after this was translated.
+In a caged room inside the warehouse, the one with the forklift. Use the forklift to move the stack of boxes in front of the gun. = В помещении, огороженном решеткой, внутри склада (ищите помещение, в котором стоит вилочный погрузчик). Чтобы добраться до оружия, вам нужно с помощью вилочного погрузчика сдвинуть стопку ящиков
+
+In the bunker: press the button again to open a door in the facility, find the room with a TV showing a hypnosis pattern, and complete it. = В бункере: нажмите кнопку ещё раз, чтобы открыть дверь в помещении, найдите комнату с телевизором, на экране которого отображается гипнотический рисунок, и пройдите эту задачу.
+Unique pistol, in a garage in Hamlet next to Jason's original car. The garage only opens after you finish the main story. = Уникальный пистолет, который находится в гараже в Хэмлете рядом с оригинальным автомобилем Джейсона. Гараж открывается только после прохождения основной сюжетной линии.
+Unique weapon, sold only at Vice City Gun & Pawn. = Уникальное оружие, которое можно купить только в магазине «Vice City Gun & Pawn».
+Unique bat. Pick it up next to the red mesh cage near Dino Golf. = Уникальная бита. Поднимите её рядом с красной сетчатой клеткой возле «Dino Golf».
+This is where you actually pick up the shotgun, at the exit of the hidden cells. First trigger the By Invitation Only secret mission (Capri Cops Kidnap You): get a 1- or 2-star wanted level from the Capri police in the town center (the other CPD Moreland 850 marker) and surrender. After breaking out, grab it from the open trunk of a police car to the right of the exit before you escape.; Missable: By Invitation Only (Chapter 3), before you escape = Именно здесь вы и получите дробовик — у выхода из тайных камер. Сначала запустите секретную миссию «Только по приглашению» («Полиция Капри похищает вас»): добейтесь 1- или 2-звездочного уровня розыска со стороны полиции Капри в центре города (второй маркер CPD Moreland 850) и сдайтесь. После побега, прежде чем скрыться, заберите его из открытого багажника полицейской машины, стоящей справа от выхода. ; Можно пропустить: «Только по приглашению» (Глава 3), перед побегом
+In the garage, behind the car. = В гараже, за машиной.
+Unique revolver in a SCOOP crate, alongside a few bricks of cocaine. = Уникальный револьвер в ящике SCOOP, рядом с несколькими кирпичами кокаина.
+Unique weapon, inside the house in the gaming room. = Уникальное оружие, находится в доме, в игровой комнате.
+Unique weapon, looted during the Industrial Weed Grow Illegal Operation, in North Mariana County. = Уникальное оружие, добытое в ходе операции по пресечению незаконного выращивания марихуаны в округе Северные Марианские острова.
+Unique weapon, looted during the Brooks Boatworks Illegal Operation, in Port Gellhorn. = Уникальное оружие, добытое во время незаконной операции на верфи «Брукс Боутворкс» в Порт-Геллхорне.
+Unique weapon at the back of the garage. = Уникальное оружие, спрятанное в дальнем углу гаража.
+Unique carbine assault rifle, just inside a bunker in Big Pine, North Mariana County. Enter from the south-west: it leans against a wooden crate at the back left. = Уникальный карабин-штурмовая винтовка, находится прямо внутри бункера в Биг-Пайн, округ Северные Марианские острова. Войдите с юго-запада: он прислонен к деревянному ящику в левом заднем углу.
+Inside the trailer with all the antennas. = Внутри прицепа со всеми антеннами.
+Enter at the Escaped Prisoners barn: underground, at the end of the collapsed tunnel, by the dead prisoner. = Войдите в сарай «Сбежавшие заключённые»: под землёй, в конце обрушившегося туннеля, рядом с мёртвым заключённым.
+Unique suppressed tactical rifle with an Ambrosia Copperheads wrap, inside a yellow shipping container full of sporting goods at the Millport harbor. You need the tool to cut open containers, which you get during Chapter 3 of the main story. = Уникальная тактическая винтовка с глушителем, обмотанная лентой «Ambrosia Copperheads», находится в жёлтом транспортном контейнере, заполненном спортивными товарами, в гавани Миллпорта. Для вскрытия контейнеров вам понадобится специальный инструмент, который вы получите в ходе 3-й главы основной сюжетной линии.
+In front of Dunk's trailer: shoot the rope holding the couch in the tree, then sit on it to find the revolver. = Перед трейлером Данка: выстрелите в верёвку, на которой диван висит на дереве, а затем сядьте на него, чтобы найти револьвер.
+Unique weapon, lying on the boardwalk between the two buildings of a hunter's cabin in the marsh south-west of Hamlet, next to some gator carcasses. = Уникальное оружие, лежащее на дощатой дорожке между двумя зданиями охотничьей хижины на болоте к юго-западу от Хэмлета, рядом с тушами аллигаторов.
+Unique weapon, reward for the Ghost Ship Easter egg: in a small sunken boat on the seabed off the eastern point of Little Hardin Island. Read the logbook near the St. Lucia Lighthouse at night, then dive there at 1:30 AM. = Уникальное оружие, награда за пасхальное яйцо «Корабль-призрак»: в небольшой затонувшей лодке на дне моря у восточной оконечности острова Литтл Хардин. Ночью прочтите журнал у маяка Св. Люсии, а затем в 1:30 ночи погрузитесь в этом месте.
+Unique pistol, missable: pick it up during the Chapter 4 mission Headliners. After the fight with DWNPLY, say you want to stay in Club VYB, go past the DJ booth into the storage room left of the stairs, then through the next door: the gun is on the floor. = Уникальный пистолет, который можно пропустить: подберите его во время миссии «Headliners» в 4-й главе. После схватки с DWNPLY скажите, что хотите остаться в клубе VYB, пройдите мимо диджейской кабины в кладовую слева от лестницы, а затем через следующую дверь: пистолет лежит на полу.
+
+# Please check: the English text was reworded after this was translated.
+In the Ammu-Nation, at the entrance. = В магазине «Ammu Nation» у входа
+
+Unique weapon, sold only at Iron & Oak. = Уникальное оружие, которое можно купить только в магазине «Iron & Oak».
+Unique pistol, on the floor of a mobile home on the south bank of the Moreau River, in East Lummox County. The Money Bag 1922 is in the same trailer. = Уникальный пистолет, найденный на полу в трейлере на южном берегу реки Моро, в восточной части округа Ламмокс. В том же трейлере находится пистолет «Money Bag 1922».
+Unique double barrel shotgun, in the trunk of a blue car stuck in a mudslide just off the coastal road in Bonanza. Climb the bank to reach it. = Уникальный двуствольный дробовик, лежащий в багажнике синего автомобиля, застрявшего в оползне недалеко от прибрежной дороги в Бонанзе. Чтобы добраться до него, нужно подняться на откос.
+Missable: only available while you head to Donnie's trailer. = Можно пропустить: доступно только по пути к трейлеру Донни.
+On the sea floor, right under the Cocaine Yacht. = На дне моря, прямо под яхтой «Кокаин».
+Underwater. Look for floating debris and dive straight down to the sunken boat. The weapon is under the boat. = Под водой. Ищите плавающий мусор и погружайтесь прямо вниз к затонувшей лодке. Оружие находится под лодкой.
+Unique weapon, a gift from the Dumpster Lawyer, the attorney who lives in a dumpster. The second time you meet him, give him drugs and he gives you the gun. = Уникальное оружие — подарок от «Адвоката из мусорного контейнера», юриста, живущего в мусорном контейнере. Когда вы встретите его во второй раз, дайте ему наркотики, и он подарит вам этот пистолет.
+Next to the body of dirt racer EJ, near the railroad tracks in Manifest Canyon. It only appears after you finish Billy's mission Twist Wrist, Smash, Grab. = Рядом с телом гонщика по бездорожью Эй Джея, недалеко от железнодорожных путей в каньоне Манифест. Появляется только после прохождения миссии Билли «Twist Wrist, Smash, Grab».
+Unique weapon, looted during the Illegal Goods Store Illegal Operation, in Southside. = Уникальное оружие, добытое в ходе операции «Незаконная торговля» в магазине «Незаконные товары» в районе Саутсайд.
+In the underwater cave: scuba gear can be picked up at the stairs. = В подводной пещере: снаряжение для подводного плавания можно взять у лестницы.
+Unique sniper rifle, at the top of a skyscraper in Washington Beach, Vice Beach, between two hospitals. = Уникальная снайперская винтовка, расположенная на крыше небоскреба в Вашингтон-Бич (район Вайс-Бич), между двумя больницами.
+Unique weapon, looted during the Irons Building Supply Illegal Operation, in Ambrosia. = Уникальное оружие, добытое в ходе незаконной операции «Irons Building Supply» в Амброзии.
+Unique weapon, looted during the Hog Stars Garage Illegal Operation, in Ambrosia. = Уникальное оружие, добытое во время незаконной операции «Гараж Hog Stars» в Амброзии.
+Unique weapon, sold only at Guns Aplenty!. = Уникальное оружие, которое можно купить только в магазине «Guns Aplenty!».
+Unique weapon, sold only at Rusty Willis Jr. Hunting Supplies. = Уникальное оружие, которое можно купить только в магазине охотничьих товаров «Rusty Willis Jr.».
+Unique machine gun, missable: pick it up from the ground next to the crashed truck during the Chapter 4 mission VCIA Takedown, after the truck crashes and Francisco is taken care of. Grab it before you finish Jason's part of the mission. = Уникальный пулемёт, который можно пропустить: поднимите его с земли рядом с разбитым грузовиком во время миссии «VCIA Takedown» в 4-й главе, после того как грузовик разбился и с Франциско разобрались. Заберите его, пока не завершили часть миссии, отведенную Джейсону.
+Unique SMG, the reward of the secret No Paws Clause mission: this is where it ends and you get the gun (choose it instead of the cash). The mission starts when you save Chase the fox from the police. = Уникальный пистолет-пулемёт — награда за прохождение секретной миссии «No Paws Clause»: именно здесь миссия заканчивается, и вы получаете оружие (выберите его вместо денег). Миссия начинается, когда вы спасаете лису Чейз от полиции.
+Unique weapon, looted during the Leonida Carrier Warehouse Illegal Operation. = Уникальное оружие, добытое в ходе незаконной операции на складе «Леонида Кэрриер».
+Unique pistol inside the safe you steal from Gil's office in the main mission Safe Word. Open the safe here in Raul's garage at the end of the mission to get it. = Уникальный пистолет, который находится в сейфе, украденном из кабинета Гила в ходе основной миссии «Safe Word». Чтобы получить его, откройте сейф здесь, в гараже Рауля, в конце миссии.
+Unique weapon, looted during the Casa Guardia Illegal Operation, in Little Cuba. = Уникальное оружие, добытое в ходе нелегальной операции «Каса-Гвардия» в районе Литтл-Куба.
+Unique weapon, on the coffee table on the second floor of the warehouse. = Уникальное оружие, лежит на журнальном столике на втором этаже склада.
+In the case at the entrance of the house. = В витрине у входа в дом.
+Unique pump action shotgun, looted during the Kingpin Bowling Illegal Operation in the abandoned bowling alley in Port Gellhorn. In the case on the pool table. = Уникальный дробовик с помповым механизмом, добытый в ходе нелегальной операции «Kingpin Bowling» в заброшенном боулинге в Порт-Геллхорне. Находится в чемодане на бильярдном столе.
+Unique combat shotgun, reward for the challenge at a campsite off a side road in the mountains of North Kelly County. Sit on the carved wooden throne and eat to start it, survive, then pick up the shotgun leaning against the throne. = Уникальный боевой дробовик — награда за прохождение испытания в лагере, расположенном у боковой дороги в горах Северного округа Келли. Чтобы активировать его, сядьте на резной деревянный трон и покушайте, выживите, а затем поднимите дробовик, прислоненный к трону.
+Unique weapon, sold only at Phil's Ammu-Nation. = Уникальное оружие, которое можно купить только в магазине «Phil's Ammu-Nation».
+Unique weapon, looted during the Mill Station Radar Base Illegal Operation, in Grassrivers, north of Watson Bay. = Уникальное оружие, добытое в ходе незаконной операции на радиолокационной базе «Милл-Стейшн» в Грассриверс, к северу от Уотсон-Бэй.
+You get this rifle after the random event with the two hunters, once you've dropped the injured hunter at the hospital. = Вы получите эту винтовку после случайного события с двумя охотниками, как только доставите раненого охотника в больницу.
+Unique advanced sniper rifle, on the very top of the roof of the Aichi Condominiums on Northside Ave, Washington Beach. = Уникальная снайперская винтовка последнего поколения, расположенная на самой вершине крыши жилого комплекса «Айти» на Нортсайд-авеню в Вашингтон-Бич.
+Unique sniper rifle, at the north-west edge of the roof of the tallest building on this stretch of Northside Ave, Washington Beach: the skyscraper with the helipad. = Уникальная снайперская винтовка, расположенная на северо-западном краю крыши самого высокого здания на этом участке Нортсайд-авеню в Вашингтон-Бич: небоскрёб с вертолётной площадкой.
+Unique weapon, looted from the hunter after you survive the hunting game on Hyde Island (you get knocked out by a tranquilizer dart on the shore). = Уникальное оружие, добытое у охотника после того, как вы выжили в охотничьей игре на острове Хайд (на берегу вас сбили с ног транквилизаторным дротиком).
+Unique weapon, for sale only at this Ammu-Nation. = Уникальное оружие, продается только в этом магазине Ammu-Nation.
+
+# Please check: the English text was reworded after this was translated.
+Reward for Bret's first side mission, as Jason. = Её можно получить, выполнив первую побочную миссию Брета в роли Джейсона.
+
+Manatee Motel, Pelican Valley: a fully upgraded legendary sniper rifle. Kill the tiger, then keep the wall to your right and go to the next room with the open door. There is also about $2,000 and some bricks of cocaine. = Мотель «Манати», долина Пеликан: полностью модернизированная легендарная снайперская винтовка. Убейте тигра, затем держитесь правее стены и пройдите в следующую комнату с открытой дверью. Там также лежит около 2 000 долларов и несколько брикетов кокаина.
+In the main building connected to the pier. = В главном здании, соединенном с пирсом.
+In the room with the two safes. = В комнате, где находятся два сейфа.
+Unique AR: in a weapon case beside the safe in the right dorm. = Уникальный AR: в чехле для оружия рядом с сейфом в правой спальне.
+
+# Please check: the English text was reworded after this was translated.
+Unique SMG, very close to the door. = Уникальный пистолет-пулемёт, расположенный совсем рядом с дверью.
+
+On a weapon case, close to the safe. = На чехле для оружия, рядом с сейфом.
+Unique weapon, looted during the La Polilla Negra Watson Bay Safehouse Illegal Operation, west of Hamlet. = Уникальное оружие, добытое в ходе нелегальной операции «Ла Полилья Негра» в укрытии Уотсон-Бэй, к западу от Хэмлета.
+Unique weapon, sold only at Martez Empeños in Little Cuba. = Уникальное оружие, которое продается исключительно в магазине «Martez Empeños» в районе Литтл-Куба.
+Unique micro SMG, on the floor of a second-floor room at the Sunlite Motel in Ocean Beach, off Shore Drive. Take the stairs under the red awning: it is in the blood-splattered room on the right. = Уникальный микро-пистолет-пулемёт, лежит на полу в комнате на втором этаже мотеля «Sunlite» в Оушен-Бич, недалеко от Шор-Драйв. Спуститесь по лестнице под красным навесом: он находится в комнате справа, забрызганной кровью.
+Lucia's gun from the prologue. Opposite the Payday Loans store in Little Cuba, on the roof inside a ventilation shaft. = Пистолет Люсии из пролога. Напротив магазина «Payday Loans» в районе Литтл-Куба, на крыше, внутри вентиляционной шахты.
+Unique revolver, in the trunk of the car inside the old barn at the dead end of a road in Bonanza. Go in through the side door and open the trunk. = Уникальный револьвер, лежит в багажнике машины, стоящей в старом сарае в тупике дороги в Бонанзе. Войдите через боковую дверь и откройте багажник.
+
+# Please check: the English text was reworded after this was translated.
+Sold only at this Ammu-Nation, on the left side. = Продается только в этом магазине Ammo Nation, расположенном слева.
+
+# Please check: the English text was reworded after this was translated.
+Inside the warehouse behind the pawn shop. = Внутри склада, расположенного за ломбардом
+
+Unique weapon, looted during the Nova Auto Junkyard Illegal Operation, in Hamlet. Under the metal awning, in the center of the yard between the containers, where the M7 members hang out. = Уникальное оружие, добытое во время незаконной операции на автосвалке «Нова» в Хэмлете. Оно находится под металлическим навесом, в центре двора между контейнерами, где обычно собираются члены группировки M7.
+Unique weapon, looted during the Weed Grow Illegal Operation, on the north-east shore of Lake Tallaloko. = Уникальное оружие, добытое в ходе операции «Незаконное выращивание марихуаны» на северо-восточном берегу озера Таллалоко.
+Go into the house and search the oven. = Зайдите в дом и осмотрите духовку.
+Unique weapon, found at the northern tip of the Port Vice City cargo island, next to a yellow shipping container. = Уникальное оружие, которое можно найти на северной оконечности грузового острова Порт-Вайс-Сити, рядом с жёлтым грузовым контейнером.
+In a weapon case in the back of a passenger van with rear double doors. = В чехле для оружия, расположенном в задней части пассажирского микроавтобуса с двойными задними дверями.
+Unique weapon, reward from Kirk's Help Kirk Find Mr. Mangrove mission near Cottonmouth Lake (night only). = Уникальное оружие, которое можно получить в качестве награды за выполнение миссии «Помоги Кирку найти мистера Мангроува» возле озера Коттонмаут (только ночью).
+Two unique 1922 pistols inside the caravan. = Внутри каравана находились два уникальных пистолета 1922 года выпуска.
+Unique weapon, sold only at Tequesta Guns & Ammo. = Уникальное оружие, которое продается исключительно в магазине «Tequesta Guns & Ammo».
+Unique pistol from the main mission The Missing Link. If you miss it during the mission, come back later: it is in the backyard, by the stairs of the pool. = Уникальный пистолет из основной миссии «The Missing Link». Если вы пропустили его во время миссии, вернитесь позже: он находится на заднем дворе, у лестницы, ведущей к бассейну.
+Unique weapon, sold only at Barrage Gun Supply. = Уникальное оружие, которое продается исключительно в магазине «Barrage Gun Supply».
+Unique weapon, sold only at Vice City Firearms. = Уникальное оружие, которое можно приобрести только в магазине «Vice City Firearms».
+Unique weapon, sold only at Rodgers Ranch & Shooting Range. = Уникальное оружие, которое продается исключительно в «Ранчо и стрельбище Роджерса».
+Unique weapon, sold only at Black Eagle. = Уникальное оружие, которое можно купить только в «Черном орле».
+Unique weapon, looted during the Kamar Devon Community Center Illegal Operation in Southside. = Уникальное оружие, добытое в ходе незаконной операции в общественном центре «Камар Девон» в районе Саутсайд.
+On the table near the safe, in Pete's mission The Last Mile. = На столе рядом с сейфом в миссии Пита «Последняя миля».
+Unique weapon, sold only at Griffin Shooting Range. = Уникальное оружие, которое продается только на стрельбище «Гриффин».
+Unique weapon, looted during the Chatfield Storage & Logistics Illegal Operation on Waxman Island. = Уникальное оружие, добытое в ходе незаконной операции «Chatfield Storage & Logistics» на острове Уэксман.
+Unique pistol, on the table in Raul's office, upstairs in his heist planning garage in Stockyard. It shows up there in Chapter 5 and is still there after the main story. = Уникальный пистолет, лежащий на столе в кабинете Рауля, расположенном на верхнем этаже его гаража в районе Стокярд, где он планирует ограбления. Он появляется там в 5-й главе и остается на месте даже после завершения основной сюжетной линии.
+Unique rifle from the main mission Sunset (Chapter 4): before escaping from Raul's houseboat, Jason takes it from Raul's gun locker, together with Raul's Heist 556. = Уникальная винтовка из основной миссии «Закат» (глава 4): перед тем как сбежать с плавучего дома Рауля, Джейсон забирает её из оружейного шкафа Рауля вместе с его винтовкой Heist 556.
+Unique rifle from the main mission Sunset (Chapter 4): before escaping from Raul's houseboat, Jason takes it from Raul's gun locker, together with Raul's CQB 556. = Уникальная винтовка из основной миссии «Закат» (глава 4): перед тем как сбежать с плавучего дома Рауля, Джейсон забирает её из оружейного шкафа Рауля вместе с его CQB 556.
+Inside the derailed train. = Внутри сошедшего с рельсов поезда.
+Unique weapon, looted during the Biker Hideout Illegal Operation, on the southern shore of Lake Leonida. = Уникальное оружие, добытое в ходе нелегальной операции «Убежище байкеров» на южном берегу озера Леонида.
+Unique weapon, sold only at Quickscope. = Уникальное оружие, которое можно купить только в «Quickscope».
+In the bunker on Sharktooth Island. = В бункере на острове Шарктоут.
+Unique weapon, looted during the Parlor Apartments Illegal Operation, in Rockridge. = Уникальное оружие, добытое в ходе незаконной операции в «Parlor Apartments» в Рокридже.
+Unique weapon, looted during the Sound4Sound Studio Illegal Operation in Stockyard. = Уникальное оружие, добытое в ходе незаконной операции «Sound4Sound Studio» в районе Стокярд.
+Unique weapon, looted during the Janjak's Garage Illegal Operation, in La Perle. = Уникальное оружие, добытое во время нелегальной операции в гараже Джанджака в Ла-Перле.
+Unique weapon, sold only at Big Shots. = Уникальное оружие, которое продается только в магазине «Big Shots».
+On the top floor, near the safe. = На верхнем этаже, рядом с сейфом.
+Unique weapon, sold only at Richardson Hunting Supplies. = Уникальное оружие, которое продается исключительно в магазине «Richardson Hunting Supplies».
+Unique weapon, found at the bottom of an underwater ravine north of the Saint Attaway Islands, stuck in the seabed next to a shark cage. = Уникальное оружие, найденное на дне подводного ущелья к северу от островов Сент-Аттауэй, застрявшее в морском дне рядом с клеткой для акул.
+
+# Please check: the English text was reworded after this was translated.
+Next to a wrecked smuggler's boat. = Рядом с разбитой лодкой контрабандистов
+
+Unique weapon, found next to a half-submerged tank on the western beach between Bobcat Bight and Bobcat Key. = Уникальное оружие, найденное рядом с полузатопленным танком на западном пляже между бухтой Бобкэт-Байт и островом Бобкэт-Кей.
+Unique automatic pistol, in room 115 of the Big Day Motel off US-35, just north of Ambrosia. It is on the nightstand to the right of the bed; the people in the room are harmless. = Уникальный автоматический пистолет, находится в номере 115 мотеля «Big Day» у трассы US-35, чуть севернее Амброзии. Он лежит на тумбочке справа от кровати; люди в номере не представляют опасности.
+Revolver. On the floor of a wrecked cabin in the middle of the Pelican Valley swamp. = Револьвер. На полу разрушенной хижины посреди болот долины Пеликан.
+Unique weapon, found on the upper floor of a cabin on the west shore of Lake Tallaloko, behind a locked door. = Уникальное оружие, которое можно найти на верхнем этаже хижины на западном берегу озера Таллалоко, за запертой дверью.
+Unique weapon, looted during the Saber Shipping Yard Illegal Operation, in Little Cuba. = Уникальное оружие, добытое во время незаконной операции на судостроительной верфи «Saber» в районе Литтл-Куба.
+Unique tactical pistol, underwater next to a sunken car in the south-west part of Kalaga Reservoir. Look for luggage and debris on the bank, then dive past the algae to find the car. = Уникальный тактический пистолет, лежащий под водой рядом с затонувшим автомобилем в юго-западной части водохранилища Калага. Ищите багаж и обломки на берегу, а затем погрузитесь под воду, проплыв мимо водорослей, чтобы найти автомобиль.
+Unique weapon, looted during the Farm Fix Meth Lab Illegal Operation. = Уникальное оружие, добытое в ходе операции по ликвидации незаконной лаборатории по производству метамфетамина «Farm Fix».
+Shoot the glider down by aiming at its ropes. = Сбивайте планер, целясь в его тросы.
+Unique sporting sniper rifle, on the ground below a small hunting platform in the woods just east of Kalaga Reservoir, Lummox County, at the scene of a hunting accident. = Уникальная спортивная снайперская винтовка, лежащая на земле под небольшой охотничьей вышкой в лесу к востоку от водохранилища Калага в округе Луммокс, на месте охотничьего несчастного случая.
+Unique weapon, a gift from Tyrone for clearing out the Kitty Litter operation. After Spin On This, Jason collects it at Tyrone's apartment in La Perle (side mission Collect Tyrone's Gift). = Уникальное оружие, подаренное Тайроном за ликвидацию оперативной базы «Kitty Litter». После прохождения миссии «Spin On This» Джейсон забирает его в квартире Тайрона в Ла-Перле (побочная миссия «Забрать подарок Тайрона»).
+Climb the outdoor stairs, break into the second floor and go to the back bedroom. The shotgun leans against the wall behind the door of its en-suite bathroom. = Поднимитесь по наружной лестнице, проникните на второй этаж и пройдите в заднюю спальню. Ружьё прислонено к стене за дверью ванной комнаты, примыкающей к спальне.
+Unique weapon for sale at this Ammu-Nation. = В этом магазине Ammu-Nation продаётся уникальное оружие.
+Unique weapon, sold only at Tactical Outlet Guns. = Уникальное оружие, которое продается исключительно в магазине «Tactical Outlet Guns».
+
+# Please check: the English text was reworded after this was translated.
+In the garage of the robbery. = В гараже представилась возможность ограбления.
