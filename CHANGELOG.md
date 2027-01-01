@@ -13,13 +13,13 @@ ro: Repară posibile închideri neașteptate și marcaje pierdute.
 ru: Исправлены возможные вылеты и потеря отметок.
 -->
 
-The main reason to update: loading another savegame could mix up your marks. This version fixes that, and adds a new settings page. What you collected, your settings and your keybinds are kept.
+The main reason to update: if you play with more than one savegame, loading another one could mix up entries you marked by hand. This version fixes that, and adds a new settings page. What you collected, your settings and your keybinds are kept.
 
 ### Fixed
 
 **What you marked**
 
-- Loading another savegame could put the marks of the one you played before into it, and its own marks were lost. This happened when the game wrote a save while it loaded the other one. The update does not repair marks that are mixed up already: remove the wrong ones by hand, or go back to an older copy.
+- Loading another savegame could mix up entries you marked by hand, and a few that the mod marks once and then remembers, such as safes. Everything else is read from your save again each time and was not affected. If marks from before the update are wrong or missing, correct them by hand or [go back to an older copy](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#your-progress-seems-to-be-gone).
 - After one error while reading the savegame, new marks were gone after a restart. They are kept now.
 - If the file with your marks can't be read, a message says so when the mod starts. Before, the mod looked like a new installation.
 - `install.bat` and `update.bat` no longer replace the last copy of your marks. Older copies stay in `scripts\.data`, with their date in the name. A copy contains only what you had marked when it was made ([how to go back to a copy](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#your-progress-seems-to-be-gone)).
