@@ -19,7 +19,7 @@ This page explains the features of Leonida Collectibles. For installation, see t
 - [Languages](#languages)
 
 > [!NOTE]
-> The pictures show example progress. The menu and the marker cards were created from the mod's code, not taken in the game. The map pictures are older screenshots of the game's map, with the current marker cards drawn on top at a **UI Scale** of 125%.
+> The pictures show example progress. The menu and the marker cards were created from the mod's code, not taken in the game. The map pictures are older screenshots of the game's map, with the current marker cards drawn on top at a **UI Scale** of 125%. The markers on them are those of an earlier version.
 
 ## Terms used in this documentation
 
