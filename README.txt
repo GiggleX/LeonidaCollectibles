@@ -142,11 +142,11 @@ Automatic, checked against the game's total
   Races, challenges, video games, pool, mini golf, messages in a bottle and meteorites. If the individual records do not add up
   to the game's total, the menu says so and you mark the entries yourself.
 Partly automatic
-  Missables (85 of 128), SCOOP containers (when you open them), safes (when you take the money, or when a gang operation, bank or
+  Missables (88 of 133), SCOOP containers (when you open them), safes (when you take the money, or when a gang operation, bank or
   store counts them as emptied), random events (100 of 136), 16 easter eggs, and fishing spots (when you catch something there).
 Manual
   Kirk's effigies (the mod only sees that the whole search is finished), towable ATMs, arcade machines, the other random events
-  and easter eggs, scenery, loot boxes, packages, shops, and 40 missables.
+  and easter eggs, scenery, loot boxes, packages, shops, and 45 missables.
 Not counted
   The subcategories under Extras do not count towards 100% or true completion, for example safes, loot boxes, packages, random events,
   easter eggs and shops. Most of them have to be marked by hand.

@@ -137,7 +137,7 @@ The game has no usable record of these, so you mark them yourself:
 - 36 of the 136 random events, golf courses
 - Yellow loot boxes, hidden packages, parachutes and body armor. The game only remembers about the last 150 things you took, which is not enough to track them.
 - Everything under Shops & Services
-- 40 of the missables
+- 45 of the missables
 
 ## Manual marks
 

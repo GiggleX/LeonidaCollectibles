@@ -8,6 +8,8 @@ You can install it at any point of a playthrough. When you load an existing save
 
 [Download](https://github.com/GiggleX/LeonidaCollectibles/releases/latest) · [User guide](docs/user-guide.md) · [Changelog](CHANGELOG.md) · [Documentation](#documentation) · [Fluxer](https://fluxer.gg/SzqBWJoo) · [Report a problem](docs/troubleshooting.md#reporting-a-problem)
 
+Join the [Leonida Collectibles Fluxer Community](https://fluxer.gg/SzqBWJoo) for early insights on what's to come and to share your experiences. We are interested to hear what you have to say. Any features you'd like to see?
+
 ## Contents
 
 - [Overview](#overview)
