@@ -5,25 +5,25 @@ Versions look like 1.2.3. The last number goes up for fixes, the middle one for 
 ## 1.5.1
 
 <!-- news
-en: Fixes for potential crashes and lost marks.
-de: Behebt mögliche Abstürze und verlorene Markierungen.
-es: Corrige posibles cierres del juego y marcas perdidas.
-pt: Corrige possíveis travamentos e marcas perdidas.
-ro: Repară posibile închideri neașteptate și marcaje pierdute.
-ru: Исправлены возможные вылеты и потеря отметок.
+en: Fixes for potential crashes and lost progress.
+de: Behebt mögliche Abstürze und verlorenen Fortschritt.
+es: Corrige posibles cierres del juego y progreso perdido.
+pt: Corrige possíveis travamentos e progresso perdido.
+ro: Repară posibile închideri neașteptate și progres pierdut.
+ru: Исправлены возможные вылеты и потеря прогресса.
 -->
 
-The main reason to update: if you play with more than one savegame, loading another one could mix up entries you marked by hand. This version fixes that, and adds a new settings page. What you collected, your settings and your keybinds are kept.
+The main reason to update: if you play with more than one savegame, loading another one could mix up your progress. This version fixes that, and adds a new settings page. What you collected, your settings and your keybinds are kept.
 
 ### Fixed
 
-**What you marked**
+**Your progress**
 
-- Loading another savegame could mix up entries you marked by hand, and a few that the mod marks once and then remembers, such as safes. Everything else is read from your save again each time and was not affected. If marks from before the update are wrong or missing, correct them by hand or [go back to an older copy](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#your-progress-seems-to-be-gone).
-- After one error while reading the savegame, new marks were gone after a restart. They are kept now.
-- If the file with your marks can't be read, a message says so when the mod starts. Before, the mod looked like a new installation.
-- `install.bat` and `update.bat` no longer replace the last copy of your marks. Older copies stay in `scripts\.data`, with their date in the name. A copy contains only what you had marked when it was made ([how to go back to a copy](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#your-progress-seems-to-be-gone)).
-- `install.bat` no longer replaces the good copy of your marks with a damaged or empty file. It brings the good copy back and keeps the damaged file next to it. Marks made after the last installation are missing then.
+- Loading another savegame could mix up your progress: entries you marked as collected by hand, and a few that the mod remembers itself, such as safes. Everything else is read from your save again each time and was not affected. If collected entries from before the update are wrong or missing, correct them by hand or [go back to an older copy](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#your-progress-seems-to-be-gone).
+- After one error while reading the savegame, newly collected entries were gone after a restart. They are kept now.
+- If the file with your progress can't be read, a message says so when the mod starts. Before, the mod looked like a new installation.
+- `install.bat` and `update.bat` no longer replace the last copy of your progress. Older copies stay in `scripts\.data`, with their date in the name. A copy contains only what you had collected when it was made ([how to go back to a copy](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#your-progress-seems-to-be-gone)).
+- `install.bat` no longer replaces the good copy of your progress with a damaged or empty file. It brings the good copy back and keeps the damaged file next to it. What you collected after the last installation is missing then.
 
 **Mod stops working**
 
@@ -47,7 +47,7 @@ The main reason to update: if you play with more than one savegame, loading anot
 
 - **Distance Units** in **Settings > Menu**: metric, imperial, or as set in the game.
 - **Message Position** in **Settings > Menu** moves the mod's messages to another corner or to the top of the screen.
-- **Ask Before Marking** in **Settings > Progress**. With it off, one press marks an entry as collected. Removing a mark still asks.
+- **Ask Before Marking** in **Settings > Progress**. With it off, one press marks an entry as collected. Removing an entry from **Collected** still asks.
 - Five missables: Red Tiger Print Hawaiian Shirt, Cereza Manana, Skulls Dominator, AudaCity Sandking and Fingerless Black Gloves. The details say what is uncertain about them.
 - **Back to default** for a single setting, **Reset Keybinds** and **Reset Icon Colors**. Settings that differ from their default have a gold dot.
 
