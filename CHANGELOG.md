@@ -2,6 +2,25 @@
 
 Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your marks or settings.
 
+## 1.5.2
+
+<!-- news
+en: The Setup page works with the mouse again.
+de: Die Einrichtung beim ersten Start funktioniert wieder mit der Maus.
+es: La configuración inicial vuelve a funcionar con el ratón.
+pt: A configuração inicial volta a funcionar com o mouse.
+ro: Configurarea inițială funcționează din nou cu mouse-ul.
+ru: Первая настройка снова работает с мышью.
+-->
+
+What you collected, your settings and your keybinds are kept.
+
+### Fixed
+
+- Clicking a row on the **Setup** page with the mouse caused an error, and the message "The menu can't be shown" appeared ([issue 19](https://github.com/GiggleX/LeonidaCollectibles/issues/19)). Now a click selects the row, and another click on it changes its value. The arrows still do both with one click.
+- `update.bat` stopped with "There is nothing to do" when the newest version was installed but pictures from the game were missing. Now it installs that version again and takes the pictures out of your game.
+- `update.bat` also works when the mod's files were copied into the mod loader by hand. To get from 1.5.1 or older to this version, such a copy needs `install.bat` once.
+
 ## 1.5.1
 
 <!-- news

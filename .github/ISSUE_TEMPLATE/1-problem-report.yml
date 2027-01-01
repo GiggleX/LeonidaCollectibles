@@ -47,7 +47,7 @@ body:
     attributes:
       label: Version of Leonida Collectibles
       description: In the menu, see Settings > Help & About > Menu Guide. If the menu does not open, enter the version you downloaded.
-      placeholder: 1.5.1
+      placeholder: 1.5.2
     validations:
       required: true
   - type: input

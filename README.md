@@ -169,7 +169,7 @@ Close the game before either step. Your progress and settings are kept. Files fr
 
 | Task | What to run |
 |---|---|
-| Update from 1.1.0 or newer | `update.bat`. It downloads the newest release from GitHub, verifies it and installs it. |
+| Update from 1.1.0 or newer | `update.bat`. It downloads the newest release from GitHub, verifies it and installs it. If you already have the newest version but pictures from the game are missing, it installs that version again. |
 | Update from 1.0.0 | `install.bat` of the new version. Version 1.0.0 has no `update.bat`. |
 | Uninstall | `uninstall.bat`. It removes only the files of this mod. |
 

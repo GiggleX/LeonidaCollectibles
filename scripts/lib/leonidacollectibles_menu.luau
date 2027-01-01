@@ -427,7 +427,7 @@ local function report(quiet: boolean?)
 	for _, s in ipairs(SETTINGS) do
 		table.insert(parts, s.id .. "=" .. tostring(set[s.id]))
 	end
-	log(string.format("report: Leonida Collectibles 1.5.1 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
+	log(string.format("report: Leonida Collectibles 1.5.2 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
 		Draw.font_source(), tostring(vise.native.available())))
 	log("report: settings " .. table.concat(parts, " ") .. " sort=" .. set.sort)
 	log(string.format("report: %s%% done, %d of %d spots found, %d ticked by hand, %d of %d lists read, position %s",

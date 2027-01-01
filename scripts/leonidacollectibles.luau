@@ -1814,7 +1814,7 @@ do
 	end
 	table.insert(lines, { name = "Reset Settings", hint = "Puts every setting and keybind back to default. What is marked as collected stays.", action = "reset" })
 	-- install.ps1 -Update reads the version from the next line: leave its beginning like this
-	table.insert(lines, { name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.5.1", hint = "The version of the mod you have installed." })
+	table.insert(lines, { name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.5.2", hint = "The version of the mod you have installed." })
 	table.insert(lines, { name = "Based on Save Garage", fixed = true, icon = "book", value = "",
 		hint = "Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM." })
 	table.insert(lines, { name = "Based on CompletionistVI", fixed = true, icon = "book", value = "", hint = "The menu and most of the data: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0." })
@@ -1847,7 +1847,7 @@ do
 			break
 		end
 	end
-	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.5.1", hint = "What the signs and colors in this menu mean, and which version this is." }
+	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.5.2", hint = "What the signs and colors in this menu mean, and which version this is." }
 	table.insert(lines, 1, parts.mouse.about)
 	parts.mouse.lines = lines
 	parts.mouse.ask = { name = "Check for Updates", hint = "Asks the mod's add-on to look on GitHub for a newer version now.", action = "newest" } -- only while the add-on is there
@@ -4670,7 +4670,7 @@ host.tick = (function(dt: number)
 end)
 
 -- The add-on. Without it nobody answers, and nothing here happens.
-parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.5.1", known = function(version: string)
+parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.5.2", known = function(version: string)
 	log("the add-on " .. version .. " is there")
 	for i, l: any in ipairs(parts.mouse.lines) do
 		if l.fixed and not l.legend then

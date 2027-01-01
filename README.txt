@@ -64,7 +64,8 @@ installed is not changed.
 3. UPDATING
 
 Close the game and run update.bat. It downloads the newest release from GitHub, verifies it and installs it. You can also
-download the new version and run its install.bat. Your progress, settings and keybind file are kept.
+download the new version and run its install.bat. Your progress, settings and keybind file are kept. If you already have the
+newest version but pictures from the game are missing, update.bat installs that version again.
 
 If the mod is installed in several mod loaders, update.bat, uninstall.bat and report.bat ask which one you
 mean.

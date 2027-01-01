@@ -133,7 +133,7 @@ function setup.update(M)
                 finish()
             elseif rows[one] == "link" then
                 copy()
-            elseif two ~= nil then
+            elseif two then -- an arrow. The mouse gives false, not nil, where a zone has no second value
                 turn(rows[one], two)
             elseif again then
                 turn(rows[one], 1)

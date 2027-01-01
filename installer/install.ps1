@@ -45,6 +45,8 @@ function Add-Vise($found) {
     Assert-Closed $dir
     Install-Vise $dir $ViseZip
 }
+# The mod's files were copied there by hand: no list of them, and none of the game's pictures. An update puts it right.
+function Test-ByHand($d) { Test-Path -LiteralPath (Join-Path $d 'scripts\leonidacollectibles.luau') }
 function Assert-Closed($dir) {
     foreach ($p in Get-Process) {
         $exe = $null; try { $exe = $p.Path } catch { }
@@ -91,7 +93,7 @@ if ($Target) {
     if (-not (Test-Loader $Target)) { $Target = Add-Vise @((Resolve-Path -LiteralPath $Target).ProviderPath) | Select-Object -Last 1 }
 } elseif ($Quiet) {   # nobody to ask: only what the launchers and the folders around this one say
     $all = @($dirs | Where-Object { Test-Loader $_ })
-    if ($Update -or $Uninstall) { $all = @($all | Where-Object { Test-Mod $_ }) }
+    if ($Update -or $Uninstall) { $all = @($all | Where-Object { (Test-Mod $_) -or ($Update -and (Test-ByHand $_)) }) }
     $Target = $all | Select-Object -First 1
     if (-not $Target) { $Target = Add-Vise @($dirs | Where-Object { Test-Runner $_ }) | Select-Object -Last 1 }
 } else {
@@ -99,7 +101,7 @@ if ($Target) {
     $all = @(Get-Loaders $Look)
     if ($cut) { Say 'This took long, so not every folder was looked at.' }
     if ($Update -or $Uninstall) {   # only where the mod is; one place needs no question
-        $all = @($all | Where-Object { $_.Mod })
+        $all = @($all | Where-Object { $_.Mod -or ($Update -and $_.Vise -and (Test-ByHand $_.Path)) })
         if (-not $all) { Stop-Here "This mod was not found in any mod loader. If you have not installed it with install.bat yet, do that first.`nNothing was changed." }
         if ($all.Count -eq 1) { $Target = $all[0].Path }
     }
@@ -267,7 +269,7 @@ if ($Update) {
     $ask = 'https://api.github.com/repos/GiggleX/LeonidaCollectibles/releases/latest'
     $main = Join-Path $to 'leonidacollectibles.luau'; if (-not (Test-Path -LiteralPath $main)) { $main = Join-Path $to 'completionist.luau' }
     function Get-Version($text) { if ($text -match 'name = "Leonida Collectibles", fixed = true, icon = "book", value = "(\d+\.\d+\.\d+)"') { [version]$Matches[1] } else { [version]'1.0.0' } }   # 1.0.0 did not say
-    if (-not $old -or -not (Test-Path -LiteralPath $main)) { Stop-Here 'This mod was not installed there by install.bat. Please use install.bat once.' }
+    if (-not (Test-Path -LiteralPath $main) -or (-not $old -and -not (Test-ByHand $Target))) { Stop-Here 'This mod was not installed there by install.bat. Please use install.bat once.' }
     $have = Get-Version (Get-Content -LiteralPath $main -Raw -Encoding UTF8)
     Say "Installed:   $have"
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -276,7 +278,11 @@ if ($Update) {
     if ("$($r.tag_name)" -notmatch '^v?(\d+\.\d+\.\d+)$') { Stop-Here "The newest release has no version number this script knows.`nNothing was changed. You can look yourself: $page" }
     $newest = [version]$Matches[1]
     Say "Newest:      $newest"
-    if ($newest -le $have) { Move-Copies; Say "`nThere is nothing to do: you have the newest version." Green; exit 0 }
+    # The same version again where pictures are missing: the installer takes them out of the game. The list only has pictures it could read, so one the game does not have starts nothing.
+    $gone = @($old | Where-Object { $_ -match '^leonidacollectibles_game\\' -and -not (Test-Path -LiteralPath (Join-Path $to $_)) })
+    $again = $newest -eq $have -and ($gone -or -not $old)
+    if ($again) { Say $(if ($old) { "`nYou have the newest version, but pictures are missing ($($gone.Count)). It is installed again to put them back." } else { "`nYou have the newest version, but it was not installed by install.bat, so the pictures from your game are missing. It is installed again with them." }) Yellow }
+    if ($newest -le $have -and -not $again) { Move-Copies; Say "`nThere is nothing to do: you have the newest version." Green; exit 0 }
     $a = @($r.assets | Where-Object { $_.name -match '^LeonidaCollectibles(-\d+\.\d+\.\d+)?\.zip$' }) | Select-Object -First 1
     if (-not $a -or -not "$($a.browser_download_url)".StartsWith("$page/download/") -or "$($a.digest)" -notmatch '^sha256:([0-9a-f]{64})$') { Stop-Here "The release has no file this script can check.`nNothing was changed. You can get it yourself: $page" }
     $sum = $Matches[1]
