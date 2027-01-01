@@ -47,7 +47,8 @@ __asm__(".text\n.globl leonida_swap8\nleonida_swap8:\n  mov %rdx, %rax\n.globl l
 #endif
 inline LONG CALLBACK on_fault(EXCEPTION_POINTERS* e) noexcept
 {
-    if (e->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION)
+    const DWORD code = e->ExceptionRecord->ExceptionCode; // not there, not read from the disk, or the end of a stack
+    if (code != EXCEPTION_ACCESS_VIOLATION && code != EXCEPTION_IN_PAGE_ERROR && code != STATUS_GUARD_PAGE_VIOLATION)
         return EXCEPTION_CONTINUE_SEARCH;
     DWORD64& at = e->ContextRecord->Rip;
     const auto is = [&](const char& label) { return at == reinterpret_cast<DWORD64>(&label); };

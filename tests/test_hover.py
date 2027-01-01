@@ -216,14 +216,10 @@ def test_under_the_destination():   # its own marker lies on ours: the card of o
     w.with_.set('way', T(pick=lambda *a: None, turn=lambda i, s, first, x, y, h: turns.append((i, s.get('id'), h)), at=lambda x, y: here[0])); w.with_.set('split', T(on=lambda: True, frame=lambda b: None, goal_id=lambda: goal[0], heard=lambda: None, missing=lambda: 0, name=lambda i: None, inside=lambda i: [None, 0], forced=lambda i: False, around=lambda *a: None))
     t = w.go()[0]; assert 'Flamingo A' in t, t; w.keys = {'N'}; w.go(); w.keys = set(); assert 'Place 2' in w.go()[0] and turns == [(7, 'p-2', True)], turns
     goal[0] = None; w.drawn = []; w.go(); assert not w.drawn; here[0] = T(spot=spot, x=500.0, y=-300.0); t = w.go()[0]; assert 'Place 9' in t, t
-def test_under_the_player():   # the player's own icon on ours, as in a shop
-    def world(me=(501.0, -301.0), at=(501.0, -301.0), point=False, free=True, id=0x1C01):
-        w = World(selected=id); store, rec, place = 0x30000000, 0x31000000, 0x32000000; w.put(BASE + 0x7BC6828, 'Q', store); w.put(store, 'QII', rec, 0x150, 3300); w.put(store + 0x30, 'Q', 1); r = rec + 0x150 * (id >> 8)
-        w.put(r + 0x80, '208x'); w.put(r + 0x140, 'I', id); w.put(r + 0xD0, '2f', *at); w.put(r + 0xB0, 'Q', place); w.put(place, 'Q', BASE + (0x66E0090 if point else 0x66E0190))
-        w.with_.set('me', lambda: [*me, free]); w.with_.set('show', lambda on: True); w.h.get('icons_on_tick')(w.with_); return w
-    w = world(); assert 'Flamingo A' in w.go()[0]; assert any('7169' in l and 'on somebody' in l for l in w.logs), w.logs; w.put(w.sel, 'I', 9); assert 'Flamingo B' in w.go()[0]; w.put(w.sel, 'I', 0); w.go(0.02); assert not w.drawn
-    for other in (dict(me=(520.0, -301.0), at=(520.0, -301.0)), dict(at=(510.0, -301.0)), dict(point=True), dict(free=False)): w = world(**other); w.go(); assert not w.drawn, other   # ours too far, not the player's, a place of the game, a mission
-    w = world(); w.put(0x31000000 + 0x150 * 0x1C + 0x140, 'I', 5); w.go(); assert not w.drawn   # another marker has its place now
+def test_under_the_player():   # the player's own icon is no marker of ours: no card, also when one of ours lies under it
+    w = World(selected=0x1C01); store, rec, place = 0x30000000, 0x31000000, 0x32000000; w.put(BASE + 0x7BC6828, 'Q', store); w.put(store, 'QII', rec, 0x150, 3300); w.put(store + 0x30, 'Q', 1); r = rec + 0x150 * 0x1C
+    w.put(r + 0x80, '208x'); w.put(r + 0x140, 'I', 0x1C01); w.put(r + 0xD0, '2f', 501.0, -301.0); w.put(r + 0xB0, 'Q', place); w.put(place, 'Q', BASE + 0x66E0190); w.h.get('icons_on_tick')(w.with_)
+    w.go(); assert not w.drawn, w.drawn; w.put(w.sel, 'I', 9); assert 'Flamingo B' in w.go()[0]
 def test_one_button():   # X: a short press goes to the next place, held it asks for the teleport, and then any press says yes. Letting go after that is nothing
     at = BASE + 0x9AB1D10
     for flip, tele in (('X', 'X'), ('LS', 'X')):
@@ -285,6 +281,11 @@ def test_tick():   # Y asks, Y again ticks; off the icon is no; a held key is on
         w.keys = {'Y'}; w.go(1); assert has('Press again: yes') and not calls; w.keys = set(); w.go(1); assert has('Press again: yes')
         w.put(w.sel, 'I', 0); w.go(); w.put(w.sel, 'I', 7); assert not has('Press again: yes'); w.keys = {'Y'}; w.go(); w.keys = set(); w.go(); assert not calls and has('Press again: yes')
         w.keys = {'Y'}; w.go(1); assert calls == [('f--6414-4039', not start)], calls; assert has('Mark as collected' if start else 'Remove from Collected')
+def test_no_question():   # with Ask Before Marking off one press marks; taking a mark back still asks
+    w = World(); calls = []; w.set.d.update(mark_key='Y', ask=False); w.with_.set('mark', lambda s: 'hand' if w.found.get(s.get('id')) else None)
+    w.with_.set('tick', lambda s, on: (calls.append(on), w.found.set(s.get('id'), True if on else None))); w.go(0.5)
+    def tap(): w.keys = {'Y'}; w.go(0.1); w.keys = set(); w.go(0.1)
+    tap(); assert calls == [True]; tap(); assert calls == [True] and any('Press again: yes' in x for x in w.go(0.02)[0]); tap(); assert calls == [True, False]
 def pad_world(other=0):   # other: more buttons held at the same time
     w = World(); w.press = lambda on: w.put(BASE + 0x9AB1D10, 'I', other | (0x10 if on else 0)); w.press(0); return w
 def test_pad():   # a short Y asks, the next ticks; a long one turns the cards off and on; down when the map opens is nothing

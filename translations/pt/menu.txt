@@ -4,6 +4,14 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
+Check for updates = Procurar atualizações
+Counting = Contagem
+Your subcategories = Suas subcategorias
+Nearby = Por perto
+Andrew's stall west of Emerald Springs. Buy both on your first visit. = A barraca do Andrew a oeste de Emerald Springs. Compre os dois na primeira visita.
+On the dock beside the empty cage, at the end of the mission. = No cais, ao lado da jaula vazia, no fim da missão.
+Who gets it: only the one who does it, or both. = Quem recebe: só quem faz, ou os dois.
+He gives you the rifle. = Ele lhe dá o rifle.
 Removed = Removido
 Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. = Avisa quando algo que você ainda não tem está prestes a se fechar para sempre: com esta quantidade de missões da história de antecedência, e de novo quando essa missão for a próxima. O aviso fica até você fechar.
 Also: = Também:
@@ -65,7 +73,6 @@ Optional task %d = Tarefa opcional %d
 Press again to reveal the name and description. = Pressione de novo para revelar o nome e a descrição.
 Not done yet, so its name and description are hidden. = Ainda não feita, por isso o nome e a descrição estão ocultos.
 More without a name yet: they only show in the count = Há mais sem nome ainda: só aparecem na contagem
-Completionist = Complecionista
 Every piece a store sells, each colour on its own. = Cada peça que uma loja vende, cada cor à parte.
 Open set = Abrir conjunto
 Close set = Fechar conjunto
@@ -101,8 +108,7 @@ No stats = Sem dados
 # Please check: nobody who speaks this language has read this translation yet.
 What you collected and did in this session and in the ones before. = O que você coletou e fez nesta sessão e nas anteriores.
 
-The colour of each subcategory's icons on the map. = A cor dos ícones de cada subcategoria no mapa.
-Icon Colours = Cores dos ícones
+The color of each subcategory's icons on the map. = A cor dos ícones de cada subcategoria no mapa.
 Completionist: %s = Complecionista: %s
 How this subcategory is counted = Como esta subcategoria é contada
 The game says = O jogo diz
@@ -308,7 +314,7 @@ Your newest save, vise.log, and the mod's own file with what you collected and y
 Anyone can download the zip from GitHub and keep it, even if the report is deleted later. report.bat explains each file and lets you leave any of them out. = Qualquer um pode baixar o zip do GitHub e guardar, mesmo que o relatório seja apagado depois. O report.bat explica cada arquivo e deixa você tirar os que quiser.
 Details were added to vise.log. Now run report.bat from the mod's download: it shows what it packs before anything becomes public. = Os dados estão no vise.log. Agora abra o report.bat do download do mod: ele mostra o que vai no zip antes de algo ficar público.
 Menu Guide = Guia do menu
-What the signs and colours in this menu mean, and which version this is. = O que os sinais e as cores deste menu significam, e qual é esta versão.
+What the signs and colors in this menu mean, and which version this is. = O que os sinais e as cores deste menu significam, e qual é esta versão.
 Green numbers and bars = Números e barras verdes
 What the game needs for 100%. = O que o jogo pede para os 100%.
 Gold numbers and bars = Números e barras dourados
@@ -389,7 +395,6 @@ Trading Cards = Cartas colecionáveis
 Every single card. = Todas as cartas.
 Fishing Spots = Locais de pesca
 Report a Problem = Relatar um problema
-Clear = Limpar
 
 # Please check: nobody who speaks this language has read this translation yet.
 Collected = Coletado
@@ -446,7 +451,6 @@ Everything in your subcategories that was marked, by the game or by you. = Tudo 
 Find any entry by its name, or by the name of its subcategory. = Ache qualquer item pelo nome dele ou pelo nome da subcategoria.
 Not done = Não feito
 Nothing found. = Nada encontrado.
-Progress = Progresso
 Search = Busca
 Sessions = Sessões
 
@@ -664,7 +668,7 @@ The last start with the higher map marker limit did not get into the game, so it
 Loading, please wait = Carregando, aguarde
 
 # Please check: nobody who speaks this language has read this translation yet.
-The colour of this subcategory's icons on the map. Collected ones stay grey. = A cor dos ícones desta subcategoria no mapa. Os coletados continuam cinza.
+The color of this subcategory's icons on the map. Collected ones stay grey. = A cor dos ícones desta subcategoria no mapa. Os coletados continuam cinza.
 
 %d m above you = %d m acima de você
 %d m below you = %d m abaixo de você
@@ -741,8 +745,8 @@ Combined Subcategories = Subcategorias combinadas
 Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so. = Quais subcategorias combinam seus marcadores entre si quando o mapa está afastado. Marcadores da mesma subcategoria sempre combinam. Se faltarem marcadores, subcategorias relacionadas se combinam mesmo que estejam desligadas aqui, e o cartão do marcador avisa.
 Different subcategories are combined here because the map has no room for more markers. Zoom in or show fewer subcategories to see single markers. = Subcategorias diferentes estão combinadas aqui porque não cabem mais marcadores no mapa. Aproxime o mapa ou mostre menos subcategorias para ver marcadores separados.
 Still loading: %d%%. Close the map and the rest of the markers will follow. = Ainda carregando: %d%%. Feche o mapa e os outros marcadores aparecem.
-Own Colour = Cor própria
-Type a colour code such as #FF8800, or set each digit with up and down. = Digite um código de cor como #FF8800, ou ajuste cada dígito com para cima e para baixo.
+Own Color = Cor própria
+Type a color code such as #FF8800, or set each digit with up and down. = Digite um código de cor como #FF8800, ou ajuste cada dígito com para cima e para baixo.
 Some subcategories did not load and are missing on the map. Load your save again or restart the game. = Algumas subcategorias não carregaram e faltam no mapa. Carregue seu save de novo ou reinicie o jogo.
 Entry = Item
 Pants, Shorts and Skirts = Calças, shorts e saias
@@ -875,3 +879,6 @@ The game says that this one is done. = O jogo diz que este já está feito.
 Hunting areas should be marked automatically once you have discovered them. If one isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = As áreas de caça devem ser marcadas sozinhas quando você as descobre. Se alguma não for marcada, marque você e envie um relato (*Configurações, Relatar um problema*).
 A safe is marked here that the game has not counted for the operation yet. = Há um cofre marcado aqui que o jogo ainda não contou para a operação.
 Sort: %s = Ordem: %s
+To turn this notification off: Settings > Help & About > Update Notice = Para desativar este aviso: Configurações > Ajuda e info > Aviso de atualização
+Your other settings stay as they are. = Suas outras configurações ficam como estão.
+Back to the categories = Voltar às categorias

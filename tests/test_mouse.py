@@ -9,9 +9,9 @@ N = 'leonida_collectibles:'
 class Mouse:
     """A menu with the module, and what an add-on would do."""
     def __init__(s, **set_):
-        s.sent, s.on, s.notes, s.knew = [], {}, [], []
+        s.sent, s.on, s.notes, s.knew, s.news = [], {}, [], [], []
         s.m = W.Menu(**set_); s.mod = load('leonidacollectibles_mouse')
-        s.mod.get('use')(D(dict(events=T(on=lambda n, f: s.on.__setitem__(n, f), emit=lambda n, *a: s.sent.append(n[len(N):])), set=s.m.set, version='1.1.0', known=s.knew.append, notice=s.notes.append)))
+        s.mod.get('use')(D(dict(events=T(on=lambda n, f: s.on.__setitem__(n, f), emit=lambda n, *a: s.sent.append(n[len(N):])), set=s.m.set, version='1.1.0', known=s.knew.append, notice=lambda v, news: (s.notes.append(v), s.news.append(news)))))
         s.m.wide.get('use')(D({**s.m.host, 'mouse': s.mod, 'row_to': lambda i: setattr(s.m, 'line', int(i))})); s.m.frame()
     def say(s, name, **p): s.on[N + name](D(p))
     def tick(s, x=None, y=None, buttons=0, wheel=0, moved=False, open_=True, dt=1 / 60):
@@ -74,6 +74,11 @@ def test_versions():
     s = Mouse(); s.say('latest', version='1.1.0'); s.say('latest', version='1.0.0'); assert not s.notes
     s.say('latest', version='1.2.0'); s.say('latest', version='1.2.0'); assert s.notes == ['1.2.0']; s.say('latest', version='1.3.0'); assert s.notes == ['1.2.0', '1.3.0']
     s = Mouse(updates=False); s.say('latest', version='1.2.0'); assert not s.notes
+def test_news():   # what is new comes from GitHub: short plain lines only, by language, and never in the way of the message
+    def news(text, v='1.2.0'): s = Mouse(); s.say('latest', version=v, **({} if text is None else {'news': text})); assert s.notes == [v]; n = s.news[0]; return lambda k: n.get(k)
+    n = news('\r\nen: Fixes crashes.\r\nde: Behebt Abst\u00fcrze.\r\n'); assert n('en') == 'Fixes crashes.' and n('de') == 'Behebt Abst\u00fcrze.' and n('es') is None
+    assert news('\nen: a\x07b\n')('en') == 'ab' and news('\nen: ' + 'x' * 201 + '\n')('en') is None
+    for bad in (None, 7.0, '', 'nothing', '\nen:\n'): assert news(bad)('en') is None, bad
 def test_copy():   # a link: only with an add-on that can, one answer each, and silence is a no
     s = Mouse().start(); assert not s.mod.get('can_copy'); s.say('addon', version='1.1.0', protocol=1.0, copy_link=True); assert s.mod.get('can_copy') and s.knew == ['1.0.0']
     got = []; copy = lambda: s.mod.get('copy')('https://x.y/z', got.append); copy(); assert s.sent[-1] == 'copy_link' and not got; s.say('copied', ok=True); s.say('copied', ok=True); assert got == [True]
@@ -107,9 +112,9 @@ def test_every_page():   # each place on every page, with a click on it: nothing
             s.m.page, s.m.asking = p, None; s.tick(5, 5); s.click(*at); s.tick(*at, wheel=-120); s.tick(*at, wheel=120); n += 1
     print('     places clicked:', n); assert n > 200
 def test_settings():   # a switch turns with one click, another setting is picked, a choice is taken; the keybinds as before
-    s = Mouse().start(); s.m.page = next(i for i, p in enumerate(vals(s.m.pages), 1) if p.get('name') == 'Settings'); s.tick(5, 5); s.tick(5, 5); z = s.zones(); assert len([k for k in z if k[0] == 'group']) == 7, z
-    s.click(*z[('group', 2, False)]); z = s.zones(); assert not [k for k in z if k[0] == 'bind']; s.click(*z[('option', 1, False)]); assert s.m.set.get('complete') is False; s.click(*s.zones()[('group', 1, False)]); z = s.zones(); s.click(*z[('option', 2, False)]); assert s.m.set.get('theme') == 'vice'; z = s.zones(); s.click(*z[('choice', 3, False)]); assert s.m.set.get('theme') == 'dusk'
-    s.click(*s.zones()[('group', 6, False)]); z = s.zones()
+    s = Mouse().start(); s.m.page = next(i for i, p in enumerate(vals(s.m.pages), 1) if p.get('name') == 'Settings'); s.tick(5, 5); s.tick(5, 5); z = s.zones(); assert len([k for k in z if k[0] == 'group']) == 8, z
+    s.click(*z[('group', 2, False)]); z = s.zones(); assert not [k for k in z if k[0] == 'bind']; s.click(*z[('option', 2, False)]); assert s.m.set.get('meteorites') is True; s.click(*s.zones()[('option', 1, False)]); s.click(*s.zones()[('choice', 2, False)]); assert s.m.set.get('complete') is False; s.click(*s.zones()[('group', 1, False)]); z = s.zones(); s.click(*z[('option', 2, False)]); assert s.m.set.get('theme') == 'vice'; z = s.zones(); s.click(*z[('choice', 3, False)]); assert s.m.set.get('theme') == 'dusk'
+    s.click(*s.zones()[('group', 7, False)]); z = s.zones()
     b = next(k for k in z if k[0] == 'bind' and k[1] == 2 and k[2] == 'key'); was = str(dict(s.m.set.d)); s.click(*z[b]); s.click(*z[b]); assert str(dict(s.m.set.d)) == was and s.m.binds.get('listen').get('on') is not None   # it waits for a key now, tests/test_listen.py has the rest
 def test_gap():   # the game stood still, for its pause menu or another one: the mouse is given back and asked for anew
     s = Mouse().start(); n = len(s.sent); s.mod.get('tick')(4.0, True); assert s.sent[n] == 'mouse_off' and not s.mod.get('live') and not s.mod.get('shown'), s.sent[n:]
@@ -129,10 +134,11 @@ def pictures(to):
         for k in clicks: s.click(*s.zones()[(*k, False)]); [s.tick(5, 5) for _ in range(9)]
         z = s.zones(); at = z.get(('entry', 5, False)) or z.get(('home', 2, 2)); s.tick(at[0] + 60, at[1] + 40, moved=True); s.tick(at[0] + 60, at[1] + 40); (Path(to) / f'{name}.html').write_text(s.m.page_html(name), encoding='utf-8')
 
-bad = 0
-for name, f in list(globals().items()):
-    if name.startswith('test_') and callable(f):
-        try: f(); print('ok  ', name)
-        except Exception as e: bad += 1; print('FAIL', name, type(e).__name__, str(e)[:600])
-if len(sys.argv) > 1: pictures(sys.argv[1])
-sys.exit(bad > 0)
+if __name__ == '__main__':
+    bad = 0
+    for name, f in list(globals().items()):
+        if name.startswith('test_') and callable(f):
+            try: f(); print('ok  ', name)
+            except Exception as e: bad += 1; print('FAIL', name, type(e).__name__, str(e)[:600])
+    if len(sys.argv) > 1: pictures(sys.argv[1])
+    sys.exit(bad > 0)

@@ -61,6 +61,13 @@ The README gives an overview. Details belong on the pages in `docs/`, and each f
 `CHANGELOG.md` is the source of the release notes. For each version:
 
 1. Start with `## ` and the version number, followed by one or two sentences about the most important changes.
+   In between goes a hidden comment with the line that the update message in the game shows. One line for each language, at most 80 letters, English is required:
+
+   ```text
+   <!-- news
+   en: Fixes crashes and lost marks.
+   -->
+   ```
 2. State how to update, and what users have to do themselves.
 3. Group the changes under `### Added`, `### Changed`, `### Fixed` and `### Known issues`. Leave out empty groups.
 4. Describe each change in one short entry, from the user's point of view. Put details in the documentation and link to them with a full URL, because the notes also appear on the release page.

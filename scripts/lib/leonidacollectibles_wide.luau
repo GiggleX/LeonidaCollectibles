@@ -750,7 +750,7 @@ end
 function wide.jump(to)
     local page_i, line_i, cat, list, i, view = host.state()
     local page = host.PAGES[page_i]
-    local back = { page = page, line = page.lines[line_i], cat = cat, view = view, s = list[i], at = wide.ref.at }
+    local back = { page = page, line = page.lines[line_i], cat = cat, view = view, s = list[i], at = wide.ref.at, entry = to }
     last_line[page], last_spot[cat.id], back.was = back.line, back.s, host.view()
     wide.leave()
     if host.show_entry(to) then
@@ -1113,14 +1113,14 @@ function wide.update(dt)
         elseif I.pressed("up") or I.pressed("down") then
             ref.at = (ref.at - 1 + (I.pressed("down") and 1 or -1)) % #refs + 1
             return true
-        elseif I.pressed("accept") then
+        elseif I.pressed("accept") or fresh("right") then -- as its arrow says
             if refs[ref.at] then
                 wide.jump(refs[ref.at])
             end
             return true
         end
     end
-    if wide.back ~= nil and I.pressed("back") then
+    if wide.back ~= nil and (I.pressed("back") or s ~= nil and s == wide.back.entry and fresh("left")) then -- right led here, so left leads back
         wide.go_back()
         return true
     end
@@ -2732,13 +2732,13 @@ local function readable(c) -- dark or light, on this colour
 end
 P.ink, P.paper = { 24, 16, 32 }, { 250, 247, 252 }
 -- The name of the mod above the first column, as on its messages.
-function P.logo(x, room, C)
+function P.logo(x, room, C, y)
     P.pen = P.pen or P.painter()
     local size = 18
     while size > 12 and width("LEONIDA", size, 2) + 16 + 8 + width("COLLECTIBLES", size, 2) > room do
         size = size - 1
     end
-    P.notice.logo(P.pen, C, x, Y + LOOK.mid - 12, 24, size, 7)
+    P.notice.logo(P.pen, C, x, y or Y + LOOK.mid - 12, 24, size, 7)
 end
 function P.categories(m, C)
     local x, y, w = X + 8, Y + LIST_TOP, CATS - 12
@@ -3478,8 +3478,9 @@ function P.legend_draw(d, C)
     local l = d.legend
     local x, y, w = SIDE + 8, Y + LIST_TOP, RIGHT - 20
     heading(d.name, x, w, C, w - 8)
+    local foot = l.added and 44 or 78 -- the box with the version
     local size, all = SMALL, HIGH -- smaller letters where a language needs more room
-    while size > 14 and y + all > HIGH - 10 - 78 - 4 do
+    while size > 14 and y + all > HIGH - 10 - foot - 4 do
         size, all = size - 1, 0
         for _, s in ipairs(SIGNS) do
             all = all + 27 + math.min(2, #lines_of(host.L(s[4]), size, w - 66)) * size + 7
@@ -3506,22 +3507,20 @@ function P.legend_draw(d, C)
         end
         y = y + high + 7
     end
-    local high = 78
+    local high = foot
     y = HIGH - 10 - high
     rect(x, y, w, high, C.s1, LOOK.box)
     local far = write(host.F("Version %s", l.version), x + w - 14, y + 8, SMALL, C.gold, 1, 2) + 12
-    write("Leonida Collectibles", x + 14, y + 7, ROW, C.text, 1, 0, w - 28 - far)
-    local at = x + 14
-    if l.action ~= nil and l.state == nil then
-        at = at + key(host.Input.name("accept"), at, y + 40, 28, C, host.Input.device() == "pad", false) + 10
-        zone("key", x, y, w, high, "accept")
+    P.logo(x + 10, w - 24 - far, C, y + (l.added and 10 or 6))
+    if l.added then
+        return
     end
-    local said = host.L(l.state or l.action ~= nil and "Check for updates" or "Looking for updates needs the mod's add-on.")
+    local at, said = x + 14, host.L("Looking for updates needs the mod's add-on.")
     size = SMALL
     while size > 17 and width(said, size) > x + w - 14 - at do
         size = size - 1
     end
-    write(said, at, y + 54 - size * CAPS, size, l.state ~= nil and C.accent or l.action ~= nil and C.text or C.soft, 0, 0, x + w - 14 - at)
+    write(said, at, y + 54 - size * CAPS, size, C.soft, 0, 0, x + w - 14 - at)
 end
 -- The rows of what is close by, as many as fit whole.
 function P.near_draw(d, x, y, w, bottom, C)
@@ -3727,7 +3726,11 @@ function P.top(d, C, line, from)
     end
     local y = from + (high - n * (size - 1) - (line ~= nil and LOOK.body + 1 or 0)) / 2 - 2
     for i = 1, n do
-        write(names[i], tx, y, size, C.text, 1, 0, room)
+        if d.logo then
+            P.logo(tx, room, C, y + 3)
+        else
+            write(names[i], tx, y, size, C.text, 1, 0, room)
+        end
         y = y + size - 1
     end
     if line ~= nil then
@@ -4246,7 +4249,10 @@ end, scaled = function(z, f) -- smaller, for a preview
     k = k * z
     f()
     k = was
-end, LOOK = LOOK, top = P.top, label = P.label, rect = rect, width = width, write = write, icon = icon, tile = tile, frame = frame, picked = picked, row_box = row_box, rule = rule, heading = heading, zone = zone, lines_of = lines_of,
+end, LOOK = LOOK, top = P.top, label = P.label, logo = P.logo, notes = function(notes, x, y, w, C)
+    drawn = false
+    return P.notes_draw(notes, x, y, w, C)
+end, rect = rect, width = width, write = write, icon = icon, tile = tile, frame = frame, picked = picked, row_box = row_box, rule = rule, heading = heading, zone = zone, lines_of = lines_of,
     chips = chips_draw, scroller = scroller, follow = follow, key = key, key_width = key_width, NAME = NAME, TITLE = TITLE, ENTRY = ENTRY, ROW = ROW, FAR = FAR, SMALL = SMALL, CAPS = CAPS }
 local swatches = {}
 function wide.kit.theme(name) -- three colours of it

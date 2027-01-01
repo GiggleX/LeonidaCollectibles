@@ -78,7 +78,22 @@ function mouse.newer(one, than)
     return false
 end
 
--- with: events, set, version, known (called once the add-on is there), notice (called with the newer version).
+-- What is new in the release: one line a language, "en: Fixes crashes." It came over the internet, so only a short, plain text gets through.
+local MOST_NEWS = 200 -- bytes
+local function news_of(text)
+    local out = {}
+    if type(text) == "string" then
+        for id, said in string.gmatch(text .. "\n", "(%l%l): *([^\r\n]*)[\r\n]") do
+            said = string.gsub(said, "%c", "")
+            if out[id] == nil and #said > 0 and #said <= MOST_NEWS then
+                out[id] = said
+            end
+        end
+    end
+    return out
+end
+
+-- with: events, set, version, known (called once the add-on is there), notice (called with the newer version, and what is new in it by language).
 function mouse.use(with)
     host = with
     host.events.on(NAME .. "addon", function(p)
@@ -145,7 +160,7 @@ function mouse.use(with)
         end
         if newer then
             told = v
-            host.notice(v)
+            host.notice(v, news_of(p.news))
         end
     end)
 end

@@ -14,6 +14,7 @@
 #include <vise/core_runtime.h>
 
 #include "orders.hpp"
+#include "safe.hpp"
 
 namespace addon::layer {
 
@@ -88,10 +89,18 @@ struct Pictures {
     Pictures(const Pictures&) = delete;
     Pictures& operator=(const Pictures&) = delete;
 
+    inline static std::atomic<CRITICAL_SECTION*> g_held{nullptr}; // the lock while the picture thread has it
+    static DWORD run(void* self) { static_cast<Pictures*>(self)->work(); return 0; }
+    static void gone()
+    {
+        if (CRITICAL_SECTION* held = g_held.exchange(nullptr))
+            LeaveCriticalSection(held);
+    }
+
     bool start()
     {
         wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
-        thread = wake ? CreateThread(nullptr, 0, [](void* self) -> DWORD { static_cast<Pictures*>(self)->work(); return 0; }, this, 0, nullptr) : nullptr;
+        thread = wake ? CreateThread(nullptr, 0, safe::thread<safe::pictures, run, gone>, this, 0, nullptr) : nullptr;
         return thread != nullptr;
     }
 
@@ -104,11 +113,13 @@ struct Pictures {
             for (;;) {
                 std::string file;
                 EnterCriticalSection(&lock);
+                g_held = &lock;
                 const bool stop = quit;
                 if (!wanted.empty()) {
                     file = std::move(wanted.front());
                     wanted.pop_front();
                 }
+                g_held = nullptr;
                 LeaveCriticalSection(&lock);
                 if (stop)
                     break;
@@ -120,7 +131,9 @@ struct Pictures {
                 if (SUCCEEDED(ready))
                     d.why = load(wic.p, d.file, d.plain);
                 EnterCriticalSection(&lock);
+                g_held = &lock;
                 done.push_back(std::move(d));
+                g_held = nullptr;
                 LeaveCriticalSection(&lock);
             }
         }

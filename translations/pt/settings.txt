@@ -26,7 +26,6 @@ Every mission shows its name and description. This gives away parts of the story
 Choose = Escolher
 cards = cartas
 Automatic (game language) = Automático (idioma do jogo)
-General = Geral
 Keyboard = Teclado
 Controller = Controle
 Open and close the menu = Abrir e fechar o menu
@@ -103,22 +102,14 @@ Entries that are surely marked automatically can't be marked by you: a wrong one
 # Please check: nobody who speaks this language has read this translation yet.
 You can mark every entry yourself, also those that are marked automatically. = Você mesmo pode marcar tudo, também o que é marcado automaticamente.
 
-Check for updates = Procurar atualizações
 VODKA uses that key itself. Pick another one. = O VODKA usa essa tecla. Escolha outra.
-Counting = Contagem
-Nearby & Routes = Perto e rotas
 Look = Aparência
 Order = Ordem
-While you play = Enquanto você joga
 What counts = O que conta
 
 # Please check: nobody who speaks this language has read this translation yet.
 Marking = Marcação
 
-Your subcategories = Suas subcategorias
-Marker cards and circles = Cartões e círculos
-Do now = Fazer agora
-Nearby = Por perto
 Routes = Rotas
 Help = Ajuda
 Updates = Atualizações
@@ -141,11 +132,9 @@ Already used by "%s" = Já usado por "%s"
 3 missions = 3 missões
 5 missions = 5 missões
 8 missions = 8 missões
-Missables: Later Chapters = Perdíveis: capítulos futuros
 The Missables category only shows chapters you have reached. = A categoria só mostra os capítulos a que você chegou.
 The Missables category shows every chapter. This gives away parts of the story. = A categoria mostra todos os capítulos. Isso revela partes da história.
 All of them = Todos
-Subcategories Show In = Mostrar subcategorias em
 Story row = Linha História
 Your subcategories show on the map as it opens, in the game's Story row. = Suas subcategorias aparecem ao abrir o mapa, na linha História do jogo.
 Story + own row = História + linha própria
@@ -186,7 +175,6 @@ A tour leads you past the closest entries of one kind, one after the other. This
 10 stops = 10 paradas
 15 stops = 15 paradas
 20 stops = 20 paradas
-Entries on the Map = Itens no mapa
 
 # Please check: nobody who speaks this language has read this translation yet.
 "Show on map" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = "Ver no mapa" põe os itens de uma subcategoria no mapa do jogo. Quantos dos que faltam aparecem, os mais próximos primeiro. Em Coletado e Tudo aparecem todos.
@@ -200,7 +188,7 @@ Change = Mudar
 Nearest = Perto
 right = direita
 Theme = Tema
-The colours of this menu. = As cores deste menu.
+The colors of this menu. = As cores deste menu.
 Map = Mapa
 Tide = Maré
 Dusk = Crepúsculo
@@ -277,7 +265,6 @@ animals = animais
 Stunts = Acrobacias
 Medium = Média
 The game takes up to 2,350 map markers. Where they would run out, markers combine from further apart. = O jogo aceita até 2.350 marcadores no mapa. Se faltarem, marcadores mais distantes são combinados.
-The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = O jogo aceita até 3.100 marcadores no mapa, então menos deles precisam ser combinados. O complemento do mod muda o limite do jogo na memória enquanto o jogo inicia. Experimental: testado só em sessões curtas, e o jogo pode travar. Este ajuste é separado para cada launcher.
 How far the circles of tours and "Show on map" reach around an entry. Whole subcategories have markers only. = Até onde vão os círculos dos roteiros e do "Ver no mapa". Subcategorias inteiras têm só marcadores.
 Only the markers, no circles around them. = Só os marcadores, sem círculos em volta.
 Combine Distance = Distância para combinar
@@ -360,3 +347,37 @@ Show the Code on the Map: Controller = Mostrar o código no mapa: controle
 On the map: shows the code of a safe on its marker card, and hides it again. = No mapa: mostra o código de um cofre no cartão do marcador e o oculta de novo.
 Sort entries = Ordenar itens
 Groups on and off = Grupos sim e não
+Other = Outros
+Completionist = Complecionista
+Icon Colors = Cores dos ícones
+Clear = Limpar
+Progress = Progresso
+Changed = Alterado
+Ask Before Marking = Perguntar antes de marcar
+Marking by hand asks "Mark as collected?" once more, in the menu and on the map. = Ao marcar à mão, aparece a pergunta "Marcar como coletado?", no menu e no mapa.
+One press marks the entry. Removing a mark still asks. = Um toque marca a entrada. Ao remover a marca, ainda há pergunta.
+Later Missables = Perdíveis posteriores
+Entries per Subcategory = Entradas por subcategoria
+Map Rows = Linhas do mapa
+The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. = O jogo aceita até 3.100 marcadores no mapa, então menos deles precisam ser combinados. O complemento do mod muda o limite do jogo na memória enquanto o jogo inicia.
+Distance Units = Unidades de distância
+The units of every distance the mod shows: in the menu, on marker cards, in messages and in the Progress Box. = As unidades de todas as distâncias que o mod mostra: no menu, nos cartões dos marcadores, nos avisos e na caixa de progresso.
+As set in the game's own settings. = Como nas configurações do próprio jogo.
+Metric = Métricas
+Metres and kilometres. = Metros e quilômetros.
+Imperial = Imperiais
+Feet and miles. = Pés e milhas.
+Message Position = Posição dos avisos
+Where the mod's messages appear on the screen. The missables warning has its own place. = Onde os avisos do mod aparecem na tela. O alerta dos perdíveis tem o próprio lugar.
+Bottom left = Embaixo à esquerda
+Menu = Menu
+Entry pages = Páginas das entradas
+Messages = Avisos
+On screen = Na tela
+Your selection = Sua seleção
+Minimap = Minimapa
+Markers = Marcadores
+Advanced = Avançado
+Turn off = Desativar
+Turn on = Ativar
+Back to default = Voltar ao padrão

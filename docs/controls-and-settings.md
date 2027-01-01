@@ -104,37 +104,46 @@ The most recent change applies, whether you made it in the file or in the menu. 
 
 ## Settings
 
-The settings are divided into groups. Distances are in metres and kilometres or in feet and miles, following the measurement system in the game's own settings. If the mod cannot read that setting, it uses metres. The pictures were created from the mod's code, not taken in the game.
+The settings are divided into eight groups. The pictures were created from the mod's code, not taken in the game.
 
-![The General settings with the theme selected](images/menu-settings.jpg)
+![The Menu settings with the theme selected](images/menu-settings.jpg)
 
-### General
+- **On/off settings** have a switch. Enter, or A on the controller, flips it.
+- **Settings with several choices** show the current one and ">". Right (arrow key, D-pad or stick) or Enter opens the choices, and left leads back. Nothing changes until you select one.
+- **Actions**, such as **Clear the Map**, have a button with a word on it. Only Enter or a click runs them.
+- **A gold dot** marks a setting that differs from its default. **Back to default**, shown at the bottom left, puts back only that setting.
+- **Pale settings** have no effect at the moment, because they need another setting. You can still change them, and the details say what they need.
+
+### Menu
 
 | Setting | Default | Description |
 |---|---|---|
 | Language | Automatic | Follows the game's language, or uses the one you select. See [Languages](user-guide.md#languages). |
-| Theme | Vice | One of six colour themes. |
+| Theme | Vice | One of six color themes. |
 | UI Scale | 100% | Size of the menu and marker cards: 75, 100 or 125%. |
 | Button Names | Automatic | Xbox or PlayStation button icons. **Automatic** follows the controller in use. |
+| Distance Units | Automatic | **Metric** (metres and kilometres) or **Imperial** (feet and miles). **Automatic** follows the measurement system in the game's own settings, and uses metres if the mod cannot read it. |
 | Sort Subcategories | Standard | Order of the subcategories within a category. |
 | Sort Entries | Closest | Sorts entries by distance, name or group. |
-| Progress Box | Off | Shows a small progress display on the screen. |
+| Also Nearby | Off | Lists other open entries close by at the end of an entry's details in the menu. |
+| Message Position | Top right | Where the mod's messages appear on the screen. The missables warning has its own place. |
 
 The six themes, from left to right and top to bottom: Vice, Tide, Dusk, Paper, Night and Ember.
 
-![The menu in all six colour themes](images/menu-themes.jpg)
+![The menu in all six color themes](images/menu-themes.jpg)
 
 **Menu Categories** hides categories or changes their order. Hidden categories are still tracked.
 
-### Counting
+### Progress
 
 | Setting | Default | Description |
 |---|---|---|
-| Completionist Mode | On | Counts true completion, or only what 100% requires. See [Completion modes](user-guide.md#completion-modes). |
-| Hide Completionist | Off | Hides the subcategories that only count for true completion. Extras stay. Only works with Completionist Mode off. |
+| Completion Goal | Completionist | What the menu counts and shows: **Completionist**, **100%**, or **100%, rest hidden**. See [Completion modes](user-guide.md#completion-modes). |
 | Count Meteorites | Off | Meteorites come back after you pick them up, so they are an Extra. On: they count for true completion. |
 | Content You Don't Have | Hidden | Shows the entries of the Ultimate Edition, the Vintage Vice City Pack and GTA+ even if they aren't active in your game. See [Content you don't have](user-guide.md#content-you-dont-have). |
 | Manually Mark as Collected | Where needed | Decides whether you can mark entries that the game tracks. See [Manual marks](progress-tracking.md#manual-marks). |
+| Ask Before Marking | On | Asks once more before an entry is marked by hand, in the menu and on the map. With this off, one press marks it. Removing a mark always asks. |
+| Progress Box | Off | Shows a small progress display on the screen. |
 
 **Sessions** shows what you collected in this and earlier sessions.
 
@@ -144,38 +153,48 @@ The six themes, from left to right and top to bottom: Vice, Tide, Dusk, Paper, N
 |---|---|---|
 | Story & Tasks | Hidden | Shows story missions and optional tasks. |
 | Mission Spoilers | Hidden | Shows the names and descriptions of missions you have not completed. |
-| Missables | On | Shows the Missables category and its messages. |
-| Missables: Warning | Off | Shows a warning before something closes, and sets how many story missions in advance. It stays until you hold the key that opens the menu. The setup of a new installation suggests 3 missions. The default was 3 missions before 1.4.0, and an update keeps your setting. |
-| Missables: Warning Style | Detailed | **Detailed** shows one entry at a time, with picture and guide. **Compact** is a small strip that opens the details in the menu. |
-| Missables: Later Chapters | Hidden | Shows missables of chapters you have not reached. Contains spoilers. |
 | Equipment Spoilers | Hidden | Shows every tool, also those you do not have yet, and lets hints name them. |
 | Cheat Spoilers | Hidden | Shows every cheat, also those you have not unlocked. |
+| Later Missables | Hidden | Shows missables of chapters you have not reached. Contains spoilers. |
+| Missables | On | Shows the Missables category and its messages. |
+| Warning | Off | Shows a warning before something closes, and sets how many story missions in advance. It stays until you look at one of its entries in the menu, or hold the key that opens the menu. The setup of a new installation suggests 3 missions. The default was 3 missions before 1.4.0, and an update keeps your setting. Needs **Missables**. |
+| Warning Style | Detailed | **Detailed** shows one entry at a time, with picture and guide. **Compact** is a small strip that opens the details in the menu. Needs a **Warning** of at least one mission. |
 
 ### Map
 
 | Setting | Default | Description |
 |---|---|---|
 | Markers on Map | On | Shows the markers of your subcategories on the map. The minimap keeps them when this is off. |
-| Subcategories Show In | Story + own row | Which row of the game's map legend contains the subcategories. If the map flickers, choose **Story row**. **Own row only** is on trial. |
-| Entries on the Map | All of them | Limits how many open entries of a subcategory are shown, closest first. |
-| Combine Distance | Automatic | How close markers are on the map when they combine. See [Many subcategories on the map](user-guide.md#many-subcategories-on-the-map). |
-| Combined Subcategories | Stunts, animals, safes, clothing and books | A page with 15 sets of related subcategories that can combine with each other. |
-| Higher Map Marker Limit (experimental) | Off | Raises the limit from 2,350 to 3,100 markers in total, after a restart of the game. See [Experimental map setting](user-guide.md#experimental-map-setting). |
 | Marker Cards | On | Shows the marker cards on the map. |
-| Circle Size | 60 m | Size of the circles of tours and **Show on map**, or off. Whole subcategories have markers only. |
+| Map Rows | Story + own row | Which row of the game's map legend contains the subcategories. If the map flickers, choose **Story row**. **Own row only** is on trial. |
+| Entries per Subcategory | All of them | Limits how many open entries of a subcategory are shown, closest first. |
+| Nearby on Minimap | 300 m | Distance at which open entries appear on the minimap, or off. The default was 100 m before 1.3.0, and an update keeps your setting. |
+| Nearby Messages | Off | Shows a message when an entry appears on the minimap. The update to 1.3.0 turns this off once. Needs **Nearby on Minimap**. |
 
-**Icon Colours** changes the colour of each subcategory. **Own Colour** at the end of the choices takes any colour as a code such as `#FF8800`: type it, or pick a digit with left and right and change it with up and down. **Everything for 100%** shows the 200 closest entries that still count for 100%, and **Clear the Map** removes all subcategories. **Restore Last Selection** puts back what **Clear the Map** or **All off the map** removed last.
+**Everything for 100%** shows the 200 closest entries that still count for 100%, and **Clear the Map** removes all subcategories. **Restore Last Selection** puts back what **Clear the Map** or **All off the map** removed last.
 
-### Nearby & Routes
+### Markers
 
 | Setting | Default | Description |
 |---|---|---|
-| Nearby on Minimap | 300 m | Distance at which open entries appear on the minimap, or off. The default was 100 m before 1.3.0, and an update keeps your setting. |
-| Nearby Messages | Off | Shows a message when an entry appears on the minimap. The update to 1.3.0 turns this off once. |
+| Circle Size | 60 m | Size of the circles of tours and **Show on map**, or off. Whole subcategories have markers only. |
+| Combine Distance | Automatic | How close markers are on the map when they combine. See [Many subcategories on the map](user-guide.md#many-subcategories-on-the-map). |
+| Combined Subcategories | Stunts, animals, safes, clothing and books | A page with 15 sets of related subcategories that can combine with each other. |
+| Higher Map Marker Limit | Off | Experimental. Raises the limit from 2,350 to 3,100 markers in total, after a restart of the game. See [Experimental map setting](user-guide.md#experimental-map-setting). |
+
+**Icon Colors** changes the color of each subcategory, sorted by category. **Own Color** at the end of the choices takes any color as a code such as `#FF8800`: type it, or pick a digit with left and right and change it with up and down. **Reset Icon Colors** at the end of the page puts all of them back to default.
+
+### Routes
+
+| Setting | Default | Description |
+|---|---|---|
 | Auto Next Waypoint | On | Continues to the closest entry of the same kind. |
 | Tour Length | 10 stops | 5, 10, 15 or 20 stops. |
-| Also Nearby | Off | Lists other open entries close by at the end of an entry's details in the menu. |
 | Teleport | Off | Adds teleport to the menu and the marker cards. |
+
+### Keybinds
+
+See [Changing shortcuts](#changing-shortcuts). **Reset Keybinds** at the end of the list puts all shortcuts back to default and leaves your other settings unchanged.
 
 ### Help & About
 
@@ -183,4 +202,4 @@ The six themes, from left to right and top to bottom: Vice, Tide, Dusk, Paper, N
 |---|---|---|
 | Update Notice | On | Checks GitHub for a newer version. See [Network access](mouse-add-on.md#network-access). |
 
-This group also contains the **Menu Guide**, **Setup** (see [Setup](user-guide.md#setup)), the link to the mod on **Fluxer**, **Report a Problem** and **Reset Settings**. Resetting restores all settings and keybinds and leaves your progress unchanged. This also turns the missables warnings off, because off is their default.
+**Check for Updates** looks for a newer version at once and needs the [included add-on](mouse-add-on.md). The group also contains the **Menu Guide**, **Setup** (see [Setup](user-guide.md#setup)), **Report a Problem**, the installed version, the link to the mod on **Fluxer** and **Reset Settings**. Resetting restores all settings and keybinds and leaves your progress unchanged. This also turns the missables warnings off, because off is their default.

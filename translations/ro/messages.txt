@@ -14,7 +14,6 @@ sets = seturi
 Keybinds = Scurtături
 Marker cards on the map are on. = Fișele marcajelor de pe hartă sunt pornite.
 Marker cards on the map are off. = Fișele marcajelor de pe hartă sunt oprite.
-Update for Leonida Collectibles available = Actualizare pentru Leonida Collectibles disponibilă
 Locations shown on the map, route to the closest one = Locații pe hartă, traseu spre cea mai apropiată
 Reset Settings = Resetează setările
 All settings are back to default. = Toate setările sunt din nou cele inițiale.
@@ -82,10 +81,6 @@ This category always stays, so that you can bring the others back. = Această ca
 The game keeps this itself: it is marked as collected once you own it. = Jocul ține minte asta singur: se marchează ca fiind colectat imediat ce îl ai.
 
 Leonida Collectibles =
-
-# Please check: nobody who speaks this language has read this translation yet.
-Higher Map Marker Limit (experimental) = Mai multe marcaje pe hartă (experimental)
-
 Settings = Setări
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -131,3 +126,11 @@ The last selection is back on the map. = Ultima selecție e din nou pe hartă.
 There is nothing to put back. = Nu e nimic de restaurat.
 Stop the vehicle first. = Oprește mai întâi vehiculul.
 Sorted by: %s = Sortare: %s
+Higher Map Marker Limit = Mai multe marcaje pe hartă
+All keybinds are back to default. = Toate scurtăturile sunt din nou cele implicite.
+All icon colors are back to default. = Toate culorile pictogramelor sunt din nou cele implicite.
+Reset Keybinds = Resetează scurtăturile
+Reset Icon Colors = Resetează culorile pictogramelor
+The file with everything you marked can't be read. It was left as it is, but new marks are not saved now. Close the game and start install.bat again: it looks for a good copy. = Fișierul cu tot ce ai marcat nu poate fi citit. A rămas așa cum era, dar ce marchezi acum nu se salvează. Închide jocul și pornește din nou install.bat: caută o copie bună.
+A part of the mod had an error and is tried again from time to time. Please close the game, run report.bat and send the report. = O parte a modului a avut o eroare și e reîncercată din când în când. Închide jocul, pornește report.bat și trimite raportul.
+Version %s available = Versiunea %s este disponibilă

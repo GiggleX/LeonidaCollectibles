@@ -118,7 +118,7 @@ Pick Up Groceries|kind=Favour|who=Jason|place=Mini mart in Key Lento|after=Feng 
 Recover Stashed Cocaine|kind=Favour|who=Jason|by=Brian|place=The sunken boat near Corsair Key|at=-2348.7 -5519.4 2.9|after=Swamped|how=Brian mentions the boat.|tip=Before *Tourist Trap*.|unsure=yes
 Treasure Hunter - Rivals|kind=Stranger|who=Jason|by=Kenton|place=Island Dreams Boat Charters, Key Lento|at=-2012.2 -5711.2 2.7|after=Island Dreams|how=Part of Kenton's dives: do the wrecks he marks, then see him.|unsure=yes
 Aerial Application (1)|kind=Stranger|who=Jason or Lucia|by=Kyle|place=McKittrick Farm, east of the Starlet Motel|at=-4041.6 4083.5 36.9|after=What's in the Bag?|how=Read Kyle's pilot flyer at the Starlet Motel and call him.
-Buddy...?|kind=Stranger|who=Jason or Lucia|by=Kyle|place=McKittrick Farm|at=-3988.5 4038 43.4|after=Hazardous Materials|how=Kyle texts, from chapter 3.
+Buddy...?|kind=Stranger|who=Jason or Lucia|by=Kyle|place=McKittrick Farm|at=-3988.5 4038 43.4|after=Hazardous Materials|how=Kyle texts, in chapter 2 or 3.
 Bumper to Bumper|kind=Stranger|who=Jason|by=Yago|place=Yago's restaurant, Little Cuba|at=-1178.4 13.9 2|after=Join a Street Race|how=Yago texts, after Yasmani's jewelry jobs.|tip=Race Against Yago follows some days later, and only for a short time.
 Collect your '55 Vapid Stanier|kind=Pick up a vehicle|who=Jason or Lucia|unsure=yes
 Collect your Venturas BLVD Elegy|kind=Pick up a vehicle|who=Jason or Lucia|after=Brother to Brother|unsure=yes

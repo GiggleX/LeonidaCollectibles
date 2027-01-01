@@ -51,6 +51,11 @@ int main()
     for (const char* bad : {"", "{}", R"({"tag_name":null})", R"({"tag_name":"v"})", R"({"tag_name":"1..2"})", R"({"tag_name":"1.2."})",
                             R"({"tag_name":"1.2-beta"})", R"({"tag_name":"1.2\"})", R"({"tag_name":"1)", R"({"tag_name":"123456789012345678901"})", R"({"tag_name")"})
         assert(version_in(bad).empty());
+    // what is new in it
+    assert(news_in(R"({"tag_name":"v1.5.1","body":"<!-- news\r\nen: Fixes \"x\".\r\n-->\r\n\r\nText"})") == R"(\r\nen: Fixes \"x\".\r\n)");
+    for (const char* bad : {"", R"({"body":"Text"})", R"({"name":"<!-- news a -->"})", R"({"body":"<!-- news a"})", R"({"body":"<!-- news a","x":"-->"})", "{\"body\":\"<!-- news a\nb -->\"}", R"({"body":"<!-- news \-->"})"})
+        assert(news_in(bad).empty());
+    assert(news_in("{\"body\":\"<!-- news" + std::string(kMostNews, 'x') + "-->\"}").size() == kMostNews && news_in("{\"body\":\"<!-- news" + std::string(kMostNews + 1, 'x') + "-->\"}").empty());
     // the link
     char link[kMostLink + 1];
     assert(link_in(R"({"url":"https://www.reddit.com/r/GTA6/comments/1yjlyh0/a_b/"})", link) == 51 && std::string(link) == "https://www.reddit.com/r/GTA6/comments/1yjlyh0/a_b/");

@@ -5,6 +5,7 @@
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 # The English texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0. A translation keeps this credit.
 
+General = General
 Ultimate Edition = Ultimate Edition
 tables = mesas
 Challenge: = Desafío:

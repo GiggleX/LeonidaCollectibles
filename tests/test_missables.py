@@ -40,7 +40,7 @@ class World:
     def rows(w, c, view=1):
         l = T(); w.m.get('rows')(w.m.get('cats').get(c), view, l); return [('#' if l.get(i).get('head') else '') + l.get(i).get('name') for i in range(1, l.n() + 1)]
 def test_data():
-    w = World(); t = w.m.get('trouble'); assert t.n() == 0, [t.get(i) for i in range(1, t.n() + 1)]; assert len(w.spots()) == 128
+    w = World(); t = w.m.get('trouble'); assert t.n() == 0, [t.get(i) for i in range(1, t.n() + 1)]; assert len(w.spots()) == 133
     known = set()
     for f in LIB.glob('leonidacollectibles_*.luau'):
         if 'missa' not in f.name: known |= set(re.findall(r'^\s*\{ "([^"]+)"', f.read_text(encoding='utf-8'), re.M))
@@ -59,7 +59,7 @@ def test_doubts_steps_links():
         n = note(i); assert not x.get('unsure') or n and n[0][0] == '!' and len(n[0][2]) > 9, i
         if x.get('glitch'): assert x.get('link').startswith('https://') and len(x.get('link')) < 300, i
         if x.get('link'): a = flat(w.m.get('about')(x))[-1]; assert a[0] == 'Guide' and 'https' not in a[1], a
-    assert len(note('x-diablo')[0]) == 4 and note('x-diablo')[1][0] == 'i' and not note('x-couple'); assert len(note('x-bell')) == 1
+    assert len(note('x-diablo')[0]) == 4 and note('x-diablo')[1][0] == 'i' and not note('x-sandking'); assert len(note('x-bell')) == 1
     st = flat(w.m.get('steps')(s['x-hivis'])); assert len(st) == 9 and st[0][0] == '1'; assert 'Not certain' not in one(w.m.get('text')(s['x-dumpster'])) and 'Not certain: ' in one(w.m.get('whole')(s['x-dumpster']))
     assert flat(w.m.get('about')(s['x-hivis']))[-1][1] == 'General list on Reddit: redd.it/1ytprkb'
 def test_wait():   # clothes of chapter 1: nothing by itself before chapter 2, and no 'missed' for want of a tick
@@ -106,8 +106,8 @@ def test_side_mission_closes(): w = World(); w.until('Slam Dunk'); assert w.spot
 def test_page():
     w = World(); w.until('Overnight Charges'); l = w.lines(); assert [x[0] for x in l] == ['Timeline'] + ['Chapter %d' % i for i in range(1, 6)] + ['Any Chapter']
     assert [x[1] for x in l[3:6]] == ['hidden'] * 3 and l[1][2] == 'x-1' and l[3][2] is None, l
-    r = w.rows(6); assert r[0] == '#Missions' or r[0] == '#Stat Upgrades'; assert 'UFO Abduction' in r and 'Beast Chino' not in r
-    a = World(later=True); a.until('Overnight Charges'); assert 'Beast Chino' in a.rows(6) and all('/' in x[1] for x in a.lines()[1:]); h = [x for x in a.rows(1) if x[0] == '#']; assert h == [k for k in ['#Missions', '#Stat Upgrades', '#Weapons', '#Vehicles', '#Clothing', '#Animals', '#Other'] if k in h], h
+    r = w.rows(6); assert r[0] == '#Missions' or r[0] == '#Stat Upgrades'; assert 'UFO Abduction' in r and 'Sahara Mirage Cap' not in r
+    a = World(later=True); a.until('Overnight Charges'); assert 'Sahara Mirage Cap' in a.rows(6) and all('/' in x[1] for x in a.lines()[1:]); h = [x for x in a.rows(1) if x[0] == '#']; assert h == [k for k in ['#Missions', '#Stat Upgrades', '#Weapons', '#Vehicles', '#Clothing', '#Animals', '#Other'] if k in h], h
     a.found.set('x-chop', True); assert a.rows(1, 2) == ['#Missions', 'Get the Chop'] and 'Get the Chop' in a.rows(1, 3) and 'Get the Chop' not in a.rows(1)
     first = w.m.get('page').get('lines').get(2); w.play(); assert first is w.m.get('page').get('lines').get(2)
 def test_soonest_first(): w = World(); w.until('Building a Life'); r = w.rows(1); assert r.index('Clock Out') < r.index("Lucia's Necklace")

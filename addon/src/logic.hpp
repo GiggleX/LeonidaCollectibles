@@ -7,7 +7,7 @@
 
 namespace addon {
 
-inline constexpr std::string_view kVersion = "1.5.0";
+inline constexpr std::string_view kVersion = "1.5.1";
 inline constexpr int kProtocol = 1;
 inline constexpr std::string_view kGameBuild = "1.0.2.1";
 // The script asks for the mouse on every tick. Without a fresh request the mouse goes back to the game, so a script
@@ -149,6 +149,30 @@ inline std::string_view version_in(std::string_view answer) noexcept
         digit = c != '.';
     }
     return digit ? tag : std::string_view{};
+}
+
+// What is new in the release, for the message in the game: the hidden comment in its notes (CHANGELOG.md), <!-- news ... -->.
+// It stays as GitHub wrote it, a piece of a JSON string with its escapes, so it can go into the payload as it is. Empty when
+// there is none, when it is longer than kMostNews, or when anything in it could end the string it is put into.
+inline constexpr std::size_t kMostNews = 2000;
+inline std::string_view news_in(std::string_view answer) noexcept
+{
+    constexpr std::string_view key = "\"body\"", start = "<!-- news", end = "-->";
+    std::size_t at = answer.find(key);
+    if (at == std::string_view::npos || (at = answer.find(start, at)) == std::string_view::npos)
+        return {};
+    at += start.size();
+    const std::size_t stop = answer.find(end, at);
+    if (stop == std::string_view::npos || stop - at > kMostNews)
+        return {};
+    const std::string_view news = answer.substr(at, stop - at);
+    for (std::size_t i = 0; i < news.size(); ++i) {
+        if (static_cast<unsigned char>(news[i]) < 0x20 || news[i] == '"')
+            return {};
+        if (news[i] == '\\' && ++i >= news.size())
+            return {};
+    }
+    return news;
 }
 
 // The link in the payload of leonida_collectibles:copy_link, {"url":"https://..."}. Returns its length, 0 when it is not a

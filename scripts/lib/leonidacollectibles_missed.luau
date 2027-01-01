@@ -462,7 +462,7 @@ function missed.fill()
         end
         cat.found, cat.total = n, all
         if all == 0 and later > 0 then
-            row(c + 1, cat.name, "clock", nil, "hidden", later .. " missables. They show once you are in this chapter, or now with Later Chapters in Settings.", true)
+            row(c + 1, cat.name, "clock", nil, "hidden", later .. " missables. They show once you are in this chapter, or now with Later Missables in Settings.", true)
         else
             local hint = if c == ANY then "One chance each, but no closing point." else "What closes in this chapter, the soonest first. The number is how many story missions you have left, at the least."
             if gone > 0 then

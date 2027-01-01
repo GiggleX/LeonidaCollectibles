@@ -45,7 +45,7 @@ def problems(path):
 un = lambda s: re.sub(r'\\(.)', lambda m: {'n': '\n'}.get(m[1], m[1]), s)
 # Put together while the mod runs: leonidacollectibles_speak finds the parts (made).
 MADE = {"Can't be modified": 'wide', 'only on this car': 'wide', "No shop sells one for any car.": 'hover', "No shop sells one for this car.": 'hover', "Shops sell none for this car, but some normal Elegys have the same one.": 'hover', "No gun store sells a part for this slot.": 'hover', "No shop sells this for this car.": 'hover', "Don't replace": 'hover', "If you replace it": 'hover',
-    'closes in %d': 'missed', 'closes in ~%d': 'missed', '%d missables.': 'missed', 'They show once you are in this chapter, or now with Later Chapters in Settings.': 'missed',
+    'closes in %d': 'missed', 'closes in ~%d': 'missed', '%d missables.': 'missed', 'They show once you are in this chapter, or now with Later Missables in Settings.': 'missed',
     '%d closed and not marked: mark those you have.': 'missed', '%d more in later chapters.': 'missed', 'One chance each, but no closing point.': 'missed',
     'What closes in this chapter, the soonest first.': 'missed', 'The number is how many story missions you have left, at the least.': 'missed',
     'A store leaves the map once Lucia and Jason own everything it sells.': 'clothes', 'They sell caps, shirts, neck gaiters, bandanas and body armor too.': 'clothes',
@@ -76,8 +76,10 @@ def in_code():   # what the scripts ask for by name
             for s in re.findall(r'\b(?:then|else) \(?"((?:[^"\\\n]|\\.)*)"', t[n:k]):
                 if re.search('[A-Za-z]{2}', s.replace('%s', '').replace('%d', '')): out.setdefault(un(s).strip(), p.name)
     for m in re.finditer(r'= "((?:[^"\\\n]|\\.)+)",$', (LIB / 'leonidacollectibles_said.luau').read_text(encoding='utf-8'), re.M): out.setdefault(un(m[1]), 'leonidacollectibles_said.luau')   # "done" for "collected"
-    for m in re.finditer(r'(?m)^\s*hint\(\w+, "\w+", (.*)$', (LIB / 'leonidacollectibles_wide.luau').read_text(encoding='utf-8')):   # the keys at the bottom
-        for s in re.findall(r'(?:^|and |or )"((?:[^"\\\n]|\\.)+)"', m[1]): out.setdefault(un(s).strip(), 'leonidacollectibles_wide.luau')
+    for name in ('wide', 'options'):   # the keys at the bottom
+        for m in re.finditer(r'(?m)^\s*hint\([\w.]+, "\w+", (.*)$', (LIB / f'leonidacollectibles_{name}.luau').read_text(encoding='utf-8')):
+            for s in re.findall(r'(?:^|and |or )"((?:[^"\\\n]|\\.)+)"', m[1]): out.setdefault(un(s).strip(), f'leonidacollectibles_{name}.luau')
+    for s in re.findall(r'\|(?:how|tip)=([^|\n"]+)', (LIB / 'leonidacollectibles_details.luau').read_text(encoding='utf-8')): out.setdefault(un(s).strip(), 'leonidacollectibles_details.luau')   # how a mission starts, and tips
     for f, what in ((ROOT / 'scripts/leonidacollectibles.luau', 'about_it'), (LIB / 'leonidacollectibles_counts.luau', 'why')):   # what a category is, and why a list counts as it does
         for m in re.finditer(r'\b' + what + r' = "((?:[^"\\\n]|\\.)+)"', f.read_text(encoding='utf-8')): out.setdefault(un(m[1]), f.name)
     t = (ROOT / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8'); t = t[t.index('local SETTINGS: '):]; t = t[:t.index('\n}\n')]   # the settings: names, hints and choices

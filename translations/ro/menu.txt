@@ -4,6 +4,14 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
+Check for updates = Caută actualizări
+Counting = Numărare
+Your subcategories = Subcategoriile tale
+Nearby = În apropiere
+Andrew's stall west of Emerald Springs. Buy both on your first visit. = Taraba lui Andrew la vest de Emerald Springs. Cumpără-le pe amândouă la prima vizită.
+On the dock beside the empty cage, at the end of the mission. = Pe ponton, lângă cușca goală, la sfârșitul misiunii.
+Who gets it: only the one who does it, or both. = Cine primește: doar cine o face sau amândoi.
+He gives you the rifle. = Îți dă pușca.
 Removed = Eliminat
 Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. = Te avertizează când ceva ce nu ai încă e pe cale să se închidă definitiv: cu atâtea misiuni de poveste înainte și încă o dată când acea misiune urmează. Avertismentul rămâne până îl închizi.
 Also: = Și:
@@ -65,7 +73,6 @@ Optional task %d = Sarcina opțională %d
 Press again to reveal the name and description. = Apasă din nou pentru a dezvălui numele și descrierea.
 Not done yet, so its name and description are hidden. = Încă nefăcută, deci numele și descrierea sunt ascunse.
 More without a name yet: they only show in the count = Mai sunt altele fără nume: apar doar la număr
-Completionist = Completist
 Every piece a store sells, each colour on its own. = Fiecare articol vândut de un magazin, fiecare culoare separat.
 Open set = Deschide setul
 Close set = Închide setul
@@ -101,8 +108,7 @@ No stats = Fără date
 # Please check: nobody who speaks this language has read this translation yet.
 What you collected and did in this session and in the ones before. = Ce ai colectat și făcut în sesiunea asta și în cele de dinainte.
 
-The colour of each subcategory's icons on the map. = Culoarea pictogramelor fiecărei subcategorii pe hartă.
-Icon Colours = Culorile pictogramelor
+The color of each subcategory's icons on the map. = Culoarea pictogramelor fiecărei subcategorii pe hartă.
 Completionist: %s = Completist: %s
 How this subcategory is counted = Cum se numără această subcategorie
 The game says = Jocul spune
@@ -308,7 +314,7 @@ Your newest save, vise.log, and the mod's own file with what you collected and y
 Anyone can download the zip from GitHub and keep it, even if the report is deleted later. report.bat explains each file and lets you leave any of them out. = Oricine poate descărca zipul de pe GitHub și îl poate păstra, chiar dacă raportul e șters mai târziu. report.bat explică fiecare fișier și poți lăsa afară oricare.
 Details were added to vise.log. Now run report.bat from the mod's download: it shows what it packs before anything becomes public. = Datele sunt în vise.log. Acum pornește report.bat din descărcarea modului: arată ce pune în zip înainte ca ceva să devină public.
 Menu Guide = Ghid de meniu
-What the signs and colours in this menu mean, and which version this is. = Ce înseamnă semnele și culorile din acest meniu și ce versiune este.
+What the signs and colors in this menu mean, and which version this is. = Ce înseamnă semnele și culorile din acest meniu și ce versiune este.
 Green numbers and bars = Numere și bare verzi
 What the game needs for 100%. = Ce cere jocul pentru 100%.
 Gold numbers and bars = Numere și bare aurii
@@ -389,7 +395,6 @@ Trading Cards = Cartonașe
 Every single card. = Fiecare cartonaș.
 Fishing Spots = Locuri de pescuit
 Report a Problem = Raportează o problemă
-Clear = Anulează
 
 # Please check: nobody who speaks this language has read this translation yet.
 Collected = Colectat
@@ -446,7 +451,6 @@ Everything in your subcategories that was marked, by the game or by you. = Tot c
 Find any entry by its name, or by the name of its subcategory. = Găsește orice element după numele lui sau al subcategoriei lui.
 Not done = Nu e gata
 Nothing found. = Nu s-a găsit nimic.
-Progress = Progres
 Search = Căutare
 Sessions = Sesiuni
 
@@ -663,7 +667,7 @@ The last start with the higher map marker limit did not get into the game, so it
 Loading, please wait = Se încarcă, așteaptă
 
 # Please check: nobody who speaks this language has read this translation yet.
-The colour of this subcategory's icons on the map. Collected ones stay grey. = Culoarea pictogramelor acestei subcategorii pe hartă. Cele colectate rămân gri.
+The color of this subcategory's icons on the map. Collected ones stay grey. = Culoarea pictogramelor acestei subcategorii pe hartă. Cele colectate rămân gri.
 
 %d m above you = %d m deasupra ta
 %d m below you = %d m sub tine
@@ -740,8 +744,8 @@ Combined Subcategories = Subcategorii combinate
 Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so. = Ce subcategorii își combină marcajele între ele când harta e micșorată. Marcajele din aceeași subcategorie se combină mereu. Dacă nu ajung marcajele, subcategoriile înrudite se combină chiar dacă aici sunt oprite, iar fișa marcajului o spune.
 Different subcategories are combined here because the map has no room for more markers. Zoom in or show fewer subcategories to see single markers. = Subcategorii diferite sunt combinate aici pentru că pe hartă nu mai este loc de marcaje. Mărește harta sau arată mai puține subcategorii ca să vezi marcaje separate.
 Still loading: %d%%. Close the map and the rest of the markers will follow. = Încă se încarcă: %d%%. Închide harta și apar și celelalte marcaje.
-Own Colour = Culoare proprie
-Type a colour code such as #FF8800, or set each digit with up and down. = Scrie un cod de culoare precum #FF8800 sau schimbă fiecare cifră cu sus și jos.
+Own Color = Culoare proprie
+Type a color code such as #FF8800, or set each digit with up and down. = Scrie un cod de culoare precum #FF8800 sau schimbă fiecare cifră cu sus și jos.
 Some subcategories did not load and are missing on the map. Load your save again or restart the game. = Unele subcategorii nu s-au încărcat și lipsesc de pe hartă. Încarcă din nou salvarea sau repornește jocul.
 Entry = Element
 Pants, Shorts and Skirts = Pantaloni, șorturi și fuste
@@ -874,3 +878,6 @@ The game says that this one is done. = Jocul spune că acesta e făcut.
 Hunting areas should be marked automatically once you have discovered them. If one isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Zonele de vânătoare ar trebui marcate automat după ce le descoperi. Dacă una nu e marcată, marcheaz-o tu și trimite un raport (*Setări, Raportează o problemă*).
 A safe is marked here that the game has not counted for the operation yet. = Aici e marcat un seif pe care jocul nu l-a numărat încă pentru operațiune.
 Sort: %s = Sortare: %s
+To turn this notification off: Settings > Help & About > Update Notice = Pentru a opri acest mesaj: Setări > Ajutor și info > Anunț de actualizare
+Your other settings stay as they are. = Celelalte setări rămân așa cum sunt.
+Back to the categories = Înapoi la categorii

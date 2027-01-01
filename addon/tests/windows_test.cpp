@@ -95,7 +95,7 @@ int main(int argc, char** argv)
         check(g_downs == 1 && g_ups == 1, "another game version: leaves the mouse alone");
         return g_failed;
     }
-    check(g_last["leonida_collectibles:addon"] == R"({"version":"1.5.0","protocol":1,"copy_link":true,"check_now":true,"layer":true,"pins":9,"limit":1})", "answers hello");
+    check(g_last["leonida_collectibles:addon"] == R"({"version":"1.5.1","protocol":1,"copy_link":true,"check_now":true,"layer":true,"pins":9,"limit":1})", "answers hello");
     check(g_count[ptr] == 0, "quiet while the menu is closed");
     mouse_event(MOUSEEVENTF_MOVE, 7, 5, 0, 0); play(200, false); std::printf("menu closed: read %ld %ld, DLL %ld, kept %ld\n", g_rx, g_ry, g_lx, g_kept);
     check(g_rx && g_lx && g_kept, "all of them read the mouse while the menu is closed");

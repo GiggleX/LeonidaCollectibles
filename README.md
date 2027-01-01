@@ -59,7 +59,7 @@ The mod reads your savegames but never writes to them.
 
 - Subcategories sorted by category, with search, filters, pictures and distances.
 - Routes to a single entry, and tours through several entries of a subcategory.
-- 128 missables with a timeline, step-by-step instructions, and optional warnings that stay on the screen until you close them.
+- 133 missables with a timeline, step-by-step instructions, and optional warnings that stay on the screen until you close them.
 - Standout vehicles and weapon variants with the parts that no shop sells, their effect on the ratings, and the parts you should not replace.
 - Clothing for both characters, all 55 trophies, and a history of your play sessions.
 

@@ -50,7 +50,7 @@ The page also has the link to the mod on Fluxer. Copying it needs the mod's add-
 
 ## Map
 
-Each subcategory has its own icon and colour. If you show collected entries on the map, their markers are grey. With very many subcategories on the map, they share a grey check mark.
+Each subcategory has its own icon and color. If you show collected entries on the map, their markers are grey. With very many subcategories on the map, they share a grey check mark.
 
 In the menu, a map sign behind the count of a category or subcategory shows whether it is on the map: filled when it is, a bright outline when only a part of it is, and a pale outline when it is off. **Show all on map** turns all subcategories of a category on or off at once.
 
@@ -71,7 +71,7 @@ While the map is open:
 
 ![Marker card of a flamingo with a clue and the progress of the subcategory](images/map-flamingo.jpg)
 
-Entries you still need, from the subcategories shown on the map, also appear on the minimap when you are within 300 m. If you updated from an older version, your previous distance is kept, which is 100 m unless you changed it. You can change the distance or turn this off under **Settings > Nearby & Routes**.
+Entries you still need, from the subcategories shown on the map, also appear on the minimap when you are within 300 m. If you updated from an older version, your previous distance is kept, which is 100 m unless you changed it. You can change the distance or turn this off under **Settings > Map**.
 
 When you collect something nearby, its marker usually disappears within two seconds.
 
@@ -83,7 +83,7 @@ The mod keeps a supply of markers and gives them to the entries you are looking 
 
 After the game starts, a save is loaded or you turn on a subcategory, the menu can say **Loading, please wait** for a moment and shows how far it is in percent. The game holds all scripts while the map is open, so what is not ready by then follows once you close the map. A message on the map says so. The marker card of a combined marker lists its entries, and <kbd>N</kbd> or a short press of X goes to the next one. If you already use X on the map for something else, the mod picks another free button. The marker card shows which one. The minimap always shows single markers.
 
-Entries of the same subcategory can always combine. **Settings > Map > Combined Subcategories** sets which related subcategories can combine with each other. **Combine Distance** sets how close the markers have to be:
+Entries of the same subcategory can always combine. **Settings > Markers > Combined Subcategories** sets which related subcategories can combine with each other. **Combine Distance** sets how close the markers have to be:
 
 | Combine Distance | Effect |
 |---|---|
@@ -139,8 +139,8 @@ Within a category, the subcategories stand under three headings:
 - **Filters** switch between entries to collect, collected entries and all entries.
 - **Details** show the same parts in the same place for every entry of a subcategory: the picture, the name, the description, hints and requirements, and the ratings or values at the bottom. A value that is not known shows `-`. When the part in the middle is too long, it scrolls.
 - **Locations** lists every location of an entry that has several, such as an animal, with the closest first. Press right to go into the list, and Enter to set a route to the location you picked.
-- **Also Nearby**, under **Settings > Nearby & Routes**, adds a list of other open entries close by to the details. It is off by default.
-- **Menu Guide**, under **Settings > Help & About**, explains the colours and symbols and shows the installed version.
+- **Also Nearby**, under **Settings > Menu**, adds a list of other open entries close by to the details. It is off by default.
+- **Menu Guide**, under **Settings > Help & About**, explains the colors and symbols and shows the installed version.
 
 ![The Collectibles category with subcategories, the trading cards of a set and details](images/menu-collectibles.jpg)
 
@@ -150,24 +150,23 @@ Within a category, the subcategories stand under three headings:
 
 ## Completion modes
 
-**Completionist Mode** in the settings decides what the menu counts:
+**Settings > Progress > Completion Goal** decides what the menu counts:
 
-| Setting | Colour | Counts |
+| Choice | Color | Counts |
 |---|---|---|
-| On (default) | Gold | True completion: everything except the Extras |
-| Off | Green | Only what the game requires for 100% |
-
-With Completionist Mode off, **Hide Completionist** also removes the subcategories under **Completionist** from the menu, the map and the minimap. The Extras stay.
+| Completionist (default) | Gold | True completion: everything except the Extras |
+| 100% | Green | Only what the game requires for 100% |
+| 100%, rest hidden | Green | Only what the game requires for 100%. The subcategories under **Completionist** are also removed from the menu, the map and the minimap. The Extras stay. |
 
 A **!** next to a subcategory means that the game's total and the marked entries differ, or that something else needs your attention. Open the subcategory to see the reason.
 
 ## Routes and tours
 
 - **Route:** choose an entry to set the game's route to it. By default, the closest entry of the same kind becomes the next waypoint once you have collected it.
-- **Sorting:** <kbd>Y</kbd>, or Y on the controller, changes the order of a subcategory between closest, name and, for cards and decks, set. The choice applies to all subcategories and is also under **Settings > General > Sort Entries**.
+- **Sorting:** <kbd>Y</kbd>, or Y on the controller, changes the order of a subcategory between closest, name and, for cards and decks, set. The choice applies to all subcategories and is also under **Settings > Menu > Sort Entries**.
 - **Nearest entry:** jump to the closest open entry of a subcategory from the menu. R3 + D-pad up does this for the subcategories on your map while the menu is closed. Press it again for the next one.
 - **Tour:** leads you past the closest entries of a subcategory, 10 stops by default.
-- **Searching yourself:** turn off **Settings > Map > Markers on Map** and set a short range for **Nearby on Minimap** under **Settings > Nearby & Routes**. Then you only see what is close to you. This replaces the former **Hint Area**.
+- **Searching yourself:** turn off **Settings > Map > Markers on Map** and set a short range for **Nearby on Minimap** under **Settings > Map**. Then you only see what is close to you. This replaces the former **Hint Area**.
 
 ## Gang operations and robberies
 
@@ -181,20 +180,20 @@ Many of the requirements have an entry of their own, such as the vehicle, weapon
 
 ## Missables
 
-The Missables category covers 128 things that can become permanently unavailable, sorted by chapter.
+The Missables category covers 133 things that can become permanently unavailable, sorted by chapter.
 
 - **Timeline** shows what you can do now, and before which mission each entry closes.
 - Entries include steps where several are needed, and a note where information is uncertain.
 - Some entries link to an external guide. You can copy the link.
-- Warnings are optional. The [setup](#setup) of a new installation suggests three story missions; without the setup they are off. To change this, use **Settings > Story & Missables > Missables: Warning**. A warning appears that many missions before something closes, and again when that mission is next. If you update from an earlier version, your setting is kept, which is three missions unless you changed it. While missions are hidden, warnings do not name them.
-- A warning stays on the screen until you close it, or until you have collected everything in it. Hold the key or buttons that open the menu to close it. A short press opens the menu at the entry instead. The warning is hidden during missions and cutscenes, and while the menu or the map is open.
-- **Missables: Warning Style** has two looks. **Detailed** shows one entry at a time, with picture and guide, and changes every 8 seconds. **Compact** is a small strip that opens **Closing soon**, a page with pictures of what closes next. Where the mod cannot draw pictures or its own layer is missing, the warning is simpler.
-- Later chapters stay hidden until you reach them, unless you change **Missables: Later Chapters**.
+- Warnings are optional. The [setup](#setup) of a new installation suggests three story missions; without the setup they are off. To change this, use **Settings > Story & Missables > Warning**. A warning appears that many missions before something closes, and again when that mission is next. If you update from an earlier version, your setting is kept, which is three missions unless you changed it. While missions are hidden, warnings do not name them.
+- A warning stays on the screen until you close it, or until you have collected everything in it. Hold the key or buttons that open the menu to close it. A short press opens the menu at the entry instead. Once you have looked at one of its entries in the menu, or at **Closing soon**, the warning is gone when you close the menu. The warning is hidden during missions and cutscenes, and while the menu or the map is open.
+- **Warning Style** has two looks. **Detailed** shows one entry at a time, with picture and guide, and changes every 8 seconds. **Compact** is a small strip that opens **Closing soon**, a page with pictures of what closes next. Where the mod cannot draw pictures or its own layer is missing, the warning is simpler.
+- Later chapters stay hidden until you reach them, unless you change **Later Missables**.
 
 ![The Missables category with the timeline and an entry that is marked as not certain](images/menu-missables.jpg)
 
 > [!IMPORTANT]
-> 51 of the 128 entries contain information that is marked as uncertain. Countdowns are approximate, because the story is not played in a strict order. See [Accuracy of missables](progress-tracking.md#accuracy-of-missables).
+> 58 of the 133 entries contain information that is marked as uncertain. Countdowns are approximate, because the story is not played in a strict order. See [Accuracy of missables](progress-tracking.md#accuracy-of-missables).
 
 You can edit the entries in `scripts\lib\leonidacollectibles_missables.luau` in your mod loader's folder. Updates replace this file, so keep a copy.
 
@@ -216,7 +215,7 @@ For visible missions, the mod shows where and how they start, which character pl
 
 Some entries need the Ultimate Edition, the Vintage Vice City Pack or GTA+. The mod asks the game which of them you have. The entries of one you don't have are hidden in the menu, on the map and in the search, and no total includes them. The numbers for 100% stay as the game has them.
 
-**Settings > Counting > Content You Don't Have** shows these entries anyway. Each one then says which edition or pack isn't active in your game. You can't collect them, and they count for nothing until that edition or pack is active.
+**Settings > Progress > Content You Don't Have** shows these entries anyway. Each one then says which edition or pack isn't active in your game. You can't collect them, and they count for nothing until that edition or pack is active.
 
 Which vehicles and weapons belong to an edition or pack was read from the game files: 13 vehicles and four weapons for the Ultimate Edition, one vehicle for the Vintage Vice City Pack, and one for GTA+. The detection of the Ultimate Edition and the pack was confirmed in the game, both with and without them. The detection of GTA+ works the same way. If the mod doesn't recognise what you have, please [report it](troubleshooting.md#reporting-a-problem).
 

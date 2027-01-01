@@ -94,9 +94,9 @@ If a message says that the map markers need the mod's add-on, `leonida_collectib
 
 If a message says that the map markers stopped working, restart the game.
 
-If you see fewer markers than entries, close ones have [combined](user-guide.md#many-subcategories-on-the-map). Zoom in to see them single, or change **Settings > Map > Combine Distance**. The game takes about 2,450 markers in total, including its own and those of other mods. This was measured with Darner. Other launchers were not measured.
+If you see fewer markers than entries, close ones have [combined](user-guide.md#many-subcategories-on-the-map). Zoom in to see them single, or change **Settings > Markers > Combine Distance**. The game takes about 2,450 markers in total, including its own and those of other mods. This was measured with Darner. Other launchers were not measured.
 
-If the message **Not enough markers** appears on the map, some entries in view have no marker. Zoom in, turn off subcategories you do not need, or set **Settings > Map > Entries on the Map** to a lower number. It can also happen when the mod is close to the memory limit that VISE sets for scripts. Marker cards may then show only the name for a moment. **Settings > Map > Higher Map Marker Limit** makes room for more markers, but is [experimental](user-guide.md#experimental-map-setting).
+If the message **Not enough markers** appears on the map, some entries in view have no marker. Zoom in, turn off subcategories you do not need, or set **Settings > Map > Entries per Subcategory** to a lower number. It can also happen when the mod is close to the memory limit that VISE sets for scripts. Marker cards may then show only the name for a moment. **Settings > Map > Higher Map Marker Limit** makes room for more markers, but is [experimental](user-guide.md#experimental-map-setting).
 
 ### The menu shows the wrong controller buttons
 
@@ -108,7 +108,7 @@ With **Button Names** set to **Automatic**, the icons follow the type of control
 
 If you switch controllers while the map is open, the marker cards change after you close the map. The icons were confirmed in the game with an 8BitDo controller. Other types and switching between them were checked with simulated controllers. If the icons are wrong, please [report it](#reporting-a-problem).
 
-To choose the icons yourself, set **Settings > General > Button Names** to **Xbox** or **PlayStation**. This only affects the icons, not the controls.
+To choose the icons yourself, set **Settings > Menu > Button Names** to **Xbox** or **PlayStation**. This only affects the icons, not the controls.
 
 In versions before 1.2.2, the mod checked the controller only once, while it loaded, and could show the wrong buttons until the game was restarted.
 
@@ -125,7 +125,20 @@ Check in [Progress tracking](progress-tracking.md#tracking-by-subcategory) wheth
 
 ### Your progress seems to be gone
 
-Progress is stored [separately for each savegame](progress-tracking.md#savegames). Load the save you used before. The installer also keeps a copy of the previous data as `scripts\.data\leonidacollectibles.json.before-install`.
+Progress is stored [separately for each savegame](progress-tracking.md#savegames). Load the save you used before.
+
+Each time you install or update, the installer first copies your marks and settings. The copies are in `scripts\.data` in your mod loader's folder:
+
+- `leonidacollectibles.json.before-install` is the newest one.
+- Since 1.5.1, older ones stay next to it, with the date and time their marks were last saved in the name, for example `leonidacollectibles.json.before-install_2027-01-01_12-30-00`. The five newest of these and the oldest are kept.
+
+To go back to a copy:
+
+1. Close the game.
+2. Move `leonidacollectibles.json` to another folder, so that you still have it.
+3. Duplicate the copy you want in the same folder, and rename the duplicate to `leonidacollectibles.json`.
+
+A copy contains all savegames and your settings. What you marked after it was made is missing.
 
 ## Restoring CompletionistVI
 

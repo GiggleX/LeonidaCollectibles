@@ -26,7 +26,6 @@ Every mission shows its name and description. This gives away parts of the story
 Choose = Elegir
 cards = cartas
 Automatic (game language) = Automático (idioma del juego)
-General = General
 Keyboard = Teclado
 Controller = Mando
 Open and close the menu = Abrir y cerrar el menú
@@ -103,22 +102,14 @@ Entries that are surely marked automatically can't be marked by you: a wrong one
 # Please check: nobody who speaks this language has read this translation yet.
 You can mark every entry yourself, also those that are marked automatically. = Puedes marcar todo tú mismo, también lo que se marca automáticamente.
 
-Check for updates = Buscar actualizaciones
 VODKA uses that key itself. Pick another one. = VODKA usa esa tecla. Elige otra.
-Counting = Recuento
-Nearby & Routes = Cerca y rutas
 Look = Aspecto
 Order = Orden
-While you play = Mientras juegas
 What counts = Qué cuenta
 
 # Please check: nobody who speaks this language has read this translation yet.
 Marking = Marcar
 
-Your subcategories = Tus subcategorías
-Marker cards and circles = Fichas y círculos
-Do now = Hacer ahora
-Nearby = Cerca
 Routes = Rutas
 Help = Ayuda
 Updates = Actualizaciones
@@ -141,11 +132,9 @@ Already used by "%s" = Ya lo usa "%s"
 3 missions = 3 misiones
 5 missions = 5 misiones
 8 missions = 8 misiones
-Missables: Later Chapters = Perdibles: capítulos futuros
 The Missables category only shows chapters you have reached. = La categoría solo muestra los capítulos a los que has llegado.
 The Missables category shows every chapter. This gives away parts of the story. = La categoría muestra todos los capítulos. Esto desvela partes de la historia.
 All of them = Todos
-Subcategories Show In = Mostrar subcategorías en
 Story row = Fila Historia
 Your subcategories show on the map as it opens, in the game's Story row. = Tus subcategorías aparecen al abrir el mapa, en la fila Historia del juego.
 Story + own row = Historia + fila propia
@@ -186,7 +175,6 @@ A tour leads you past the closest entries of one kind, one after the other. This
 10 stops = 10 paradas
 15 stops = 15 paradas
 20 stops = 20 paradas
-Entries on the Map = Entradas en el mapa
 
 # Please check: nobody who speaks this language has read this translation yet.
 "Show on map" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = "Ver en el mapa" pone las entradas de una subcategoría en el mapa del juego. Esto es cuántas de las que faltan, las más cercanas primero. En Conseguido y Todo salen todas.
@@ -200,7 +188,7 @@ Change = Cambiar
 Nearest = Más cerca
 right = derecha
 Theme = Tema
-The colours of this menu. = Los colores de este menú.
+The colors of this menu. = Los colores de este menú.
 Map = Mapa
 Tide = Marea
 Dusk = Atardecer
@@ -277,7 +265,6 @@ animals = animales
 Stunts = Acrobacias
 Medium = Media
 The game takes up to 2,350 map markers. Where they would run out, markers combine from further apart. = El juego admite hasta 2350 marcadores en el mapa. Si no alcanzan, se combinan marcadores más separados.
-The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = El juego admite hasta 3100 marcadores en el mapa, así que hay que combinar menos. El complemento del mod cambia el límite del juego en la memoria mientras el juego arranca. Experimental: solo probado en sesiones cortas, y puede haber un cierre inesperado. Este interruptor es independiente en cada lanzador.
 How far the circles of tours and "Show on map" reach around an entry. Whole subcategories have markers only. = Hasta dónde llegan los círculos de los recorridos y de "Ver en el mapa". Las subcategorías completas solo tienen marcadores.
 Only the markers, no circles around them. = Solo los marcadores, sin círculos alrededor.
 Combine Distance = Distancia para combinar
@@ -360,3 +347,37 @@ Show the Code on the Map: Controller = Mostrar el código en el mapa: mando
 On the map: shows the code of a safe on its marker card, and hides it again. = En el mapa: muestra el código de una caja fuerte en la ficha de su marcador y lo vuelve a ocultar.
 Sort entries = Ordenar entradas
 Groups on and off = Grupos sí y no
+Other = Otros
+Completionist = Completista
+Icon Colors = Colores de los iconos
+Clear = Quitar
+Progress = Progreso
+Changed = Cambiado
+Ask Before Marking = Preguntar antes de marcar
+Marking by hand asks "Mark as collected?" once more, in the menu and on the map. = Al marcar a mano se pregunta «¿Marcar como conseguido?», en el menú y en el mapa.
+One press marks the entry. Removing a mark still asks. = Una pulsación marca la entrada. Al quitar la marca se sigue preguntando.
+Later Missables = Perdibles posteriores
+Entries per Subcategory = Entradas por subcategoría
+Map Rows = Filas del mapa
+The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. = El juego admite hasta 3100 marcadores en el mapa, así que hay que combinar menos. El complemento del mod cambia el límite del juego en la memoria mientras el juego arranca.
+Distance Units = Unidades de distancia
+The units of every distance the mod shows: in the menu, on marker cards, in messages and in the Progress Box. = Las unidades de todas las distancias que muestra el mod: en el menú, en las fichas de los marcadores, en los avisos y en el cuadro de progreso.
+As set in the game's own settings. = Como en los ajustes del propio juego.
+Metric = Métricas
+Metres and kilometres. = Metros y kilómetros.
+Imperial = Imperiales
+Feet and miles. = Pies y millas.
+Message Position = Posición de los avisos
+Where the mod's messages appear on the screen. The missables warning has its own place. = Dónde aparecen los avisos del mod en la pantalla. La advertencia de los perdibles tiene su propio sitio.
+Bottom left = Abajo izquierda
+Menu = Menú
+Entry pages = Páginas de las entradas
+Messages = Avisos
+On screen = En pantalla
+Your selection = Tu selección
+Minimap = Minimapa
+Markers = Marcadores
+Advanced = Avanzado
+Turn off = Desactivar
+Turn on = Activar
+Back to default = Volver al valor por defecto

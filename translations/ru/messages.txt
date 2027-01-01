@@ -14,7 +14,6 @@ sets = наборы
 Keybinds = Сочетания клавиш
 Marker cards on the map are on. = Карточки меток на карте включены.
 Marker cards on the map are off. = Карточки меток на карте выключены.
-Update for Leonida Collectibles available = Доступно обновление для Leonida Collectibles
 Locations shown on the map, route to the closest one = Места показаны на карте, маршрут до ближайшего
 Reset Settings = Сброс настроек
 All settings are back to default. = Все настройки возвращены к значениям по умолчанию.
@@ -99,10 +98,6 @@ This category always stays, so that you can bring the others back. = Эта ка
 The game keeps this itself: it is marked as collected once you own it. = Игра сама это запоминает: отметится как собранное, как только появится у вас.
 
 Leonida Collectibles =
-
-# Please check: nobody who speaks this language has read this translation yet.
-Higher Map Marker Limit (experimental) = Больше меток на карте (экспериментально)
-
 Settings = Настройки
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -148,3 +143,11 @@ The last selection is back on the map. = Последний выбор снов�
 There is nothing to put back. = Возвращать нечего.
 Stop the vehicle first. = Сначала остановите транспорт.
 Sorted by: %s = Сортировка: %s
+Higher Map Marker Limit = Больше меток на карте
+All keybinds are back to default. = Все сочетания клавиш снова по умолчанию.
+All icon colors are back to default. = Все цвета значков снова по умолчанию.
+Reset Keybinds = Сбросить сочетания клавиш
+Reset Icon Colors = Сбросить цвета значков
+The file with everything you marked can't be read. It was left as it is, but new marks are not saved now. Close the game and start install.bat again: it looks for a good copy. = Не удаётся прочитать файл со всеми вашими отметками. Он оставлен как есть, но новые отметки сейчас не сохраняются. Закройте игру и снова запустите install.bat: он найдёт исправную копию.
+A part of the mod had an error and is tried again from time to time. Please close the game, run report.bat and send the report. = В одной из частей мода произошла ошибка, время от времени она запускается снова. Закройте игру, запустите report.bat и отправьте отчёт.
+Version %s available = Доступна версия %s

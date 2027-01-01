@@ -182,8 +182,7 @@ Keep Andres safe at a nightclub. = Обеспечьте безопасность
 Kenton calls you back in chapter 3, after his dive sites. = Кентон перезвонит вам в 3-й главе, после того как расскажет о местах для дайвинга.
 Killtelligence, near Mount Kalaga = Киллтиллидж, недалеко от горы Калага
 Kirk is looking for the Skunk Ape. Talk to him in the swamp. = Кирк ищет «Скунк-обезьяну». Поговори с ним в болоте.
-Kyle texts, from chapter 3. = Текст из главы 3, автор Кайл.
-Kyle texts. = Кайл прислал СМС.
+Kyle texts. = Кайл напишет.
 Leave Linda waiting and the rent goes up by a fifth. A trading card is in here too. = Если заставить Линду ждать, арендная плата повысится на пятую часть. Здесь также лежит коллекционная карточка.
 Look for Charles, for Tyrone. = Поищи Чарльза и Тайрона.
 Look in the apartment. The next parts come after some time, and only if Halifax gets the statue. = Загляни в квартиру. Следующие части появятся через некоторое время и только в том случае, если Галифакс получит статую.
@@ -365,3 +364,4 @@ livery = раскраска
 roof = крыша
 
 hold =
+Kyle texts, in chapter 2 or 3. = Кайл напишет, в главе 2 или 3.

@@ -2,6 +2,65 @@
 
 Versions look like 1.2.3. The last number goes up for fixes, the middle one for new lists or features, and the first one when an update can't keep your marks or settings.
 
+## 1.5.1
+
+<!-- news
+en: Fixes for potential crashes and lost marks.
+de: Behebt mögliche Abstürze und verlorene Markierungen.
+es: Corrige posibles cierres del juego y marcas perdidas.
+pt: Corrige possíveis travamentos e marcas perdidas.
+ro: Repară posibile închideri neașteptate și marcaje pierdute.
+ru: Исправлены возможные вылеты и потеря отметок.
+-->
+
+The main reason to update: loading another savegame could mix up your marks. This version fixes that, and adds a new settings page. What you collected, your settings and your keybinds are kept.
+
+### Fixed
+
+**What you marked**
+
+- Loading another savegame could put the marks of the one you played before into it, and its own marks were lost. This happened when the game wrote a save while it loaded the other one. The update does not repair marks that are mixed up already: remove the wrong ones by hand, or go back to an older copy.
+- After one error while reading the savegame, new marks were gone after a restart. They are kept now.
+- If the file with your marks can't be read, a message says so when the mod starts. Before, the mod looked like a new installation.
+- `install.bat` and `update.bat` no longer replace the last copy of your marks. Older copies stay in `scripts\.data`, with their date in the name. A copy contains only what you had marked when it was made ([how to go back to a copy](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/troubleshooting.md#your-progress-seems-to-be-gone)).
+- `install.bat` no longer replaces the good copy of your marks with a damaged or empty file. It brings the good copy back and keeps the damaged file next to it. Marks made after the last installation are missing then.
+
+**Mod stops working**
+
+- One error, or too much work at once, could switch off the whole mod until the next start of the game. Now the affected part rests and is tried again, and the rest of the mod goes on. If it keeps failing, a message asks you to send a report.
+- If the mod can't start, a message says so.
+
+**Crashes**
+
+- We checked the mod for possible crashes, just in case, and found a few ways it could close the game. They are fixed. We only saw them by forcing errors in tests, and nobody has reported one from 1.5.0, so most players would probably never have run into them.
+- If something goes wrong in one of the add-on's own threads, only that part of the add-on stops now, and the game goes on. Errors inside VISE or the game are not covered.
+
+**Map and menu**
+
+- With many subcategories on the map, some of them had the same pink icon on the minimap, for example Magazines & Books. Each subcategory has its own icon now. Only groups of the same subcategory, such as the kinds of stores, can still share one there.
+- Your own icon on the map no longer shows the marker card of an entry close to you.
+- A missables warning is gone once you have opened one of its entries, or **Closing soon**, and closed the menu again. Before, you had to hold the key that opens the menu. The next warning still appears.
+- After loading a savegame, the message "Nothing here yet" no longer appears for a subcategory that is complete in it, and the subcategory stays selected.
+- Right (D-pad, stick or arrow key) opens every row with ">", also in the settings and under **Needed to complete**. Left leads back from there. In the settings, rows that open nothing, such as **Clear the Map**, no longer show ">".
+
+### Added
+
+- **Distance Units** in **Settings > Menu**: metric, imperial, or as set in the game.
+- **Message Position** in **Settings > Menu** moves the mod's messages to another corner or to the top of the screen.
+- **Ask Before Marking** in **Settings > Progress**. With it off, one press marks an entry as collected. Removing a mark still asks.
+- Five missables: Red Tiger Print Hawaiian Shirt, Cereza Manana, Skulls Dominator, AudaCity Sandking and Fingerless Black Gloves. The details say what is uncertain about them.
+- **Back to default** for a single setting, **Reset Keybinds** and **Reset Icon Colors**. Settings that differ from their default have a gold dot.
+
+### Changed
+
+- The settings have a new order, with eight groups. Rows show what they do: a switch, a value with ">", or a button with a word on it. Settings that have no effect at the moment are pale, and their details say why. All your settings are kept.
+- **Completion Goal** in **Settings > Progress** replaces **Completionist Mode** and **Hide Completionist**, with one choice for what the menu counts and shows.
+- Some settings have a shorter name: **Later Missables** (Missables: Later Chapters), **Entries per Subcategory** (Entries on the Map), **Map Rows** (Subcategories Show In) and **Higher Map Marker Limit**.
+- 13 missables have corrected or clearer texts. Among them, **This Is a Free Call From...** is announced from South Leonida Real Estate on, Lucia's Necklace closes with Coming Home, and the Beast Chino and Kyle are listed from chapter 2.
+- The update check moved from the **Menu Guide** to a row of its own, **Settings > Help & About > Check for Updates**.
+- Each savegame has its own subcategories on the map. What you turn on or off belongs to the savegame you play, and it comes back when you load it. After the update, every savegame starts with the subcategories you have on the map now.
+- The message about a newer version says in a few words what is new, and where to turn the message off: **Settings > Help & About > Update Notice**. Version 1.5.0 and older still show the short message, so you see this from the next update on.
+
 ## 1.5.0
 
 Every subcategory fits on the map now. Markers combine as you zoom out and separate as you zoom in, so no entry has to be left out ([how the new map system works](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/performance.md#how-the-map-works)). The mod covers 18 more subcategories with more than 3,800 entries, marks more of them automatically, and puts its markers on the map several times faster.

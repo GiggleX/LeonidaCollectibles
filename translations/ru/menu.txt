@@ -4,6 +4,14 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
+Check for updates = Проверить наличие обновлений
+Counting = Счёт
+Your subcategories = Ваши подкатегории
+Nearby = Поблизости
+Andrew's stall west of Emerald Springs. Buy both on your first visit. = Ларь Эндрю к западу от Эмералд-Спрингс. При первом посещении купите и то, и другое.
+On the dock beside the empty cage, at the end of the mission. = На причале рядом с пустой клеткой, в конце миссии.
+Who gets it: only the one who does it, or both. = Кто получает: только тот, кто это делает, или оба?
+He gives you the rifle. = Он даст тебе винтовку.
 Removed = Удалено
 Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. = Предупреждает, когда что-то, чего у вас ещё нет, скоро закроется навсегда: за столько сюжетных миссий и ещё раз, когда эта миссия будет следующей. Предупреждение остаётся, пока вы его не закроете.
 Also: = Также:
@@ -68,7 +76,6 @@ Optional task %d = Дополнительное задание %d
 Press again to reveal the name and description. = Нажмите ещё раз, чтобы отобразить название и описание.
 Not done yet, so its name and description are hidden. = Еще не готово, поэтому его название и описание скрыты.
 More without a name yet: they only show in the count = Еще больше без названия: они отображаются только в подсчете
-Completionist = Полное прохождение
 Every piece a store sells, each colour on its own. = Каждый товар, продаваемый в магазине, представлен в отдельном цвете.
 Open set = Открытое множество
 Close set = Плотно расположенный набор
@@ -104,8 +111,7 @@ No stats = Статистика отсутствует
 # Please check: nobody who speaks this language has read this translation yet.
 What you collected and did in this session and in the ones before. = Что вы собрали и выполнили в этой и прошлых сессиях.
 
-The colour of each subcategory's icons on the map. = Цвет значков каждой подкатегории на карте.
-Icon Colours = Цвета значков
+The color of each subcategory's icons on the map. = Цвет значков каждой подкатегории на карте.
 Completionist: %s = «Комплетист»: %s
 How this subcategory is counted = Как считается эта подкатегория
 The game says = В игре говорится:
@@ -311,7 +317,7 @@ Your newest save, vise.log, and the mod's own file with what you collected and y
 Anyone can download the zip from GitHub and keep it, even if the report is deleted later. report.bat explains each file and lets you leave any of them out. = Любой желающий может скачать архив в формате ZIP с GitHub и сохранить его у себя, даже если отчет впоследствии будет удален. В файле report.bat дано описание каждого файла, и вы можете исключить из процесса любой из них.
 Details were added to vise.log. Now run report.bat from the mod's download: it shows what it packs before anything becomes public. = В файл vise.log добавлены подробные сведения. Теперь запустите файл report.bat из загруженного мода: он покажет, что именно упаковывается, прежде чем что-либо станет общедоступным.
 Menu Guide = Руководство по меню
-What the signs and colours in this menu mean, and which version this is. = Что означают значки и цвета в этом меню, и какая это версия.
+What the signs and colors in this menu mean, and which version this is. = Что означают значки и цвета в этом меню, и какая это версия.
 Green numbers and bars = Зелёные цифры и столбцы
 What the game needs for 100%. = Что нужно для прохождения игры на 100 %.
 Gold numbers and bars = Золотые монеты и слитки
@@ -392,7 +398,6 @@ Trading Cards = Коллекционные карточки
 Every single card. = Каждая карточка.
 Fishing Spots = Места для рыбалки
 Report a Problem = Сообщить о проблеме
-Clear = Очистить
 
 # Please check: nobody who speaks this language has read this translation yet.
 Collected = Собрано
@@ -457,7 +462,6 @@ Everything in your subcategories that was marked, by the game or by you. = Вс�
 Find any entry by its name, or by the name of its subcategory. = Найдите любую запись по её названию или по названию её подкатегории.
 Not done = Не завершено
 Nothing found. = Ничего не найдено.
-Progress = Прогресс
 Search = Поиск
 Sessions = Сессии
 
@@ -756,7 +760,7 @@ The last start with the higher map marker limit did not get into the game, so it
 Loading, please wait = Загрузка, подождите
 
 # Please check: nobody who speaks this language has read this translation yet.
-The colour of this subcategory's icons on the map. Collected ones stay grey. = Цвет значков этой подкатегории на карте. Собранные остаются серыми.
+The color of this subcategory's icons on the map. Collected ones stay grey. = Цвет значков этой подкатегории на карте. Собранные остаются серыми.
 
 %d m above you = %d m выше вас
 %d m below you = %d m ниже вас
@@ -833,8 +837,8 @@ Combined Subcategories = Объединённые подкатегории
 Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so. = Какие подкатегории объединяют свои метки друг с другом, когда карта отдалена. Метки одной подкатегории объединяются всегда. Если меток не хватает, родственные подкатегории объединяются, даже если здесь они выключены, и карточка метки об этом сообщает.
 Different subcategories are combined here because the map has no room for more markers. Zoom in or show fewer subcategories to see single markers. = Здесь объединены разные подкатегории, потому что на карте нет места для новых меток. Приблизьте карту или покажите меньше подкатегорий, чтобы увидеть отдельные метки.
 Still loading: %d%%. Close the map and the rest of the markers will follow. = Ещё загружается: %d%%. Закройте карту, и появятся остальные метки.
-Own Colour = Свой цвет
-Type a colour code such as #FF8800, or set each digit with up and down. = Введите код цвета, например #FF8800, или меняйте каждую цифру кнопками вверх и вниз.
+Own Color = Свой цвет
+Type a color code such as #FF8800, or set each digit with up and down. = Введите код цвета, например #FF8800, или меняйте каждую цифру кнопками вверх и вниз.
 Some subcategories did not load and are missing on the map. Load your save again or restart the game. = Некоторые подкатегории не загрузились, и их нет на карте. Загрузите сохранение ещё раз или перезапустите игру.
 Entry = Запись
 Pants, Shorts and Skirts = Брюки, шорты и юбки
@@ -967,3 +971,6 @@ The game says that this one is done. = По данным игры, это уже
 Hunting areas should be marked automatically once you have discovered them. If one isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Охотничьи угодья должны отмечаться автоматически, когда вы их откроете. Если какое-то не отмечено, отметьте его сами и отправьте сообщение (*Настройки, Сообщить о проблеме*).
 A safe is marked here that the game has not counted for the operation yet. = Здесь отмечен сейф, который игра ещё не засчитала для операции.
 Sort: %s = Сортировка: %s
+To turn this notification off: Settings > Help & About > Update Notice = Отключить это сообщение: Настройки > Справка и информация > Уведомление об обновлении
+Your other settings stay as they are. = Остальные настройки не изменятся.
+Back to the categories = Назад к категориям

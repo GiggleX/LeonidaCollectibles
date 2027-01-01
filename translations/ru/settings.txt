@@ -26,7 +26,6 @@ Every mission shows its name and description. This gives away parts of the story
 Choose = Выберите
 cards = карточки
 Automatic (game language) = Автоматически (язык игры)
-General = Общие сведения
 Keyboard = Клавиатура
 Controller = Контроллер
 Open and close the menu = Открыть и закрыть меню
@@ -103,22 +102,14 @@ Entries that are surely marked automatically can't be marked by you: a wrong one
 # Please check: nobody who speaks this language has read this translation yet.
 You can mark every entry yourself, also those that are marked automatically. = Можно отметить любую запись самому, даже если она отмечается автоматически.
 
-Check for updates = Проверить наличие обновлений
 VODKA uses that key itself. Pick another one. = VODKA использует именно этот ключ. Выберите другой.
-Counting = Счёт
-Nearby & Routes = Объекты рядом и маршруты
 Look = Внешний вид
 Order = Сортировка
-While you play = Пока вы играете
 What counts = Что учитывается
 
 # Please check: nobody who speaks this language has read this translation yet.
 Marking = Отметки
 
-Your subcategories = Ваши подкатегории
-Marker cards and circles = Карточки меток и круги
-Do now = Сделать сейчас
-Nearby = Поблизости
 Routes = Маршруты
 Help = Справка
 Updates = Обновления
@@ -141,11 +132,9 @@ Already used by "%s" = Уже используется «%s»
 3 missions = 3 миссии
 5 missions = 5 миссий
 8 missions = 8 миссий
-Missables: Later Chapters = Что можно пропустить: последующие главы
 The Missables category only shows chapters you have reached. = В категории видны только главы, до которых вы дошли.
 The Missables category shows every chapter. This gives away parts of the story. = В категории видны все главы. Это раскрывает части сюжета.
 All of them = Все они
-Subcategories Show In = Показывать подкатегории в
 Story row = Ряд историй
 Your subcategories show on the map as it opens, in the game's Story row. = Ваши подкатегории видны сразу при открытии карты, в строке «Сюжет» игры.
 Story + own row = История + отдельная строка
@@ -186,7 +175,6 @@ A tour leads you past the closest entries of one kind, one after the other. This
 10 stops = 10 остановок
 15 stops = 15 остановок
 20 stops = 20 остановок
-Entries on the Map = Записи на карте
 
 # Please check: nobody who speaks this language has read this translation yet.
 "Show on map" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = «Показать на карте» наносит записи подкатегории на карту игры. Столько ещё не собранных показывается, начиная с ближайших. «Собрано» и «Все» показывают каждую.
@@ -200,7 +188,7 @@ Change = Изменить
 Nearest = Ближайший
 right = правильно
 Theme = Тема
-The colours of this menu. = Цвета этого меню.
+The colors of this menu. = Цвета этого меню.
 Map = Карта
 Tide = Прилив
 Dusk = Сумерки
@@ -287,7 +275,6 @@ animals = животные
 Stunts = Трюки
 Medium = Средний
 The game takes up to 2,350 map markers. Where they would run out, markers combine from further apart. = Игра принимает до 2350 меток на карте. Если их не хватает, объединяются и более далёкие метки.
-The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = Игра принимает до 3100 меток на карте, поэтому объединять приходится меньше. Дополнение мода меняет предел игры в памяти во время её запуска. Экспериментально: проверено только в коротких сессиях, возможен вылет. Этот переключатель отдельный для каждого лаунчера.
 How far the circles of tours and "Show on map" reach around an entry. Whole subcategories have markers only. = Насколько велики круги туров и «Показать на карте» вокруг записи. У целых подкатегорий есть только метки.
 Only the markers, no circles around them. = Только метки, без кругов вокруг них.
 Combine Distance = Расстояние объединения
@@ -370,3 +357,37 @@ Show the Code on the Map: Controller = Показать код на карте: 
 On the map: shows the code of a safe on its marker card, and hides it again. = На карте: показывает код сейфа на карточке метки и снова скрывает его.
 Sort entries = Сортировка записей
 Groups on and off = Группы вкл. и выкл.
+Other = Другое
+Completionist = Полное прохождение
+Icon Colors = Цвета значков
+Clear = Очистить
+Progress = Прогресс
+Changed = Изменено
+Ask Before Marking = Спрашивать перед отметкой
+Marking by hand asks "Mark as collected?" once more, in the menu and on the map. = При отметке вручную появляется вопрос «Отметить как собранное?», в меню и на карте.
+One press marks the entry. Removing a mark still asks. = Одно нажатие отмечает запись. При снятии отметки вопрос остаётся.
+Later Missables = Пропускаемые следующих глав
+Entries per Subcategory = Записей в подкатегории
+Map Rows = Строки на карте
+The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. = Игра принимает до 3100 меток на карте, поэтому объединять приходится меньше. Дополнение мода меняет предел игры в памяти во время её запуска.
+Distance Units = Единицы расстояния
+The units of every distance the mod shows: in the menu, on marker cards, in messages and in the Progress Box. = Единицы для всех расстояний, которые показывает мод: в меню, на карточках меток, в сообщениях и на панели прогресса.
+As set in the game's own settings. = Как в настройках самой игры.
+Metric = Метрические
+Metres and kilometres. = Метры и километры.
+Imperial = Имперские
+Feet and miles. = Футы и мили.
+Message Position = Место сообщений
+Where the mod's messages appear on the screen. The missables warning has its own place. = Где на экране появляются сообщения мода. У предупреждения о пропускаемых своё место.
+Bottom left = Внизу слева
+Menu = Меню
+Entry pages = Страницы записей
+Messages = Сообщения
+On screen = На экране
+Your selection = Ваш выбор
+Minimap = Мини-карта
+Markers = Метки
+Advanced = Дополнительно
+Turn off = Выключить
+Turn on = Включить
+Back to default = Вернуть по умолчанию

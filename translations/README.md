@@ -19,10 +19,10 @@ The texts of the mod are in plain text files, one folder for each language. You 
 | File | Texts | Contents |
 | :--- | ---: | :--- |
 | **Changes with most updates** | | |
-| `messages.txt` | 77 | Messages on the screen while you play. |
-| `settings.txt` | 309 | The settings with their explanations, and the shortcuts. |
-| `missables.txt` | 571 | The Missables category: what can be missed, until when and why. |
-| `menu.txt` | 623 | Buttons, headings, counters and other short texts of the menu and the map. |
+| `messages.txt` | 83 | Messages on the screen while you play. |
+| `settings.txt` | 330 | The settings with their explanations, and the shortcuts. |
+| `missables.txt` | 600 | The Missables category: what can be missed, until when and why. |
+| `menu.txt` | 630 | Buttons, headings, counters and other short texts of the menu and the map. |
 | `lists.txt` | 390 | Names and explanations of the categories and subcategories, and the trophies. |
 | **Rarely changes** | | |
 | `notes.txt` | 195 | Short notes on single entries, such as opening hours. |
@@ -31,7 +31,7 @@ The texts of the mod are in plain text files, one folder for each language. You 
 | `clues-cards.txt` | 316 | Clues: where the trading cards are. |
 | `clues-vehicles.txt` | 139 | Descriptions of the special vehicles and weapons, and where they are. |
 | `clues-collectibles.txt` | 313 | Clues: art, meteorites, flamingos, doubloons, jumps and similar. |
-| `clues-other.txt` | 343 | Clues: crates, safes, stores, books, garages and everything else. |
+| `clues-other.txt` | 344 | Clues: crates, safes, stores, books, garages and everything else. |
 | `clues-finds.txt` | 1,302 | Clues: random events, secrets, cheats, yellow loot boxes and hidden packages. |
 | `unsure.txt` | 36 | Texts that may not be used any more. Leave these for last. |
 <!-- end -->
@@ -43,11 +43,11 @@ Updated with each version of the mod.
 <!-- languages -->
 | Language | Folder | Files that change with most updates | Files that rarely change |
 | :--- | :--- | ---: | ---: |
-| Deutsch | `de` | 1,958 of 1,970 | 842 of 3,555 |
-| Español | `es` | 1,958 of 1,970 | 841 of 3,555 |
-| Português (BR) | `pt` | 1,959 of 1,970 | 842 of 3,555 |
-| Română | `ro` | 1,958 of 1,970 | 841 of 3,555 |
-| Русский | `ru` | 1,966 of 1,970 | 2,297 of 3,555 |
+| Deutsch | `de` | 2,021 of 2,033 | 845 of 3,556 |
+| Español | `es` | 2,021 of 2,033 | 844 of 3,556 |
+| Português (BR) | `pt` | 2,022 of 2,033 | 845 of 3,556 |
+| Română | `ro` | 2,021 of 2,033 | 844 of 3,556 |
+| Русский | `ru` | 2,029 of 2,033 | 2,298 of 3,556 |
 <!-- end -->
 
 ## Names from the game

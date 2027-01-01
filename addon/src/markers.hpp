@@ -17,6 +17,7 @@
 #include "game_map.hpp"
 #include "label.hpp"
 #include "pictures.hpp"
+#include "safe.hpp"
 #include "zoom.hpp"
 
 namespace addon::markers {
@@ -113,9 +114,12 @@ inline bool g_forget = false;          // the script wants nothing any more: wha
 inline std::atomic<bool> g_quit{false};
 inline HANDLE g_thread = nullptr, g_wake = nullptr;
 
+inline std::atomic<bool> g_gone{false}; // the thread below ended with a fault: nothing of this is touched any more
+inline safe::Owner g_owner;
+
 struct Lock {
-    Lock() noexcept { AcquireSRWLockExclusive(&g_lock); }
-    ~Lock() { ReleaseSRWLockExclusive(&g_lock); }
+    Lock() noexcept { AcquireSRWLockExclusive(&g_lock); g_owner.mine(); }
+    ~Lock() { g_owner.nobody(); ReleaseSRWLockExclusive(&g_lock); }
     Lock(const Lock&) = delete;
     Lock& operator=(const Lock&) = delete;
 };
@@ -744,7 +748,16 @@ inline void adopt() noexcept
     g_tell_state = true;
 }
 
-inline DWORD WINAPI worker(void*)
+inline void worker_gone()
+{
+    g_tell_state = true; // the next tick says why
+    g_gone = true;
+    if (g_owner.is_me()) {
+        g_owner.nobody();
+        ReleaseSRWLockExclusive(&g_lock);
+    }
+}
+inline DWORD worker(void*)
 {
     std::uint64_t looked = 0;
     while (!g_quit.load()) {
@@ -935,7 +948,7 @@ inline void go(std::uint64_t base, std::string_view p)
     if (!g_wake)
         g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     if (!g_thread && g_wake)
-        g_thread = CreateThread(nullptr, 0, worker, nullptr, 0, nullptr);
+        g_thread = CreateThread(nullptr, 0, safe::thread<safe::markers, worker, worker_gone>, nullptr, 0, nullptr);
     if (g_thread)
         SetEvent(g_wake);
     else {
@@ -1044,6 +1057,11 @@ inline void goal(std::string_view p)
 template <class Tell, class Log> void tick(Tell&& tell, Log&& log)
 {
     g_ticked = GetTickCount64();
+    if (g_gone.load()) {
+        if (std::exchange(g_tell_state, false)) // the script asked again
+            tell("leonida_collectibles:pins_state", "{\"on\":false,\"why\":\"the add-on's part for the map stopped because of an error\"}");
+        return;
+    }
     if (!g_thread && !g_tell_state && g_shapes.empty())
         return;
     std::string state, line, picture;
@@ -1091,7 +1109,8 @@ inline void shut() noexcept
         CloseHandle(g_thread);
         g_thread = nullptr;
     }
-    off();
+    if (!g_gone.load())
+        off();
 }
 
 } // namespace addon::markers

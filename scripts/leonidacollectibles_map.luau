@@ -5,6 +5,7 @@
 local view = require("leonidacollectibles_mapview")
 local texts = require("leonidacollectibles_texts")
 local layer = require("leonidacollectibles_layer")
+local STAY = require("leonidacollectibles_stay")
 texts.serve() -- and it keeps the long texts
 
 local function tell(i, value)
@@ -26,7 +27,15 @@ vise.events.on("leonidacollectibles_map_ask", function()
 end)
 
 local due = 0
-vise.on_tick(function(dt)
+local times = 0
+local function told(why, left)
+    times += 1
+    if times > 5 then -- it may come back with every picture
+        return
+    end
+    vise.log("leonidacollectibles: map: " .. (if left ~= nil then "too much work at once, " .. left .. " more times possible: " else "") .. tostring(why))
+end
+local step = STAY.over(6, function(dt)
     view.learn(tell_bit)
     texts.warm(dt) -- one file a tick: loading them all at the first question took 30 ms
     if view.checked then
@@ -41,7 +50,12 @@ vise.on_tick(function(dt)
     if view.base ~= nil then
         vise.events.emit("leonidacollectibles_map_here", true)
     end
-end)
+end, told)
+for n = 1, 6 do
+    vise.on_tick(function(dt)
+        step(n, dt)
+    end)
+end
 
 local broken = false
 local function look()
@@ -59,9 +73,14 @@ local function look()
         vise.events.emit("leonidacollectibles_map_here", false)
     end
 end
-vise.ui.on_hud(function()
+local show = STAY.over(6, function()
     layer.run(look) -- draws nothing, but must not run twice where VISE asks two layers
-end)
+end, told)
+for n = 1, 6 do
+    vise.ui.on_hud(function()
+        show(n)
+    end)
+end
 
 vise.on_unload(function()
     vise.events.emit("leonidacollectibles_map_here", false)

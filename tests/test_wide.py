@@ -33,7 +33,7 @@ FONTS = [Font('C:/Windows/Fonts/' + f) for f in ('segoeui.ttf', 'seguisb.ttf', '
 def pat(p):
     out, i = '', 0
     while i < len(p):
-        if p[i] == '%': i += 1; out += {'s': r'\s', 'S': r'\S', 'd': r'\d', 'D': r'\D', 'w': 'A-Za-z0-9' if out.rfind('[') > out.rfind(']') else '[A-Za-z0-9]', 'a': 'A-Za-z' if out.rfind('[') > out.rfind(']') else '[A-Za-z]', 'p': r'!-/:-@\[-`{-~', 'x': '[0-9A-Fa-f]'}.get(p[i], re.escape(p[i]))
+        if p[i] == '%': i += 1; out += {'s': r'\s', 'S': r'\S', 'd': r'\d', 'D': r'\D', 'w': 'A-Za-z0-9' if out.rfind('[') > out.rfind(']') else '[A-Za-z0-9]', 'a': 'A-Za-z' if out.rfind('[') > out.rfind(']') else '[A-Za-z]', 'p': r'!-/:-@\[-`{-~', 'l': 'a-z' if out.rfind('[') > out.rfind(']') else '[a-z]', 'c': r'\x00-\x1f\x7f' if out.rfind('[') > out.rfind(']') else r'[\x00-\x1f\x7f]', 'x': '[0-9A-Fa-f]'}.get(p[i], re.escape(p[i]))
         else: out += '\\|' if p[i] == '|' else p[i]
         i += 1
     return re.compile(out)
@@ -129,7 +129,7 @@ def load_texts(): TX or TX.append(load('leonidacollectibles_texts')); return TX[
 def settings():   # the real ones, out of the main script
     t = (HERE.parent / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8'); t = 'local SETTINGS = {' + t.split('local SETTINGS: { any } = {')[1].split('\n}\ndo\n')[0] + '\n}\nreturn SETTINGS'
     G = base(); G.update(LOOK=T(choices=T([T([n, n.capitalize()]) for n in ('vice', 'tide', 'dusk', 'paper', 'night', 'ember')])), SPEAK=T(choices=lambda t: (t.set(3, T(["es", "Español"])), t.set(4, T(["de", "Deutsch"])), t)[-1])); s = one(Lua(G).run(t, 'settings')); m = (LIB / 'leonidacollectibles_merge.luau').read_text(encoding='utf-8').split('-- For a new set of markers')[0].replace(': { any }', '') + 'return merge'; one(Lua(base()).run(m, 'merge')).get('add')(s); return s
-NAMED = [('Menu Guide', dict(legend=True, fixed=True, icon='discover')), ('Menu Categories', dict(cat='x-pages', fixed=True)), ('Icon Colours', dict(page='Icon Colours', fixed=True)), ('Sessions', dict(page='Sessions', fixed=True)), ('Everything for 100%', dict(action='all')), ('Clear the Map', dict(action='clear')), ('Restore Last Selection', dict(action='restore')),
+NAMED = [('Menu Guide', dict(legend=True, fixed=True, icon='discover')), ('Menu Categories', dict(cat='x-pages', fixed=True)), ('Icon Colors', dict(page='Icon Colors', fixed=True)), ('Setup', dict(action='setup')), ('Combined Subcategories', dict(page='Combined Subcategories', fixed=True)), ('Check for Updates', dict(action='newest')), ('Leonida Collectibles', dict(fixed=True, version='1.5.1')), ('Fluxer', dict(action='fluxer')), ('Sessions', dict(page='Sessions', fixed=True)), ('Everything for 100%', dict(action='all')), ('Clear the Map', dict(action='clear')), ('Restore Last Selection', dict(action='restore')),
     ('Reset Settings', dict(action='reset')), ('Based on Save Garage', dict(fixed=True)), ('Based on CompletionistVI', dict(fixed=True)), ('Report a Problem', dict(action='report', notes=T([T(['i', 'How it works', 'Press the button here.'])])))]
 class Menu:
     how = 'near'
@@ -306,8 +306,9 @@ def test_goes_there():   # Needed to complete: Right goes into it, Enter to the 
         m.press('down'); assert R.get('at') == 2 and 'Go to entry' in m.texts(); m.inside(); m.press('accept'); t = ' '.join(m.texts()); m.inside(); assert m.picked() is to and m.cat is to.get('cat') and 'Back to' in t and s.get('name').split()[0] in t and m.filter == (3 if got else 1), t
         m.press('down', 'up'); assert m.picked() is to; m.press('back'); assert m.picked() is s and (m.page, m.line, m.spot) == at and R.get('on') is True and R.get('at') == 2 and m.filter == 1 and m.wide.get('back') is None; m.inside()
         m.press('left'); assert R.get('on') is False and m.at == 'spot'; m.press('left'); assert m.at == 'line'
-    m = leads(Menu()); to = m.lists.get('gym').get('spots').get(3); m.hosted.set('goes', lambda s: T([to])); jobs(m, 'gang', 'Gang Operations', {}, 2); m.press('right', 'accept'); assert m.wide.get('back') is not None
-    m.press('left', 'down'); assert m.wide.get('back') is None and 'Back to' not in ' '.join(m.texts())   # another subcategory: forgotten
+    m = leads(Menu()); to = m.lists.get('gym').get('spots').get(3); m.hosted.set('goes', lambda s: T([to])); jobs(m, 'gang', 'Gang Operations', {}, 2); s = m.picked(); m.press('right', 'right'); assert m.wide.get('back') is not None and m.picked() is to   # right opens it too, and left leads back
+    m.press('left'); assert m.picked() is s and m.wide.get('back') is None; m.press('accept'); assert m.picked() is to
+    m.press('down', 'left', 'down'); assert m.wide.get('back') is None and 'Back to' not in ' '.join(m.texts())   # another subcategory: forgotten
     m = leads(Menu()); m.hosted.set('goes', lambda s: T([False, False])); jobs(m, 'gang', 'Gang Operations', {}, 2); m.press('right'); assert not m.wide.get('ref').get('on')   # nothing to go to
 def test_animals_there():   # a hunting area: who lives there, once the looking is done, and Enter goes to one
     m = leads(Menu()); gym = m.lists.get('gym'); all_ = vals(gym.get('spots')); n = [0]; m.press('tab_right', 'tab_right', 'down', 'down', 'accept', 'accept', 'down'); m.cat.set('id', 'hunting')
@@ -552,23 +553,20 @@ def test_everything_fits():
             for _ in range(3 if size[0] > 1920 else 9): m.press('down'); m.inside(); n += 1
             m.press('accept'); m.inside(); m.press('down', 'down', 'down'); m.inside(); (m.at == 'spot' and m.press('back')); m.press('tab_right')
     print('     ', n, 'pictures of the menu checked')
-def about_menu(lang=lambda x: x, action='newest', state=None, **k):
+def about_menu(lang=lambda x: x, added=True, **k):
     m = Menu(lang=lang, **k); m.press('tab_left'); i = m.page; assert m.pages.get(i).get('name') == 'Settings'; _ = next(i for i in range(1, m.pages.n() + 1) if m.pages.get(i).get('name') == 'Settings'); v = m.pages.get(i).get('lines')
-    q = v.get(1); [q.set(k_, v_) for k_, v_ in dict(value='', hint='What the signs mean.', version='1.2.0', action=action, state=state).items()]; m.press('up', 'accept'); return m   # Help & About is the last group, the guide its first line
-def test_signs():   # every sign with its text, none cut and none under the version, in every language; the button only where the add-on can
+    q = v.get(1); [q.set(k_, v_) for k_, v_ in dict(value='', hint='What the signs mean.', version='1.2.0', added=added).items()]; m.press('up', 'accept'); return m   # Help & About is the last group, the guide its first line
+def test_signs():   # every sign with its text, none cut and none under the version, in every language, with the add-on and without
     src = (LIB / 'leonidacollectibles_wide.luau').read_text(encoding='utf-8'); part = src[src.index('local SIGNS'):src.index('function P.legend_draw')]; n = part.count('\n    { "'); assert n == 8
     for code in ('en', 'de', 'es', 'pt', 'ro'):
         words = {} if code == 'en' else TEXTS.language(code)
         for title, text in re.findall(r'"([^"]+)", "([^"]+)" \}', part): assert code == 'en' or title in words and text in words, (code, title, text)
         L = lambda t: words.get(t, t); m = about_menu(L); t = [a[2] for o, a in m.ops if o == 'draw_text_px']; at = {a[2]: a for o, a in m.ops if o == 'draw_text_px'}
         for title, _ in re.findall(r'"([^"]+)", "([^"]+)" \}', part): assert L(title) in t, (code, title)
-        last = L('Collected already, or no longer possible.'); low = max(a[1] for x, a in at.items() if x and last.startswith(x.rstrip('.'))); assert low + 18 <= at['Leonida Collectibles'][1] - 8, (code, low, at['Leonida Collectibles'][1])
-        assert L('Check for updates') in t and L('Version %s') % '1.2.0' in t
-        for state in (None, 'Looking for a newer version...', "Couldn't check for updates. Try again later.", 'You have the newest version.', 'Version 1.10.10 is out: run update.bat.'):
-            for act in ('newest', None):
-                n = about_menu(L, act, state and (L('Version %s is out: run update.bat.') % '1.10.10' if '1.10' in state else L(state))); assert not any(o == 'draw_text_px' and a[2].endswith('...') and a[2] != L('Looking for a newer version...') and a[0] > 1200 for o, a in n.ops), (code, state, act)
-    t = [a[2] for o, a in about_menu(action=None).ops if o == 'draw_text_px']; assert 'Check for updates' not in t and any(x.startswith('Looking for updates needs') for x in t)
-    t = [a[2] for o, a in about_menu(state='You have the newest version.').ops if o == 'draw_text_px']; assert 'You have the newest version.' in t
+        last = L('Collected already, or no longer possible.'); low = max(a[1] for x, a in at.items() if x and last.startswith(x.rstrip('.'))); foot = max(a[1] for o, a in m.ops if o == 'draw_text_px' and a[2] == 'LEONIDA'); assert low + 18 <= foot - 8, (code, low, foot)   # the logo next to the version
+        assert L('Version %s') % '1.2.0' in t and not any('add-on' in x for x in t)
+        n = about_menu(L, False); assert not any(o == 'draw_text_px' and a[2].endswith('...') and a[0] > 1200 for o, a in n.ops), code
+    t = [a[2] for o, a in about_menu(added=None).ops if o == 'draw_text_px']; assert any(x.startswith('Looking for updates needs') for x in t)
 def scale(size, german):   # 75, 100 and 125 %: the panel gets as large as asked for, in the middle, and nothing of any page is ever off the screen
     de = TEXTS.language('de'); n = 0
     for w, h in ((1920, 1080), (3840, 2160), (2560, 1080), (1280, 800), (1024, 768), (1080, 1920)):

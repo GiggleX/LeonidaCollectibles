@@ -7,6 +7,7 @@
 #include <cstring>
 
 #include "logic.hpp"
+#include "safe.hpp"
 
 namespace addon::clipboard {
 
@@ -41,7 +42,12 @@ inline bool put() noexcept
     return ok;
 }
 
-inline DWORD WINAPI run(void*)
+inline void gone() // Windows closes the clipboard with the thread
+{
+    g_busy = false;
+    g_done = -1;
+}
+inline DWORD run(void*)
 {
     const bool ok = put();
     g_busy = false;
@@ -58,7 +64,7 @@ inline bool copy(const char* link, std::size_t length) noexcept
         g_link[i] = static_cast<wchar_t>(link[i]); // plain ASCII, see link_in
     g_link[length] = L'\0';
     g_length = length;
-    const HANDLE thread = CreateThread(nullptr, 0, run, nullptr, 0, nullptr);
+    const HANDLE thread = CreateThread(nullptr, 0, safe::thread<safe::clipboard, run, gone>, nullptr, 0, nullptr);
     if (!thread) {
         g_busy = false;
         return false;

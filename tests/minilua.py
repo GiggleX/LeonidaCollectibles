@@ -47,7 +47,7 @@ def lex(src, name):
             t = m[0]
             if k == 'name' and t in KW: k = 'op'
             if k == 'num': t = int(t, 16) if t[:2] == '0x' else float(t) if set(t) & set('.e') else int(t)
-            if k == 'str': t = re.sub(r'\\(\d{1,3}|.)', lambda e: chr(int(e[1])) if e[1].isdigit() else {'n': '\n', 't': '\t'}.get(e[1], e[1]), t[1:-1])
+            if k == 'str': t = re.sub(r'\\(\d{1,3}|.)', lambda e: chr(int(e[1])) if e[1].isdigit() else {'n': '\n', 't': '\t', 'r': '\r'}.get(e[1], e[1]), t[1:-1])
             out.append((k, t, line))
         line += m[0].count('\n'); i = m.end()
     return out + [('eof', None, line)]

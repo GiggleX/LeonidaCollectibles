@@ -9,6 +9,7 @@
 #include <cstring>
 
 #include "logic.hpp"
+#include "safe.hpp"
 
 namespace addon::updates {
 
@@ -21,6 +22,7 @@ inline HANDLE g_wake = nullptr;
 // The version found last. `news` tells the script thread that there is an answer it has not passed on.
 inline SRWLOCK g_lock = SRWLOCK_INIT;
 inline char g_version[24] = "";
+inline char g_what[kMostNews + 1] = ""; // what is new in it, see news_in
 inline std::atomic<bool> g_news{false};
 // The check the player asks for.
 inline std::atomic<bool> g_asked{false}; // for the update thread
@@ -70,7 +72,10 @@ inline bool look_once(char* buffer, bool asked) noexcept
     const std::string_view version = version_in({buffer, length});
     if (version.empty() || (!asked && !g_on.load()))
         return false;
+    const std::string_view what = news_in({buffer, length});
     AcquireSRWLockExclusive(&g_lock);
+    std::memcpy(g_what, what.data(), what.size());
+    g_what[what.size()] = '\0';
     std::memcpy(g_version, version.data(), version.size());
     g_version[version.size()] = '\0';
     ReleaseSRWLockExclusive(&g_lock);
@@ -89,7 +94,14 @@ inline bool look(bool asked) noexcept
     return ok;
 }
 
-inline DWORD WINAPI run(void*)
+inline std::atomic<bool> g_gone{false}; // no more checks until the game is started again
+inline void gone()
+{
+    g_gone = true;
+    g_busy = false;
+    g_checked = -1;
+}
+inline DWORD run(void*)
 {
     std::uint64_t last = 0;
     for (;;) {
@@ -118,12 +130,14 @@ inline DWORD WINAPI run(void*)
 // Script thread. The thread is made the first time it is needed, and waits when there is nothing to do.
 inline bool start() noexcept
 {
+    if (g_gone.load())
+        return false;
     if (g_wake)
         return true;
     g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     if (!g_wake)
         return false;
-    if (const HANDLE thread = CreateThread(nullptr, 0, run, nullptr, 0, nullptr)) {
+    if (const HANDLE thread = CreateThread(nullptr, 0, safe::thread<safe::updates, run, gone>, nullptr, 0, nullptr)) {
         SetThreadPriority(thread, THREAD_PRIORITY_BELOW_NORMAL);
         CloseHandle(thread);
         return true;
@@ -179,6 +193,12 @@ inline bool found(char (&out)[24]) noexcept
     std::memcpy(out, g_version, sizeof(out));
     ReleaseSRWLockShared(&g_lock);
     return out[0] != '\0';
+}
+inline void what_is_new(char (&out)[kMostNews + 1]) noexcept
+{
+    AcquireSRWLockShared(&g_lock);
+    std::memcpy(out, g_what, sizeof(out));
+    ReleaseSRWLockShared(&g_lock);
 }
 
 } // namespace addon::updates

@@ -12,7 +12,7 @@ local saves = { cur = nil, active = false, fresh = false } -- fresh: a new game 
 local ACTIVE, HEADERS, ONE, SLOTS = 0x78B4880, 0x78B4AD0, 0x138, 16
 local SETTLE = 6 -- seconds after a write before its header counts as final
 
-local host = nil -- log, keep_lines, get (all lines of a key), pack(ids, skip): the ticks there are now as text, known(ids): the list pack() goes by, unsure (ticked since the last save), load
+local host = nil -- log, keep_lines, get (all lines of a key), pack(ids, skip): the ticks there are now as text, known(ids): the list pack() goes by, unsure (ticked since the last save), load, picked(slot, own), saved(slot)
 local ids = {} -- every id ever ticked; only grows, so the saves can name them by number
 local kept = {} -- slot -> { print, ticks, at: the progress when it was saved, in percent, or nil }
 local seen, writes, changed = nil, nil, {}
@@ -20,6 +20,7 @@ local since_write, name_was, loading, calm = nil, nil, false, 0
 local LESS = 0.02 -- percent: progress is kept with two decimals
 local DOUBT = 5 -- seconds a reading that would drop ticks has to stay the same
 local doubt, asked_for, was_at, tidy = 0, false, nil, false -- asked_for: the game said it is loading a save
+local came, came_at = nil, nil -- the slot that was loaded, until its ticks are there, and the count of writes then
 
 -- The ticks there are now, without those in skip, as text: a bit for each id in ids, four of them in a character.
 local function pack(skip)
@@ -141,6 +142,7 @@ local function loaded(slot, why, now)
             saves.cur = nil
         else
             put(slot, print, "", now)
+            host.picked(slot, false)
         end
         return
     end
@@ -148,6 +150,7 @@ local function loaded(slot, why, now)
         host.load(nil) -- the shared list, as from before this save was known
         host.log("save " .. slot .. " (" .. why .. ", " .. print .. ") is new here: it starts with the shared ticks")
         saves.changed()
+        host.picked(slot, true)
         return
     end
     k.at = k.at or now
@@ -158,6 +161,7 @@ local function loaded(slot, why, now)
     end
     host.load(ticks)
     host.log("save " .. slot .. " (" .. why .. ", " .. print .. ")" .. (k.print == print and "" or ", saved again without the mod or seen differently, was " .. k.print) .. ": " .. n .. " ticks")
+    host.picked(slot, true)
 end
 
 local function written(slot, how, now)
@@ -165,6 +169,7 @@ local function written(slot, how, now)
     host.sure()
     local print = print_of(slot) or "?"
     host.log("saved to " .. slot .. " (" .. how .. ", " .. print .. "): ticks kept " .. tostring(put(slot, print, pack({}), now)))
+    host.saved(slot)
 end
 
 -- Twice a second on the tick, with the player in the world. fell: the game's own counts went down, so another save is loaded.
@@ -200,7 +205,15 @@ function saves.look(dt, base, fell)
         end
     end
     seen = now
-    if count > writes then
+    -- The game may count a write while it loads a save. The ticks are still those of the save before then: first the ticks of the loaded
+    -- one come, and only a write after that is one of its own. An autosave right after the load changes the name, so the first one counts.
+    local held = asked_for and loading and name ~= nil
+    if held then
+        if came_at == nil then
+            writes, came_at, changed = count, count, {}
+        end
+        came = count == came_at and name or came or name
+    elseif count > writes then
         writes, since_write = count, 0
     end
     if since_write ~= nil then
@@ -240,11 +253,12 @@ function saves.look(dt, base, fell)
         why = "loaded"
     end
     if why ~= nil then
+        local slot = held and came or name
         calm = calm + dt -- a write tells itself a moment later than the name
-        doubt = other(name, at) and doubt + dt or 0
+        doubt = other(slot, at) and doubt + dt or 0
         if calm >= 2 and (doubt == 0 or doubt >= DOUBT) then
             calm, doubt, loading, name_was, was_at = 0, 0, false, name, at
-            loaded(name, why, at)
+            loaded(slot, why, at)
             asked_for, was_at = false, at or saves.fresh and 0 or nil
         end
     else
@@ -258,7 +272,7 @@ function saves.wait_load()
         if not loading then
             host.log("the game is loading a save")
         end
-        loading, since_write, changed, asked_for = true, nil, {}, true
+        loading, since_write, changed, asked_for, came, came_at = true, nil, {}, true, nil, nil
         return true
     end
     return false

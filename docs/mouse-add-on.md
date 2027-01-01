@@ -50,9 +50,9 @@ You do not need to turn off your antivirus to use the mod. If you want to check 
 
 ## Network access
 
-While **Settings > Help & About > Update Notice** is on, the add-on asks GitHub for the number of the newest version when the game starts and every 30 minutes. It sends no information about you, and it does not download or install anything. As with any website, GitHub sees your IP address.
+While **Settings > Help & About > Update Notice** is on, the add-on asks GitHub for the number of the newest version and a short line on what is new when the game starts and every 30 minutes. It sends no information about you, and it does not download or install anything. As with any website, GitHub sees your IP address.
 
-With **Update Notice** off, the add-on only goes online when you select the update check in the **Menu Guide**.
+With **Update Notice** off, the add-on only goes online when you select **Settings > Help & About > Check for Updates**.
 
 ## Clipboard
 

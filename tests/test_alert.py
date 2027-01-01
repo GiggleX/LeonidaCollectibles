@@ -81,6 +81,23 @@ def test_again_when_next():   # closed three missions before: comes back once mo
         if a.w.m.get('alert'): got.append((a.w.m.get('alert').get('name'), a.w.m.get('alert').get('n'))); a.w.m.get('unwarn')()
         a.w.play(m[1]); [a.w.m.get('warn')(.5) for _ in range(200)]
     last = a.w.m.get('alert'); got.append((last.get('name'), last.get('n'))) if last else None; assert (g, 0) in got, (g, got)
+def test_seen_in_the_menu():   # the entry was open in the menu: the warning goes with the menu, and only then
+    def visit(a, sec, s=None, cards=False): [a.a.get('look')(0.05, s, cards) for _ in range(round(sec / 0.05))]; was = a.w.m.get('alert') is not None; a.a.get('left')(); return was, a.w.m.get('alert') is not None
+    a = Alert(); gate = a.w.m.get('alert').get('gate'); mine = vals(a.w.m.get('alert').get('spots')); other = next(x for x in vals(a.w.m.get('spots')) if x.get('gate') != gate)
+    assert visit(a, 5) == visit(a, 5, other) == visit(a, 0.1, mine[0]) == (True, True)   # nothing of it, another one, passed by
+    for _ in range(4): a.a.get('look')(0.1, mine[0], False); a.a.get('look')(0.1, other, False)
+    a.a.get('left')(); assert a.w.m.get('alert') is not None   # only passed, again and again
+    assert visit(a, 0.5, mine[-1]) == (True, False) and a.frame() is None
+    for _ in range(400): a.w.m.get('warn')(0.5)
+    b = a.w.m.get('alert'); assert b is None or b.get('gate') != gate or b.get('n') == 0   # not the same one again; another one still comes
+    a = Alert('compact'); assert visit(a, 0.5, None, True) == (True, False)
+    a = Alert(); [a.a.get('look')(0.05, vals(a.w.m.get('alert').get('spots'))[0], False) for _ in range(20)]; a.a.get('look')(0.05, None, False); a.a.get('left')(); assert a.w.m.get('alert') is None   # looked at, and then went on in the menu
+    got = []; a = next(x for x in (Alert(until=u) for u in ('Building a Life', "Donnie's Drop", 'Slam Dunk', 'Checking Out')) if x.w.m.get('alert') and x.w.m.get('alert').get('n') > 0); g = a.w.m.get('alert').get('name'); visit(a, 0.5, vals(a.w.m.get('alert').get('spots'))[0])
+    a.w.until(g); a.w.play()
+    for _ in range(400):
+        a.w.m.get('warn')(0.5)
+        if a.w.m.get('alert'): got.append((a.w.m.get('alert').get('name'), a.w.m.get('alert').get('n'))); a.w.m.get('unwarn')()
+    assert (g, 0) in got, (g, got)   # and once more when its mission is next
 def test_hidden_story():
     names = {m[1] for m in World().story}; a = Alert(story=False); a.frame(2); t = ' '.join(a.texts()); assert 'Something close' in t and not any(n in t for n in names if ' ' in n), t
 def test_simple():   # drawn straight into the game: few letters, no picture

@@ -1,6 +1,6 @@
 --!nonstrict
 -- The warning before something can no longer be collected. It stays on the screen until the player closes it, by holding what opens the menu; a short
--- press opens the menu at what the warning is about. What it says comes from leonidacollectibles_missed (missed.alert). Two styles, the player picks one:
+-- press opens the menu at what the warning is about. It also goes once the menu showed one of its entries and is closed again. What it says comes from leonidacollectibles_missed (missed.alert). Two styles, the player picks one:
 -- "detailed", one entry at a time with picture and guide, and "compact", a small strip whose details are in the menu.
 -- It rests in missions and cutscenes, and while the menu or the map is open. In plain Lua, for tests/test_alert.py.
 local NOTICE, LETTERS = require("leonidacollectibles_notice"), require("leonidacollectibles_letters")
@@ -16,6 +16,8 @@ alert.EVERY, alert.HOLD = EVERY, HOLD
 local host, missed = nil, nil
 local shown_at = -1e9 -- when it was last drawn
 local press, held = nil, 0
+local LOOK = 0.3 -- seconds an entry has to be there to count as seen, so that passing it in a list does not
+local looked = 0
 
 -- with: missed, set, L and F (for letters the font has), key (what opens the menu, and is that a controller), now (milliseconds), hidden,
 -- picture (id -> file, width, height), toggle (opens or closes the menu), open (is it open?), say (a word in the open menu), log.
@@ -50,6 +52,24 @@ function alert.close()
         if host.open() then
             host.say("Warning closed")
         end
+    end
+end
+
+-- On every tick of the open menu. s: the entry it shows, or nil. all: it is the page with everything that closes soon.
+function alert.look(dt, s, all)
+    local a = missed.alert
+    if a == nil or a.seen then
+        return
+    end
+    looked = (all or s ~= nil and table.find(a.spots, s) ~= nil) and looked + dt or 0
+    a.seen = looked >= LOOK
+end
+-- The menu closes: a warning whose entry was seen in it goes too.
+function alert.left()
+    looked = 0
+    if missed.alert ~= nil and missed.alert.seen then
+        host.log("missables: seen in the menu, the warning about " .. missed.alert.name .. " is closed")
+        missed.unwarn()
     end
 end
 

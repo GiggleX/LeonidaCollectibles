@@ -926,11 +926,7 @@ local function icons(on, with)
         say_once("icons on the open map", "only change after it closes")
     end
 end
-local me_x, me_y, me_free = nil, nil, false -- where the player is and whether no mission runs, as of the last tick
 function hover.icons_on_tick(with)
-    if with.me ~= nil then
-        me_x, me_y, me_free = with.me()
-    end
     if hover.later then
         with.show(with.set.icons ~= false)
         hover.hidden = with.set.icons == false
@@ -976,43 +972,6 @@ local function device(now, with)
         log(string.format("buttons on the open map: %d", V.buttons))
     end
     bits_was = V.buttons
-end
-
--- The player's own icon lies over ours, as in a shop: the game selects that one then, and ours would have no card. Ours counts all the same when
--- the selected marker hangs on somebody (no fixed point, as shops and places are), is where the player stands, no mission runs, and ours is on
--- that spot as well. Only the card comes: the name the game shows stays.
-local ON_IT, SAME_SPOT = 2, 8 -- metres: between the selected marker and the player, and between the player and ours
-local under_id, under_row, told_under = 0, nil, 0
-local function under_player(with)
-    if V.pick == 0 or me_x == nil or not me_free then
-        return nil
-    end
-    local pins = with.pins
-    if under_id ~= V.pick then
-        under_id, under_row = V.pick, nil
-        local x, y, point, style = VIEW.marker(V.pick)
-        local off = x ~= nil and math.sqrt((x - me_x) ^ 2 + (y - me_y) ^ 2) or nil
-        if off ~= nil and not point and off <= ON_IT then
-            local best = SAME_SPOT
-            for i = 1, pins.n do
-                local dx, dy = buffer.readf32(pins.xy, i * 8 - 8) - me_x, buffer.readf32(pins.xy, i * 8 - 4) - me_y
-                local d = math.sqrt(dx * dx + dy * dy)
-                if d <= best then
-                    best, under_row = d, pins.id(i)
-                end
-            end
-        end
-        if told_under < 6 and (off == nil or off <= 30) then
-            told_under = told_under + 1
-            log(string.format("a marker of the game is selected: %d, %s, %s m from the player, style %d, ours below: %s", V.pick, off == nil and "can't be read" or point and "a fixed point" or "on somebody",
-                off ~= nil and string.format("%.1f", off) or "?", style or 0, tostring(under_row)))
-        end
-    end
-    local p = under_row ~= nil and (with.at or pins.at)(under_row) or nil
-    if p and (p.x - me_x) ^ 2 + (p.y - me_y) ^ 2 <= SAME_SPOT ^ 2 then
-        return p
-    end
-    return nil
 end
 
 -- Every drawn frame. with: set, found, pins, L, where, show, quiet, colour.
@@ -1159,7 +1118,7 @@ local function frame(with)
         icons_was, icons_pad_was = true, true
         pad_since, pad_ready = nil, false
         key_was = true -- a key that is still down when the map opens does nothing
-        bits_was, under_id = nil, 0
+        bits_was = nil
         goal_was, click_was, click_on = true, true, 0
         return
     end
@@ -1255,7 +1214,7 @@ local function frame(with)
         names[p.words] = true
     end
     local at_goal = p == nil and hover.sees and V.pick ~= nil and under_goal(with) or nil
-    p = p or at_goal or hover.sees and under_player(with) or nil
+    p = p or at_goal
     if last ~= nil and last.words ~= nil then
         names[last.words] = true -- the box may still be there
     end
@@ -1305,9 +1264,9 @@ local function frame(with)
     elseif pressed and p ~= nil and ring_of(p, with) ~= nil then
         hover.off[ring_of(p, with)] = not hover.off[ring_of(p, with)] or nil -- once more: rather not
     elseif pressed and p ~= nil and p.spot ~= nil and with.mark ~= nil and with.mark(p.spot) ~= "auto" and with.mark(p.spot) ~= "none" then
-        if asking == p then
-            asking = nil
-            local on = not with.found[p.spot[1] or p.spot.id]
+        local on = not with.found[p.spot[1] or p.spot.id]
+        if asking == p or on and with.set.ask == false then
+            asking, jump = nil, nil
             with.tick(p.spot, on)
             kept = {} -- the counts on them are old now
             if on and p.group ~= nil then

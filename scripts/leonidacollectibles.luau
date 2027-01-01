@@ -23,7 +23,7 @@ local PAGES: { any } = require("leonidacollectibles_lines")
 vise.wait(0)
 local parts: any = { trophies = require("leonidacollectibles_trophies"), session = require("leonidacollectibles_session"),
 	search = require("leonidacollectibles_search"), box = require("leonidacollectibles_box"),
-	sort = require("leonidacollectibles_sort"), hover = require("leonidacollectibles_hover"), free = require("leonidacollectibles_free"), first = require("leonidacollectibles_first"), alert = require("leonidacollectibles_alert"), warning = require("leonidacollectibles_warning"), sets = require("leonidacollectibles_sets"), saves = require("leonidacollectibles_saves"),
+	sort = require("leonidacollectibles_sort"), hover = require("leonidacollectibles_hover"), free = require("leonidacollectibles_free"), first = require("leonidacollectibles_first"), alert = require("leonidacollectibles_alert"), warning = require("leonidacollectibles_warning"), sets = require("leonidacollectibles_sets"), saves = require("leonidacollectibles_saves"), mapsets = require("leonidacollectibles_mapsets"),
 	units = require("leonidacollectibles_units"), colours = require("leonidacollectibles_colours"), hex = require("leonidacollectibles_hex"), added = require("leonidacollectibles_added"), missed = require("leonidacollectibles_missed"), notice = require("leonidacollectibles_notice"),
 	clothes = require("leonidacollectibles_clothes"), pages = require("leonidacollectibles_pages"),
 	linked = require("leonidacollectibles_linked"), whole = require("leonidacollectibles_whole"), pack = require("leonidacollectibles_pack"), missions = require("leonidacollectibles_missions"),
@@ -70,12 +70,14 @@ local SETTINGS: { any } = {
 	{ id = "also", name = "Also Nearby", start = false, choices = { { true, "On", "In the menu, the page of an entry also lists the entries closest to it." }, { false, "Off", "In the menu, the page of an entry only shows that entry." } } },
 	{ id = "manual", name = "Manually Mark as Collected", start = false, choices = { { false, "Where needed", "Entries that are surely marked automatically can't be marked by you: a wrong one would hide what is still missing. If one of them isn't marked, please send a report: Report a Problem, further down. What you already marked stays." },
 		{ true, "Everything", "You can mark every entry yourself, also those that are marked automatically." } } },
+	{ id = "ask", name = "Ask Before Marking", start = true, choices = { { true, "On", "Marking by hand asks \"Mark as collected?\" once more, in the menu and on the map." },
+		{ false, "Off", "One press marks the entry. Removing a mark still asks." } } },
 	{ id = "missables", name = "Missables", start = true, choices = { { true, "On", "The Missables category, and messages before something closes for good." },
 		{ false, "Off", "No category and no messages. The mod still follows them, so all is up to date when you turn this on again." } } },
-	{ id = "warn", name = "Missables: Warning", start = 0, hint = "Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. It can come too early or too late, and we are working on making it more accurate.",
+	{ id = "warn", name = "Missables: Warning", short = "Warning", start = 0, hint = "Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. It can come too early or too late, and we are working on making it more accurate.",
 		choices = { { 0, "Off" }, { 1, "1 mission" }, { 2, "2 missions" }, { 3, "3 missions" }, { 5, "5 missions" }, { 8, "8 missions" } } },
-	{ id = "warn_style", name = "Missables: Warning Style", start = "detailed", choices = { { "detailed", "Detailed", "One entry at a time, with picture and guide." }, { "compact", "Compact", "A small strip. The menu key opens the details." } } },
-	{ id = "later", name = "Missables: Later Chapters", start = false, choices = { { false, "Hidden", "The Missables category only shows chapters you have reached." },
+	{ id = "warn_style", name = "Missables: Warning Style", short = "Warning Style", start = "detailed", choices = { { "detailed", "Detailed", "One entry at a time, with picture and guide." }, { "compact", "Compact", "A small strip. The menu key opens the details." } } },
+	{ id = "later", name = "Later Missables", start = false, choices = { { false, "Hidden", "The Missables category only shows chapters you have reached." },
 		{ true, "Shown", "The Missables category shows every chapter. This gives away parts of the story." } } },
 	{ id = "complete", name = "Completionist Mode", start = true, hint = "Counts everything there is, in gold. Off: only what 100% needs, in green.", choices = { { true, "On" }, { false, "Off" } } },
 	{ id = "hide_extras", name = "Hide Completionist", start = false, hint = "Hides the subcategories that only count for completionists. Extras stay. Only works with Completionist Mode off.", choices = { { false, "Off" }, { true, "On" } } },
@@ -104,15 +106,15 @@ local SETTINGS: { any } = {
 		{ false, "Off", "When the entry at your waypoint is collected, the route ends. You pick the next one yourself." } } },
 	{ id = "tour", name = "Tour Length", start = 10, hint = "A tour leads you past the closest entries of one kind, one after the other. This is how many stops it has.",
 		choices = { { 5, "5 stops" }, { 10, "10 stops" }, { 15, "15 stops" }, { 20, "20 stops" } } },
-	{ id = "shown", name = "Entries on the Map", start = 999, hint = "\"Show on map\" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one.",
+	{ id = "shown", name = "Entries per Subcategory", start = 999, hint = "\"Show on map\" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one.",
 		choices = { { 12, "12 entries" }, { 24, "24 entries" }, { 48, "48 entries" }, { 999, "All of them" } } },
-	{ id = "rows", name = "Subcategories Show In", start = "both", choices = {
+	{ id = "rows", name = "Map Rows", start = "both", choices = {
 		{ "story", "Story row", "Your subcategories show on the map as it opens, in the game's Story row." },
 		{ "both", "Story + own row", "A Collectibles row too, with a line for each subcategory. If the map flickers, go back to Story row." },
 		{ "own", "Own row only", "On trial: your subcategories only show in a Collectibles row of the map. If the map flickers, go back to Story row." } } },
-	{ id = "limit", name = "Higher Map Marker Limit (experimental)", start = false, choices = {
+	{ id = "limit", name = "Higher Map Marker Limit", start = false, risk = "Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher.", choices = {
 		{ false, "Off", "The game takes up to 2,350 map markers. Where they would run out, markers combine from further apart." },
-		{ true, "On", "The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher." } } },
+		{ true, "On", "The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts." } } },
 	{ id = "icons", name = "Markers on Map", start = true, hint = "The markers of your subcategories on the map. A key turns them on and off there. The minimap keeps them.",
 		choices = { { true, "On" }, { false, "Off" } } },
 	{ id = "icons_key", name = "Markers on Map: Key", start = "J", hint = "Hides and shows your markers while the map is open.",
@@ -135,10 +137,14 @@ local SETTINGS: { any } = {
 		choices = { { "off", "Off" }, { "top", "Top" }, { "top_left", "Top left" }, { "top_right", "Top right" }, { "bottom_right", "Bottom right" } } },
 	{ id = "order", name = "Sort Subcategories", start = "plain", hint = "The order of the subcategories in a category. Finished ones go last when the closest to done come first.",
 		choices = { { "plain", "Standard" }, { "done", "Closest to done" }, { "name", "Name" } } },
-	{ id = "theme", name = "Theme", start = "vice", hint = "The colours of this menu.", choices = LOOK.choices },
+	{ id = "theme", name = "Theme", start = "vice", hint = "The colors of this menu.", choices = LOOK.choices },
 	{ id = "glyphs", name = "Button Names", start = "auto", hint = "The names of the controller buttons in this menu.",
 		choices = { { "auto", "Automatic", "It follows the controller you use." },
 			{ "ps", "PlayStation" }, { "xbox", "Xbox" } } },
+	{ id = "units", name = "Distance Units", start = "auto", hint = "The units of every distance the mod shows: in the menu, on marker cards, in messages and in the Progress Box.",
+		choices = { { "auto", "Automatic", "As set in the game's own settings." }, { "metric", "Metric", "Metres and kilometres." }, { "imperial", "Imperial", "Feet and miles." } } },
+	{ id = "note_at", name = "Message Position", start = "top_right", hint = "Where the mod's messages appear on the screen. The missables warning has its own place.",
+		choices = { { "top_right", "Top right" }, { "top_left", "Top left" }, { "top", "Top" }, { "bottom_right", "Bottom right" }, { "bottom_left", "Bottom left" } } },
 	{ id = "lang", name = "Language", start = "auto", hint = "The language of this menu. Names are the game's own, if it has this language and its files could be read. Otherwise many stay in English. They change with the next start of the game.",
 		choices = SPEAK.choices({ { "auto", "Automatic (game language)" }, { "en", "English" } }) },
 }
@@ -150,7 +156,7 @@ do
 	table.sort(ids)
 	for _, id in ipairs(ids) do
 		table.insert(SETTINGS, { id = "colour_" .. id, name = id, start = parts.colours.start[id], list = id, choices = parts.colours.choices,
-			hint = "The colour of this subcategory's icons on the map. Collected ones stay grey." })
+			hint = "The color of this subcategory's icons on the map. Collected ones stay grey." })
 	end
 end
 parts.merge = require("leonidacollectibles_merge") :: any
@@ -448,6 +454,9 @@ local function change(s: any, by: number, value: any?) -- value: a colour that i
 		use_glyphs()
 	elseif s.id == "theme" then
 		LOOK.use(set.theme)
+	elseif s.id == "units" then
+		parts.ask_units()
+		parts.version += 1 -- the distances in an open list are old
 	end
 end
 
@@ -617,32 +626,66 @@ do
 	end
 end
 
--- Our additions: an error in one turns only that one off, not the whole mod.
-parts.off = {}
+-- An error in one part gives only that one a rest, not the whole mod: it is tried again after a while, each time later.
+parts.off, parts.falls = {}, {} -- name -> when it is tried again (ms); how often it fell
+function parts.rest(what: string, why: any, ended: boolean?) -- ended: it was too much work for one call
+	local n = (parts.falls[what] or 0) + 1
+	parts.falls[what] = n
+	local wait = if ended then 60 * n else ({ 5, 30, 120 })[n] or 300
+	parts.off[what] = vise.perf.now_ms() + wait * 1000
+	if n <= 5 then
+		log(string.format("%s stopped, tried again in %d s: %s", what, wait, tostring(why)))
+	end
+	if n == 2 then
+		parts.fell_news = true -- once may be chance
+	end
+end
 function parts.safe(what: string, f: any, ...: any): any
-	if parts.off[what] then
-		return nil
+	local off = parts.off[what]
+	if off then
+		if vise.perf.now_ms() < off then
+			return nil
+		end
+		parts.off[what] = nil
 	end
 	local ok, got = pcall(f, ...)
-	if not ok and string.find(tostring(got), "not enough memory", 1, true) ~= nil then
+	if ok then
+		return got
+	end
+	host.fell = host.fell or what -- before any call: after VISE's limit the next one ends all of this, and host.mend goes on from here
+	if string.find(tostring(got), "not enough memory", 1, true) ~= nil then
 		if parts.short_of == nil then
 			parts.short_of = what
 			log(what .. ": not enough memory for a moment")
 		end
-		return nil -- the next tick makes room: it goes on then
-	elseif not ok then
-		parts.off[what] = true
-		log(what .. " turned off: " .. tostring(got))
-		return nil
+	else -- without memory the next tick makes room: it goes on then
+		parts.rest(what, got)
 	end
-	return got
+	host.fell = nil
+	return nil
+end
+-- What the handlers at the end of this file tell: an error that no part took care of, or the work was too much for one call.
+host.mend = function(why: any, left: number?)
+	local what = host.fell or "the mod's work"
+	host.fell = nil
+	if left ~= nil then
+		log(string.format("too much work at once, %d more times possible", left))
+		parts.rest(what, why, true)
+	elseif parts.falls[what] == nil or string.find(tostring(why), "not enough memory", 1, true) == nil then
+		parts.falls[what] = (parts.falls[what] or 0) + 1
+		if parts.falls[what] <= 5 then
+			log(what .. ": " .. tostring(why))
+		end
+		parts.fell_news = parts.fell_news or parts.falls[what] == 2
+	end
 end
 parts.unsure = {} -- ticked by the game's count since the last save: gone when that save is loaded again
 local function save_ticks()
-	if parts.safe("saves", parts.saves.changed) == true then
-		parts.unsaved = nil
+	if parts.safe("marks of this save", parts.saves.changed) == true then
+		parts.unsaved, parts.late_marks = nil, nil
 		return
 	end
+	parts.late_marks = parts.off["marks of this save"] ~= nil -- they go to the shared list meanwhile, and to their save afterwards
 	local ids = {}
 	for id in parts.ticks.each(ticked) do
 		table.insert(ids, id)
@@ -859,13 +902,6 @@ local function distance(s: Spot): number
 	return math.sqrt((s.x - share.px) ^ 2 + (s.y - share.py) ^ 2)
 end
 
--- Where the player is, and whether no mission runs, for the cards on the map. An answer the game can't give counts as a mission.
-function parts.me(): (number?, number?, boolean)
-	local ok, flag = pcall(function()
-		return (vise :: any).gameui.mission_flag()
-	end)
-	return if share.has_pos then share.px else nil, share.py, ok and flag == false
-end
 -- How much higher or lower than the player it is, in words. nil: about the same, too far away to matter, or a height that is not certain.
 function parts.above(s: Spot): string?
 	if not share.has_pos or share.pz == nil or (s :: any).rough or s.nowhere or s.kept or s.cat.id == "bottle" or s.z == 0 or (s :: any).areas ~= nil or distance(s) >= 1000 then
@@ -1569,6 +1605,12 @@ if not PS5 then
 		end,
 		sure = function()
 			table.clear(parts.unsure)
+		end,
+		picked = function(slot: number, own: boolean)
+			parts.safe("subcategories of this save", parts.mapsets.loaded, slot, own)
+		end,
+		saved = function(slot: number)
+			parts.safe("subcategories of this save", parts.mapsets.written, slot)
 		end })
 end
 
@@ -1660,6 +1702,9 @@ local function read_one(l: any)
 			c = { 0, (parts.binds.text(l.set.id)), (parts.binds.hint(l.set.id)) }
 		end
 		l.value, l.hint = if c[1] == "hex" then set[l.set.id] else c[2], if by ~= nil then F("Already used by \"%s\". This one stays off until you pick another.", L(by)) else c[3] or l.set.hint
+		if l.set.risk ~= nil then -- the wide menu has a box for it
+			l.hint = L(l.hint) .. " " .. L(l.set.risk)
+		end
 		return
 	end
 	if l.action ~= nil then
@@ -1719,6 +1764,15 @@ local function read_line(l: any)
 	parts.whole.line(l)
 end
 
+function parts.sort_colours() -- by name, and last what puts them all back
+	table.sort(parts.colour_lines, function(a: any, b: any)
+		if (a.action ~= nil) ~= (b.action ~= nil) then
+			return b.action ~= nil
+		end
+		return a.name < b.name
+	end)
+end
+
 -- The first page: what still counts for 100%, the closest to done first.
 local next_page = { name = "What Next", lines = {} :: { any } }
 local pct_lines: { any } = {}
@@ -1759,7 +1813,8 @@ do
 		end
 	end
 	table.insert(lines, { name = "Reset Settings", hint = "Puts every setting and keybind back to default. What is marked as collected stays.", action = "reset" })
-	-- Read by install.ps1 -Update, leave it like this: name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.5.0"
+	-- install.ps1 -Update reads the version from the next line: leave its beginning like this
+	table.insert(lines, { name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.5.1", hint = "The version of the mod you have installed." })
 	table.insert(lines, { name = "Based on Save Garage", fixed = true, icon = "book", value = "",
 		hint = "Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM." })
 	table.insert(lines, { name = "Based on CompletionistVI", fixed = true, icon = "book", value = "", hint = "The menu and most of the data: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0." })
@@ -1769,9 +1824,9 @@ do
 		{ "i", "How it works", "Press the button here, then run report.bat. It puts copies into one zip, shows you what is in it, and opens the mod's page on GitHub. Nothing is sent by itself: you add the zip to your report there, or you don't." },
 		{ "!", "What becomes public", "Your newest save, vise.log, and the mod's own file with what you collected and your settings, if you leave them in. Your Windows name is taken out of the log.",
 			"Anyone can download the zip from GitHub and keep it, even if the report is deleted later. report.bat explains each file and lets you leave any of them out." } } })
-	table.sort(parts.colour_lines, function(a: any, b: any)
-		return a.name < b.name
-	end)
+	table.insert(keys, { name = "Reset Keybinds", hint = "Puts every keybind back to default. Your other settings stay.", action = "reset_keys" })
+	table.insert(parts.colour_lines, { name = "Reset Icon Colors", hint = "Puts every icon color back to default. Your other settings stay.", action = "reset_colors" })
+	parts.sort_colours()
 	parts.sessions = { name = "Sessions", lines = {} :: { any } }
 	parts.missed.page.about_it = "Missions, vehicles, weapons and clothing that you can only get for a limited time."
 	parts.trophies.page.about_it = "The game's trophies, and how far you are with each."
@@ -1779,7 +1834,7 @@ do
 	table.insert(PAGES, parts.clothes.page)
 	table.insert(PAGES, parts.trophies.page)
 	-- These have no tab: a line in the settings leads there.
-	for _, sub in ipairs({ { "Icon Colours", "art", "The colour of each subcategory's icons on the map.", parts.colour_lines },
+	for _, sub in ipairs({ { "Icon Colors", "art", "The color of each subcategory's icons on the map.", parts.colour_lines },
 		{ "Combined Subcategories", "map", "Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so.", parts.merge.lines }, { "Sessions", "clock", "What you collected and did in this session and in the ones before.", parts.sessions.lines },
 		{ "Map", "map", "What shows on the game's map.", map }, { "Keybinds", "gear", "The shortcuts of this mod, for keyboard and controller.", keys } } :: { any }) do
 		table.insert(PAGES, { name = sub[1], lines = sub[4], sub = true } :: any)
@@ -1792,9 +1847,10 @@ do
 			break
 		end
 	end
-	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.5.0", hint = "What the signs and colours in this menu mean, and which version this is." }
+	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.5.1", hint = "What the signs and colors in this menu mean, and which version this is." }
 	table.insert(lines, 1, parts.mouse.about)
 	parts.mouse.lines = lines
+	parts.mouse.ask = { name = "Check for Updates", hint = "Asks the mod's add-on to look on GitHub for a newer version now.", action = "newest" } -- only while the add-on is there
 	table.insert(PAGES, { name = "Settings", about_it = "How the mod looks, what it counts, and its keybinds.", lines = lines, binds = true } :: any)
 end
 
@@ -1984,9 +2040,7 @@ function parts.look_veil(ask: any)
 	end
 	if not parts.veil.away("wyman") and parts.wyman_colour ~= nil then
 		table.insert(parts.colour_lines, parts.wyman_colour)
-		table.sort(parts.colour_lines, function(a: any, b: any)
-			return a.name < b.name
-		end)
+		parts.sort_colours()
 	end
 	parts.folds.rest(nil)
 	recount()
@@ -2215,7 +2269,7 @@ do
 		row = if s.id == "limit" then s else row
 	end
 	parts.limit.use({ events = vise.events, log = log, L = L, row = row, all = FIT.limit, tell = function(text: string)
-		UI.notify(text, { title = L("Higher Map Marker Limit (experimental)"), keep = true })
+		UI.notify(text, { title = L("Higher Map Marker Limit"), keep = true })
 	end })
 end
 parts.load_now = function(): number? -- for the open map: how far it was when the map opened, nil when all is there
@@ -2442,6 +2496,19 @@ local function go_on()
 	end
 end
 
+-- A subcategory with nothing to show in this view. Was it just picked in the menu, the player is told. One that was on the map before, or comes
+-- back with a save, stays chosen without a word: in another save there may be something left of it.
+parts.blank = {} :: { [string]: number } -- these, with their view
+function parts.nothing(cat: any, view: number)
+	local i = shade_index("list-" .. cat.id)
+	local was = parts.in_place or i ~= nil and shades[i].view == view
+	unshade("list-" .. cat.id)
+	parts.blank[cat.id] = if was then view else nil
+	if not was then
+		UI.notify(L("Nothing here yet."), { title = L(cat.name) })
+	end
+end
+
 -- Animals and fish: the closest place of each, then the next closest of each, while there is room.
 parts.area_pins, parts.area_moved = 200, 2500
 function parts.shade_areas(cat: any, view: number)
@@ -2455,8 +2522,7 @@ function parts.shade_areas(cat: any, view: number)
 		end
 	end
 	if #left == 0 then
-		unshade(key)
-		UI.notify(L("Nothing here yet."), { title = L(cat.name) })
+		parts.nothing(cat, view)
 		return
 	end
 	local spots: { Spot }, more, round = {}, true, 0
@@ -2556,8 +2622,7 @@ local function shade_all(cat: any, view: number)
 		end
 	end
 	if #spots == 0 then
-		unshade(key)
-		UI.notify(L("Nothing here yet."), { title = L(cat.name) })
+		parts.nothing(cat, view)
 		return
 	end
 	local i = shade_index(key)
@@ -2602,7 +2667,7 @@ local function shade_list(cat: any, view: number)
 			on.view = 1
 		end
 	else
-		unshade("list-" .. cat.id)
+		parts.nothing(cat, view)
 	end
 end
 
@@ -2720,18 +2785,23 @@ end
 if parts.new_player then
 	parts.keep("on_map", table.concat(parts.last_time, "\n")) -- so that it is the same the next time
 	parts.keep("first", 1)
-	log("a new player: the lists of Collectibles go on the map")
+	-- A file that VISE can't read looks like none at all, but takes nothing either: VISE leaves it as it is then, for as long as the game runs.
+	parts.unread = not PS5 and vise.storage.get("first") == nil
+	if parts.unread then
+		parts.new_player, parts.told_full = false, true
+		log("the stored file can't be read: nothing of it shows, nothing is saved, and it stays as it is")
+	else
+		log("a new player: the lists of Collectibles go on the map")
+	end
 end
-local function remember(off: string?) -- off: the list that was just switched
-	parts.full_at = nil
-	local out: { string } = {}
-	for _, line in ipairs(parts.last_time) do
-		if line ~= ALL and (string.match(line, "^(%a+):") or line) ~= off then -- a list takes ALL off the map, also before it is back
-			table.insert(out, line)
+-- What is chosen for the map, in lines as "book:1", without what is still to come back.
+function parts.chosen(out: { string }): { string }
+	table.move(parts.extras.aside, 1, #parts.extras.aside, #out + 1, out)
+	for id, view in pairs(parts.blank) do
+		if shade_index("list-" .. id) == nil then
+			table.insert(out, id .. ":" .. view)
 		end
 	end
-	parts.last_time = table.clone(out)
-	table.move(parts.extras.aside, 1, #parts.extras.aside, #out + 1, out)
 	for _, s in ipairs(shades) do
 		if s.key == ALL then
 			table.insert(out, ALL)
@@ -2739,7 +2809,24 @@ local function remember(off: string?) -- off: the list that was just switched
 			table.insert(out, s.cat.id .. ":" .. (s.view or 1))
 		end
 	end
-	parts.keep("on_map", table.concat(out, "\n"))
+	return out
+end
+local function remember(off: string?) -- off: the list that was just switched
+	parts.full_at = nil
+	if off ~= nil then
+		parts.blank[off] = nil
+	end
+	local out: { string } = {}
+	for _, line in ipairs(parts.last_time) do
+		if line ~= ALL and (string.match(line, "^(%a+):") or line) ~= off then -- a list takes ALL off the map, also before it is back
+			table.insert(out, line)
+		end
+	end
+	parts.last_time = table.clone(out)
+	parts.keep("on_map", table.concat(parts.chosen(out), "\n"))
+	if not PS5 then
+		parts.safe("subcategories of this save", parts.mapsets.changed, parts.saves.cur, parts.saves.active)
+	end
 end
 
 -- What was on the map before all of it, or all of a category, was taken off: kept to be put back.
@@ -2748,15 +2835,7 @@ for line in string.gmatch(tostring(vise.storage.get("map_before") or ""), "[^\n]
 	table.insert(parts.before, line)
 end
 function parts.keep_selection()
-	local out = table.clone(parts.last_time)
-	table.move(parts.extras.aside, 1, #parts.extras.aside, #out + 1, out)
-	for _, s in ipairs(shades) do
-		if s.key == ALL then
-			table.insert(out, ALL)
-		elseif string.sub(s.key, 1, 5) == "list-" then
-			table.insert(out, s.cat.id .. ":" .. (s.view or 1))
-		end
-	end
+	local out = parts.chosen(table.clone(parts.last_time))
 	for id in pairs(parts.due) do
 		table.insert(out, id .. ":1")
 	end
@@ -2814,6 +2893,48 @@ function parts.bring(n: number)
 			parts.in_place = false
 		end)
 	end
+end
+
+PINS.chosen = function(): { string }
+	return parts.chosen(table.clone(parts.last_time))
+end
+
+-- Another save is loaded: its own subcategories, and no others. They come once the mod knows what is collected in it.
+function parts.map_of_save(lines: { string })
+	table.clear(parts.due)
+	table.clear(parts.extras.aside)
+	table.clear(parts.blank)
+	table.clear(parts.last_time)
+	if #parts.before > 0 then -- it was the selection of another save
+		parts.before = {}
+		parts.keep("map_before", "")
+	end
+	local want: { [string]: boolean } = {}
+	for _, line in ipairs(lines) do
+		want[line] = true
+	end
+	for _, s in ipairs(table.clone(shades)) do
+		local line = if s.key == ALL then ALL elseif string.sub(s.key, 1, 5) == "list-" then s.cat.id .. ":" .. (s.view or 1) else nil
+		if line ~= nil then
+			if want[line] then
+				want[line] = nil
+			else
+				unshade(s.key)
+			end
+		end
+	end
+	for _, line in ipairs(lines) do
+		if want[line] then
+			table.insert(parts.last_time, line)
+		end
+	end
+	parts.keep("on_map", table.concat(lines, "\n"))
+	bring_back = math.max(bring_back, 2)
+end
+if not PS5 then
+	parts.mapsets.use({ log = log, get = parts.lines_of, keep_lines = parts.keep_lines, apply = parts.map_of_save, now = function(): { string }
+		return parts.chosen(table.clone(parts.last_time))
+	end })
 end
 
 -- Draws again what the settings change: all of them, or those with icons of these lists. The newest first: they may take more room now,
@@ -3151,10 +3272,34 @@ function parts.reset_settings() -- everything as after the first install. Ticks,
 	parts.use_keys()
 	parts.pages_changed(parts.pages.reset) -- saves them too
 	parts.listed = true -- enough for this tick
+	parts.ask_units()
 	mini_clear()
 	parts.pages_due, parts.redraw, parts.redraw_hint = true, 0.3, true
 	log("settings: all back to default")
 	UI.notify(L("All settings are back to default."), { title = L("Reset Settings") })
+end
+
+-- Only the keybinds, or only the colors of the icons. The other settings stay.
+function parts.reset_some(keys: boolean)
+	for _, s in ipairs(SETTINGS) do
+		if keys and parts.binds.own(s.id) then
+			set[s.id] = s.start
+		elseif not keys and s.list ~= nil then
+			set[s.id] = s.start
+			PINS.colour(s.list, parts.colours.of(s.start))
+		end
+	end
+	if keys then
+		parts.binds.refresh()
+		parts.use_keys()
+	else
+		mini_clear()
+		parts.redraw, parts.redraw_lists = 0.3, "all"
+	end
+	parts.keep_settings()
+	parts.pages_due = true
+	log("settings: " .. (if keys then "keybinds" else "icon colors") .. " back to default")
+	UI.notify(L(if keys then "All keybinds are back to default." else "All icon colors are back to default."), { title = L(if keys then "Reset Keybinds" else "Reset Icon Colors") })
 end
 
 -- What they are picked from: the lists that are on the map, as these pins show there too. With none, every kind.
@@ -3369,7 +3514,7 @@ function parts.over(Draw: any)
 		return -- the game takes only so many letters in a frame: the others wait
 	end
 	if not PS5 then
-		parts.notice.draw(Draw, C, if below ~= nil then below + 10 else top)
+		parts.notice.draw(Draw, C, if below ~= nil then below + 10 else top, set.note_at, set.box)
 	end
 	if set.box ~= "off" and share.has_pos and share.overall ~= nil then
 		parts.box.draw(set.box, share.overall, parts.speak.short, Draw, C)
@@ -3845,7 +3990,7 @@ end, picture = function(id: string): (string?, number?, number?)
 	return if name ~= nil then "leonidacollectibles_game/" .. name .. ".jpg" else nil, tonumber(w), tonumber(h)
 end })
 parts.SETUP = 1 -- another number once an update brings something new to choose
-if not PS5 then
+if not PS5 and not parts.unread then
 	if parts.first.due and vise.storage.get("setup") == nil then
 		parts.keep("setup", 0) -- a new installation: it stays one until the setup had its answer
 	end
@@ -3920,7 +4065,7 @@ end, button_width = function(h: number, id: string): number
 	return parts.wide.button_width(parts.pad_name((parts.binds.text(id))), h)
 end, icons_name = function(): string?
 	return parts.icons_button()
-end, found = found, mask = parts.say, need = parts.need, neutral = parts.missions.neutral, pins = PINS.live, at = parts.pin_at, split = parts.split, loading = parts.load_now, shared = FIT.shared, also = parts.fishing.also, where = where, above = parts.above, me = parts.me, words = parts.words.of, show = PINS.show, quiet = PINS.quiet, mark = parts.mark, tick = parts.tick_here, way = parts.way, ring = parts.ring_at, colour = function(id: string): any
+end, found = found, mask = parts.say, need = parts.need, neutral = parts.missions.neutral, pins = PINS.live, at = parts.pin_at, split = parts.split, loading = parts.load_now, shared = FIT.shared, also = parts.fishing.also, where = where, above = parts.above, words = parts.words.of, show = PINS.show, quiet = PINS.quiet, mark = parts.mark, tick = parts.tick_here, way = parts.way, ring = parts.ring_at, colour = function(id: string): any
 	return parts.colours.of(set["colour_" .. id])
 end }
 if not PS5 then
@@ -4221,7 +4366,7 @@ parts.menu_open = function(): boolean
 end
 host.tick = (function(dt: number)
 	parts.since_switch += dt
-	parts.free.tick(dt)
+	parts.safe("menu text", parts.free.tick, dt)
 	if parts.twice ~= false and parts.load.done == true then
 		parts.twice_for = (parts.twice_for or 0) + dt
 		if parts.twice_for == dt then
@@ -4250,10 +4395,21 @@ host.tick = (function(dt: number)
 		parts.picture_hint = nil
 		UI.notify(L("Pictures can't be shown with your current VISE setting. Set frame_gen_compat to off in vise.ini and restart the game. This may turn off frame generation."), { title = "Leonida Collectibles" })
 	end
-	parts.notice.tick(dt)
-	parts.first.tick(dt, screen.is_open == true, parts.load.done == true)
+	parts.safe("messages", parts.notice.tick, dt)
+	parts.safe("first start", parts.first.tick, dt, screen.is_open == true, parts.load.done == true)
+	if parts.unread and parts.load.done == true then
+		parts.unread = nil
+		UI.notify(L("The file with everything you marked can't be read. It was left as it is, but new marks are not saved now. Close the game and start install.bat again: it looks for a good copy."), { title = "Leonida Collectibles", keep = true })
+	end
+	if parts.fell_news and parts.load.done == true then
+		parts.fell_news = nil
+		if not parts.fell_told then
+			parts.fell_told = true
+			UI.notify(L("A part of the mod had an error and is tried again from time to time. Please close the game, run report.bat and send the report."), { title = "Leonida Collectibles" })
+		end
+	end
 	if parts.load.done == true then
-		parts.limit.tell()
+		parts.safe("marker limit", parts.limit.tell)
 	end
 	if parts.redraw ~= nil then
 		parts.redraw -= dt
@@ -4269,12 +4425,12 @@ host.tick = (function(dt: number)
 		end
 	end
 	if vise.native.available() then
-		parts.find_language()
-		parts.new_language(dt)
-		parts.work()
-		pad_shortcut(dt)
-		paint_more(dt)
-		PINS.tick()
+		parts.safe("language", parts.find_language)
+		parts.safe("language", parts.new_language, dt)
+		parts.safe("work", parts.work)
+		parts.safe("controller shortcut", pad_shortcut, dt)
+		parts.safe("markers", paint_more, dt)
+		parts.safe("pins", PINS.tick)
 		parts.safe("destination", parts.way.tick)
 		if not PS5 and parts.hover.base ~= nil then
 			parts.safe("saves", parts.saves.wait_load)
@@ -4311,10 +4467,10 @@ host.tick = (function(dt: number)
 		end
 	end
 	if screen.is_open then
-		parts.roll(dt)
+		parts.safe("menu lists", parts.roll, dt)
 	end
 	if not PS5 and not screen.is_open then
-		parts.buttons.device(dt)
+		parts.safe("buttons", parts.buttons.device, dt)
 	end
 	parts.pad_look = (parts.pad_look or 0) + dt
 	if parts.pad_look >= 1 and not PS5 and (set.glyphs or "auto") == "auto" then -- a controller can come later, or be another one
@@ -4329,9 +4485,9 @@ host.tick = (function(dt: number)
 			log("controller: " .. tostring(share.glyphs_now) .. " names")
 		end
 	end
-	UI.tick(dt)
-	parts.counts.tick(dt)
-	parts.wide.tick(dt)
+	parts.safe("menu", UI.tick, dt)
+	parts.safe("counts", parts.counts.tick, dt)
+	parts.safe("menu pictures", parts.wide.tick, dt)
 	if vise.native.available() then
 		parts.safe("mouse", parts.mouse.tick, dt, screen.is_open and parts.wide.on())
 	end
@@ -4370,9 +4526,9 @@ host.tick = (function(dt: number)
 		return
 	end
 	if not PS5 and parts.binds.listen.on == nil and parts.binds.live.near_key ~= "off" and Input.combo("leonidacollectibles-near-" .. parts.binds.live.near_key, parts.binds.live.near_key, nil) and not UI.busy() then
-		parts.go_closest()
+		parts.safe("closest entry", parts.go_closest)
 	end
-	GameUI.update()
+	parts.safe("game menus", GameUI.update)
 	parts.near_check += dt
 	check += dt
 	parts.time += math.min(dt, 0.25)
@@ -4391,10 +4547,10 @@ host.tick = (function(dt: number)
 	if parts.count_due then
 		parts.count_step = if parts.count_step == nil then 2 else nil
 		if parts.count_step ~= nil then
-			recount()
+			parts.safe("counts of the lists", recount)
 		else -- in the tick after
 			parts.count_due = nil
-			parts.clear_found()
+			parts.safe("found markers", parts.clear_found)
 		end
 		return
 	end
@@ -4412,10 +4568,10 @@ host.tick = (function(dt: number)
 	end
 	if parts.pages_due then
 		parts.pages_due = false
-		read_pages()
+		parts.safe("menu pages", read_pages)
 		if parts.pages_new and not parts.pages_due then
 			parts.pages_new = false
-			since_last()
+			parts.safe("news", since_last)
 		end
 		return
 	elseif parts.pages_rest then
@@ -4425,38 +4581,38 @@ host.tick = (function(dt: number)
 				read_line(l)
 			end
 		end
-		parts.trophies.read()
+		parts.safe("trophies", parts.trophies.read)
 		parts.safe("missables page", parts.missed.fill)
 		return
 	end
 	-- What is due every half second takes four ticks: with every list on the map, one is too short for all of it.
 	if parts.stage == 2 then
 		parts.stage = 3
-		parts.clear_found()
-		go_on()
+		parts.safe("found markers", parts.clear_found)
+		parts.safe("next entry", go_on)
 		return
 	elseif parts.stage == 3 then
 		parts.stage = 4
 		parts.story_due = true
 		share.near_line = nil
-		mini_tick()
-		near_say(screen.is_open)
+		parts.safe("minimap", mini_tick)
+		parts.safe("nearby", near_say, screen.is_open)
 		return
 	elseif parts.stage ~= 4 then
 		if check >= 0.5 then
 			check = 0
 			parts.stage = 2
-			read_player()
+			parts.safe("player", read_player)
 			if not PS5 and share.has_pos then
 				parts.safe("map", parts.hover.find_game)
 				parts.safe("icons", parts.hover.icons_on_tick, parts.with)
 				if parts.mouse.told_at ~= nil and vise.perf.now_ms() - parts.mouse.told_at > 15000 then -- the button is there again
-					parts.mouse.told_at, parts.mouse.about.state = nil, nil
+					parts.mouse.told_at, parts.mouse.ask.state = nil, nil
 				end
 				parts.safe("saves", parts.saves.look, 0.5, parts.hover.base, parts.fell)
 				parts.fell = false
 			end
-			sync_next(if share.target ~= nil then share.target.cat elseif share.tour ~= nil then share.tour.cat elseif share.here ~= nil then share.here.cat else nil)
+			parts.safe("lists", sync_next, if share.target ~= nil then share.target.cat elseif share.tour ~= nil then share.tour.cat elseif share.here ~= nil then share.here.cat else nil)
 		end
 		return
 	end
@@ -4464,19 +4620,19 @@ host.tick = (function(dt: number)
 	shade_check += 1
 	if shade_check >= 10 then
 		shade_check = 0
-		if parts.unsaved ~= nil and parts.unsaved < 20 then
-			save_ticks()
+		if parts.unsaved ~= nil and parts.unsaved < 20 or parts.late_marks and parts.off["marks of this save"] == nil then
+			parts.safe("marks kept", save_ticks)
 		end
-		keep_shades()
+		parts.safe("lists on the map", keep_shades)
 		if by_id.fishing ~= nil and parts.load.done == true then
 			parts.safe("fishing", parts.fishing.tick, parts.fishing_with)
 		end
-		bring_lists_back()
+		parts.safe("lists from before", bring_lists_back)
 		parts.veil_due = true
 		parts.pages_due = true
-		parts.keep_session()
+		parts.safe("session", parts.keep_session)
 	end
-	parts.box.look(if share.target ~= nil then share.target.cat elseif share.tour ~= nil then share.tour.cat elseif share.here ~= nil then share.here.cat else parts.on_map())
+	parts.safe("progress box", parts.box.look, if share.target ~= nil then share.target.cat elseif share.tour ~= nil then share.tour.cat elseif share.here ~= nil then share.here.cat else parts.on_map())
 	if screen.is_open then
 		parts.pages_due, parts.pages_new = true, not was_open or parts.pages_new
 	end
@@ -4484,7 +4640,7 @@ host.tick = (function(dt: number)
 		hold_weapons(false)
 	end
 	was_open = screen.is_open
-	take_imports()
+	parts.safe("import", take_imports)
 	local t = share.target
 	if t ~= nil then
 		target_age += 1
@@ -4509,12 +4665,12 @@ host.tick = (function(dt: number)
 			end
 		end
 	end
-	follow_tour()
-	parts.rings_look()
+	parts.safe("tour", follow_tour)
+	parts.safe("rings", parts.rings_look)
 end)
 
 -- The add-on. Without it nobody answers, and nothing here happens.
-parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.5.0", known = function(version: string)
+parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.5.1", known = function(version: string)
 	log("the add-on " .. version .. " is there")
 	for i, l: any in ipairs(parts.mouse.lines) do
 		if l.fixed and not l.legend then
@@ -4523,10 +4679,19 @@ parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.5.0",
 		end
 	end
 end, can_check = function(on: boolean)
-	parts.mouse.about.action = if on then "newest" else nil
-end, notice = function(version: string)
+	local lines = parts.mouse.lines
+	local at = table.find(lines, parts.mouse.ask)
+	parts.mouse.about.added = on
+	if at ~= nil and not on then
+		table.remove(lines, at)
+	elseif at == nil and on then
+		table.insert(lines, (table.find(lines, parts.mouse.line) or 1) + 1, parts.mouse.ask)
+	end
+end, notice = function(version: string, news: { [string]: string })
 	log("a newer version is out: " .. version)
-	UI.notify(L("Update for Leonida Collectibles available"), { title = "Leonida Collectibles " .. version })
+	local new = news[parts.language()] or news.en
+	UI.notify(new or "", { title = "Leonida Collectibles", beside = F("Version %s available", version),
+		small = L("To turn this notification off: Settings > Help & About > Update Notice") })
 end })
 
 vise.on_unload(function()
@@ -4552,6 +4717,32 @@ log(string.format("loaded: %d spots in %d categories", total, #cats))
 end
 
 vise.on_tick(function(dt: number)
+	host.step(1, dt)
+end)
+for n = 2, 6 do -- see leonidacollectibles_stay
+	vise.on_tick(function(dt: number)
+		host.step(n, dt)
+	end)
+end
+for n = 1, 4 do
+	vise.ui.on_hud(function()
+		host.show(n)
+	end)
+end
+
+local STAY: any = require("leonidacollectibles_stay")
+local function told(why: any, left: number?) -- an error that ended the work of one call
+	if host.mend ~= nil and host.tick ~= nil then
+		host.mend(why, left)
+	elseif not host.failed then -- the start itself: it can't be done twice, and nothing of the mod is there to say it nicely
+		host.failed = true
+		vise.log("leonidacollectibles: the start failed: " .. tostring(why))
+		pcall(function()
+			vise.gameui.notice("card", "Leonida Collectibles", "The mod could not start. Close the game and start install.bat again. If that doesn't help, run report.bat and send the report.")
+		end)
+	end
+end
+host.step = STAY.over(6, function(dt: number)
 	if host.tick ~= nil then
 		host.tick(dt)
 	elseif not host.started then
@@ -4559,9 +4750,9 @@ vise.on_tick(function(dt: number)
 		start()
 		start = nil :: any -- it only runs once: its code goes, what it made stays
 	end
-end)
-vise.ui.on_hud(function()
+end, told)
+host.show = STAY.over(4, function()
 	if host.hud ~= nil then
 		(require("leonidacollectibles_layer") :: any).run(host.hud)
 	end
-end)
+end, told)

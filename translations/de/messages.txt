@@ -14,7 +14,6 @@ sets = Sets
 Keybinds = Tastenbelegung
 Marker cards on the map are on. = Die Marker-Infos auf der Karte sind an.
 Marker cards on the map are off. = Die Marker-Infos auf der Karte sind aus.
-Update for Leonida Collectibles available = Update für Leonida Collectibles verfügbar
 Locations shown on the map, route to the closest one = Orte auf der Karte, Route zum nächsten
 Reset Settings = Einstellungen zurücksetzen
 All settings are back to default. = Alle Einstellungen sind wieder am Anfang.
@@ -82,10 +81,6 @@ This category always stays, so that you can bring the others back. = Diese Kateg
 The game keeps this itself: it is marked as collected once you own it. = Das Spiel merkt sich das selbst: Es wird als gesammelt markiert, sobald du es besitzt.
 
 Leonida Collectibles =
-
-# Please check: nobody who speaks this language has read this translation yet.
-Higher Map Marker Limit (experimental) = Mehr Kartenmarker (experimentell)
-
 Settings = Einstellungen
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -131,3 +126,11 @@ The last selection is back on the map. = Die letzte Auswahl ist wieder auf der K
 There is nothing to put back. = Es gibt nichts zurückzuholen.
 Stop the vehicle first. = Halte zuerst das Fahrzeug an.
 Sorted by: %s = Sortiert nach: %s
+Higher Map Marker Limit = Mehr Kartenmarker
+All keybinds are back to default. = Die Tastenbelegung ist wieder auf Standard.
+All icon colors are back to default. = Alle Symbolfarben sind wieder auf Standard.
+Reset Keybinds = Tastenbelegung zurücksetzen
+Reset Icon Colors = Symbolfarben zurücksetzen
+The file with everything you marked can't be read. It was left as it is, but new marks are not saved now. Close the game and start install.bat again: it looks for a good copy. = Die Datei mit allem, was du markiert hast, ist nicht lesbar. Sie bleibt, wie sie ist, aber neue Markierungen werden jetzt nicht gespeichert. Schließ das Spiel und starte install.bat noch einmal: Es sucht eine gute Kopie.
+A part of the mod had an error and is tried again from time to time. Please close the game, run report.bat and send the report. = Ein Teil der Mod hatte einen Fehler und wird ab und zu neu versucht. Bitte schließ das Spiel, starte report.bat und schick den Bericht.
+Version %s available = Version %s verfügbar

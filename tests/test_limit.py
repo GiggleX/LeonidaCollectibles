@@ -32,9 +32,9 @@ def test_the_last_row_shows():   # the lists end above it
 def test_setting():   # it shows what the add-on says, and grey without it
     said, sent, on = [], [], {}
     lim = load('leonidacollectibles_limit'); rows = {}
-    m = O.at(3); s = next(r for r in vals(m.pages.get(m.pages.n()).get('lines')) if r.get('set') is not None and r.get('set').get('id') == 'limit').get('set')
+    m = O.at(4); s = next(r for p in vals(m.pages) if p.get('name') == 'Settings' for r in vals(p.get('lines')) if r.get('set') is not None and r.get('set').get('id') == 'limit').get('set')
     lim.get('use')(D(dict(events=D(dict(on=lambda n, f: on.__setitem__(n, f), emit=lambda n, p: sent.append(p.get('on')))), log=said.append, L=lambda t: t, tell=said.append, row=s, all=said.append)))
-    m.press('right', *['down'] * 3); a = O.about(m); assert a.get('id') == 'limit' and a.get('dim') is True and 'newest version' in a.get('hint'), a.get('id'); m.inside()
+    m.press('right', 'up'); a = O.about(m); assert a.get('id') == 'limit' and a.get('dim') is True and 'newest version' in a.get('hint'), a.get('id'); m.inside()
     on['leonida_collectibles:limit'](D(dict(on=True, raised=True, all=3100.0, restart=False, why=''))); m.tick(); m.frame(); a = O.about(m); assert a.get('hint').startswith('Active') and not a.get('dim') and a.get('now') == 2; m.inside(); assert 3100 in said and said[0] == 'marker limit: all 3100, raised true, on true, restart false, why -', said
     for l in LANGS: pass
 if __name__ == '__main__':

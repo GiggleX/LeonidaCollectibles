@@ -23,7 +23,7 @@ You can install the mod at any point of a playthrough. After you load a save, th
 | Yes, once a group is complete | Kenton's dive sites, Wyman's cars |
 | Yes, entry by entry. You can also mark them by hand | Map regions, equipment, unique clothing |
 
-That covers every subcategory that counts towards 100% or true completion, completely or in part. Missables are counted separately: the game has a record of 85 of the 128.
+That covers every subcategory that counts towards 100% or true completion, completely or in part. Missables are counted separately: the game has a record of 88 of the 133.
 
 The 24 subcategories under **Extras** in the menu are not included in these numbers, because they do not count towards 100% or true completion:
 
@@ -90,7 +90,7 @@ The game keeps a record of each map region, piece of equipment and unique piece 
 
 | Subcategory | Tracked automatically |
 |---|---|
-| Missables | 85 of 128 |
+| Missables | 88 of 133 |
 | SCOOP containers | When you open them |
 | Fishing spots | When the game counts a catch while you are close to the location |
 | Kirk's effigies | The finished search as a whole |
@@ -151,7 +151,7 @@ You can still mark an entry in these cases:
 
 Marks you made earlier stay, and you can remove them.
 
-To mark any entry, set **Settings > Counting > Manually Mark as Collected** to **Everything**.
+To mark any entry, set **Settings > Progress > Manually Mark as Collected** to **Everything**.
 
 With the default setting, the mod also compares your manual marks with the game, after a savegame is loaded and every few minutes:
 
@@ -164,7 +164,7 @@ If the mod removes a mark that was right, please [report it](troubleshooting.md#
 
 ## Accuracy of missables
 
-- Of the 85 missables that are tracked automatically, 56 are considered reliable. The other 29 show **Marked as collected, but not certain**. If such a mark is wrong, remove it and please [report it](troubleshooting.md#reporting-a-problem). The mod does not set it again.
+- Of the 88 missables that are tracked automatically, 58 are considered reliable. The other 30 show **Marked as collected, but not certain**. If such a mark is wrong, remove it and please [report it](troubleshooting.md#reporting-a-problem). The mod does not set it again.
 - 51 entries contain information that is marked as uncertain, for example when something closes.
 - Countdowns are approximate, because the story is not played in a strict order.
 
@@ -184,5 +184,6 @@ Clothing is tracked separately for Lucia and Jason and cannot be marked manually
 
 - The mod reads your savegames but never writes to them.
 - Progress is kept separately for each manual save. If you load another save, its marks are restored.
+- The subcategories on your map also belong to the savegame. What you turn on or off there does not change the map of your other savegames.
 - The autosave is a single shared slot. Use manual saves if you have more than one playthrough.
 - Marks, settings and session history are stored in `scripts\.data\leonidacollectibles.json` in your mod loader's folder.

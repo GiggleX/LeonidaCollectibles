@@ -27,12 +27,12 @@ Nothing goes online before `updates_on` or `check_now`. Sending it again does no
 
 | Event | Payload |
 | :--- | :--- |
-| `addon` | `{ version = "1.5.0", protocol = 1, copy_link = true, check_now = true, layer = true, pins = 9, limit = 1 }`. `pins = 9` says that it can move markers on the open map, `limit = 1` that it can raise the marker limit (last two sections). `layer` says that this version can draw (see below); the script does not need it. `copy_link` and `check_now` are missing in 1.0.0, which can do neither: test for `p.copy_link == true` and `p.check_now == true`, not for the version. With another protocol number the mod should not use the add-on. |
+| `addon` | `{ version = "1.5.1", protocol = 1, copy_link = true, check_now = true, layer = true, pins = 9, limit = 1 }`. `pins = 9` says that it can move markers on the open map, `limit = 1` that it can raise the marker limit (last two sections). `layer` says that this version can draw (see below); the script does not need it. `copy_link` and `check_now` are missing in 1.0.0, which can do neither: test for `p.copy_link == true` and `p.check_now == true`, not for the version. With another protocol number the mod should not use the add-on. |
 | `limit` | Whether the marker limit is raised (last section). Right after every `addon`, and after `limit_set` |
 | `pointer` | `{ x, y, buttons, wheel, moved }` on every tick with the mouse |
 | `copied` | `{ ok = true }` or `{ ok = false }`, once for each `copy_link`. A refusal comes at once, still inside the `emit` call. Otherwise it comes on a later tick, normally the next few, and after about half a second when another program keeps the clipboard busy |
 | `checked` | `{ ok = true, version = "1.2.0" }` with the newest release on GitHub, whether it is newer or not, or `{ ok = false }` when there was no usable answer (no connection, GitHub down, or too many requests from this address). Once for each accepted `check_now`, on a later tick, after 15 seconds at the latest. While the regular looks are on, `latest` comes as well |
-| `latest` | `{ version = "1.2.0" }`, the newest release on GitHub, whether it is newer or not: after each look that worked, and again after `updates_on` |
+| `latest` | `{ version = "1.2.0", news = "\nen: Fixes crashes.\n" }`. `news` is the hidden comment `<!-- news ... -->` in the notes of the release, one line a language, or empty. `version` is the newest release on GitHub, whether it is newer or not: after each look that worked, and again after `updates_on` |
 
 `pointer`:
 - `x`, `y`: 0 to 1 across the game's picture. It starts in the middle each time the menu takes the mouse. When the launcher has let go of the mouse (Windows' own cursor is free, for example after another mod switched the launcher's cursor lock off), it is where that cursor is.
@@ -44,7 +44,7 @@ Nothing goes online before `updates_on` or `check_now`. Sending it again does no
 
 - It draws the pointer. Keep it a little inside the picture so that it can be seen at the edges.
 - While the menu is open it also switches the game's own controls off as before, with `INPUT_LOOK_LR`, `INPUT_LOOK_UD`, `INPUT_ATTACK` and `INPUT_AIM` among them. In the game test both locks were on together.
-- It compares `latest` with its own version as numbers, part by part (1.10 is newer than 1.9), and shows "Update for Leonida Collectibles available" like its start message, once per new version and session.
+- It compares `latest` with its own version as numbers, part by part (1.10 is newer than 1.9), and shows "Update for Leonida Collectibles available" with the line of `news` in the menu's language (or the English one) and where to turn the message off, once per new version and session.
 - It offers "copy the link" only with `copy_link = true` in `addon`, and otherwise shows the link as text. It says "copied" only after `ok = true`. Without an answer within 2 seconds, treat it as not copied. Set "waiting" before the `emit`, because a refusal can arrive inside it.
 - Subscribe while the script loads. Send from a tick, not from the drawing callback.
 

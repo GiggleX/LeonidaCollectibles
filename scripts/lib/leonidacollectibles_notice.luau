@@ -9,7 +9,8 @@ local waiting = {}
 local drawn = false
 local WIDTH, PAD = 460, 18
 -- All messages have the same two sizes: this one for every heading, bold, and that one for every other text. Both begin at the same left edge.
-local HEAD, TEXT = 22, 20
+-- Only a note under the text is smaller (o.small).
+local HEAD, TEXT, SMALL = 22, 20, 16
 notice.HEAD, notice.TEXT = HEAD, TEXT
 
 -- VISE can draw in a window of its own (frame_gen_compat = auto or safe). Text and boxes are there then, but no picture ever.
@@ -35,12 +36,25 @@ function notice.no_pictures(ui, now)
     return settled
 end
 
--- Like UI.notify.
+-- Like UI.notify. o.beside: a few words in the head, behind the logo (or under it, where they have no room). o.small: a note under the text.
 function notice.show(text, o)
     local words = LETTERS.plainly(tostring(text)) -- a message has one kind of letters
     local fold = notice.fold or tostring
-    local item = { text = fold(words), title = if o ~= nil and o.title ~= nil then fold(tostring(o.title)) else "", left = 5 + #words / 25, age = 0, about = if o ~= nil then o.about else nil, keep = o ~= nil and o.keep == true } -- keep: it stays when another row is picked
+    local small = if o ~= nil and o.small ~= nil then fold(LETTERS.plainly(tostring(o.small))) else nil
+    local item = { small = small, text = fold(words), title = if o ~= nil and o.title ~= nil then fold(tostring(o.title)) else "", left = 5 + #words / 25, age = 0, about = if o ~= nil then o.about else nil, keep = o ~= nil and o.keep == true } -- keep: it stays when another row is picked
+    if small ~= nil then
+        item.left = item.left + #small / 25
+    end
+    if o ~= nil and o.beside ~= nil then
+        item.beside = fold(tostring(o.beside))
+    end
     if notice.open() then
+        if item.beside ~= nil then
+            item.text, item.beside = item.beside .. (item.text ~= "" and "\n" .. item.text or ""), nil
+        end
+        if small ~= nil then
+            item.text, item.joined = item.text .. "\n" .. small, true
+        end
         local kept = nil
         for _, w in ipairs(waiting) do
             kept = if w.keep and w.text ~= item.text then w else kept
@@ -49,7 +63,7 @@ function notice.show(text, o)
         return
     end
     for _, w in ipairs(waiting) do
-        if w.text == item.text and w.title == item.title then
+        if w.text == item.text and w.title == item.title and w.beside == item.beside then
             return
         end
     end
@@ -144,6 +158,11 @@ function notice.logo(Draw, C, x, y, h, size, pad)
     Draw.text("COLLECTIBLES", x + w + pad * 2 + (pad > 8 and 10 or 8), y, { size = size, color = C.text, face = face })
 end
 
+function notice.logo_width(Draw, size, pad)
+    local face = Draw.shade == nil and "bold" or "heavy"
+    return Draw.measure("LEONIDA", size, face) + pad * 2 + (pad > 8 and 10 or 8) + Draw.measure("COLLECTIBLES", size, face)
+end
+
 -- A message that stays for as long as this is called with it, on every tick; nil: it goes. Not over the open menu, which says it in its own way.
 function notice.wait(text)
     local at = nil
@@ -163,8 +182,8 @@ function notice.wait(text)
     end
 end
 
--- While the menu is closed.
-function notice.draw(Draw, C, top)
+-- While the menu is closed. top: how far down at the top right. where: another corner, or the middle of the top. box: where the progress box is.
+function notice.draw(Draw, C, top, where, box)
     local item = waiting[1]
     if item == nil or notice.hidden() then
         return
@@ -176,23 +195,54 @@ function notice.draw(Draw, C, top)
         local wide = WIDTH - PAD * 2
         item.font = font
         item.head = if item.title ~= "" and item.title ~= "Leonida Collectibles" then notice.wrap(Draw, item.title, HEAD, face, wide) else {}
-        item.lines = notice.wrap(Draw, item.text, TEXT, "plain", wide)
+        item.lines = if item.text ~= "" then notice.wrap(Draw, item.text, TEXT, "plain", wide) else {}
+        if item.beside ~= nil then -- what it has room for behind the logo, smaller if need be
+            local room, size = WIDTH - PAD - 10 - notice.logo_width(Draw, HEAD, 8) - 8, TEXT
+            while size > SMALL and Draw.measure(item.beside, size, "bold") > room do
+                size = size - 1
+            end
+            item.by = if Draw.measure(item.beside, size, "bold") <= room then size else nil
+            if item.by == nil then
+                table.insert(item.lines, 1, item.beside)
+            end
+        end
+        item.under = if item.small ~= nil and not item.joined then notice.wrap(Draw, item.small, SMALL, "plain", wide) else {}
     end
     local band = #item.head > 0 and 14 + #item.head * 26 or 40
     if Draw.shade ~= nil then
         C = Draw.colours()
     end
-    local x, y = Draw.width() - 48 - WIDTH, top
     Draw.set_alpha(math.max(0, math.min(1, item.age / 0.2, item.left / 0.3)))
-    notice.box(Draw, C, x, y, WIDTH, band + 12 + #item.lines * 25 + 13, band)
+    local under = #item.under > 0 and 8 + #item.under * 20 or 0
+    local high = band + 12 + #item.lines * 25 + under + 13
+    local x, y = Draw.width() - 48 - WIDTH, top
+    if where == "top_left" or where == "bottom_left" then
+        x = 48
+    elseif where == "top" then
+        x = (Draw.width() - WIDTH) / 2
+    end
+    if where == "bottom_right" then
+        y = Draw.height() - 48 - high - (box == where and 50 or 0)
+    elseif where == "bottom_left" then
+        y = Draw.height() - 320 - high -- above the minimap
+    elseif where == "top_left" or where == "top" then
+        y = box == where and (where == "top" and 72 or 94) or 44
+    end
+    notice.box(Draw, C, x, y, WIDTH, high, band)
     if #item.head == 0 then
         notice.logo(Draw, C, x + PAD - 8, y + 6, 28, HEAD, 8)
+        if item.by ~= nil then
+            Draw.text(item.beside, x + PAD - 8 + notice.logo_width(Draw, HEAD, 8) + 10, y + 20 - item.by * 0.548, { size = item.by, color = C.text, face = "bold" })
+        end
     end
     for i, line in ipairs(item.head) do
         Draw.text(line, x + PAD, y + band / 2 + (i - (#item.head + 1) / 2) * 26 - HEAD * 0.548, { size = HEAD, color = C.text, face = face })
     end
     for i, line in ipairs(item.lines) do
         Draw.text(line, x + PAD, y + band + 12 + (i - 1) * 25, { size = TEXT, color = C.text })
+    end
+    for i, line in ipairs(item.under) do
+        Draw.text(line, x + PAD, y + band + 12 + #item.lines * 25 + 8 + (i - 1) * 20, { size = SMALL, color = C.soft or C.text })
     end
     Draw.set_alpha(1)
 end

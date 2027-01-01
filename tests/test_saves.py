@@ -7,7 +7,7 @@ SRC = (HERE.parent / 'scripts/lib/leonidacollectibles_saves.luau').read_text(enc
 BASE = 0x140000000
 class Game:
     def __init__(g, disk=None, file=None):
-        g.disk = disk if disk is not None else {}; g.file = file if file is not None else {}; g.n = 0; g.writes = 0; g.name = None; g.pending = False; g.logs = []; g.at = None; g.boot()
+        g.disk = disk if disk is not None else {}; g.file = file if file is not None else {}; g.n = 0; g.writes = 0; g.name = None; g.pending = False; g.logs = []; g.maps = []; g.at = None; g.boot()
     def boot(g):
         g.ticked, g.unsure = T(), T(); [g.ticked.set(i, True) for i in g.file.get('ticked', [])]; g.writes = 0; g.name = None
         def read(at, n):
@@ -38,7 +38,7 @@ class Game:
                     on.add(int(g.at_place[i]) - 1)
             return ''.join('%x' % sum(1 << b for b in range(4) if i + b in on) for i in range(0, max(on, default=-1) + 1, 4))
         g.m = Lua(G).run(SRC, 'saves')[0]
-        g.m.get('use')(T(log=g.logs.append, keep_lines=keep, get=lambda k: T(g.file.get(k, [])), known=lambda ids: g.at_place.update({v: i for i, v in ids.d.items()}), pack=pack, unsure=lambda: g.unsure, sure=lambda: g.unsure.d.clear(), load=load, progress=lambda: g.at))
+        g.m.get('use')(T(log=g.logs.append, keep_lines=keep, get=lambda k: T(g.file.get(k, [])), known=lambda ids: g.at_place.update({v: i for i, v in ids.d.items()}), pack=pack, unsure=lambda: g.unsure, sure=lambda: g.unsure.d.clear(), load=load, progress=lambda: g.at, picked=lambda slot, own: g.maps.append(('load', slot, own)), saved=lambda slot: g.maps.append(('save', slot))))
     def go(g, sec=12, fell=False):
         for _ in range(sec * 2): g.m.get('look')(0.5, BASE, fell)
     def load(g, slot, seen=True):
@@ -48,6 +48,10 @@ class Game:
     def hand(g, i, on=True): g.ticked.set(i, on or None); g.m.get('changed')() == [True] or g.file.__setitem__('ticked', list(g.ticked.d))
     def auto(g, i): g.ticked.set(i, True); g.unsure.set(i, True); g.m.get('changed')()
     def has(g): return sorted(g.ticked.d)
+    def load_with_a_write(g, slot, autosave=False):   # seen in a log of 1 January 2027: the count of writes went up while a save was loaded
+        g.pending = True; g.go(1); g.writes += 1; g.go(1); g.pending = False; g.name = 'SARC%04d' % slot; g.go(1)
+        if autosave: g.writes += 1; g.n += 1; g.disk[15] = (b'Auto %d' % g.n, None); g.name = 'SARC0015'
+        g.go()
 def old(*slots): return {i: (b'old %d' % i, None) for i in slots}
 def test_two_slots():
     g = Game(old(0, 1)); g.load(0); g.hand('a'); g.save(0); g.load(1); assert g.has() == [], g.logs; g.hand('b'); g.load(0); assert g.has() == ['a']; g.load(1); assert g.has() == ['b']
@@ -89,6 +93,11 @@ def test_whole_list_made_anew():   # seen in a log: 1, 2, 3 (empty), 0 and 15 al
     for i in (1, 2, 3): g.disk[i] = (b'', None)
     g.go(); assert len([x for x in g.logs if x.startswith('saved to 15')]) == 1 and not [x for x in g.logs if x.startswith(('saved to 1 ', 'saved to 2', 'saved to 3'))], g.logs
     assert g.has() == ['auto']; g.load(0); assert g.has() == ['zero'], g.logs; g.load(15); assert g.has() == ['auto']
+def test_a_write_while_it_loads():   # the marks of the save before must not go into the one that is loaded, nor its own get lost
+    g = Game(old(1, 2, 15)); g.at = 1.5; g.load(2); g.hand('two'); g.at = 53.9; g.load_with_a_write(1); assert g.has() == [], g.logs
+    g.hand('one'); g.at = 1.5; g.load_with_a_write(2); assert g.has() == ['two'], g.logs; g.at = 53.9; g.load_with_a_write(1); assert g.has() == ['one'], g.logs; g.boot(); g.load(1); assert g.has() == ['one']
+    g.at = 1.5; g.load(2); assert g.has() == ['two']; g.hand('three'); g.at = 53.9; g.load_with_a_write(1, autosave=True); assert g.has() == ['one'], g.logs   # and an autosave right after it
+    g.at = 1.5; g.load(2); assert g.has() == ['three', 'two']; g.at = 53.9; g.load(15); assert g.has() == ['one'], g.logs
 def test_header_does_not_change(): g = Game(old(0)); g.load(0); g.hand('a'); g.writes += 1; g.go(); g.load(0); assert g.has() == ['a']
 def test_many():
     g = Game(old(0)); g.load(0); want = ['spot-%05d-%d' % (i, i * 7) for i in range(1500)]

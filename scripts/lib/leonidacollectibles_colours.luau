@@ -5,7 +5,7 @@ local colours = {
     choices = { { "pink", "Pink" }, { "red", "Red" }, { "orange", "Orange" }, { "gold", "Gold" }, { "yellow", "Yellow" }, { "lime", "Lime" },
         { "green", "Green" }, { "teal", "Teal" }, { "cyan", "Cyan" }, { "blue", "Blue" }, { "violet", "Violet" }, { "magenta", "Magenta" },
         { "brown", "Brown" }, { "white", "White" },
-        { "hex", "Own Colour", "Type a colour code such as #FF8800, or set each digit with up and down." } }, -- kept as that code, never as "hex"
+        { "hex", "Own Color", "Type a color code such as #FF8800, or set each digit with up and down." } }, -- kept as that code, never as "hex"
     rgb = {
         pink = { 255, 133, 194, 1 }, red = { 240, 68, 68, 1 }, orange = { 255, 140, 40, 1 }, gold = { 224, 176, 60, 1 }, yellow = { 255, 232, 70, 1 },
         lime = { 176, 236, 70, 1 }, green = { 62, 190, 92, 1 }, teal = { 40, 186, 168, 1 }, cyan = { 90, 220, 250, 1 }, blue = { 84, 140, 255, 1 },

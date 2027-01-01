@@ -4,6 +4,7 @@
 #pragma once
 #include <atomic>
 #include <cstdarg>
+#include <memory>
 #include <vise.hpp>
 
 #include "window.hpp"
@@ -112,7 +113,13 @@ struct Numbers { // since the last line in the log
     unsigned looks = 0, draws = 0;
 };
 
-inline DWORD WINAPI run(void*)
+// Windows are only closed by their own thread. What it drew with stays in memory: the picture thread still looks into it.
+inline void gone()
+{
+    EnumThreadWindows(GetCurrentThreadId(), [](HWND h, LPARAM) -> BOOL { DestroyWindow(h); return TRUE; }, 0);
+}
+
+inline DWORD run(void*)
 {
     // Real pixels, also when the screens have different scaling.
     if (const auto set = reinterpret_cast<HANDLE(WINAPI*)(HANDLE)>(GetProcAddress(GetModuleHandleW(L"user32.dll"), "SetThreadDpiAwarenessContext")))
@@ -125,8 +132,10 @@ inline DWORD WINAPI run(void*)
     }
     const bool com = SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED));
     {
-        Painter painter;
-        Window window;
+        const auto painter_of = std::make_unique<Painter>(); // not on the stack: see gone()
+        const auto window_of = std::make_unique<Window>();
+        Painter& painter = *painter_of;
+        Window& window = *window_of;
         const HMODULE dwrite = system_dll(L"dwrite.dll");
         if (!dwrite || !window.start() || !painter.start(dwrite)) {
             say("Direct2D did not start, so the menu and the map cards need VISE's own layer");
@@ -193,7 +202,9 @@ inline DWORD WINAPI run(void*)
                 ask.cmd_capacity = static_cast<uint32_t>(cmds.size());
                 ask.out_text = pool.data();
                 ask.text_capacity = static_cast<uint32_t>(pool.size());
+                safe::g_inside = GetCurrentThreadId();
                 const bool on = poll(&ask) && ask.out_active;
+                safe::g_inside = 0;
                 const double asked = now_ms();
                 if (mode != (on ? 1 : 0)) {
                     mode = on ? 1 : 0;
@@ -291,7 +302,7 @@ inline void start(const vise_host_api_v1* host, HINSTANCE self)
     g_host = host;
     g_self = self;
     g_stop = false;
-    g_thread = CreateThread(nullptr, 0, run, nullptr, 0, nullptr);
+    g_thread = CreateThread(nullptr, 0, safe::thread<safe::layer, run, gone>, nullptr, 0, nullptr);
 }
 
 inline void stop()

@@ -52,4 +52,7 @@ return {
     ["x-bell"] = { task = 0x451ffbbf, likely = true },
     ["x-pool"] = { task = 0xb7c4c9dc, likely = true },
     ["x-motelcards"] = { items = { "c--1840--2041", "c--3361-4143", "c-2206-1222" }, likely = true },
+
+    -- Added 1 January 2027
+    ["x-tigershirt"] = { wear = { lucia = { 0x26c6dbd7 }, jason = { 0xcbad5ee9 }, need = "any" }, likely = true },
 }

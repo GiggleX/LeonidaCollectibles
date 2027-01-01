@@ -222,6 +222,29 @@ function Clear-Was {   # the new version is complete. What can't be moved now do
     if ((Test-Path -LiteralPath $x) -and -not (Test-Path -LiteralPath (Join-Path $keepWas 'completionist_game'))) { try { Move-Item -LiteralPath $x -Destination $keepWas -ErrorAction Stop } catch {} }
     Say "`nThe mod's files are called leonidacollectibles now. What you marked as collected, your settings and your keybinds moved along, and the old files are kept in $keepWas"
 }
+# The player's marks: a copy before each install. The copy of before stays, under the time its marks were saved: the five newest of these, and the oldest. A damaged file never takes the place of a good copy: the copy comes back, and the damaged one is kept.
+function Test-Marks($x) { try { $t = [IO.File]::ReadAllText($x); $t.Trim().StartsWith('{') -and $null -ne (ConvertFrom-Json $t) } catch { $false } }
+function Keep-Marks($data) {
+    $copy = $data + '.before-install'
+    if (-not (Test-Path -LiteralPath $data)) { return }
+    if (Test-Marks $data) {
+        if (Test-Path -LiteralPath $copy) {
+            if ((Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash -eq (Get-FileHash -LiteralPath $data -Algorithm SHA256).Hash) { return }
+            Copy-Item -LiteralPath $copy -Destination ($copy + '_' + (Get-Item -LiteralPath $copy -Force).LastWriteTime.ToString('yyyy-MM-dd_HH-mm-ss')) -Force
+        }
+        Copy-Item -LiteralPath $data -Destination $copy -Force
+        $kept = @(Get-ChildItem -LiteralPath (Split-Path -Parent $copy) -File -Force | Where-Object { $_.Name -match ('^' + [regex]::Escape((Split-Path -Leaf $copy)) + '_\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d$') } | Sort-Object Name)
+        if ($kept.Count -gt 6) { $kept[1..($kept.Count - 6)] | Remove-Item -Force -ErrorAction SilentlyContinue }
+        return
+    }
+    $aside = $data + '.damaged_' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')
+    Copy-Item -LiteralPath $data -Destination $aside -Force -ErrorAction Stop
+    if ((Test-Path -LiteralPath $copy) -and (Test-Marks $copy)) {
+        Copy-Item -LiteralPath $copy -Destination $data -Force -ErrorAction Stop
+        Say "`nThe file with your marks was damaged. The copy from $((Get-Item -LiteralPath $copy -Force).LastWriteTime.ToString('yyyy-MM-dd HH:mm')) is in its place now. What you marked after that is missing." Yellow
+    } else { Say "`nThe file with your marks is damaged, and there is no good copy of it." Yellow }
+    Say "The damaged file is kept: $aside"
+}
 function Remove-Empty($d) { if ((Test-Path -LiteralPath $d) -and -not (Get-ChildItem -LiteralPath $d -Force)) { Remove-Item -LiteralPath $d } }
 
 if ($Uninstall) {
@@ -356,7 +379,7 @@ try {
         Say "The version that was there is kept in $keep"
     }
     $data = Join-Path $to '.data\leonidacollectibles.json'
-    if (Test-Path -LiteralPath $data) { Copy-Item -LiteralPath $data -Destination ($data + '.before-install') -Force }   # not touched, but better safe
+    Keep-Marks $data
     $null = New-Item -ItemType Directory -Force -Path (Join-Path $to 'lib'), (Join-Path $to 'leonidacollectibles_game')
     $new = @()
     foreach ($f in Get-ChildItem -LiteralPath $tmp -File) { $new += 'leonidacollectibles_game\' + $f.Name; Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to 'leonidacollectibles_game') -Force }

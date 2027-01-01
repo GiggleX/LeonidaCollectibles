@@ -26,7 +26,6 @@ Every mission shows its name and description. This gives away parts of the story
 Choose = Alege
 cards = cărți
 Automatic (game language) = Automat (limba jocului)
-General = General
 Keyboard = Tastatură
 Controller = Controler
 Open and close the menu = Deschide și închide meniul
@@ -103,22 +102,14 @@ Entries that are surely marked automatically can't be marked by you: a wrong one
 # Please check: nobody who speaks this language has read this translation yet.
 You can mark every entry yourself, also those that are marked automatically. = Poți marca orice intrare, și cele care se marchează automat.
 
-Check for updates = Caută actualizări
 VODKA uses that key itself. Pick another one. = VODKA folosește tasta asta. Alege alta.
-Counting = Numărare
-Nearby & Routes = Aproape și rute
 Look = Aspect
 Order = Ordine
-While you play = În timp ce joci
 What counts = Ce contează
 
 # Please check: nobody who speaks this language has read this translation yet.
 Marking = Marcare
 
-Your subcategories = Subcategoriile tale
-Marker cards and circles = Fișe și cercuri
-Do now = Fă acum
-Nearby = În apropiere
 Routes = Rute
 Help = Ajutor
 Updates = Actualizări
@@ -141,11 +132,9 @@ Already used by "%s" = Folosit deja de "%s"
 3 missions = 3 misiuni
 5 missions = 5 misiuni
 8 missions = 8 misiuni
-Missables: Later Chapters = Ratabile: capitole viitoare
 The Missables category only shows chapters you have reached. = Categoria arată doar capitolele la care ai ajuns.
 The Missables category shows every chapter. This gives away parts of the story. = Categoria arată toate capitolele. Asta dezvăluie părți din poveste.
 All of them = Toate
-Subcategories Show In = Subcategoriile apar în
 Story row = Rândul Poveste
 Your subcategories show on the map as it opens, in the game's Story row. = Subcategoriile tale apar la deschiderea hărții, în rândul Poveste al jocului.
 Story + own row = Poveste + rând propriu
@@ -186,7 +175,6 @@ A tour leads you past the closest entries of one kind, one after the other. This
 10 stops = 10 opriri
 15 stops = 15 opriri
 20 stops = 20 de opriri
-Entries on the Map = Elemente pe hartă
 
 # Please check: nobody who speaks this language has read this translation yet.
 "Show on map" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = "Arată pe hartă" pune elementele unei subcategorii pe harta jocului. Atâtea din cele rămase, cele mai apropiate primele. La Colectat și Toate apar toate.
@@ -200,7 +188,7 @@ Change = Schimbă
 Nearest = Aproape
 right = dreapta
 Theme = Temă
-The colours of this menu. = Culorile acestui meniu.
+The colors of this menu. = Culorile acestui meniu.
 Map = Hartă
 Tide = Maree
 Dusk = Amurg
@@ -277,7 +265,6 @@ animals = animale
 Stunts = Cascadorii
 Medium = Medie
 The game takes up to 2,350 map markers. Where they would run out, markers combine from further apart. = Jocul acceptă până la 2.350 de marcaje pe hartă. Dacă nu ajung, se combină și marcaje mai îndepărtate.
-The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = Jocul acceptă până la 3.100 de marcaje pe hartă, deci mai puține trebuie combinate. Suplimentul modului schimbă limita jocului în memorie în timp ce jocul pornește. Experimental: testat doar în sesiuni scurte, iar jocul se poate închide neașteptat. Acest comutator e separat pentru fiecare launcher.
 How far the circles of tours and "Show on map" reach around an entry. Whole subcategories have markers only. = Cât de mari sunt cercurile turelor și ale "Arată pe hartă". Subcategoriile întregi au doar marcaje.
 Only the markers, no circles around them. = Doar marcajele, fără cercuri în jur.
 Combine Distance = Distanța de combinare
@@ -360,3 +347,37 @@ Show the Code on the Map: Controller = Arată codul pe hartă: controler
 On the map: shows the code of a safe on its marker card, and hides it again. = Pe hartă: arată codul unui seif pe fișa marcajului și îl ascunde la loc.
 Sort entries = Sortează elementele
 Groups on and off = Grupuri da și nu
+Other = Altele
+Completionist = Completist
+Icon Colors = Culorile pictogramelor
+Clear = Anulează
+Progress = Progres
+Changed = Modificat
+Ask Before Marking = Întreabă înainte de marcare
+Marking by hand asks "Mark as collected?" once more, in the menu and on the map. = Când marchezi manual, apare întrebarea „Marchezi ca fiind colectat?”, în meniu și pe hartă.
+One press marks the entry. Removing a mark still asks. = O apăsare marchează intrarea. La ștergerea marcajului se întreabă în continuare.
+Later Missables = Ratabile ulterioare
+Entries per Subcategory = Intrări pe subcategorie
+Map Rows = Rânduri pe hartă
+The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. = Jocul acceptă până la 3.100 de marcaje pe hartă, deci mai puține trebuie combinate. Suplimentul modului schimbă limita jocului în memorie în timp ce jocul pornește.
+Distance Units = Unități de distanță
+The units of every distance the mod shows: in the menu, on marker cards, in messages and in the Progress Box. = Unitățile tuturor distanțelor arătate de mod: în meniu, pe cardurile marcajelor, în mesaje și în caseta de progres.
+As set in the game's own settings. = Ca în setările jocului.
+Metric = Metrice
+Metres and kilometres. = Metri și kilometri.
+Imperial = Imperiale
+Feet and miles. = Picioare și mile.
+Message Position = Poziția mesajelor
+Where the mod's messages appear on the screen. The missables warning has its own place. = Unde apar mesajele modului pe ecran. Avertizarea pentru ratabile are locul ei.
+Bottom left = Stânga jos
+Menu = Meniu
+Entry pages = Paginile intrărilor
+Messages = Mesaje
+On screen = Pe ecran
+Your selection = Selecția ta
+Minimap = Minihartă
+Markers = Marcaje
+Advanced = Avansat
+Turn off = Oprește
+Turn on = Pornește
+Back to default = Înapoi la implicit

@@ -1,6 +1,7 @@
 return [==[
 # Made by tools/translations.py from translations/ru. Change it there.
 # The English texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0. A translation keeps this credit.
+Next to the water. Move the objects in front of the door, for example with the forklift. = Контейнер, расположенный рядом с водой, с несколькими предметами перед входной дверью; их необходимо переместить с помощью вилочного погрузчика или другими способами
 In front of the cargo containers. = Перед грузовыми контейнерами
 A SCOOP container with sticky bombs inside. = Контейнер SCOOP для хранения липких бомб
 Open it with the *Cut-Off Tool*. Random contents: can contain a collectible card and some cash. = Откройте его с помощью инструмента *Cut-Off Tool*. Содержимое может быть различным: внутри может оказаться коллекционная карточка и немного наличных.

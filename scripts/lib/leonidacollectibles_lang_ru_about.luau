@@ -858,6 +858,7 @@ Run through the parking lot from the south and open the shutter. = Пробег�
 Enter the trailer park through the double gate on the east side: the last trailer on the right. The people outside open fire. = Войдите в парк трейлеров через двойные ворота с восточной стороны: это последний трейлер справа. Люди снаружи открывают огонь.
 Laundry van in a parking lot. Go round the right of the building: the lab is behind the brown shutter. = Фургон прачечной на парковке. Обойдите здание справа: лаборатория находится за коричневыми ставнями.
 The lab door (top floor, second door) is locked: go round the right side to the back, climb the green dumpster and get in through the open window. = Дверь лаборатории (на верхнем этаже, вторая дверь) заперта: обойдите здание справа с задней стороны, залезьте на зеленый мусорный контейнер и проникните внутрь через открытое окно.
+General = Общие сведения
 Ultimate Edition = Ultimate Edition
 tables = таблицы
 Challenge: = Задача:
@@ -1119,5 +1120,4 @@ Between the power pole and the green shipping container. = Между элект
 Under the overpass, near the yellow shipping containers. = Под эстакадой, рядом с желтыми транспортными контейнерами.
 Shoot the propane tank to clear the debris. That gives you a 3-star wanted level. $3,000 worth of acid is inside. = Вы можете выстрелить в баллон с пропаном, чтобы расчистить завалы. У вас появится 3-звездочный уровень розыска, но внутри находится кислота на сумму 3 000 долларов.
 Use a forklift or an excavator to move the objects out of the way. Can contain rifles and ammo. = Используйте вилочный погрузчик или экскаватор, чтобы убрать предметы с дороги. В них могут находиться винтовки и боеприпасы.
-Next to the water. Move the objects in front of the door, for example with the forklift. = Контейнер, расположенный рядом с водой, с несколькими предметами перед входной дверью; их необходимо переместить с помощью вилочного погрузчика или другими способами
 ]==]

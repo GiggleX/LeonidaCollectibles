@@ -8,7 +8,7 @@ These parts go online:
 |---|---|---|---|
 | `update.bat` | GitHub | When you run it | Finds, downloads and verifies the newest release |
 | `install.bat` | GitHub | Only if VISE is missing and you agree to install it | Downloads VISE from its release page |
-| [Included add-on](mouse-add-on.md#network-access) | GitHub | At the start of the game and every 30 minutes while **Update Notice** is on, or when you select the update check | Reads the number of the newest version |
+| [Included add-on](mouse-add-on.md#network-access) | GitHub | At the start of the game and every 30 minutes while **Update Notice** is on, or when you select the update check | Reads the number of the newest version and a short line on what is new |
 
 VISE is a separate program. Versions before 1.2.5 ask GitHub for VISE's own newest version when the game starts. Since 1.2.5, VISE for Windows no longer goes online for that.
 
@@ -21,7 +21,7 @@ None of these parts sends information about you. As with any website, GitHub see
 - **When:** at the start of the game and about every 30 minutes while it runs.
 - **What is sent:** a request to `api.github.com` for the newest release of this mod. It contains the name `LeonidaCollectibles-addon`, but no information about you, your PC, your savegame or your progress.
 - **What happens with the answer:** the mod shows a message if there is a newer version. It does not download or install anything.
-- **How to turn it off:** set **Settings > Help & About > Update Notice** to **Off**. The mod then only contacts GitHub when you select the update check in the **Menu Guide**.
+- **How to turn it off:** set **Settings > Help & About > Update Notice** to **Off**. The mod then only contacts GitHub when you select **Check for Updates** there.
 
 ## Mouse input and clipboard
 

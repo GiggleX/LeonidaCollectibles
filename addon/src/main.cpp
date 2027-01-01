@@ -15,6 +15,7 @@
 #include "markers.hpp"
 #include "raw_mouse.hpp"
 #include "room.hpp"
+#include "safe.hpp"
 #include "updates.hpp"
 
 namespace {
@@ -210,7 +211,9 @@ void hold_back_raw() noexcept
     vise::Host(g_host).log(VISE_LOG_INFO, text);
 }
 
-DWORD WINAPI hook_thread(void*)
+void hook_gone() { g_hook_on = false; } // Windows takes the hook out with its thread. The menu still has its keys
+
+DWORD hook_thread(void*)
 {
     const RealPixels pixels; // Windows gives a hook real ones, and GetCursorPos has to answer in the same
     HHOOK hook = nullptr;
@@ -246,7 +249,7 @@ void take_mouse()
         if (!g_wake)
             return;
         g_quit = false;
-        g_thread = CreateThread(nullptr, 0, hook_thread, nullptr, 0, nullptr);
+        g_thread = CreateThread(nullptr, 0, safe::thread<safe::mouse, hook_thread, hook_gone>, nullptr, 0, nullptr);
         if (!g_thread)
             return;
         SetThreadPriority(g_thread, THREAD_PRIORITY_HIGHEST);
@@ -353,10 +356,11 @@ bool right_build()
 
 void send_latest()
 {
-    char version[24], text[48];
+    char version[24], news[kMostNews + 1], text[kMostNews + 64];
     if (!updates::found(version))
         return;
-    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\"}", version);
+    updates::what_is_new(news);
+    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\",\"news\":\"%s\"}", version, news);
     tell("leonida_collectibles:latest", std::string_view(text, static_cast<std::size_t>(n)));
 }
 
@@ -429,6 +433,10 @@ void VISE_CALL on_pins_go(void*, vise_str_view_t, vise_str_view_t payload)
 {
     vise_target_image_info_v1 image{};
     image.size = sizeof(image);
+    if (markers::g_gone.load()) {
+        markers::g_tell_state = true; // the next tick says why
+        return;
+    }
     if (!right_build() || g_host->target_image(g_host->ctx, &image) != VISE_OK)
         return;
     const char* why = image.coff_timestamp != 0x6AF783D4 || image.image_size < 184995840 ? "another build of the game" : game::check(image.base_address);
@@ -440,15 +448,15 @@ void VISE_CALL on_pins_go(void*, vise_str_view_t, vise_str_view_t payload)
     stay_loaded(); // the thread runs until the game ends
     markers::go(image.base_address, vise::view(payload));
 }
-void VISE_CALL on_pins_block(void*, vise_str_view_t, vise_str_view_t payload) { markers::block(vise::view(payload)); }
-void VISE_CALL on_pins_places(void*, vise_str_view_t, vise_str_view_t payload) { markers::places(vise::view(payload)); }
-void VISE_CALL on_pins_shown(void*, vise_str_view_t, vise_str_view_t payload) { markers::state(vise::view(payload)); }
-void VISE_CALL on_pins_picture(void*, vise_str_view_t, vise_str_view_t payload) { markers::picture(vise::view(payload)); }
-void VISE_CALL on_pins_near(void*, vise_str_view_t, vise_str_view_t payload) { markers::extra(vise::view(payload)); }
-void VISE_CALL on_pins_goal(void*, vise_str_view_t, vise_str_view_t payload) { markers::goal(vise::view(payload)); }
-void VISE_CALL on_pins_less(void*, vise_str_view_t, vise_str_view_t payload) { markers::less(vise::view(payload)); }
-void VISE_CALL on_pins_more(void*, vise_str_view_t, vise_str_view_t payload) { markers::more(vise::view(payload)); }
-void VISE_CALL on_pins_off(void*, vise_str_view_t, vise_str_view_t) { markers::off(); }
+void VISE_CALL on_pins_block(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::block(vise::view(payload)); }
+void VISE_CALL on_pins_places(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::places(vise::view(payload)); }
+void VISE_CALL on_pins_shown(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::state(vise::view(payload)); }
+void VISE_CALL on_pins_picture(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::picture(vise::view(payload)); }
+void VISE_CALL on_pins_near(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::extra(vise::view(payload)); }
+void VISE_CALL on_pins_goal(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::goal(vise::view(payload)); }
+void VISE_CALL on_pins_less(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::less(vise::view(payload)); }
+void VISE_CALL on_pins_more(void*, vise_str_view_t, vise_str_view_t payload) { if (!markers::g_gone.load()) markers::more(vise::view(payload)); }
+void VISE_CALL on_pins_off(void*, vise_str_view_t, vise_str_view_t) { if (!markers::g_gone.load()) markers::off(); }
 
 // ---- the raised marker limit, only when the player has switched it on ----
 void VISE_CALL on_limit_set(void*, vise_str_view_t, vise_str_view_t payload)
@@ -479,6 +487,12 @@ void VISE_CALL on_tick(void*, double)
     const char* what = "nothing new";
     g_script_us = 0;
     const auto log = [](const char* line) { vise::Host(g_host).log(VISE_LOG_INFO, (std::string("Leonida Collectibles add-on: ") + line).c_str()); };
+    for (int i = 0; i < safe::kParts; ++i)
+        if (const DWORD code = safe::g_fell[i].exchange(0)) {
+            char text[160];
+            std::snprintf(text, sizeof(text), "%s stopped because of an error (0x%08lx), until the game is started again", safe::kNames[i], static_cast<unsigned long>(code));
+            log(text);
+        }
     markers::tick(tell, log);
     room::tick(log);
     if (g_have) {
@@ -527,6 +541,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         return ok;
     g_host = host;
     g_build = 0;
+    safe::begin();
     room::usual(this_module(false));
     const struct { std::string_view name; vise_event_fn fn; } asked[] = {
         {"leonida_collectibles:hello", &on_hello},

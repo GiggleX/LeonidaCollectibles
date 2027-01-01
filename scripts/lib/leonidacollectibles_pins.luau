@@ -131,6 +131,18 @@ type Look = { name: string, icon: string, base: string, found: boolean, own: boo
 local as: { [string]: Look } = {} -- by subcategory and "_found": the style it has, for the rest of the session
 local faces: { [string]: any }, faces_n = {}, 0
 local PRE = "leonidacollectibles_"
+pins.chosen = nil :: any -- what the player has on the map, as lines "book:1", for the count below
+-- How many subcategories that are on the map still need a name of their own: those of groups and of what is collected wait for them.
+local function waiting(): number
+    local n = 0
+    for _, line in ipairs(if pins.chosen ~= nil then pins.chosen() else {}) do
+        local id = string.match(line, "^(%a+):")
+        if id ~= nil and KIN[id] == nil and not claims[PRE .. id] and has_icon(id) ~= false then
+            n += 1
+        end
+    end
+    return n
+end
 local function claim(name: string)
     if not claims[name] then
         claims[name] = true
@@ -140,8 +152,8 @@ end
 local function stand_in(list: string, found: boolean): Look
     local base = base_of(list)
     if not found then
-        for _, other in ipairs({ base, KIN[base] or base }) do
-            if other ~= list and styles[PRE .. other] ~= nil then
+        for _, other in ipairs({ base, KIN[base] or base }) do -- the one it belongs to, also when that one is not on the map yet
+            if other ~= list and (claims[PRE .. other] or not closed and claims_n < MOST and KIN[other] == nil and has_icon(other)) then
                 return { name = PRE .. other, icon = other, base = other, found = false, own = false }
             end
         end
@@ -161,12 +173,15 @@ local function look_of(list: string, found: boolean): Look
     local key = if found then list .. "_found" else list
     if as[key] == nil then
         local name = PRE .. key
-        local room = if found or base_of(list) ~= list or KIN[list] ~= nil then PLENTY else MOST
+        local room = if found or base_of(list) ~= list or KIN[list] ~= nil then math.min(PLENTY, MOST - waiting()) else MOST
         if claims[name] or not closed and claims_n < room then
             claim(name)
             as[key] = { name = name, icon = list, base = base_of(list), found = found, own = true }
         else
             as[key] = stand_in(list, found)
+            if room == MOST then
+                vise.log("leonidacollectibles: no map icon of its own is left for " .. list .. ", the minimap shows " .. as[key].icon)
+            end
             claim(as[key].name)
         end
     end
@@ -266,7 +281,7 @@ local function style_of(list: string, found: boolean): number?
     sprites[name] = sprite
     -- A style shows where its parent does: the search area is in the Story row. Without a parent, only in our own row.
     -- The plate around the icon has the parent's colour, purple, unless the style has one of its own.
-    local group = group_of(if look.own then base else nil)
+    local group = group_of(if look.own or not look.found and name == PRE .. base then base else nil)
     local how = { parent = if mode ~= "own" or group == nil then AREA_STYLE else nil, sprite = sprite, sprite_color = 0xFFFFFF,
         frame_color = colour[1] * 65536 + colour[2] * 256 + colour[3], category = group }
     local ok2, style, why2 = pcall(pins.api.style, name, how)

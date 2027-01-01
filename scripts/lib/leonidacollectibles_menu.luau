@@ -15,7 +15,7 @@ local shade_everything, clear_map, remember, end_tour, start_tour, mini_clear = 
 local C = LOOK.colours
 -- The icon of each page, and of the lines that are not a list.
 parts.PAGE_ICONS = { ["What Next"] = "race", ["Story & Tasks"] = "story", Crime = "gang", ["Events & Secrets"] = "secrets", ["Shops & Services"] = "shops", ["Vehicles & Weapons"] = "vehicle", ["Nature & Sea"] = "animal", Collectibles = "card", Activities = "activities", Discovery = "discover",
-	Stunts = "stunts", Extras = "extras", More = "more", Trophies = "trophy", Missables = "watch", Clothing = "clothes", Sessions = "clock", Map = "map", Settings = "gear", ["Icon Colours"] = "art" }
+	Stunts = "stunts", Extras = "extras", More = "more", Trophies = "trophy", Missables = "watch", Clothing = "clothes", Sessions = "clock", Map = "map", Settings = "gear", ["Icon Colors"] = "art" }
 
 parts.page_icons = parts.PAGE_ICONS
 
@@ -383,6 +383,7 @@ function screen._closed(self: any)
 	parts.asking = nil
 	parts.wide.rest()
 	parts.alert.rest()
+	parts.alert.left()
 	if parts.setup ~= nil then
 		parts.setup.on = false -- closed without an answer: it comes again
 	end
@@ -426,7 +427,7 @@ local function report(quiet: boolean?)
 	for _, s in ipairs(SETTINGS) do
 		table.insert(parts, s.id .. "=" .. tostring(set[s.id]))
 	end
-	log(string.format("report: Leonida Collectibles 1.5.0 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
+	log(string.format("report: Leonida Collectibles 1.5.1 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
 		Draw.font_source(), tostring(vise.native.available())))
 	log("report: settings " .. table.concat(parts, " ") .. " sort=" .. set.sort)
 	log(string.format("report: %s%% done, %d of %d spots found, %d ticked by hand, %d of %d lists read, position %s",
@@ -605,6 +606,11 @@ function parts.tick(s: any, all: any)
 			build_list()
 		end
 	end)
+	if on and set.ask == false then -- Ask Before Marking is off
+		local yes = parts.asking.yes
+		parts.asking = nil
+		yes()
+	end
 end
 
 function parts.line_action(line: any)
@@ -623,6 +629,12 @@ function parts.line_action(line: any)
 	elseif line.action == "reset" then
 		parts.ask(L("What is marked as collected stays as it is."), true, "Settings", parts.reset_settings)
 		parts.asking.title, parts.asking.verb = "Reset all settings?", "Reset"
+	elseif line.action == "reset_keys" or line.action == "reset_colors" then
+		local keys = line.action == "reset_keys"
+		parts.ask(L("Your other settings stay as they are."), true, "Settings", function()
+			parts.reset_some(keys)
+		end)
+		parts.asking.title, parts.asking.verb = if keys then "Reset all keybinds?" else "Reset all icon colors?", "Reset"
 	elseif line.action == "newest" and line.state ~= nil then -- asked already: the add-on takes one question in 10 seconds
 		line.state = line.state
 	elseif line.action == "newest" then
@@ -640,6 +652,7 @@ function parts.line_action(line: any)
 		clear_map()
 		table.clear(parts.last_time) -- not those of last time either
 		table.clear(parts.extras.aside)
+		table.clear(parts.blank)
 		table.clear(parts.jobs)
 		remember()
 	else
@@ -1066,6 +1079,9 @@ do
 				table.remove(parts.last_time, i)
 			end
 		end
+		for id in pairs(table.clone(parts.blank)) do
+			parts.blank[id] = if table.find(ids, id) ~= nil then parts.blank[id] else nil
+		end
 		for _, s in ipairs(table.clone(shades)) do
 			if string.sub(s.key, 1, 5) == "list-" and table.find(ids, s.cat.id) == nil then
 				unshade(s.key)
@@ -1474,6 +1490,7 @@ do
 			end
 			return true
 		end
+		parts.alert.look(dt, if parts.at == "spot" then list[spot_i] else nil, wide.cards == true)
 		return parts.safe("wide keys", wide.update, dt) ~= false
 	end
 	function screen.draw(_self: any, _top: boolean)
@@ -1608,10 +1625,13 @@ parts.wide_block = { "INPUT_NEXT_CAMERA", "INPUT_VEH_CIN_CAM", "INPUT_INTERACTIO
 	"INPUT_MAP", "INPUT_FRONTEND_PAUSE_ALTERNATE", "INPUT_FRONTEND_SELECT", "INPUT_SCRIPT_SELECT", "INPUT_RELOAD", "INPUT_VEH_RADIO_WHEEL", "INPUT_VEH_DUCK" }
 local driving = false
 function parts.ask_units()
-	local ok, metric = pcall(vise.native.call, "MISC::SHOULD_USE_METRIC_MEASUREMENTS", "->b")
+	local ok, metric = true, set.units == "metric"
+	if set.units ~= "metric" and set.units ~= "imperial" then
+		ok, metric = pcall(vise.native.call, "MISC::SHOULD_USE_METRIC_MEASUREMENTS", "->b")
+	end
 	if not parts.units_said then
 		parts.units_said = true
-		log("units: the game says " .. (if ok then tostring(metric) else "nothing, " .. tostring(metric)))
+		log("units: " .. (if set.units ~= "auto" then set.units elseif ok then "the game says " .. tostring(metric) else "the game says nothing, " .. tostring(metric)))
 	end
 	if ok and type(metric) == "boolean" and parts.units.set(metric) then
 		log("distances in " .. (if metric then "metres" else "feet"))
