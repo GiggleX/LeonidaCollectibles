@@ -4,7 +4,7 @@ A single-player mod for GTA VI on PC that tracks 100% and true completion on the
 
 You can install it at any point of a playthrough. When you load an existing save, the mod reads what the game has recorded and marks what you have already found or completed. This works, completely or in part, for all 55 subcategories that count towards 100% or true completion. The map and the menu then show what is left, and what you collect is marked while you play. Where the game keeps no record, [you mark entries by hand](docs/progress-tracking.md#progress-from-an-existing-save).
 
-![100% and everything beyond. Leonida Collectibles, a mod for GTA VI: the menu with a standout vehicle, and the marker cards of a gang operation and a trading card on the map](docs/images/project-image.jpg)
+![100% and everything beyond. Leonida Collectibles, a mod for GTA VI: the menu with a standout vehicle, and the marker cards of a gang operation and a standout vehicle on the map](docs/images/project-image.jpg)
 
 [Download](https://github.com/GiggleX/LeonidaCollectibles/releases/latest) · [Changelog](CHANGELOG.md) · [Documentation](#documentation) · [Fluxer](https://fluxer.gg/SzqBWJoo) · [Report a problem](docs/troubleshooting.md#reporting-a-problem)
 
@@ -74,14 +74,16 @@ The mod reads your savegames but never writes to them.
 ## Screenshots
 
 > [!NOTE]
-> The pictures show example progress. The menu and the marker cards were created from the mod's code, not taken in the game. The map behind them comes from older screenshots of the game.
+> The pictures show example progress. Except for the menu in the last picture, the menu and the marker cards were created from the mod's code, not taken in the game. The map behind them is a screenshot of the game with the 1.5 markers.
 
 | | |
 |---|---|
-| ![Markers of several subcategories on the game's map, with the marker cards of a flamingo, a clothing store and a standout vehicle](docs/images/feature-map.jpg) | ![The Flamingos subcategory in the menu, with the count in the game and in the mod](docs/images/feature-auto-tracking.jpg) |
+| ![Markers of several subcategories on the game's map, with the marker cards of a gang operation, a clothing store and a standout vehicle](docs/images/feature-map.jpg) | ![The Flamingos subcategory in the menu, with the count in the game and in the mod](docs/images/feature-auto-tracking.jpg) |
 | Markers and marker cards on the map | Progress from an existing save |
-| ![A standout vehicle and a weapon variant with their ratings and the parts that no shop sells](docs/images/feature-unique-parts.jpg) | ![The timeline of the Missables category with the steps for one entry](docs/images/feature-missables.jpg) |
-| Unique parts and ratings | Missables |
+| ![A standout vehicle and a weapon variant with their ratings and the parts that no shop sells](docs/images/feature-unique-parts.jpg) | ![The timeline of the Missables category with the steps for one entry, and a warning about an entry that closes with the next mission](docs/images/feature-missables.jpg) |
+| Unique parts and ratings | Missables and warnings |
+| ![The menu with the gang operations of the Crime & Loot category, and what is near the selected one](docs/images/feature-more.jpg) | |
+| New subcategories in 1.5.0 | |
 
 The [user guide](docs/user-guide.md) shows more of the menu.
 
