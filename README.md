@@ -6,7 +6,7 @@ You can install it at any point of a playthrough. When you load an existing save
 
 ![100% and everything beyond. Leonida Collectibles, a mod for GTA VI: the menu with a standout vehicle, and the marker cards of a gang operation and a standout vehicle on the map](docs/images/project-image.jpg)
 
-[Download](https://github.com/GiggleX/LeonidaCollectibles/releases/latest) · [Changelog](CHANGELOG.md) · [Documentation](#documentation) · [Fluxer](https://fluxer.gg/SzqBWJoo) · [Report a problem](docs/troubleshooting.md#reporting-a-problem)
+[Download](https://github.com/GiggleX/LeonidaCollectibles/releases/latest) · [User guide](docs/user-guide.md) · [Changelog](CHANGELOG.md) · [Documentation](#documentation) · [Fluxer](https://fluxer.gg/SzqBWJoo) · [Report a problem](docs/troubleshooting.md#reporting-a-problem)
 
 ## Contents
 
