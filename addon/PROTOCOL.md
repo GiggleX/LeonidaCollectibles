@@ -27,7 +27,7 @@ Nothing goes online before `updates_on` or `check_now`. Sending it again does no
 
 | Event | Payload |
 | :--- | :--- |
-| `addon` | `{ version = "1.4.0", protocol = 1, copy_link = true, check_now = true, layer = true, pins = 2, limit = 1 }`. `pins = 2` says that it can move markers on the open map, `limit = 1` that it can raise the marker limit (last two sections). `layer` says that this version can draw (see below); the script does not need it. `copy_link` and `check_now` are missing in 1.0.0, which can do neither: test for `p.copy_link == true` and `p.check_now == true`, not for the version. With another protocol number the mod should not use the add-on. |
+| `addon` | `{ version = "1.5.0", protocol = 1, copy_link = true, check_now = true, layer = true, pins = 9, limit = 1 }`. `pins = 9` says that it can move markers on the open map, `limit = 1` that it can raise the marker limit (last two sections). `layer` says that this version can draw (see below); the script does not need it. `copy_link` and `check_now` are missing in 1.0.0, which can do neither: test for `p.copy_link == true` and `p.check_now == true`, not for the version. With another protocol number the mod should not use the add-on. |
 | `limit` | Whether the marker limit is raised (last section). Right after every `addon`, and after `limit_set` |
 | `pointer` | `{ x, y, buttons, wheel, moved }` on every tick with the mouse |
 | `copied` | `{ ok = true }` or `{ ok = false }`, once for each `copy_link`. A refusal comes at once, still inside the `emit` call. Otherwise it comes on a later tick, normally the next few, and after about half a second when another program keeps the clipboard busy |
@@ -73,27 +73,43 @@ The events above don't arrive while the map is open, because scripts have no tic
 
 If this VISE has no `vise_core_poll_external_hud_v1`, or the window can't be made, the add-on says so in `vise.log`, and the rest of it works as before.
 
-## Markers of the open map (`pins = 2`)
+## Markers of the open map (`pins = 9`)
 
-Only when the player has switched splitting on. All events go out on ticks. A payload stays under 4 KiB, so long lists go in parts. Lists count from 1, places from 0 in the order they were sent.
+The mod only puts subcategories on the map when the add-on says `pins = 9`. All events go out on ticks, and there are none while the map is open. A payload stays under 4 KiB, so long ones go in parts.
+
+The two halves share the work like this:
+
+- The mod keeps a fixed **supply** of markers, parked far outside the map (X and Y from 24,576 on). No marker of the supply belongs to an entry.
+- The add-on knows every entry of the subcategories on the map. While the map is open, it gives the markers of the supply the entries in view, and parks them again when the map closes.
+- The mod has one more marker for each entry within 120 m of the player, at most 60, because the minimap needs markers while the map is closed. The add-on parks these while the map is open.
+
+So a change of what is on the map only has to reach the add-on. The markers stay.
+
+A **block** is what the add-on knows as one: the entries of one category in one subcategory. Blocks have the numbers 1 to 127 and up to 8,192 entries each. An entry's number is `block * 8192 +` its place in the block, from 0. Altogether at most 16,384 entries can show.
 
 | The mod sends | Payload | Meaning |
 | :--- | :--- | :--- |
-| `pins_begin` | `{ set, lists, room, combine }` | A new set of places. `set` is a new number each time, `lists` at most 160, `room` how many markers there may be, `combine` false for single markers only. A set in use goes on until `pins_made` for the new one |
-| `pins_places` | `{ set, list, d }` | `d`: places separated by one space, each 24 hexadecimal digits: X, Y and Z as `string.format("%08x", ...)` of the 32 bits of the float (`string.unpack("<I4", string.pack("<f", x))`). 150 fit well. At most 8,192 in all, and none twice in a list |
-| `pins_end` | `{ set }` | All places are sent |
-| `pins_made` | `{ set, list, style, d }` | After `pins_shares`. `d`: the markers of this list, their numbers in hexadecimal, separated by one space. `style`: the style's number as the game stores it. Every marker must be a point and stand exactly on one of the list's places, or have an X of more than 20,000 when it isn't needed |
-| `pins_go` | `{ set, d }` | Start. `d`: markers that must never move, such as the destination, at most 64 |
-| `pins_fixed` | `{ d }` | Only that list again, when the destination changes |
-| `pins_off` | empty | Stop and forget everything |
+| `pins_block` | `{ block, n }` | A block of `n` entries follows. With `n = 0`, the block is not needed any more |
+| `pins_places` | `{ block, d }` | More locations of a block. `d`: 24 hexadecimal digits for each, separated by one space: X, Y and Z as `string.format("%08x", ...)` of the 32 bits of the float (`string.unpack("<I4", string.pack("<f", x))`). 150 fit well |
+| `pins_shown` | `{ block, from, d }` | Which entries of a block show, from number `from` on. `d`: a digit for each: 0 not at all, 1 to collect, 2 collected. When an entry is collected, only this has to be sent again |
+| `pins_go` | `{ set, room, apart, calm, d }` | These blocks are on the map now. `set` is a higher number each time, `room` how many markers there may be, at most 3,200. `apart`: how close two markers may be before they combine, in thousandths of the picture's width, 0 for only when needed. `calm`: earlier on the zoomed-out map, the more entries there are. `d`: six numbers in hexadecimal for each block: its number, related * 4096 + kind, the style for what is to collect, the style for what is collected (0: none of these shows), and the face of each of the two (0: it looks like its style). Blocks of one kind share markers. Related ones do only where the limit leaves no other way |
+| `pins_more` | `{ d }` | More markers for the supply, after all others: number and style of each, in hexadecimal, separated by one space |
+| `pins_less` | `{ d }` | The mod has removed these markers. The others keep their order. Without `d`: all of them |
+| `pins_near` | `{ d }` | The mod's markers for the minimap, all of them, whenever they change: number and style of each, at most 200 |
+| `pins_picture` | `{ style, name, pin, ink, d }` | A second picture for the markers of this style, shown while one stands for several entries. `name`: the style's own icon as VISE knows it. `pin`, `ink`: the colours as numbers. `d`: the drawing, 63 x 55 pixels, three a letter; the add-on has the plate around it. A style without one keeps its icon |
+| `pins_picture` | `{ face, was, one, style, name, pin, ink, d }` | A face: the pictures of a subcategory that has no style of its own, because VISE has room for only 64 names of icons and frees none until the game restarts. Its markers have `style`, and on the open map this picture and plate colour instead. `face`: its number, from 1. `was`: the plate colour of `style`, which `pin` replaces. `one`: the drawing for a single entry, 54 x 50 pixels, three a letter. `d`: the one for several |
+| `pins_goal` | `{ x, y }` | Where the waypoint is, whenever it changes. Without them there is none. The marker that stands for that entry then stands on it at every zoom, so it covers the game's own waypoint and can be pointed at |
+| `pins_off` | empty | Stop and forget everything. The mod also sends it before it begins, in case an earlier script ended without it |
 
 | The add-on sends | Payload |
 | :--- | :--- |
-| `pins_shares` | `{ set, table, d }`, once after `pins_end`, on a later tick. `d`: how many markers each list gets, separated by spaces. `table`: the address of the table below, as decimal text |
-| `pins_state` | `{ set, on, why }` after `pins_go` and when it stops. `why` is text for the log, only when `on` is false. A new `pins_begin` starts over |
+| `pins_state` | `{ set, table, ms, places, on = true }` once for each set, when the add-on works with it. `table`: the address of the table below, as decimal text. `ms`: how long the add-on needed. `places`: how many entries show |
+| `pins_state` | `{ set, on = false, why }` when it can't work with a set, or stops. `why` is text for the log. A new `pins_go` starts over |
 
-- The mod may move its markers with `SET_BLIP_COORDS` on ticks at any time. The add-on reads where they are at every opening and puts them back there at closing.
-- Found places are a list of their own. When a place is found, send a new set. Until then the old one goes on.
+- The add-on works a set out on a thread of its own and takes it over while the map is closed. Until then, the set before it stays in use. If the map is opened in between, it shows the old one.
+- For each style in `pins_go`, the supply needs at least one marker with that style: the add-on copies the look from it. An entry with a style that no marker has can't be shown and counts as left out.
+- The supply may be smaller than `room`, also for a set in use. Then the add-on combines more. It reads the number of markers at every opening.
+- Entries of one kind at exactly the same location always share a marker.
 - A removed marker does no harm while fewer than 5 % are gone.
 
 **The table**, all numbers little-endian with 4 bytes, for `vise.memory.read`, also while the map is open:
@@ -103,16 +119,26 @@ Only when the player has switched splitting on. All events go out on ticks. A pa
 | 0 | `0x3150434C` |
 | 4 | version. Odd while it is being written. Read it before and after, and use the rest only if both are the same and even |
 | 8 | `set` |
-| 12 | 1 while markers are moved, else 0. With 0, the mod's own places are right |
-| 16 | how many places in view are left out: for the warning |
-| 20, 24, 28 | number of markers, lists and places |
-| 32 | 3,200 entries of 20 bytes, in the order of `pins_made`: marker, list (from 0), place (-1: shows nothing), first, count |
-| 64,032 | 160 numbers: where each list begins in the next part |
-| 64,672 | the places of all lists, sorted so that a group is a row of them |
+| 12 | 1 while markers are moved, else 0. With 0, the supply is parked |
+| 16 | how many entries in view are left out: for the warning |
+| 20, 24, 28 | number of markers, blocks and entries |
+| 32 | 3,200 rows of 20 bytes, in the order of the supply: marker, whose icon it shows (block * 2, plus 1 for what is collected), entry (-1: shows nothing), first, count |
+| 64,032 | the numbers of all entries, sorted so that a combined marker is a row of them |
+| 129,568 | what is behind the marker under the cursor: its number, how many rows, then up to 60 rows of block * 2 (plus 1 for what is collected) and number of entries |
+| 130,056 | the marker that stands for the waypoint's entry, 0 for none |
+| 130,060 | how often the bell was heard |
+| 130,064 | 8 bytes: where the bell's pages are, 0 if it does not work here |
+| 130,072 | 28 bytes about the game's box beside the marker under the cursor: a number, the state (0 unknown, 1 hidden, 2 there), left, top, right and bottom as floats from 0 to 1 of the screen, and the number again. Read all of it at once, and use it only if both numbers are the same |
 
-A marker stands for `count` places: number `first` to `first + count - 1` after its list's beginning in the last part. Which marker the cursor is on comes from the game, as before.
+A marker stands for `count` entries: number `first` to `first + count - 1` in the part at 64,032. Which marker the cursor is on comes from the game, as before.
 
-The table was smaller in the unreleased add-on 1.3.0 (`pins = 1`: 2,600 entries, the next parts at 52,032 and 52,672).
+**Looks.** A marker can show any entry. The add-on writes the style (+0x88), the picture (+0xE0), the colour (+0xF4), +0x110 and the picture's number (+0x100) of a marker with that style into its record, the number last. Then only its position is changed, not the record's copy of it (+0xD0): the game notices the difference and draws the marker anew. At closing, the look and the position go back the same way.
+
+**The game's box.** The game draws a box with the marker's name beside it. The mod leaves the name blank, but the game would still draw the background, as an empty black box. The add-on gives the two backgrounds of this label a copy of the game's table of functions for them, with one function replaced: it leaves the drawing out while every visible text in the label is blank, and otherwise calls the game's own function. No code or table of the game is changed. If the table or the function that reads a text is not the known one, the add-on leaves the label alone and says so in the log. The game still lays the box out, so its place stays known. The add-on follows the parts of the map's menu from the camera to the background of that box every 5 ms (`src/label.hpp`) and checks the kind and the parent of each part on the way. If one is not what it should be, the state is 0 and the mod places its card by the marker alone.
+
+**The bell.** Events only arrive on ticks, and there are none while the map is open. So that the mod can still say which place its waypoint goes to, the add-on keeps 21 pages of 4,096 bytes that nobody writes to. The mod says an entry's number (20 bits) by reading one byte of the page of each bit that is set, and then one of the last page. The add-on asks Windows which pages were read (`QueryWorkingSetEx`), moves the marker to that entry and raises the number at 130,060. If that number has not changed after 30 drawn frames, the mod reads the pages again, at most twice. At the start the add-on tries the bell on itself. If that fails, the address is 0, and the waypoint moves to the shown place when the map closes.
+
+Earlier add-ons (`pins = 1` to `8`) are treated as if there were none.
 
 `tests/markers_run.sh` tests this with a made-up game.
 

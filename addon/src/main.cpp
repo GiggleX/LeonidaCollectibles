@@ -193,9 +193,12 @@ void stay_loaded() noexcept
 }
 
 // Hook thread. It can take some milliseconds, which the game must not wait for.
-void hold_back_raw()
+void hold_back_raw() noexcept
 {
     static int told = -1;
+    static SRWLOCK one = SRWLOCK_INIT;
+    AcquireSRWLockExclusive(&one);
+    struct Done { ~Done() { ReleaseSRWLockExclusive(&one); } } done;
     const std::uint64_t start = now_us();
     const int places = raw::install(&mouse_wanted);
     if (places == told)
@@ -364,8 +367,8 @@ void VISE_CALL on_hello(void*, vise_str_view_t, vise_str_view_t)
     stay_loaded(); // the thread that draws runs until the game ends
     layer::start(g_host, this_module(false));
     room::hello();
-    char text[180];
-    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\",\"protocol\":%d,\"copy_link\":true,\"check_now\":true,\"layer\":true,\"pins\":2,\"limit\":1}", kVersion.data(), kProtocol);
+    char text[240];
+    const int n = std::snprintf(text, sizeof(text), "{\"version\":\"%s\",\"protocol\":%d,\"copy_link\":true,\"check_now\":true,\"layer\":true,\"pins\":9,\"limit\":1}", kVersion.data(), kProtocol);
     tell("leonida_collectibles:addon", std::string_view(text, static_cast<std::size_t>(n)));
     room::tell_room(tell);
 }
@@ -421,8 +424,8 @@ void VISE_CALL on_check_now(void*, vise_str_view_t, vise_str_view_t)
     updates::check_now();
 }
 
-// ---- the markers of the open map, only when the player has switched it on ----
-void VISE_CALL on_pins_begin(void*, vise_str_view_t, vise_str_view_t payload)
+// ---- the markers of the open map ----
+void VISE_CALL on_pins_go(void*, vise_str_view_t, vise_str_view_t payload)
 {
     vise_target_image_info_v1 image{};
     image.size = sizeof(image);
@@ -435,13 +438,16 @@ void VISE_CALL on_pins_begin(void*, vise_str_view_t, vise_str_view_t payload)
         return markers::fail(why);
     }
     stay_loaded(); // the thread runs until the game ends
-    markers::begin(image.base_address, vise::view(payload));
+    markers::go(image.base_address, vise::view(payload));
 }
+void VISE_CALL on_pins_block(void*, vise_str_view_t, vise_str_view_t payload) { markers::block(vise::view(payload)); }
 void VISE_CALL on_pins_places(void*, vise_str_view_t, vise_str_view_t payload) { markers::places(vise::view(payload)); }
-void VISE_CALL on_pins_end(void*, vise_str_view_t, vise_str_view_t payload) { markers::end(vise::view(payload)); }
-void VISE_CALL on_pins_made(void*, vise_str_view_t, vise_str_view_t payload) { markers::made(vise::view(payload)); }
-void VISE_CALL on_pins_go(void*, vise_str_view_t, vise_str_view_t payload) { markers::go(vise::view(payload)); }
-void VISE_CALL on_pins_fixed(void*, vise_str_view_t, vise_str_view_t payload) { markers::fixed(vise::view(payload)); }
+void VISE_CALL on_pins_shown(void*, vise_str_view_t, vise_str_view_t payload) { markers::state(vise::view(payload)); }
+void VISE_CALL on_pins_picture(void*, vise_str_view_t, vise_str_view_t payload) { markers::picture(vise::view(payload)); }
+void VISE_CALL on_pins_near(void*, vise_str_view_t, vise_str_view_t payload) { markers::extra(vise::view(payload)); }
+void VISE_CALL on_pins_goal(void*, vise_str_view_t, vise_str_view_t payload) { markers::goal(vise::view(payload)); }
+void VISE_CALL on_pins_less(void*, vise_str_view_t, vise_str_view_t payload) { markers::less(vise::view(payload)); }
+void VISE_CALL on_pins_more(void*, vise_str_view_t, vise_str_view_t payload) { markers::more(vise::view(payload)); }
 void VISE_CALL on_pins_off(void*, vise_str_view_t, vise_str_view_t) { markers::off(); }
 
 // ---- the raised marker limit, only when the player has switched it on ----
@@ -528,12 +534,15 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         {"leonida_collectibles:mouse_off", &on_mouse_off},
         {"leonida_collectibles:copy_link", &on_copy_link},
         {"leonida_collectibles:check_now", &on_check_now},
-        {"leonida_collectibles:pins_begin", &on_pins_begin},
+        {"leonida_collectibles:pins_block", &on_pins_block},
         {"leonida_collectibles:pins_places", &on_pins_places},
-        {"leonida_collectibles:pins_end", &on_pins_end},
-        {"leonida_collectibles:pins_made", &on_pins_made},
+        {"leonida_collectibles:pins_shown", &on_pins_shown},
         {"leonida_collectibles:pins_go", &on_pins_go},
-        {"leonida_collectibles:pins_fixed", &on_pins_fixed},
+        {"leonida_collectibles:pins_more", &on_pins_more},
+        {"leonida_collectibles:pins_less", &on_pins_less},
+        {"leonida_collectibles:pins_picture", &on_pins_picture},
+        {"leonida_collectibles:pins_near", &on_pins_near},
+        {"leonida_collectibles:pins_goal", &on_pins_goal},
         {"leonida_collectibles:pins_off", &on_pins_off},
         {"leonida_collectibles:limit_set", &on_limit_set},
         {"leonida_collectibles:updates_on", &on_updates_on},

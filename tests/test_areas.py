@@ -8,7 +8,7 @@ from minilua import Lua, Table as T
 S = HERE.parent / 'scripts'
 src = whole(S).replace('\t', '    '); code = src[src.index('parts.area_pins, parts.area_moved'):src.index('-- Every found spot of a list, or all of them:')]
 for a, b in ((r'\(on :: any\)', 'on'), (r' :: (\{ \w+ \}|number\?|any)', ''), (r'local (\w+): \{ Spot \}, ', r'local \1, '), (r'local (\w+): \{ Spot \} ', r'local \1 '), (r'(cat|view): \w+', r'\1'),
-             (r'\(if want then view ~= 1 else view ~= 2\)', '(want and view ~= 1 or not want and view ~= 2)'), (r'if more then (\{ px, py \}) else nil', r'more and \1 or nil')): code = re.sub(a, b, code)
+             (r'\(if want then view ~= 1 else view ~= 2\)', '(want and view ~= 1 or not want and view ~= 2)'), (r'if more then (\{ px, py \}) else nil', r'more and \1 or nil'), (r'\((spots|s): (?:any|\{ any \})\)(: \{ number \})?', r'(\1)')): code = re.sub(a, b, code)
 animals = (S / 'lib/leonidacollectibles_animals.luau').read_text(encoding='utf-8')
 for lid in ('animal', 'fish'):
     part = animals.split(f'id = "{lid}"')[1].split('\n{ id = ')[0]; out = []

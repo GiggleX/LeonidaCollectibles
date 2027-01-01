@@ -28,7 +28,6 @@ At the top of the spiral staircase. = Наверху винтовой лестн
 On top of the red shipping container. = На крыше красного транспортного контейнера.
 Take the elevator to parking level 4, go out the doors and turn left: it's up the stairs on the left. = Поднимитесь на лифте на 4-й уровень парковки, выйдите из дверей и поверните налево: это вверх по лестнице слева.
 Follow the stairs up to a ladder at the top: climb it, the card is on the roof. = Поднимитесь по лестнице до трапа наверху: поднимитесь по нему — карточка находится на крыше.
-On the roof of the building. = На крыше здания.
 In the back of the garage. = В глубине гаража.
 Upstairs, on the table under the flower painting. = Наверху, на столе под картиной с цветами.
 Upstairs, in the bedroom. = Наверху, в спальне.
@@ -204,7 +203,6 @@ Upstairs: of the four doors, the top-right room; the card is on the table on you
 In front of the house, close to the radio. = Перед домом, рядом с радиоприемником.
 Inside the garage (the house has no interior): on the edge of the white desk, next to a black filing cabinet. = В гараже (в доме нет внутренних помещений): на краю белого стола, рядом с черным картотечным шкафом.
 On the shelf in the garage that can be broken into. = На полке в гараже, в который можно вломиться.
-At the top of the radio tower. = На вершине радиобашни.
 Inside a large bird's nest on top of the Watson Bay water tower. = Внутри большого птичьего гнезда на вершине водонапорной башни в Уотсон-Бэй.
 Go in through the double white doors at the back: the card is straight ahead on a board. = Войдите через двойные белые двери сзади: карточка висит прямо перед вами на доске.
 
@@ -248,7 +246,6 @@ Inside the house, on the front of the fridge. = В доме, на передне
 On the bleachers by the basketball court. = На трибунах возле баскетбольной площадки.
 In the garage under the bridge. = В гараже под мостом.
 On the shelf, to the left of all the supplements. = На полке, слева от всех пищевых добавок.
-In the gas station office. = В офисе автозаправочной станции.
 Reached through the parking garage, not inside the Fleeca bank building. Enter the Vice Seven Condominiums on the south-west corner and take the elevator to the bar floor. From there, go down the stairs to 1F: the card is by the stairs exit, near a charging station. = Добраться можно через парковку, а не через здание банка «Флика». Войдите в жилой комплекс «Vice Seven Condominiums» на юго-западном углу и поднимитесь на лифте на этаж, где находится бар. Оттуда спуститесь по лестнице на 1-й этаж: карта находится у выхода с лестницы, рядом с зарядной станцией.
 On the second floor of the motel, on the dresser in the back room. = На втором этаже мотеля, на комоде в задней комнате.
 In the service station's employee-only area. = В зоне, предназначенной исключительно для сотрудников автозаправочной станции.

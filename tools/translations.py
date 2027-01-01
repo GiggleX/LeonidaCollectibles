@@ -21,16 +21,17 @@ OFTEN, RARELY = 'Changes with most updates.', 'Rarely changes.'
 FILES = [
     ('messages', 'menu', OFTEN, 'Messages on the screen while you play.'),
     ('settings', 'menu', OFTEN, 'The settings with their explanations, and the shortcuts.'),
-    ('missables', 'menu', OFTEN, 'The Missables page: what can be missed, until when and why.'),
+    ('missables', 'menu', OFTEN, 'The Missables category: what can be missed, until when and why.'),
     ('menu', 'menu', OFTEN, 'Buttons, headings, counters and other short texts of the menu and the map.'),
-    ('lists', 'menu', OFTEN, 'Names and explanations of the lists and pages, and the trophies.'),
+    ('lists', 'menu', OFTEN, 'Names and explanations of the categories and subcategories, and the trophies.'),
     ('notes', 'menu', RARELY, 'Short notes on single entries, such as opening hours.'),
     ('missions', 'menu', RARELY, 'Story missions and optional tasks: where, when and how they start, and tips. Contains spoilers.'),
-    ('places', 'menu', RARELY, 'Names that the mod gives to places, finds, hairstyles and tattoos.'),
+    ('places', 'menu', RARELY, 'Names that the mod gives to locations, finds, hairstyles and tattoos.'),
     ('clues-cards', 'about', RARELY, 'Clues: where the trading cards are.'),
     ('clues-vehicles', 'about', RARELY, 'Descriptions of the special vehicles and weapons, and where they are.'),
     ('clues-collectibles', 'about', RARELY, 'Clues: art, meteorites, flamingos, doubloons, jumps and similar.'),
     ('clues-other', 'about', RARELY, 'Clues: crates, safes, stores, books, garages and everything else.'),
+    ('clues-finds', 'about', RARELY, 'Clues: random events, secrets, cheats, yellow loot boxes and hidden packages.'),
     ('unsure', 'menu', RARELY, 'Texts that may not be used any more. Leave these for last.'),
 ]
 NAMES, GROUP = [f[0] for f in FILES], {f[0]: f[1] for f in FILES}
@@ -97,7 +98,7 @@ def sorter():
         for s in some: at.setdefault(s, name)
     small = {p.stem.removeprefix('leonidacollectibles_'): lua(p.stem.removeprefix('leonidacollectibles_')) for p in sorted(LIB.glob('leonidacollectibles_*.luau')) if '_lang' not in p.stem}
     lists, where = collections.defaultdict(list), {}   # the lists of entries: names by list, and which list an id is in
-    for f in ('data', 'extra', 'activities', 'more', 'animals', 'lists', 'added'):
+    for f in ('data', 'extra', 'activities', 'more', 'animals', 'lists', 'finds', 'finds2', 'finds3', 'services', 'added'):
         now = None
         for l in small[f].split('\n'):
             m = re.search(r'\{ ?id = "([^"]+)", name = "', l) or f == 'added' and re.match(r'\s*\["?([\w-]+)"?\] = \{$', l) or f == 'added' and re.match(r'\s*(\w+) = \{', l)
@@ -114,15 +115,18 @@ def sorter():
     told = [s for t in (main, *small.values()) for s in call(t)] + [s for f in ('notice', 'warning', 'first') for s in strings(small[f])]
     put('messages', [s for s in told if re.search('[a-z]{3}', s)])
     i = main.index('local SETTINGS: '); put('settings', strings(main[i:main.index('\n}\n', i)]))
-    for f in ('options', 'binds', 'listen', 'look', 'buttons'): put('settings', strings(small[f]))
+    for f in ('options', 'merge', 'binds', 'listen', 'look', 'buttons'): put('settings', strings(small[f]))
     put('missions', [s for f in ('story', 'tasks', 'mission_text') for s in strings(small[f])])
     put('missables', [s for _, s in T.missables()]); put('missables', strings(small['missed'])); put('missables', [s for s, f in T.MADE.items() if f == 'missed'])
     for f in ('wide', 'menu', 'hover', 'counts', 'jobs', 'session', 'search', 'clothes', 'mapview', 'mapcard', 'box', 'sort', 'vehicles', 'missions', 'speak', 'split', 'fit', 'fishing', 'stats'): put('menu', strings(small[f]))
     put('menu', strings(main))
     put('missions', re.split(r'[|=\n]', small['details'])); details = small['details']
-    data = 'data extra activities more animals lists added'.split()
+    data = 'data extra activities more animals lists finds finds2 finds3 services added'.split()
     for f in ('lines', 'trophies', 'folds', 'groups', 'kinds', 'pages', 'sets'): put('lists', strings(small[f]))
-    for f in data: put('lists', [s for m in re.finditer(r'\b(?:name|one|hint|short) = ("(?:[^"\\\n]|\\.)*")', small[f]) for s in strings(m[1])])
+    for f in data: put('lists', [s for m in re.finditer(r'\b(?:name|one|hint|short|about_it) = ("(?:[^"\\\n]|\\.)*")', small[f]) for s in strings(m[1])])
+    put('clues-finds', [T.un(x).strip() for f in ('finds', 'finds2', 'finds3', 'hints', 'lists', 'services') for x in T.notes_of(small[f])])
+    put('clues-finds', T.located())
+    put('lists', [T.un(x) for f in ('finds', 'finds2', 'finds3', 'services') for x in re.findall(r'\bset = "([^"]+)"', small[f])])
     for f in ('linked', 'neutral', 'sold', 'unique', 'proof', 'needs', 'world', 'stores', *data): put('notes', strings(small[f]))
     made = {s: n for s, n in T.MADE.items()}
     unnumbered = collections.defaultdict(set)   # "Landmark" stands for "Landmark 1" to "Landmark 31"
@@ -180,7 +184,7 @@ def sort(texts, of, theirs, before={}):   # {file: English texts}, and those tha
     out, gone = {n: [] for n in NAMES}, []; texts = [s for s in dict.fromkeys(texts) if not theirs(s)]; groups = collections.defaultdict(list)
     for s in dict.fromkeys([*texts, *(s for v in numbered().values() for s in v if of(s) and not theirs(s))]):
         if one_of(s): groups[one_of(s)].append(s)
-    groups = {k: v for k, v in groups.items() if len(v) > 4 or len(v) > 1 and k.endswith(' %d') or k in before or k in texts}   # not "12 spots": in some languages the words depend on the number
+    groups = {k: v for k, v in groups.items() if len(v) > 4 or len(v) > 1 and k.endswith(' %d') or k in before or k in texts}   # not "12 entries": in some languages the words depend on the number
     NUMBERED.write_text('# Made by translations.py: the texts that are one line with %d in translations/.\n' + ''.join(s + '\n' for v in groups.values() for s in v), encoding='utf-8', newline='\n')
     first_of = {k: v[0] for k, v in groups.items()}; own = of
     of = lambda s: own(s) or (own(first_of[s]) if s in first_of else None)
@@ -316,7 +320,7 @@ def luau(code, out, as_code=None):   # the language files of the mod, made from 
     some = numbered()
     for group in ('menu', 'names', 'about'):
         rows = [f'{x} = {l.to if x == s else with_numbers(l.to, x)}' for s, l in lines.items() if l.to and s in home and GROUP[home[s]] == group and not wrong(s, l.to) for x in [s, *some.get(s, [])]]
-        rows += [f'{s} = {to}' for s, to in {**old.get(group, {}), **(joined if group == 'menu' else {})}.items() if not wrong(s, to)]
+        rows += [f'{s} = {to}' for s, to in {**old.get(group, {}), **(joined if group == 'menu' else {})}.items() if not wrong(s, to) and s not in mine]
         if not rows and group != 'menu': continue
         top = f'# Made by tools/translations.py from translations/{code}. Change it there.\n' + (f'# {CREDIT[group]}\n' if group in CREDIT else ''); parts, size = [[]], 0
         for r in rows:

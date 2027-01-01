@@ -85,10 +85,10 @@ In the backyard full of flamingos: use focus to find the right one. = На за�
 You can't score until the trailer is moved away. = Забить гол можно только после того, как трейлер будет убран.
 A member reports you need a helicopter to reach it if the Y hotel is no longer your safehouse. = Один из участников сообщает, что, если отель «Y» больше не является вашим укрытием, чтобы добраться туда, понадобится вертолёт.
 Underwater, below the cluster of three huts, about 3 m down. = Под водой, ниже группы из трёх хижин, на глубине около 3 м.
-Underwater: use the metal detector. = Под водой: воспользуйтесь металлоискателем.
+Underwater: use the *metal detector*. = Под водой: воспользуйтесь *металлоискателем*.
 
 # Please check: the English text was reworded after this was translated.
-Slightly south-west of the train trolley, at the foot of the cliff, in its shade. Use the metal detector. There is another one to the south-east. = Чуть юго-западнее железнодорожной троп, у края скалы, у подножия, в тени утеса. Воспользуйтесь металлоискателем. (Обратите внимание, что ещё один находится к юго-востоку.)
+Slightly south-west of the train trolley, at the foot of the cliff, in its shade. Use the *metal detector*. There is another one to the south-east. = Чуть юго-западнее железнодорожной троп, у края скалы, у подножия, в тени утеса. Воспользуйтесь *металлоискателем*. (Обратите внимание, что ещё один находится к юго-востоку.)
 
 # Please check: the English text was reworded after this was translated.
 60 meters south-east of the middle one of the three trolleys. Dive under the rocks from the south side. = В 60 метрах к юго-востоку от «Троллей». Точка отсчета — посередине между тремя «Троллями». Погружайтесь под скальную структуру с южной стороны.
@@ -96,14 +96,14 @@ Slightly south-west of the train trolley, at the foot of the cliff, in its shade
 # Please check: the English text was reworded after this was translated.
 Far south-east of the train trolleys. Follow the foot of the rocks. There are other doubloons nearby. = К ДАЛЬНЕМУ ЮГО-ВОСТОКУ от железнодорожных вагонеток. Идите вдоль подножия скалы. ПРИМЕЧАНИЕ: рядом с этим местом находятся и другие дублоны.
 
-One of 5 gold doubloons around the underwater rocks near the wrecked freighter. Go to the rocks and sweep around with the metal detector to find them. = Один из пяти золотых дублонов, разбросанных вокруг подводных скал возле затонувшего грузового судна. Поднимитесь к скалам и просканируйте местность металлоискателем, чтобы их найти.
-Underwater at the base of the pier. Use the metal detector. = Под водой у основания пирса. Воспользуйтесь металлоискателем.
+One of 5 gold doubloons around the underwater rocks near the wrecked freighter. Go to the rocks and sweep around with the *metal detector* to find them. = Один из пяти золотых дублонов, разбросанных вокруг подводных скал возле затонувшего грузового судна. Поднимитесь к скалам и просканируйте местность *металлоискателем*, чтобы их найти.
+Underwater at the base of the pier. Use the *metal detector*. = Под водой у основания пирса. Воспользуйтесь *металлоискателем*.
 
 # Please check: the English text was reworded after this was translated.
 North-west of the sunken fishing vessel, a bit more west than north, 118 meters from its bow as measured on the map. = Направляйтесь к северо-западу от затонувшего рыболовного судна. Сначала чуть дальше на запад, а затем на север. На расстоянии 118 метров от носа судна в двухмерной проекции карты.
 
 A gold doubloon in shallow water. = Золотой дублон на мелководье.
-Use the metal detector to find it. = Воспользуйтесь металлоискателем, чтобы найти его.
+Use the *metal detector* to find it. = Воспользуйтесь *металлоискателем*, чтобы найти его.
 Next to the white overturned rowboat. = Рядом с белой перевернутой лодкой.
 Just east of the shark cage. =
 At the campfire, under the seat. = У костра, под сиденьем.
@@ -147,7 +147,7 @@ Among the rocks, in a gap between the stones. = Он находится сред
 In the small water tunnel. = В небольшом водяном туннеле находится метеорит
 
 Under a rock on the edge of the cliff. = Под камнем на краю обрыва.
-Near the reservoir water exit at Dawson Dam. = Рядом с водоспуском водохранилища у плотины Доусон.
+In the stream below Dawson Dam. It only appears once you set the valve in the dam's control room to Low and pull the lever. The way in is the hatch on the roof. = В ручье ниже плотины Доусон. Появляется только после того, как вы повернете вентиль в диспетчерской плотины в положение «Low» и потянете рычаг. Вход через люк на крыше.
 In the corner of the lake. = В углу озера.
 Near the roots, under the fallen tree. = Рядом с корнями, под поваленным деревом.
 
@@ -208,7 +208,7 @@ In the trash at the top of the second highest mountain. = В мусорном в
 Go up to the roof and enter the house (best in the evening or at night). You'll see a glowing target. = Поднимитесь на крышу и войдите в дом (лучше всего вечером или ночью). Вы увидите светящуюся цель.
 On the tip of land, among the rocks. = На самом краю полуострова, среди скал.
 Between the two trees on the grass by the beach. Easier to spot from a boat. = Между двумя деревьями на лужайке у пляжа. С лодки это заметить проще.
-Inside the beached whale. Careful: when you approach it bursts, spilling a wheelchair, cocaine packages and the meteorite onto the beach. = Внутри выброшенного на берег кита. Осторожно: как только вы подойдете, он лопнет, и на пляж высыплются инвалидное кресло, пакеты с кокаином и метеорит.
+Inside the beached whale. Walk up to it and shoot it: it bursts and drops the meteorite and 3 packages of cocaine. Look around it, the meteorite can land some metres away. The whale only appears when you come from further away, so the teleport takes you to a location about 265 m from it. = Внутри выброшенного на берег кита. Подойдите к нему и выстрелите: он лопнет, и из него выпадут метеорит и 3 пакета кокаина. Осмотритесь вокруг: метеорит может упасть в нескольких метрах. Кит появляется, только если прийти издалека, поэтому телепорт переносит вас на место примерно в 265 м от него.
 Right of the boat party, on the sand where the tide comes in. = Справа от группы на лодке, на песке, куда доходит прилив.
 Near the boat party, where the grass meets the sand. = Рядом с местом, где проходила вечеринка на лодке, там, где трава переходит в песок.
 At the abandoned campsite by the river: the meteorite is under the upside-down boat, next to the fire. Easy to see from the river. = На заброшенной стоянке у реки: метеорит находится под перевёрнутой лодкой, рядом с костром. Его легко заметить с реки.
@@ -239,14 +239,14 @@ Next to the carcass at Goose Key. = рядом с «Goose Key Carcass»
 # Please check: the English text was reworded after this was translated.
 On top of a rock, far south of the train trolleys. Follow the edge of the rocks south-west. = На вершине скалы, КРАЙНЕ ЮЖНЕЕ от железнодорожных рельсов, идите вдоль края скалы в направлении ЮГО-ЗАПАДА
 
-Inside the cabin of the sunken fishing boat: use the metal detector. = Внутри кабины затонувшего рыболовного судна: воспользуйтесь металлоискателем.
-Right underneath the old shipwreck: use the metal detector. = Прямо под старым затонувшим кораблём: воспользуйтесь металлоискателем.
+Inside the cabin of the sunken fishing boat: use the *metal detector*. = Внутри кабины затонувшего рыболовного судна: воспользуйтесь *металлоискателем*.
+Right underneath the old shipwreck: use the *metal detector*. = Прямо под старым затонувшим кораблём: воспользуйтесь *металлоискателем*.
 Under an overturned wooden dinghy on the beach, near the half-sunken boat. = Под перевернутой деревянной лодкой на пляже, рядом с полузатонувшей лодкой.
 
 # Please check: the English text was reworded after this was translated.
 On the beach on the east side of the island, by the water, about 100 feet north of the Derelict Spy Vessel. = На пляже вдоль береговой линии, примерно в 100 футов к северу от заброшенного шпионского судна, на восточной стороне острова
 
-Two meteorite fragments west of Burg Facility 1. You need a metal detector. = Два фрагмента метеорита к западу от объекта № 1 в Бурге. Вам понадобится металлоискатель.
+Two meteorite fragments west of Burg Facility 1. You need a *metal detector*. = Два фрагмента метеорита к западу от объекта № 1 в Бурге. Вам понадобится *металлоискатель*.
 Under the sunken fishing vessel. = Под затонувшим рыболовецким судном.
 
 # Please check: the English text was reworded after this was translated.
@@ -364,7 +364,7 @@ Magazine on the table. Unlocks the unique Tee'd Off Dino tattoo. = Журнал 
 On the mattress. Scan it with WAiNK to unlock the style. = Проведите сканером WAiNK по матрасу, чтобы разблокировать его
 
 # Please check: the English text was reworded after this was translated.
-At the top of the tower. Scan it with the WAiNK app to unlock a tattoo style. = На вершине башни: отсканируйте изображение с помощью приложения Waink, чтобы разблокировать стиль татуировки.
+At the top of the tower. Scan it with the *WAiNK app* to unlock a tattoo style. = На вершине башни. Отсканируйте в *приложении WAiNK*, чтобы открыть стиль татуировки.
 
 Lying on a pew inside the abandoned church: kick down the wooden barriers at the front door to get in. Scan it with WAiNK for the tattoos. = На скамье внутри заброшенной церкви: чтобы попасть внутрь, сбейте деревянные заграждения у входной двери. Просканируйте это место с помощью WAiNK, чтобы найти татуировки.
 A tattoo design from a style magazine, in Ambrosia. = Эскиз татуировки из журнала о моде, выполненный в стиле «Амброзия».
@@ -408,7 +408,7 @@ The Alien Frenchie is here too. = Здесь тоже есть «Иноплан�
 Scan it at the back of the building (it looks like a mural). = Отсканируйте его с задней стороны здания (он выглядит как настенная роспись).
 In the garage with the reptile terrariums, behind dirty plastic curtains, further in past the Style magazine. A member reports getting in through the trapdoor on the roof. = В гараже, где стоят террариумы с рептилиями, за грязными пластиковыми занавесками, дальше, за журналом «Style». Один из участников сообщает, что пробрался внутрь через люк на крыше.
 On the left side of the road. = С левой стороны дороги.
-Scan it with the WAiNK app (a path tag, not a real manhole cover). = Отсканируйте его с помощью приложения WAiNK (это метка маршрута, а не настоящая крышка люка).
+Scan it with the *WAiNK app* (a path tag, not a real manhole cover). = Отсканируйте его с помощью *приложения WAiNK* (это метка маршрута, а не настоящая крышка люка).
 On the ground in front of the fountain. = На земле перед фонтаном.
 On Grape St., in front of the jewelry store: look at the ground near the street parking. = На Грейп-стрит, напротив ювелирного магазина: посмотрите на землю рядом с уличной парковкой.
 Across the street from the BuckMe building, in front of a parking spot. = Напротив здания BuckMe, перед парковочным местом.

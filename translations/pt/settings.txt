@@ -4,27 +4,25 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
-List on map = Lista no mapa
+Story & Missables = História e perdíveis
+Missables: Warning = Perdíveis: aviso
+Show on map = Ver no mapa
 
 # Please check: nobody who speaks this language has read this translation yet.
 Mark as collected = Marcar como coletado
 
-Next place = Próximo local
 Show the code = Mostrar código
 Move = Mover
 Reset = Redefinir
-Sort Lists = Ordenar listas
-The order of the entries in a list. By group: sets and decks, where a list has them. = A ordem dos itens de uma lista. Por grupo: conjuntos e baralhos, quando a lista tem.
+Sort Entries = Ordenar itens
+The order of the entries in a subcategory. By group: sets and decks, where a subcategory has them. = A ordem dos itens de uma subcategoria. Por grupo: conjuntos e baralhos, quando a subcategoria tem.
 Group = Grupo
 No teleport anywhere in this menu. = Sem teleporte neste menu.
-A key in the lists takes you to the picked entry at once. Not during missions. = Uma tecla nas listas leva você na hora ao item escolhido. Não durante missões.
+A key in the subcategories takes you to the picked entry at once. Not during missions. = Uma tecla nas subcategorias leva você na hora ao item escolhido. Não durante missões.
 Mission Spoilers = Spoilers de missões
 Hidden = Ocultos
 Shown = Visíveis
-Missions you have not done yet show no name and no description. You can still show them one at a time. = Missões ainda não feitas não mostram nome nem descrição. Você ainda pode revelar uma por vez.
 Every mission shows its name and description. This gives away parts of the story. = Cada missão mostra nome e descrição. Isso revela partes da história.
-Nothing about the story's missions and the optional tasks is shown, not even how many there are. = Nada das missões da história e das tarefas opcionais aparece, nem quantas são.
-The story's missions and the optional tasks have their own lists and count on the pages. = As missões da história e as tarefas opcionais têm listas próprias e contam nas páginas.
 Choose = Escolher
 cards = cartas
 Automatic (game language) = Automático (idioma do jogo)
@@ -33,31 +31,30 @@ Keyboard = Teclado
 Controller = Controle
 Open and close the menu = Abrir e fechar o menu
 Go to the nearest one = Ir ao mais próximo
-Hover cards on and off = Fichas do mapa sim e não
+Marker cards on and off = Cartões dos marcadores sim e não
 
 # Please check: nobody who speaks this language has read this translation yet.
 Mark what the card shows = Marcar o que o cartão mostra
 
-Collectibles on and off = Colecionáveis sim e não
+Markers on and off = Marcadores sim e não
 With the menu closed = Com o menu fechado
-On the open map = No mapa aberto
+On the map = No mapa
 In the menu = No menu
 
 # Please check: nobody who speaks this language has read this translation yet.
 To collect / Collected / All = A coletar / Coletados / Todos
 
-By set, categories and sorting = Por coleção, categorias e ordem
 Reveal a mission = Mostrar uma missão
 The key for this in the menu. = A tecla para isto no menu.
 The controller button for this in the menu. = O botão do controle para isto no menu.
-Collectibles on Map: Controller = Colecionáveis no mapa: controle
-Hides and shows your lists while the map is open. The game's own icons stay. = Esconde e mostra suas listas com o mapa aberto. Os ícones do jogo ficam.
+Markers on Map: Controller = Marcadores no mapa: controle
+Hides and shows your markers while the map is open. The game's own markers stay. = Esconde e mostra seus marcadores com o mapa aberto. Os marcadores do jogo ficam.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Mark as Collected on the Map: Controller = Marcar como coletado no mapa: controle
 
 # Please check: nobody who speaks this language has read this translation yet.
-On the open map: press it to mark what the card shows as collected, press again to confirm. Hold it: hover cards on and off. = Com o mapa aberto: aperte para marcar como coletado o que o cartão mostra e de novo para confirmar. Segure: cartões ligados ou não.
+On the map: press it to mark what the card shows as collected, press again to confirm. Hold it: marker cards on and off. = No mapa: aperte para marcar como coletado o que o cartão mostra e de novo para confirmar. Segure: cartões dos marcadores ligados ou não.
 
 Update Notice = Aviso de atualização
 The mod's add-on looks on GitHub for a newer version when the game starts and every 30 minutes, and a message tells you. Nothing about you is sent. = O complemento do mod procura no GitHub uma versão mais nova ao iniciar o jogo e a cada 30 minutos, e uma mensagem avisa você. Nada sobre você é enviado.
@@ -66,13 +63,11 @@ titles = títulos
 Everything = Tudo
 Completionist Mode = Modo completista
 Counts everything there is, in gold. Off: only what 100% needs, in green. = Conta tudo o que existe, em dourado. Desligado: só o que os 100% pedem, em verde.
-Hide Extras = Ocultar extras
-Hides the lists that 100% doesn't need. Only works with Completionist Mode off. = Oculta as listas que os 100% não pedem. Só funciona com o modo completista desligado.
 UI Scale = Tamanho do menu
-How large the wide menu and the hover cards are. Never larger than the screen. = O tamanho do menu largo e dos cartões. Nunca maior que a tela.
+How large the menu and the marker cards are. Never larger than the screen. = O tamanho do menu e dos cartões dos marcadores. Nunca maior que a tela.
 Missables = Perdíveis
-The Missables page, and messages before something closes for good. = A página de perdíveis e avisos antes de algo fechar para sempre.
-No page and no messages. The mod still follows them, so all is up to date when you turn this on again. = Sem página e sem avisos. O mod continua acompanhando, então tudo estará em dia quando você ligar de novo.
+The Missables category, and messages before something closes for good. = A categoria de perdíveis e avisos antes de algo fechar para sempre.
+No category and no messages. The mod still follows them, so all is up to date when you turn this on again. = Sem categoria e sem avisos. O mod continua acompanhando, então tudo estará em dia quando você ligar de novo.
 Press a key = Prima uma tecla
 Press a button = Prima um botão
 Hold, then press = Segure e aperte
@@ -92,7 +87,7 @@ Nothing was changed. = Nada foi alterado.
 Category to the left = Categoria à esquerda
 Category to the right = Categoria à direita
 Teleport to what the card shows = Teleporte para o que o cartão mostra
-On the open map: takes you to what the card shows, once you close the map. It asks once more. On the controller, hold the button. = No mapa aberto: leva você ao que o cartão mostra quando fechar o mapa. Pergunta mais uma vez. No controle, segure o botão.
+On the map: takes you to what the card shows, once you close the map. It asks once more. On the controller, hold the button. = No mapa: leva você ao que o cartão mostra quando fechar o mapa. Pergunta mais uma vez. No controle, segure o botão.
 Teleport on the Map: Key = Teleporte no mapa: tecla
 Teleport on the Map: Controller = Teleporte no mapa: controle
 Copy the guide's link = Copiar o link do guia
@@ -112,7 +107,6 @@ Check for updates = Procurar atualizações
 VODKA uses that key itself. Pick another one. = O VODKA usa essa tecla. Escolha outra.
 Counting = Contagem
 Nearby & Routes = Perto e rotas
-Help & About = Ajuda e info
 Look = Aparência
 Order = Ordem
 While you play = Enquanto você joga
@@ -121,8 +115,8 @@ What counts = O que conta
 # Please check: nobody who speaks this language has read this translation yet.
 Marking = Marcação
 
-Your lists = Suas listas
-Cards and circles = Cartões e círculos
+Your subcategories = Suas subcategorias
+Marker cards and circles = Cartões e círculos
 Do now = Fazer agora
 Nearby = Por perto
 Routes = Rotas
@@ -131,39 +125,37 @@ Updates = Atualizações
 About = Sobre
 Choices = Opções
 Default = Padrão
-Where your lists are on the big map. = Onde suas listas ficam no mapa grande.
+Where your subcategories are on the map. = Onde suas subcategorias ficam no mapa.
 Any time = A qualquer momento
 Controller: with the map closed = Controle: com o mapa fechado
-Controller: hold for the cards = Controle: segure para os cartões
-On the lists: start a tour = Nas listas: iniciar um tour
+Controller: hold for the marker cards = Controle: segure para os cartões
+On subcategories: start a tour = Nas subcategorias: iniciar um roteiro
 Needs the mod's add-on = Precisa do complemento do mod
 Controller: always LB = Controle: sempre LB
 Controller: always RB = Controle: sempre RB
 Controller: hold it. It asks once more = Controle: segure. Pergunta mais uma vez
 Set a new key = Definir nova tecla
 Already used by "%s" = Já usado por "%s"
-A message when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. = Um aviso quando algo que você ainda não tem está prestes a fechar de vez: com tantas missões de antecedência, e de novo logo antes.
 1 mission = 1 missão
 2 missions = 2 missões
 3 missions = 3 missões
 5 missions = 5 missões
 8 missions = 8 missões
 Missables: Later Chapters = Perdíveis: capítulos futuros
-The Missables page only shows chapters you have reached. = A página só mostra os capítulos a que você chegou.
-The Missables page shows every chapter. This gives away parts of the story. = A página mostra todos os capítulos. Isso revela partes da história.
+The Missables category only shows chapters you have reached. = A categoria só mostra os capítulos a que você chegou.
+The Missables category shows every chapter. This gives away parts of the story. = A categoria mostra todos os capítulos. Isso revela partes da história.
 All of them = Todos
-Lists Show In = Mostrar listas em
+Subcategories Show In = Mostrar subcategorias em
 Story row = Linha História
-Your lists show on the map as it opens, in the game's Story row. = Suas listas aparecem ao abrir o mapa, na linha História do jogo.
+Your subcategories show on the map as it opens, in the game's Story row. = Suas subcategorias aparecem ao abrir o mapa, na linha História do jogo.
 Story + own row = História + linha própria
-A Collectibles row too, with an entry for each list. If the map flickers, go back to Story row. = Também uma linha Collectibles, com uma entrada por lista. Se o mapa piscar, volte à linha História.
+A Collectibles row too, with a line for each subcategory. If the map flickers, go back to Story row. = Também uma linha Collectibles, com uma linha por subcategoria. Se o mapa piscar, volte à linha História.
 Own row only = Só linha própria
-On trial: your lists only show in a Collectibles row of the map. If the map flickers, go back to Story row. = Em teste: suas listas só aparecem em uma linha Collectibles. Se o mapa piscar, volte à linha História.
-Collectibles on Map = Colecionáveis no mapa
-Your lists on the big map. A key turns them on and off there. The minimap keeps them. = Suas listas no mapa grande. Uma tecla liga e desliga ali. O minimapa as mantém.
-Hover Cards = Cartões do mapa
-On the map, the icon under the cursor shows its picture and clue. = No mapa, o ícone sob o cursor mostra sua imagem e sua dica.
-Only the icons, no circles around them. The hint area has its own size. = Só os ícones, sem círculos. A área da dica tem seu próprio tamanho.
+On trial: your subcategories only show in a Collectibles row of the map. If the map flickers, go back to Story row. = Em teste: suas subcategorias só aparecem em uma linha Collectibles. Se o mapa piscar, volte à linha História.
+Markers on Map = Marcadores no mapa
+The markers of your subcategories on the map. A key turns them on and off there. The minimap keeps them. = Os marcadores das suas subcategorias no mapa. Uma tecla liga e desliga ali. O minimapa os mantém.
+Marker Cards = Cartões dos marcadores
+On the map, the marker under the cursor shows its picture and clue. = No mapa, o marcador sob o cursor mostra sua imagem e sua dica.
 Story & Tasks = História e tarefas
 Language = Idioma
 The language of this menu. Names are the game's own, if it has this language and its files could be read. Otherwise many stay in English. They change with the next start of the game. = O idioma deste menu. Os nomes são os do jogo, se ele tiver este idioma e os arquivos puderem ser lidos. Senão, muitos ficam em inglês. Eles mudam na próxima vez que o jogo iniciar.
@@ -175,41 +167,34 @@ R3 + Down = R3 + baixo
 R3 + Up = R3 + cima
 R3 + Left = R3 + esquerda
 R3 + Right = R3 + direita
-Hint Area = Área de dicas
-Exact spot = Lugar exato
-Hidden things only get a wide circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Coisas escondidas só têm um círculo grande de busca. Travou? Aperte direita num lugar da lista para ver o ponto exato.
-Hidden things only get a circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Coisas escondidas só têm um círculo de busca. Travou? Aperte direita num lugar da lista para ver o ponto exato.
-Hidden things only get a small circle to search. Stuck? Press right on a spot in its list to see exactly where it is. = Coisas escondidas só têm um círculo pequeno de busca. Travou? Aperte direita num lugar da lista para ver o ponto exato.
-Routes and distances lead to the exact spot. = As rotas e distâncias levam ao lugar exato.
 Nearby on Minimap = Próximos no minimapa
 Nearby Messages = Avisos de próximos
 
 # Please check: nobody who speaks this language has read this translation yet.
-Collectibles you have not collected yet show on the minimap, and on the map, when you are this close. Short: you still do the searching. = Os colecionáveis que você ainda não coletou aparecem no minimapa e no mapa quando você está a essa distância. Curto: você ainda procura.
+Entries you have not collected yet show on the minimap, and on the map, when you are this close. Short: you still do the searching. = Os itens que você ainda não coletou aparecem no minimapa e no mapa quando você está a essa distância. Curto: você ainda procura.
 
 A message too, when one of them comes on the minimap. = Também um aviso quando um deles aparece no minimapa.
 Only the minimap, no messages. = Só o minimapa, sem avisos.
 Off = Não
 On = Sim
-Auto Next Destination = Próximo destino automático
-When you find the spot you were sent to, the closest one of the same kind becomes your new destination. = Ao achar o lugar, o mais próximo do mesmo tipo vira o seu novo destino.
-When you find the spot you were sent to, the route ends. You pick the next one yourself. = Ao achar o lugar, a rota termina. Você escolhe o próximo.
+Auto Next Waypoint = Próximo ponto de rota automático
+When the entry at your waypoint is collected, the closest one of the same kind becomes your new waypoint. = Quando o item do seu ponto de rota é coletado, o mais próximo do mesmo tipo vira o seu novo ponto de rota.
+When the entry at your waypoint is collected, the route ends. You pick the next one yourself. = Quando o item do seu ponto de rota é coletado, a rota termina. Você escolhe o próximo.
 Tour Length = Paradas do roteiro
-A tour leads you past the closest spots of one kind, one after the other. This is how many stops it has. = Um roteiro leva você pelos lugares mais próximos de um tipo, um após o outro. Este é o número de paradas.
+A tour leads you past the closest entries of one kind, one after the other. This is how many stops it has. = Um roteiro leva você pelos itens mais próximos de um tipo, um após o outro. Este é o número de paradas.
 5 stops = 5 paradas
 10 stops = 10 paradas
 15 stops = 15 paradas
 20 stops = 20 paradas
-Spots on the Map = Lugares no mapa
+Entries on the Map = Itens no mapa
 
 # Please check: nobody who speaks this language has read this translation yet.
-"Show on map" in a list draws its spots on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = "Ver no mapa" desenha os lugares de uma lista no mapa do jogo. Quantos dos que faltam aparecem, os mais próximos primeiro. Em Coletado e Tudo aparecem todos.
+"Show on map" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one. = "Ver no mapa" põe os itens de uma subcategoria no mapa do jogo. Quantos dos que faltam aparecem, os mais próximos primeiro. Em Coletado e Tudo aparecem todos.
 
-12 spots = 12 lugares
-24 spots = 24 lugares
-48 spots = 48 lugares
+12 entries = 12 itens
+24 entries = 24 itens
+48 entries = 48 itens
 Circle Size = Tamanho do círculo
-How far the circles of tours and "Show on map" reach around a spot. The hint area has its own size. = Até onde vão os círculos dos roteiros e do "Ver no mapa". A área de dicas tem seu próprio tamanho.
 Open = Ver
 Change = Mudar
 Nearest = Perto
@@ -227,7 +212,7 @@ Button Names = Nomes dos botões
 The names of the controller buttons in this menu. = Os nomes dos botões do controle neste menu.
 Automatic = Automático
 It follows the controller you use. = Eles seguem o controle que você usa.
-A small box on the screen: your percentage, and the count of the list you are busy with. It hides in cutscenes. = Uma caixinha na tela: sua porcentagem e a contagem da lista em que você está. Some nas cutscenes.
+A small box on the screen: your percentage, and the count of the subcategory you are busy with. It hides in cutscenes. = Uma caixinha na tela: sua porcentagem e a contagem da subcategoria em que você está. Some nas cutscenes.
 Bottom right = Embaixo à direita
 Nearest: Controller = Mais perto: controle
 Nearest: Keyboard = Mais perto: teclado
@@ -238,55 +223,41 @@ Top left = Topo à esquerda
 Top right = Topo à direita
 Closest = Mais perto
 Name = Nome
-Sort Pages = Ordem nas páginas
+Sort Subcategories = Ordenar subcategorias
 Standard = Padrão
 Closest to done = Quase feitos
-The order of the lines on a page. Finished ones go last when the closest to done come first. = A ordem das linhas de uma página. Quando os quase feitos vêm primeiro, os já feitos ficam no fim.
+The order of the subcategories in a category. Finished ones go last when the closest to done come first. = A ordem das subcategorias de uma categoria. Quando as quase feitas vêm primeiro, as já feitas ficam no fim.
 
 # Please check: nobody who speaks this language has read this translation yet.
-A key that sends you to the closest spot still to collect or do: of your lists on the map, or else of all that counts for 100%. Press it again for the next one. = Uma tecla que leva você ao local pendente mais próximo: das suas listas no mapa ou, se não houver, de tudo o que conta para os 100%. Aperte de novo para o próximo.
+A key that sends you to the closest entry still to collect or do: of your subcategories on the map, or else of all that counts for 100%. Press it again for the next one. = Uma tecla que leva você ao item pendente mais próximo: das suas subcategorias no mapa ou, se não houver, de tudo o que conta para os 100%. Aperte de novo para o próximo.
 
 # Please check: nobody who speaks this language has read this translation yet.
-Sends you to the closest spot still to collect or do, with this menu closed: of your lists on the map, or else of all that counts for 100%. Press it again for the next one. = Com este menu fechado, leva você ao local pendente mais próximo: das suas listas no mapa ou, se não houver, de tudo o que conta para os 100%. Aperte de novo para o próximo.
+Sends you to the closest entry still to collect or do, with this menu closed: of your subcategories on the map, or else of all that counts for 100%. Press it again for the next one. = Com este menu fechado, leva você ao item pendente mais próximo: das suas subcategorias no mapa ou, se não houver, de tudo o que conta para os 100%. Aperte de novo para o próximo.
 
 Space = Espaço
 Story = História
 W = O
-Collectibles on Map: Key =
+Markers on Map: Key = Marcadores no mapa: tecla
 DPAD_LEFT =
-English =
-Hides and shows your lists while the map is open. =
-Hover Cards: Controller =
-Hover Cards: Keyboard =
+English = Inglês
+Hides and shows your markers while the map is open. = Esconde e mostra seus marcadores com o mapa aberto.
+Marker Cards: Controller = Cartões dos marcadores: controle
+Marker Cards: Keyboard = Cartões dos marcadores: teclado
 INPUT_PLAYER_MENU =
 LEFT =
 NUMPAD =
-RS + Left =
-Turns the hover cards on and off while the map is closed. =
-Turns the hover cards on and off while the map is open. =
-both =
-Too Many Markers = Marcadores demais
-What happens when your lists have more places than the game can hold markers. = O que acontece quando suas listas têm mais locais do que o jogo consegue marcar.
-Combine close ones = Agrupar os próximos
-Places of the same list that are at most 100 m apart share a marker, and its card lists them. Within 2 km of you, and on the minimap, every marker stays a single one. What still doesn't fit is left out, the farthest first, and a message tells you. = Locais da mesma lista a no máximo 100 m um do outro dividem um marcador, e o cartão dele mostra todos. A até 2 km de você, e no minimapa, cada marcador continua individual. O que ainda não couber fica de fora, começando pelo mais distante, e uma mensagem avisa.
-Single ones and a warning = Individuais e um aviso
-Every marker is one place. The farthest are left out and a message tells you. = Cada marcador é um local. Os mais distantes ficam de fora e uma mensagem avisa.
-The markers on the open map stay as they are. = Os marcadores no mapa aberto ficam como estão.
-While the big map is open, your markers move to the places in view: zoom in and combined ones split up, zoom out and they join again. Experimental: this has not been tested over longer periods. A crash is unlikely, but possible. It needs the mod's add-on, and Circle Size and Hint Area without circles. = Com o mapa grande aberto, seus marcadores vão para os locais à vista: ao aproximar, os agrupados se separam; ao afastar, eles se juntam de novo. Experimental: isso não foi testado por períodos longos. Um travamento é improvável, mas possível. Precisa do complemento do mod, e do tamanho do círculo e da área de dica sem círculos.
-Next place on a shared marker = Próximo lugar de um marcador compartilhado
+RS + Left = RS + esquerda
+Turns the marker cards on and off while the map is closed. = Liga e desliga os cartões dos marcadores com o mapa fechado.
+Turns the marker cards on and off while the map is open. = Liga e desliga os cartões dos marcadores com o mapa aberto.
+both = ambos
+Next entry on a combined marker = Próximo item de um marcador combinado
 Controller: a short press = Controle: toque curto
-On the open map: when the marker under the cursor stands for several places, its card goes on to the next one. = No mapa aberto: se o marcador sob o cursor vale por vários lugares, o cartão dele passa para o próximo.
-Next Place on the Map: Key = Próximo lugar no mapa: tecla
-Next Place on the Map: Controller = Próximo lugar no mapa: controle
+On the map: when the marker under the cursor is a combined marker, its card goes on to the next entry. = No mapa: se o marcador sob o cursor é um marcador combinado, o cartão dele passa para o próximo item.
+Next Entry on the Map: Key = Próximo item no mapa: tecla
+Next Entry on the Map: Controller = Próximo item no mapa: controle
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game takes up to 2,350 map markers. What doesn't fit is combined or left out, as set above. = O jogo aceita até 2.350 marcadores no mapa. O que não couber é agrupado ou fica de fora, conforme o ajuste acima.
-
-# Please check: nobody who speaks this language has read this translation yet.
-The game takes up to 3,100 map markers, so fewer are combined or left out. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = O jogo aceita até 3.100 marcadores no mapa, então menos são agrupados ou ficam de fora. O complemento do mod muda o limite do jogo na memória enquanto o jogo inicia. Experimental: testado só em sessões curtas, e o jogo pode travar. Este ajuste é separado para cada launcher.
-
-# Please check: nobody who speaks this language has read this translation yet.
-Hover Cards: Mark as Collected Key = Cartões: tecla para marcar como coletado
+Marker Cards: Mark as Collected Key = Cartões dos marcadores: tecla para marcar como coletado
 
 # Please check: nobody who speaks this language has read this translation yet.
 Marks what the card shows as collected, or removes it from Collected. It asks once more. = Marca como coletado o que o cartão mostra, ou o tira de Coletados. Pergunta mais uma vez.
@@ -295,7 +266,97 @@ Marks what the card shows as collected, or removes it from Collected. It asks on
 done = feito
 
 # Please check: nobody who speaks this language has read this translation yet.
-On its open map, the game uses some keys and buttons itself, and those may not work here. On a controller, take %s. %s and the D-pad may not work. = No mapa aberto, o jogo usa algumas teclas e botões, e esses podem não funcionar aqui. No controle, use %s. %s e o direcional podem não funcionar.
+On the map, the game uses some keys and buttons itself, and those may not work here. On a controller, take %s. %s and the D-pad may not work. = No mapa, o jogo usa algumas teclas e botões, e esses podem não funcionar aqui. No controle, use %s. %s e o direcional podem não funcionar.
 
 # Please check: nobody who speaks this language has read this translation yet.
 %s may not work on the game's map. = %s pode não funcionar no mapa do jogo.
+
+animal = animal
+games = jogos
+animals = animais
+Stunts = Acrobacias
+Medium = Média
+The game takes up to 2,350 map markers. Where they would run out, markers combine from further apart. = O jogo aceita até 2.350 marcadores no mapa. Se faltarem, marcadores mais distantes são combinados.
+The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher. = O jogo aceita até 3.100 marcadores no mapa, então menos deles precisam ser combinados. O complemento do mod muda o limite do jogo na memória enquanto o jogo inicia. Experimental: testado só em sessões curtas, e o jogo pode travar. Este ajuste é separado para cada launcher.
+How far the circles of tours and "Show on map" reach around an entry. Whole subcategories have markers only. = Até onde vão os círculos dos roteiros e do "Ver no mapa". Subcategorias inteiras têm só marcadores.
+Only the markers, no circles around them. = Só os marcadores, sem círculos em volta.
+Combine Distance = Distância para combinar
+Markers only combine when they would overlap, and from further apart where they would run out. It uses the room there is. = Os marcadores só se combinam quando ficariam sobrepostos, e de mais longe quando faltam. Usa o espaço que existe.
+Small = Pequena
+Markers may cover each other by half before they combine. The most markers. = Os marcadores podem se cobrir pela metade antes de se combinarem. A maior quantidade de marcadores.
+Markers combine from about one and a half icon widths apart. = Os marcadores se combinam a partir de cerca de um ícone e meio de distância.
+Large = Grande
+Markers combine from about three icon widths apart. = Os marcadores se combinam a partir de cerca de três ícones de distância.
+Very large = Muito grande
+Markers combine from about five icon widths apart. The tidiest map. = Os marcadores se combinam a partir de cerca de cinco ícones de distância. O mapa mais limpo.
+Combines stunt jumps, base jumps, bridges and knife flights. = Combina saltos, base jumps, pontes e voos de faca.
+Animals + Bret's Decks = Animais + baralhos do Bret
+Combines animals and the ones on Bret's target decks. = Combina os animais e os dos baralhos de alvos do Bret.
+Safes = Cofres
+Combines safes with a code and other safes. = Combina cofres com código e outros cofres.
+Clothing + Shoes = Roupas + sapatos
+Combines clothing stores and shoe stores. = Combina lojas de roupas e de sapatos.
+Books + Book Swaps = Livros + trocas de livros
+Combines magazines, books and book swaps. = Combina revistas, livros e trocas de livros.
+Fish + Fishing Spots = Peixes + pontos de pesca
+Combines fish species and fishing spots. = Combina espécies de peixes e pontos de pesca.
+Sea Finds = Achados no mar
+Combines underwater finds, dive sites, the Ocio wreck, doubloons and messages in a bottle. = Combina achados subaquáticos, pontos de mergulho, o naufrágio do Ocio, dobrões e mensagens em garrafas.
+Street Art + Scans = Arte de rua + escaneamentos
+Combines Ahol Street Art, 1010 murals, No Flusher tags, Peewees billboards and WAiNK locations. = Combina Ahol Street Art, os murais de 1010, as tags de No Flusher, os outdoors da Peewees e os locais de WAiNK.
+Robberies = Assaltos
+Combines everything you can rob: stores, banks, vaults, payday loans and drive-throughs. = Combina tudo o que você pode assaltar: lojas, bancos, cofres-fortes, casas de empréstimo e drive-thrus.
+Races + Trials = Corridas + provas
+Combines races, race challenges and drone trials. = Combina corridas, desafios de corrida e provas de drone.
+Games + Sports = Jogos + esportes
+Combines arcade machines, pool, mini golf, shooting ranges and hoops. = Combina fliperamas, sinuca, minigolfe, estandes de tiro e cestas de basquete.
+Vehicles + Garages = Veículos + garagens
+Combining = Combinação
+How close two markers of the same kind are on the map when they combine. The mod never uses more markers than the game has room for, also with the higher limit: if they would not fit, markers combine from further apart, and if that is not enough, related subcategories combine as well. = Quão perto estão dois marcadores do mesmo tipo no mapa quando se combinam. O mod nunca usa mais marcadores do que cabem no jogo, nem com o limite maior: se não couberem, marcadores mais distantes são combinados, e se isso não bastar, subcategorias relacionadas também.
+Only when needed = Só quando necessário
+Every entry keeps its own marker, even where markers overlap. Markers only combine when the game has no room for more, and then only as many as it takes. = Cada item mantém o próprio marcador, mesmo que os marcadores se sobreponham. Eles só se combinam quando o jogo não aceita mais, e só o necessário.
+Automatic, tidier = Automática, mais limpa
+Like Automatic, but the more subcategories you show, the earlier markers combine on the zoomed-out map. = Como Automática, mas quanto mais subcategorias você mostra, mais cedo os marcadores se combinam no mapa afastado.
+Save = Salvar
+Hide Completionist = Ocultar Complecionista
+Hides the subcategories that only count for completionists. Extras stay. Only works with Completionist Mode off. = Oculta as subcategorias que só contam para complecionistas. Os extras ficam. Só funciona com o Modo completista desligado.
+Loot Boxes + Packages = Caixas de saque + pacotes
+Combines yellow loot boxes and hidden packages. = Combina as caixas de saque amarelas e os pacotes escondidos.
+Shops & Services = Lojas e serviços
+Combines all subcategories of Shops & Services. = Combina todas as subcategorias de Lojas e serviços.
+Count Meteorites = Contar meteoritos
+Meteorites are an Extra and count for nothing. They come back after a while. = Os meteoritos são um extra e não contam para nada. Eles voltam depois de um tempo.
+Meteorites count for Completionist. = Os meteoritos contam para Complecionista.
+Content You Don't Have = Conteúdo que você não tem
+Equipment Spoilers = Spoilers de equipamento
+Cheat Spoilers = Spoilers de cheats
+A cheat shows once you have finished the story and unlocked it. = Um cheat aparece quando você termina a história e o desbloqueia.
+Shows every cheat and how to unlock it. = Mostra todos os cheats e como desbloqueá-los.
+Gangs + Kitty Litter Labs = Gangues + laboratórios de Kitty Litter
+Combines gang operations and Kitty Litter labs. = Combina as operações de gangues e os laboratórios de Kitty Litter.
+Combines vehicles and garages. = Combina veículos e garagens.
+Spoilers = Spoilers
+garage = garagem
+Entries of the *Ultimate Edition*, the *Vintage Vice City Pack* and *GTA+* only show while they are active in your game. = As entradas da *Ultimate Edition*, do *Vintage Vice City Pack* e do *GTA+* só aparecem enquanto estão ativos no seu jogo.
+Shows the entries of the *Ultimate Edition*, the *Vintage Vice City Pack* and *GTA+* even if they aren't active in your game. You can't collect those entries: they are Extras and count for nothing until the edition or pack is active. = Mostra as entradas da *Ultimate Edition*, do *Vintage Vice City Pack* e do *GTA+* mesmo que não estejam ativos no seu jogo. Você não pode coletar essas entradas: são Extras e não contam para nada até a edição ou o pacote estar ativo.
+Nothing about story missions and optional tasks is shown, not even how many there are. = Nada das missões da história e das tarefas opcionais aparece, nem quantas são.
+Story missions and optional tasks have their own subcategories and count in the categories. = As missões da história e as tarefas opcionais têm subcategorias próprias e contam nas categorias.
+A tool shows once you have it. Until then, other texts don't name it either. = Uma ferramenta aparece quando você a tem. Até lá, os outros textos também não a citam.
+Shows every tool, also the tools you don't have yet. = Mostra todas as ferramentas, também as que você ainda não tem.
+Also Nearby = Também por perto
+In the menu, the page of an entry also lists the entries closest to it. = No menu, a página de um item também mostra os itens mais próximos dele.
+In the menu, the page of an entry only shows that entry. = No menu, a página de um item mostra só esse item.
+Missions you have not done yet show no name and no description, and descriptions of other entries don't name them or their rewards. You can still show the missions one at a time. = Missões que você ainda não fez não mostram nome nem descrição, e as descrições de outros itens não citam as missões nem suas recompensas. Você ainda pode revelar as missões uma a uma.
+Copy link = Copiar link
+Missables: Warning Style = Perdíveis: estilo do aviso
+Detailed = Detalhado
+One entry at a time, with picture and guide. = Um item por vez, com imagem e guia.
+Compact = Compacto
+A small strip. The menu key opens the details. = Uma faixa pequena. A tecla do menu abre os detalhes.
+Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. It can come too early or too late, and we are working on making it more accurate. = Avisa quando algo que você ainda não tem está prestes a se fechar para sempre: com esta quantidade de missões da história de antecedência, e de novo quando essa missão for a próxima. O aviso fica até você fechar. Ele pode vir cedo ou tarde demais; estamos trabalhando para deixá-lo mais preciso.
+Show the code on the card = Mostrar o código no cartão
+Show the Code on the Map: Key = Mostrar o código no mapa: tecla
+Show the Code on the Map: Controller = Mostrar o código no mapa: controle
+On the map: shows the code of a safe on its marker card, and hides it again. = No mapa: mostra o código de um cofre no cartão do marcador e o oculta de novo.
+Sort entries = Ordenar itens
+Groups on and off = Grupos sim e não

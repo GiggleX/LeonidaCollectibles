@@ -5,16 +5,16 @@ once[1] = function(share: any)
 local UI, LOOK, PAGES, parts, Draw, Input, VERSION, fold = share.UI, share.LOOK, share.PAGES, share.parts, share.Draw, share.Input, share.VERSION, share.fold
 local capitals, L, F, log, PADS, SETTINGS, PS5, set = share.capitals, share.L, share.F, share.log, share.PADS, share.SETTINGS, share.PS5, share.set
 local change, cats, by_id, found, ticked, save_ticks, CLOSEST, near_cat = share.change, share.cats, share.by_id, share.found, share.ticked, share.save_ticks, share.CLOSEST, share.near_cat
-local recount, set_found, read_player, revealed, vague, distance, where, nearest = share.recount, share.set_found, share.read_player, share.revealed, share.vague, share.distance, share.where, share.nearest
+local recount, set_found, read_player, revealed, distance, where, nearest = share.recount, share.set_found, share.read_player, share.revealed, share.distance, share.where, share.nearest
 local synced, shades, shade_index, read_line, next_page, sort_next, read_pages, unshade = share.synced, share.shades, share.shade_index, share.read_line, share.next_page, share.sort_next, share.read_pages, share.unshade
-local shade, looked_for, going, clear_target, drop_target, set_target, shade_list, ALL = share.shade, share.looked_for, share.going, share.clear_target, share.drop_target, share.set_target, share.shade_list, share.ALL
-local shade_everything, clear_map, remember, end_tour, start_tour, hints_changed, mini_clear = share.shade_everything, share.clear_map, share.remember, share.end_tour, share.start_tour, share.hints_changed, share.mini_clear
+local shade, going, clear_target, drop_target, set_target, shade_list, ALL = share.shade, share.going, share.clear_target, share.drop_target, share.set_target, share.shade_list, share.ALL
+local shade_everything, clear_map, remember, end_tour, start_tour, mini_clear = share.shade_everything, share.clear_map, share.remember, share.end_tour, share.start_tour, share.mini_clear
 
 -- The menu -------------------------------------------------------------------------------
 
 local C = LOOK.colours
 -- The icon of each page, and of the lines that are not a list.
-parts.PAGE_ICONS = { ["What Next"] = "race", ["Story & Tasks"] = "story", Crime = "gang", ["Vehicles & Weapons"] = "vehicle", ["Nature & Sea"] = "animal", Collectibles = "card", Misc = "map", Activities = "activities", Discovery = "discover",
+parts.PAGE_ICONS = { ["What Next"] = "race", ["Story & Tasks"] = "story", Crime = "gang", ["Events & Secrets"] = "secrets", ["Shops & Services"] = "shops", ["Vehicles & Weapons"] = "vehicle", ["Nature & Sea"] = "animal", Collectibles = "card", Activities = "activities", Discovery = "discover",
 	Stunts = "stunts", Extras = "extras", More = "more", Trophies = "trophy", Missables = "watch", Clothing = "clothes", Sessions = "clock", Map = "map", Settings = "gear", ["Icon Colours"] = "art" }
 
 parts.page_icons = parts.PAGE_ICONS
@@ -28,7 +28,7 @@ if PS5 then
 		if #waiting >= 4 then
 			table.remove(waiting, 2) -- the newest ones matter
 		end
-		table.insert(waiting, { title = fold(title), body = fold(body), age = 0, time = 4 + #body / 15 })
+		table.insert(waiting, { title = fold(title), body = fold((string.gsub(body, "%*([^%s%*][^%*]*)%*", "%1"))), age = 0, time = 4 + #body / 15 })
 		return true
 	end
 	UI.hud(function(dt: number)
@@ -71,6 +71,13 @@ function parts.is_cars(): boolean
 	return parts.cars.on(share.open_cat)
 end
 
+function parts.orders(cat: any): { string } -- that a subcategory can be sorted by
+	local out = parts.sort.choices(cat)
+	if parts.folds.on(cat) and out[#out] == "group" then -- they are under their headings already
+		table.remove(out)
+	end
+	return out
+end
 local function build_list()
 	parts.listed = true
 	local cars = parts.is_cars()
@@ -110,23 +117,20 @@ local function build_list()
 		parts.search.count()
 	end
 	local skip = if share.open_cat == near_cat then parts.extras.skip else nil
-	local special: any = parts.linked.special -- only these need a call: that saves thousands of them
+	local special: any, odd: any = parts.linked.special, parts.odd
 	-- The closest ones of all: there is no list with every entry in it, so it goes through the lists.
 	local every = share.open_cat == near_cat
 	for _, cat in ipairs(if every then cats else { share.open_cat }) do
 		if every and (cat.more or skip ~= nil and skip[cat.id]) then
 			continue
 		end
-		local _, same: any, from: any = nil, nil, 0
-		if every then
-			_, same, from = parts.ticks.raw(cat)
-		end
-		for i, s in ipairs(cat.spots) do
-			local id = (s :: any)[1] or s.id
-			if every and buffer.readu16(same, (from + i) * 2) ~= from + i then
+		local state: any, same: any = parts.ticks.raw(cat)
+		for _, s: any in ipairs(cat.spots) do
+			local e = if same ~= nil then buffer.readu16(same, s[1] // 16 * 2) else nil
+			if every and e ~= s[1] // 16 then
 				continue -- in another list too
 			end
-			local got = if special[id] == nil then found[id] == true else parts.linked.got(id, found)
+			local got = if e ~= nil and buffer.readu8(odd, e) == 0 then buffer.readu8(state, e) % 2 == 1 elseif e == nil and special[s.id] == nil then found[(s :: any)[1] or s.id] == true else parts.linked.got(s.id, found)
 			if filter == 3 or got == (filter == 2) then
 				local d = distance(s)
 				d = if rank ~= nil then math.min(d, 9e6) + (rank[s.id] or 0) * 1e7 else d
@@ -155,9 +159,9 @@ local function build_list()
 		table.move(few :: any, 1, #few, 1, list :: any)
 	end
 	parts.linked.once(list)
-	parts.sorts = parts.sort.choices(share.open_cat)
+	parts.sorts = parts.orders(share.open_cat)
 	parts.how = if table.find(parts.sorts, set.sort) ~= nil then set.sort else parts.sorts[1]
-	if rank ~= nil or not cars and parts.how == "near" or share.open_cat == near_cat then -- the other orders are made below
+	if not cars then -- the closest first, also among equal names
 		parts.rows.sort(list, true)
 	end
 	if share.open_cat == near_cat then
@@ -166,7 +170,12 @@ local function build_list()
 		end
 	end
 	parts.tops = if #parts.sorts > 1 then 2 else 1
-	if not cars then
+	parts.sort_wait = nil
+	if not cars and parts.how == "name" and share.open_cat ~= near_cat then
+		if not parts.sort.named(list, share.open_cat) then
+			parts.sort_wait = share.open_cat -- its names are made ready in the next ticks
+		end
+	elseif not cars then
 		parts.sort.list(list, share.open_cat, parts.how, L)
 	end
 	if cars then
@@ -272,7 +281,7 @@ function parts.turn(to: number, hidden: boolean?)
 end
 
 -- To an entry of the missables: on the timeline, or in the list of its chapter.
-function parts.show_missable(s: any)
+function parts.show_missable(s: any, cards: boolean?) -- cards: the timeline as picture cards
 	local page = table.find(PAGES, parts.missed.page)
 	if page == nil or set.missables == false then
 		return
@@ -291,11 +300,62 @@ function parts.show_missable(s: any)
 			local i = table.find(list, s)
 			if i ~= nil then
 				spot_i, parts.at = i, "spot"
-				parts.wide.to_entry()
+				parts.wide.to_entry(cards)
 				return
 			end
 		end
 	end
+end
+
+-- The line an entry's list is in, and its page. Nil: it is in none that can be seen.
+function parts.line_of(cat: any): (any, any)
+	for _, page in ipairs(PAGES) do
+		for _, l in ipairs(if page.tab then page.lines else {}) do
+			local own = by_id[l.cat or ""]
+			if own ~= nil and (own == cat or own.kinds ~= nil and table.find(own.kinds, cat) ~= nil) then
+				return page, l
+			end
+		end
+	end
+	return nil, nil
+end
+-- To an entry, in this list of this line. view: to collect, collected or all. False: it isn't there.
+function parts.show_in(page: any, line: any, cat: any, view: number, s: any): boolean
+	local i, k = table.find(PAGES, page), table.find(page.lines, line)
+	if i == nil or k == nil then
+		return false
+	end
+	parts.turn(i, true)
+	line_i, filter = table.find(PAGES[page_i].lines, line) or k, view
+	parts.fold_out(cat, line)
+	local head = if s.head or not parts.folds.can(cat) or not parts.folds.on(cat) then nil else parts.folds.head(s)
+	if head ~= nil then
+		head.open, parts.folds.last = true, s
+		build_list()
+	end
+	local same = parts.linked.places(s.id)
+	for n, o in ipairs(list) do
+		if o == s or not o.head and same ~= nil and table.find(same, o.id) ~= nil then -- a thing at several places is there once
+			spot_i, parts.at = n, "spot"
+			parts.wide.to_entry()
+			return true
+		end
+	end
+	return false
+end
+-- To an entry, wherever it is.
+function parts.show_entry(s: any): boolean
+	local page, line = parts.line_of(s.cat)
+	if page == nil then
+		return false
+	end
+	local got, view = parts.linked.got(s.id, found), parts.view()
+	return parts.show_in(page, line, by_id[line.cat], if got and view == 1 then 3 elseif not got and view == 2 then 1 else view, s)
+end
+-- What the lists show: to collect, collected or all. The search shows all, and what it was before comes back after it.
+function parts.view(to: number?): number
+	filter = to or filter
+	return if to == nil and share.open_cat ~= nil and share.open_cat == parts.search.cat then parts.filter else filter
 end
 
 function screen._opened(self: any)
@@ -317,10 +377,16 @@ end
 
 function screen._closed(self: any)
 	parts.binds.listen.stop()
+	parts.hex.stop()
 	parts.search.leave()
 	parts.search.wanted = false
 	parts.asking = nil
 	parts.wide.rest()
+	parts.alert.rest()
+	if parts.setup ~= nil then
+		parts.setup.on = false -- closed without an answer: it comes again
+	end
+	parts.missed.renew()
 	parts.sort.rest()
 	parts.folds.rest(share.open_cat)
 	parts.forget_pictures()
@@ -360,7 +426,7 @@ local function report(quiet: boolean?)
 	for _, s in ipairs(SETTINGS) do
 		table.insert(parts, s.id .. "=" .. tostring(set[s.id]))
 	end
-	log(string.format("report: Leonida Collectibles 1.4.0 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
+	log(string.format("report: Leonida Collectibles 1.5.0 (CompletionistVI %s) on %s, text from the %s font, natives %s", VERSION, if PS5 then "PS5" else "PC",
 		Draw.font_source(), tostring(vise.native.available())))
 	log("report: settings " .. table.concat(parts, " ") .. " sort=" .. set.sort)
 	log(string.format("report: %s%% done, %d of %d spots found, %d ticked by hand, %d of %d lists read, position %s",
@@ -382,7 +448,7 @@ local function take_ticks(text: any): number
 	local n = 0
 	if type(text) == "string" then
 		for id in string.gmatch(text, "[^\n]+") do
-			if not ticked[id] and string.sub(id, 1, 7) ~= "trophy:" then -- trophies are not shared between the two
+			if not ticked[id] and string.sub(id, 1, 7) ~= "trophy:" and string.sub(id, 1, 4) ~= "met:" then -- trophies are not shared between the two
 				ticked[id], found[id] = true, true
 				n += 1
 			end
@@ -479,7 +545,7 @@ function parts.kinds_of(cat: any): { any }
 end
 
 -- Search: what its module needs from the menu.
-parts.menu = { L = L, peek = parts.speak.peek, english = parts.english, F = F, log = log, fold = fold, capitals = capitals, where = where, vague = vague, distance = distance, found = found,
+parts.menu = { L = L, peek = parts.speak.peek, english = parts.english, F = F, log = log, fold = fold, capitals = capitals, where = where, distance = distance, found = found,
 	lists = cats, show = function()
 		parts.fold_in()
 		parts.filter = filter
@@ -507,7 +573,7 @@ function parts.tick(s: any, all: any)
 	local c, on = s.cat, not parts.linked.got(s.id, found)
 	if parts.locked(s) then
 		log("manual: no tick by hand, the game ticks it: " .. s.id .. (if on then ", not found" else ", found")) -- for a report
-		local text = L("The game marks this one itself. Is it wrong? Please send a report: Settings, Report a Problem.")
+		local text = L("The game marks this one itself. Is it wrong? Please send a report: *Settings, Report a Problem*.")
 		if parts.wide.on() then
 			parts.wide.say(text)
 		else
@@ -527,7 +593,7 @@ function parts.tick(s: any, all: any)
 		end
 		if on and (c.kind ~= nil or c.base ~= nil) and not parts.told_own[c.id] then
 			parts.told_own[c.id] = true
-			UI.notify(L("Marked in this list. The count on the page is the game's own: it goes up when the game counts it."), { title = L(c.name) })
+			UI.notify(L("Marked in this subcategory. The count in the category is the game's own: it goes up when the game counts it."), { title = L(c.name) })
 		end
 		if going(s) then
 			drop_target()
@@ -544,6 +610,16 @@ end
 function parts.line_action(line: any)
 	if line.action == "report" then
 		report()
+	elseif line.action == "setup" then
+		parts.safe("setup", parts.open_setup, "again")
+		return
+	elseif line.action == "fluxer" then
+		if parts.mouse.can_copy then
+			parts.mouse.copy(line.link, function(ok: boolean)
+				parts.wide.say(L(if ok then "Link copied" else "The link could not be copied"))
+			end)
+		end
+		return
 	elseif line.action == "reset" then
 		parts.ask(L("What is marked as collected stays as it is."), true, "Settings", parts.reset_settings)
 		parts.asking.title, parts.asking.verb = "Reset all settings?", "Reset"
@@ -556,7 +632,11 @@ function parts.line_action(line: any)
 			line.state = if not ok then L("Couldn't check for updates. Try again later.") elseif newer then F("Version %s is out: run update.bat.", version) else L("You have the newest version.")
 			parts.mouse.told_at = vise.perf.now_ms()
 		end)
+	elseif line.action == "restore" then
+		parts.wide.say(L(if parts.restore_map() then "The last selection is back on the map." else "There is nothing to put back."))
 	elseif line.action == "clear" then
+		parts.keep_selection()
+		table.clear(parts.due)
 		clear_map()
 		table.clear(parts.last_time) -- not those of last time either
 		table.clear(parts.extras.aside)
@@ -571,12 +651,18 @@ function parts.line_action(line: any)
 	read_line(line)
 end
 -- by: so many choices further.
-function parts.line_set(line: any, by: number)
-	change(line.set, by)
+function parts.line_set(line: any, by: number, value: any?)
+	change(line.set, by, value)
 	read_line(line)
-	if line.set.id == "hint" or line.set.id == "shown" or line.set.id == "size" or line.set.id == "rows" or line.set.list ~= nil then
+	if line.set.id == "shown" or line.set.id == "size" or line.set.id == "rows" or line.set.list ~= nil then
 		parts.redraw = 0.3 -- once it stands still: drawing many lists at every step of a held button takes too much memory
-		parts.redraw_hint = parts.redraw_hint or line.set.id == "hint" or line.set.id == "rows"
+		parts.redraw_hint = parts.redraw_hint or line.set.id == "rows"
+		if line.set.list == nil then
+			parts.redraw_lists = "all"
+		elseif parts.redraw_lists ~= "all" then -- a colour: only that list
+			parts.redraw_lists = parts.redraw_lists or {}
+			parts.redraw_lists[line.set.list] = true
+		end
 		if line.set.id == "rows" or line.set.list ~= nil then
 			mini_clear()
 		end
@@ -620,7 +706,7 @@ function screen.update(_self: any, dt: number): boolean
 			if parts.pages_changed(function(): any
 				return parts.pages.toggle(name)
 			end) == false then
-				UI.notify(L("This page always stays, so that you can bring the others back."), { title = L("Menu Pages") })
+				UI.notify(L("This category always stays, so that you can bring the others back."), { title = L("Menu Categories") })
 			end
 		elseif Input.pressed("left") or Input.pressed("right") then
 			spot_i = parts.pages_changed(function(): any
@@ -645,14 +731,13 @@ function screen.update(_self: any, dt: number): boolean
 			end
 		elseif Input.pressed("accept") and line.trophy ~= nil then
 			if line.auto then
-				UI.notify(L(if line.count == "others" or line.count == "sets" then "This one is counted from what is collected in your lists."
-					else "The game's own count says that this one is done."), { title = line.name })
+				UI.notify(L(if line.count == "others" or line.count == "sets" then "This one is counted from what is collected in your subcategories."
+					else "The game says that this one is done."), { title = line.name })
 			else
-				local on = not found[line.trophy]
+				local on = not line.done
 				parts.ask_cat = "trophy"
 				parts.ask(L(line.name), on, "Trophies", function()
-					found[line.trophy] = if on then true else nil
-					ticked[line.trophy] = found[line.trophy]
+					parts.trophies.by_hand(line, on, ticked)
 					log("trophy by hand, " .. (if on then "done: " else "not done: ") .. line.trophy)
 					save_ticks()
 					parts.trophies.read()
@@ -672,7 +757,7 @@ function screen.update(_self: any, dt: number): boolean
 				parts.fold_out(cat, line)
 			end
 		elseif Input.pressed("accept") and line.cat == nil and line.hint ~= nil then
-			UI.notify(parts.missions.say(line.hint), { title = L(line.name) }) -- a count with no list behind it
+			UI.notify(parts.say(line.hint), { title = L(line.name) }) -- a count with no list behind it
 		elseif cat ~= nil and cat.kinds ~= nil and can_map(cat) and switched("map") then
 			parts.map_kinds(cat)
 		elseif cat ~= nil and can_map(cat) and switched("map") then
@@ -684,7 +769,7 @@ function screen.update(_self: any, dt: number): boolean
 		elseif Input.pressed("extra") and cat ~= nil and not cat.missions then
 			go_nearest(cat)
 		elseif Input.pressed("alt") then
-			if share.target ~= nil or share.tour ~= nil or looked_for() ~= nil then
+			if share.target ~= nil or share.tour ~= nil then
 				end_tour()
 				drop_target()
 			elseif cat ~= nil and not cat.areas and not cat.missions and not cat.mixed then
@@ -717,7 +802,7 @@ function screen.update(_self: any, dt: number): boolean
 		if not share.open_cat.areas and (s == nil or s.areas == nil) then
 			go_nearest(share.open_cat)
 		elseif s ~= nil and share.target == s then
-			clear_target()
+			drop_target()
 		elseif s ~= nil and not s.nowhere then
 			distance(s)
 			set_target(s)
@@ -732,12 +817,11 @@ function screen.update(_self: any, dt: number): boolean
 			shade_list(share.open_cat, filter)
 		end
 		remember(share.open_cat.id)
-	elseif s ~= nil and switched("code") and (s.code ~= nil or (set.hint > 0 and s.cat.hidden and not found[(s :: any)[1] or s.id])) then
+	elseif s ~= nil and switched("code") and s.code ~= nil then
 		revealed[s.id] = if revealed[s.id] then nil else true
-		hints_changed(s)
 	elseif s ~= nil and s.areas ~= nil and Input.pressed("accept") then
 		if not unshade(s.id) then
-			shade(s.id, s.name, s.areas, s.cat)
+			parts.circles(s)
 		end
 	elseif s ~= nil and Input.pressed("accept") and not s.nowhere then
 		if going(s) then
@@ -760,9 +844,9 @@ end
 
 -- The icon of a line: its list's, or one for what it is.
 parts.LINE_ICONS = { Story = "story", ["Optional Tasks"] = "story", ["Narcotics Fenced"] = "drug", ["Jewelry Fenced"] = "watch", ["Marked Bills"] = "payday",
-	["Vehicles Fenced"] = "vehicle", Stunts = "stunts", ["All Stunts"] = "stunts", Challenges = "activities", ["Vaults Hit"] = "safe",
-	Search = "search", ["Everything for 100%"] = "nextup", ["Clear the Map"] = "map", ["Report a Problem"] = "egg",
-	pad = "arcade", near_pad = "near", near_key = "near", box = "nextup", order = "sort", go_on = "race", tour = "explore", theme = "art", lang = "book", reach = "near", say = "range", hint = "discover", shown = "card", size = "golf" }
+	["Vehicles Fenced"] = "vehicle", Stunts = "stunts", ["All Stunts"] = "stunts", Challenges = "activities", ["Vaults Hit"] = "bank",
+	Search = "search", ["Everything for 100%"] = "nextup", ["Clear the Map"] = "map", ["Restore Last Selection"] = "map", ["Report a Problem"] = "egg",
+	pad = "arcade", near_pad = "near", near_key = "near", box = "nextup", order = "sort", go_on = "race", tour = "explore", theme = "art", lang = "book", reach = "near", say = "range", also = "near", shown = "card", size = "golf" }
 local function line_icon(l: any): string
 	if l.icon ~= nil then
 		return l.icon
@@ -802,7 +886,8 @@ function parts.line_row(l: any, on: boolean): any
 	local open = share.open_cat ~= nil and l == parts.open_line
 	return { label = L(l.name), value = if open and l.action == "search" then "\"" .. parts.search.query .. "\"" else L(l.value or "-"), icon = line_icon(l),
 		on = on, dim = not open and (l.done == true or l.dim == true), done = l.done == true,
-		tint = if l.trophy ~= nil then parts.trophies.tint(l.grade, C.panel[1] > 128) elseif l.set ~= nil and l.set.list ~= nil then parts.colours.rgb[set[l.set.id]] else nil,
+		tint = if l.trophy ~= nil then parts.trophies.tint(l.grade, C.panel[1] > 128) elseif l.set ~= nil and l.set.list ~= nil then parts.colours.of(set[l.set.id]) elseif l.cat ~= nil then parts.colours.of(set["colour_" .. l.cat]) else nil,
+		own = l.trophy == nil and (l.cat ~= nil or l.set ~= nil and l.set.list ~= nil), -- the icon and the colour it has on the map
 		part = if plain then nil else l.part or 0, marks = marks, set = l.set ~= nil,
 		fold = if open then "fold" elseif l.cat ~= nil and l.trophy == nil then "unfold" else nil }
 end
@@ -832,12 +917,13 @@ end
 
 -- The lists of a page that can go on the map now: those with a place still to find.
 parts.due = {} :: { [string]: boolean } -- they go on the map in one of the next ticks
-function parts.mappable(page: any): { any }
+-- cat.quiet: so many places that "Show all on map" leaves it out, but not on a page of its own (page.own_all). One: it was asked for by itself. When it is on the map, "All off the map" takes it off.
+function parts.mappable(page: any, one: boolean?): { any }
 	local out, seen = {}, {}
 	for _, l in ipairs(page.lines) do
 		local line = by_id[l.cat or ""]
 		for _, cat in ipairs(if line ~= nil and can_map(line) then parts.kinds_of(line) else {}) do
-			for _, s in ipairs(if cat.found < #cat.spots and not seen[cat.id] then cat.spots else {}) do
+			for _, s in ipairs(if cat.found < #cat.spots and not seen[cat.id] and (one or page.own_all or not cat.quiet or parts.due[cat.id] or shade_index("list-" .. cat.id) ~= nil) then cat.spots else {}) do
 				if not found[(s :: any)[1] or s.id] and not s.nowhere then -- this way round: only the first one asked is quick
 					table.insert(out, cat)
 					break
@@ -856,6 +942,7 @@ function parts.map_all(name: string, cats: { any }) -- one off: all go on. None 
 		end
 	end
 	if #off == 0 then
+		parts.keep_selection()
 		for _, cat in ipairs(cats) do
 			parts.due[cat.id] = nil
 			unshade("list-" .. cat.id)
@@ -881,7 +968,7 @@ function parts.map_all(name: string, cats: { any }) -- one off: all go on. None 
 end
 -- The same for a line that stands for several lists. Those that are complete, but on the map with what was found, leave with the others.
 function parts.map_kinds(cat: any)
-	local cats = parts.mappable({ lines = { { cat = cat.id } } })
+	local cats = parts.mappable({ lines = { { cat = cat.id } } }, true)
 	parts.map_all(cat.name, cats)
 	for _, kind in ipairs(cats) do
 		if parts.due[kind.id] or shade_index("list-" .. kind.id) ~= nil then
@@ -902,16 +989,166 @@ do
 		seen = {}
 	end
 	local wide: any = parts.wide
-	local with: any = { mouse = parts.mouse, row_to = function(row: number)
+	-- The setup (leonidacollectibles_setup) lies over the menu while it is on. It is only loaded when it is needed.
+	function parts.open_setup(how: string)
+		if parts.setup == nil then
+			local settings = {}
+			for _, s in ipairs(SETTINGS) do
+				settings[s.id] = s
+			end
+			parts.setup_lines = settings
+			parts.setup = require("leonidacollectibles_setup")
+			parts.setup.use({ set = set, settings = settings, L = L, F = F, Input = Input, alert = parts.alert, mouse = parts.mouse, say = wide.say, now = parts.preset_now, leave = function()
+				parts.setup_over()
+				log("setup: skipped")
+			end, done = function(out: any, map: any, preset: string)
+				local said, settings = {}, parts.setup_lines
+				for id, v in pairs(out) do
+					set[id] = v -- all of them first: some only mean something together
+				end
+				for id, v in pairs(out) do
+					change(settings[id], 0, v)
+					table.insert(said, id .. " " .. tostring(v))
+				end
+				table.sort(said)
+				log("setup: " .. preset .. ", " .. table.concat(said, ", "))
+				parts.setup_over()
+				parts.pages_due, parts.veil_due = true, true
+				parts.keep_settings()
+				if map ~= nil then
+					parts.only_on_map(map)
+				end
+			end })
+		end
+		parts.setup.open(how)
+	end
+	-- Which preset the mod is set to: what it stands for, and its subcategories on the map and no others. Nil: none, or something was changed since.
+	function parts.preset_now(presets: { any }): number?
+		for n, p in ipairs(presets) do
+			local same, there = true, {}
+			for id, v in pairs(p.set) do
+				same = same and set[id] == v
+			end
+			for _, s in ipairs(shades) do
+				if s.key == ALL then
+					same = false
+				elseif string.sub(s.key, 1, 5) == "list-" then
+					there[s.cat.id] = true
+				end
+			end
+			for _, line in ipairs(parts.last_time) do -- still to come back
+				there[string.match(line, "^(%a+):") or ""] = true
+			end
+			for id in pairs(there) do
+				same = same and table.find(p.map, id) ~= nil
+			end
+			for _, id in ipairs(p.map) do
+				for _, s in ipairs(if same and not there[id] and by_id[id] ~= nil then by_id[id].spots else {}) do
+					same = same and (s.nowhere or found[s[1] or s.id] == true) -- all collected: nothing of it is on the map
+				end
+			end
+			if same then
+				return n
+			end
+		end
+		return nil
+	end
+	function parts.setup_over()
+		if parts.setup_due ~= nil then
+			parts.setup_due = nil
+			parts.keep("setup", parts.SETUP)
+		end
+	end
+	-- These subcategories are on the map, and no others.
+	function parts.only_on_map(ids: { string })
+		for i = #parts.last_time, 1, -1 do -- those that are still to come back
+			if table.find(ids, (string.match(parts.last_time[i], "^(%a+):"))) == nil then
+				table.remove(parts.last_time, i)
+			end
+		end
+		for _, s in ipairs(table.clone(shades)) do
+			if string.sub(s.key, 1, 5) == "list-" and table.find(ids, s.cat.id) == nil then
+				unshade(s.key)
+			end
+		end
+		for _, id in ipairs(ids) do -- and those that were not there yet
+			local cat, coming = by_id[id], false
+			for _, line in ipairs(parts.last_time) do
+				coming = coming or string.match(line, "^(%a+):") == id
+			end
+			if cat ~= nil and not coming and shade_index("list-" .. id) == nil then
+				shade_list(cat, 1)
+			end
+		end
+		remember()
+	end
+	-- An animal: its places on the map, and a route to one of them, or to the closest one. False: both taken away
+	function parts.route_area(s: any, to: any): boolean
+		if going(s) and (to == nil or to.x == s.x and to.y == s.y) then
+			drop_target()
+			unshade(s.id)
+			return false
+		end
+		if to ~= nil and going(s) then
+			drop_target() -- with its circle
+		end
+		parts.circles(s, to) -- to one of them: only its circle
+		if to ~= nil then
+			s.x, s.y, s.z = to.x, to.y, to.z
+		else
+			distance(s) -- its place is the closest one now
+		end
+		set_target(s)
+		if not going(s) then -- the game did not take it
+			unshade(s.id)
+		end
+		return true
+	end
+	local with: any = { setup = function(): any
+			return if parts.setup ~= nil and parts.setup.on then parts.setup else nil
+		end, setup_draw = function(...)
+			parts.setup.draw(...)
+		end, unwarn = parts.alert.close, menu_key = function(): string
+			return parts.open_button()
+		end, show_in = parts.show_in, show_entry = parts.show_entry, view = parts.view, goes = function(s: any): any -- the entries its page leads to: one for each row, false where there is none
+			local out: { any } = {}
+			for i, ids in ipairs(parts.needs.goes(s)) do
+				local to: any = false
+				for _, id in ipairs(ids or {}) do -- of several safes the first one that is left
+					local o = parts.spot_of(id)
+					if o ~= nil and (not to or found[to[1] or to.id] and not found[o[1] or o.id]) then
+						to = o
+					end
+				end
+				out[i] = if to and parts.line_of(to.cat) ~= nil then to else false
+			end
+			return out
+		end, lives = function(s: any, job: any): boolean -- the animals with an area that reaches this place, some of them in a tick. True: all are in job.out
+			local all = by_id.animal.spots
+			for i = job.at, math.min(#all, job.at + 39) do
+				local o: any = all[i]
+				if o.areas ~= nil and parts.pack.edge(o.areas, s.x, s.y) <= 0 then
+					table.insert(job.out, o)
+				end
+			end
+			job.at += 40
+			if job.at <= #all then
+				return false
+			end
+			table.sort(job.out, function(a, b)
+				return a.name < b.name
+			end)
+			return true
+		end, mouse = parts.mouse, row_to = function(row: number)
 			parts.go_to(row)
 			parts.past_head(1)
 		end, set = set, art = parts.art, linked = parts.linked, Input = Input, missions = parts.missions, missed = parts.missed, search = parts.search, PAGES = PAGES, lists = by_id,
 		found = found, ticked = ticked, counts = parts.counts, read = parts.is_read, key = function(): string -- between two `: the wide menu draws the button itself
 			return if Input.device() == "pad" then "`" .. Input.name("alt") .. "`" else Input.name("alt")
 		end, binds = parts.binds, action = parts.line_action, set_to = parts.line_set, rgb = function(name: any): any
-			return parts.colours.rgb[name]
-		end, pad_name = parts.pad_name, others = function(s: any): any
-			return parts.near.others(s, 9)
+			return parts.colours.of(name)
+		end, pad_name = parts.pad_name, others = function(s: any, again: any): (any, any)
+			return parts.near.others(s, 9, again)
 		end, here = function(): (number?, number?)
 			if not share.has_pos then
 				return nil, nil
@@ -921,14 +1158,14 @@ do
 			if cat ~= near_cat then
 				return parts.near.close(cat, 9, distance), nil, true
 			end
-			local best, around, done = parts.near.around(parts.extras.skip or {}, distance, vague, again)
+			local best, around, done = parts.near.around(parts.extras.skip or {}, again)
 			if not done then
 				return best, around, false
 			end
 			local out = {}
 			for n = 1, math.min(12, #around) do
 				local c = around[n].cat
-				out[n] = { name = L(c.short or c.name), icon = c.id, tint = parts.colours.rgb[set["colour_" .. c.id]], n = around[n].n }
+				out[n] = { name = L(c.short or c.name), icon = c.id, tint = parts.colours.of(set["colour_" .. c.id]), n = around[n].n }
 			end
 			return best, out
 		end, version = function(): number -- another one after a tick by hand, and when other lists are on the map
@@ -939,22 +1176,39 @@ do
 			return n
 		end, gangs = function(): number
 			return #parts.other_gangs()
-		end, stats = parts.stats, needs = parts.needs, revealed = revealed, C = C, L = L, F = F, mask = parts.missions.say, folds = parts.folds, capitals = capitals, distance = distance, where = where, vague = vague, nearest = nearest,
+		end, stats = parts.stats, needs = parts.needs, revealed = revealed, C = C, L = L, F = F, mask = parts.say, need = parts.need, warn = function(id: string): string?
+			local why = parts.veil.warn(id)
+			return if why ~= nil then L(why) else nil
+		end, folds = parts.folds, capitals = capitals, distance = distance, where = where, nearest = nearest,
 		can_map = can_map, on_map = on_map, by_set = function(on: boolean, cat: any)
 			set[cat.id .. "_sets"] = on
 			parts.keep_settings()
 		end, going = going, set_target = set_target, drop_target = drop_target, build = build_list, mark = function(s: any): string? -- it is only made further down
 			return parts.mark(s)
 		end, sure_list = function(id: string): boolean
-			return set.manual ~= true and parts.SURE[id] == true
+			return set.manual ~= true and (parts.SURE[id] or parts.SHUT[id]) == true
 		end, locked = function(s: any): boolean
 			return parts.locked(s)
 		end, tracking = function(id: string): any
 			return parts.tracking(id)
+		end, pair = function(): boolean -- one of the two with the same code is collected, and neither is marked
+			return parts.pair_n == 1 and parts.pair_of[1].left ~= nil
+		end, doubt = function(s: any): any -- a note for its page, where the mod's mark is not certain
+			return if s.cat.met and parts.family.unsure(s.id, found, ticked) then parts.family.NOTE else nil
 		end, recorded = function(s: any): boolean
 			return parts.recorded(s)
 		end, icon = line_icon,
 		ready = parts.hover.ready, line_row = parts.line_row, inner_row = parts.inner_row, fold = parts.fold, row = parts.row, tick = parts.tick,
+		tried = function(): { string }? -- what the brake or the accelerator would do in the menu, when it was only tapped on the move
+			local button, out = parts.tapped, {}
+			parts.tapped = nil
+			for _, action in ipairs(if button ~= nil then { "map", "teleport" } else {}) do
+				if parts.binds.live[parts.binds.menu[action][2]] == button then
+					table.insert(out, action)
+				end
+			end
+			return if #out > 0 then out else nil
+		end,
 		rolling = function(): boolean
 			return Input.device() == "pad" and parts.rolling == true
 		end,
@@ -1001,6 +1255,42 @@ do
 			spot_i = i
 			parts.past_head(1)
 		end,
+		order = function(cat: any): string? -- what this subcategory is sorted by, or nil where there is nothing to choose
+			if cat == nil or cat.fixed or cat == parts.search.cat or parts.cars.on(cat) then
+				return nil
+			end
+			local all = parts.orders(cat)
+			return if #all > 1 then parts.sort.name(if table.find(all, set.sort) ~= nil then set.sort else all[1], cat, L) else nil
+		end,
+		sort = function() -- the next order
+			set.sort = parts.sorts[(table.find(parts.sorts, parts.how) or 1) % #parts.sorts + 1]
+			parts.keep_settings()
+			log("sorted by " .. set.sort)
+			spot_i, parts.folds.last = 1, nil
+			build_list()
+			parts.sort_top = parts.sort_wait ~= nil
+		end,
+		sorting = function(pressed: boolean): boolean -- true: the list was put in order, and that is enough for this tick. A press goes first
+			local cat = parts.sort_wait
+			if cat == nil or cat ~= share.open_cat then
+				parts.sort_wait, parts.sort_top = nil, nil
+				return false
+			end
+			parts.listed = true -- the checks wait
+			if not parts.sort.prepare(cat) or pressed then
+				return false
+			end
+			local s: any, top = list[spot_i], parts.sort_top
+			if top then
+				spot_i, parts.folds.last = 1, nil
+			end
+			build_list()
+			if not top and s ~= nil then
+				spot_i = table.find(list, s) or spot_i
+			end
+			parts.sort_top = nil
+			return true
+		end,
 		filter = function(i: number)
 			if parts.is_cars() then
 				parts.cars.filter(i)
@@ -1027,7 +1317,9 @@ do
 		map_all = function(page: any)
 			parts.map_all(page.name, parts.mappable(page))
 		end,
-		map_use = parts.map_use, mapped = function(id: string): any -- is this list on the map? "some": a part of its kinds. nil: it can't be
+		map_use = parts.map_use, clothes = parts.clothes, loading_text = function(): string
+			return parts.loading_text()
+		end, mapped = function(id: string): any -- is this list on the map? "some": a part of its kinds. nil: it can't be
 			local cat = by_id[id]
 			if cat == nil or not can_map(cat) then
 				return nil
@@ -1051,7 +1343,7 @@ do
 					can = true
 					if there[cat] then
 						on = true
-					elseif cat.found < #cat.spots then
+					elseif cat.found < #cat.spots and (page.own_all or not cat.quiet) then
 						off = true
 					end
 				end
@@ -1070,23 +1362,25 @@ do
 			end
 			return if #cats > 0 then true else nil
 		end,
-		area = function(s: any): boolean -- an animal: its places on the map, and a route to the closest one. False: both taken away
-			if going(s) then
-				drop_target()
-				unshade(s.id)
-				return false
+		area = parts.route_area,
+		areas = function(s: any): { any } -- the places of an animal, the closest first
+			local out: { any } = {}
+			local all = parts.pack.list(s.areas)
+			for i = 1, #all, 4 do
+				local one: any = { id = s.id, cat = s.cat, x = all[i], y = all[i + 1], z = all[i + 2], round = all[i + 3] }
+				one.far_now = distance(one)
+				out[#out + 1] = one
 			end
-			shade(s.id, s.name, s.areas, s.cat)
-			distance(s) -- its place is the closest one now
-			set_target(s)
-			return true
+			table.sort(out, function(a, b)
+				return a.far_now < b.far_now
+			end)
+			return out
 		end,
 		touring = function(): boolean
-			return share.target ~= nil or share.tour ~= nil or looked_for() ~= nil
+			return share.target ~= nil or share.tour ~= nil
 		end,
 		show_code = function(s: any)
 			revealed[s.id] = if revealed[s.id] then nil else true
-			hints_changed(s)
 		end,
 		teleport = function(s: any): string? -- it is only made further down
 			return parts.go_there(s)
@@ -1104,17 +1398,17 @@ do
 			end
 			return p[1], p[2], p[3]
 		end,
-		unique = parts.hover.unique, also = parts.fishing.also,
+		split = parts.hover.split, no_set = parts.hover.no_set, unique = parts.hover.unique, also = parts.fishing.also,
 		clue = function(id: string): (string, string)
 			local _, clue, english = parts.hover.about(id)
 			local hidden = parts.missions.neutral(id)
 			if hidden ~= nil then
 				return hidden, hidden
 			end
-			return parts.missions.say(english, clue), english
+			return parts.say(english, clue), english
 		end,
 		colour = function(id: string): any
-			return parts.colours.rgb[set["colour_" .. id]]
+			return parts.colours.of(set["colour_" .. id])
 		end,
 		title = function(page: any, short: boolean?): string
 			local name = parts.pages.title(page.name)
@@ -1139,12 +1433,15 @@ do
 	wide.use(with)
 	next_page.next = true
 	function screen._opened(self: any)
-		local s = parts.notice.about()
+		local s, cards = parts.alert.about()
+		s = s or parts.notice.about()
 		opened(self)
 		wide.reset()
 		parts.warning.reset()
 		if s ~= nil then
-			parts.safe("show the missable", parts.show_missable, s)
+			parts.safe("show the entry", if s.what ~= nil then parts.show_missable else parts.show_entry, s, cards)
+		elseif parts.setup_due ~= nil and wide.on() then
+			parts.safe("setup", parts.open_setup, parts.setup_due)
 		end
 	end
 	-- Why the menu can't be drawn, or nil.
@@ -1170,6 +1467,7 @@ do
 			if parts.binds.listen.on ~= nil then
 				parts.binds.listen.stop()
 			end
+			parts.hex.stop()
 			if Input.pressed("back") then
 				parts.off["wide keys"], parts.off["wide page"] = nil, nil -- the menu gets another try
 				return false
@@ -1309,6 +1607,16 @@ parts.walking = { "INPUT_MOVE_LR", "INPUT_MOVE_UD", "INPUT_MOVE_UP_ONLY", "INPUT
 parts.wide_block = { "INPUT_NEXT_CAMERA", "INPUT_VEH_CIN_CAM", "INPUT_INTERACTION_MENU", "INPUT_MULTIPLAYER_INFO", "INPUT_CHARACTER_WHEEL", "INPUT_MAP_POI",
 	"INPUT_MAP", "INPUT_FRONTEND_PAUSE_ALTERNATE", "INPUT_FRONTEND_SELECT", "INPUT_SCRIPT_SELECT", "INPUT_RELOAD", "INPUT_VEH_RADIO_WHEEL", "INPUT_VEH_DUCK" }
 local driving = false
+function parts.ask_units()
+	local ok, metric = pcall(vise.native.call, "MISC::SHOULD_USE_METRIC_MEASUREMENTS", "->b")
+	if not parts.units_said then
+		parts.units_said = true
+		log("units: the game says " .. (if ok then tostring(metric) else "nothing, " .. tostring(metric)))
+	end
+	if ok and type(metric) == "boolean" and parts.units.set(metric) then
+		log("distances in " .. (if metric then "metres" else "feet"))
+	end
+end
 -- Does the vehicle move? From where the player is, a few times a second.
 parts.rolling = false
 function parts.roll(dt: number)
@@ -1389,13 +1697,21 @@ end
 -- The kit hands its readers and its switch-off over once, on its first tick with the game: add to both.
 do
 	local hand_over = Input.use_game_controls
+	local pushed: { [string]: number? } = {} -- since when
 	Input.use_game_controls = function(readers: { [string]: () -> boolean }, block: (() -> ())?)
 		for action, button in pairs({ map = "LT", teleport = "RT", show = "BACK", next = "RS", sets = "RS", reveal = "RS", code = "LS" }) do
 			local read = function(): boolean
-				if (button == "LT" or button == "RT") and parts.rolling then -- the brake and the accelerator
-					return false
-				end
 				local ok, on = pcall(vise.input.pad_is_down, button :: any)
+				if button == "LT" or button == "RT" then
+					local since, now = pushed[button], vise.perf.now_ms()
+					pushed[button] = if not (ok and on == true) then nil elseif parts.rolling then since or now else 0
+					if parts.rolling then -- the brake and the accelerator. Only a tap is meant for the menu: who drives holds them longer
+						if pushed[button] == nil and since ~= nil and now - since < 350 then
+							parts.tapped = button
+						end
+						return false
+					end
+				end
 				return ok and on == true
 			end
 			readers[action] = read
@@ -1546,7 +1862,12 @@ local function pad_shortcut(dt: number)
 	local down = both(set.pad, true)
 	if down and not combo_was then
 		Input.set_device("pad")
-		UI.toggle_open(screen)
+		if PS5 or not parts.alert.pressed("pad") then
+			UI.toggle_open(screen)
+		end
+	end
+	if parts.alert.press() == "pad" then
+		parts.alert.tick(dt, down)
 	end
 	-- In a vehicle the game passes D-pad down on under one name when it is pressed, and under another for a moment when
 	-- it is let go: until the stick is let go as well, that is the same press.
@@ -1555,7 +1876,7 @@ local function pad_shortcut(dt: number)
 	if cards and not parts.cards_was and not UI.busy() then
 		set.hover = not set.hover
 		parts.keep_settings()
-		UI.notify(L(if set.hover then "Hover cards on the map are on." else "Hover cards on the map are off."), { title = "Leonida Collectibles" })
+		UI.notify(L(if set.hover then "Marker cards on the map are on." else "Marker cards on the map are off."), { title = "Leonida Collectibles" })
 	end
 	parts.cards_was = cards
 	combo_was = down or combo_was and driving and state[parts.pair(set.pad)[1]] == true

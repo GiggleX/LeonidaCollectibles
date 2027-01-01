@@ -19,20 +19,21 @@ The texts of the mod are in plain text files, one folder for each language. You 
 | File | Texts | Contents |
 | :--- | ---: | :--- |
 | **Changes with most updates** | | |
-| `messages.txt` | 79 | Messages on the screen while you play. |
-| `settings.txt` | 245 | The settings with their explanations, and the shortcuts. |
-| `missables.txt` | 396 | The Missables page: what can be missed, until when and why. |
-| `menu.txt` | 501 | Buttons, headings, counters and other short texts of the menu and the map. |
-| `lists.txt` | 292 | Names and explanations of the lists and pages, and the trophies. |
+| `messages.txt` | 77 | Messages on the screen while you play. |
+| `settings.txt` | 309 | The settings with their explanations, and the shortcuts. |
+| `missables.txt` | 571 | The Missables category: what can be missed, until when and why. |
+| `menu.txt` | 623 | Buttons, headings, counters and other short texts of the menu and the map. |
+| `lists.txt` | 390 | Names and explanations of the categories and subcategories, and the trophies. |
 | **Rarely changes** | | |
-| `notes.txt` | 243 | Short notes on single entries, such as opening hours. |
-| `missions.txt` | 358 | Story missions and optional tasks: where, when and how they start, and tips. Contains spoilers. |
-| `places.txt` | 110 | Names that the mod gives to places, finds, hairstyles and tattoos. |
-| `clues-cards.txt` | 319 | Clues: where the trading cards are. |
+| `notes.txt` | 195 | Short notes on single entries, such as opening hours. |
+| `missions.txt` | 356 | Story missions and optional tasks: where, when and how they start, and tips. Contains spoilers. |
+| `places.txt` | 555 | Names that the mod gives to locations, finds, hairstyles and tattoos. |
+| `clues-cards.txt` | 316 | Clues: where the trading cards are. |
 | `clues-vehicles.txt` | 139 | Descriptions of the special vehicles and weapons, and where they are. |
 | `clues-collectibles.txt` | 313 | Clues: art, meteorites, flamingos, doubloons, jumps and similar. |
-| `clues-other.txt` | 348 | Clues: crates, safes, stores, books, garages and everything else. |
-| `unsure.txt` | 52 | Texts that may not be used any more. Leave these for last. |
+| `clues-other.txt` | 343 | Clues: crates, safes, stores, books, garages and everything else. |
+| `clues-finds.txt` | 1,302 | Clues: random events, secrets, cheats, yellow loot boxes and hidden packages. |
+| `unsure.txt` | 36 | Texts that may not be used any more. Leave these for last. |
 <!-- end -->
 
 ### Progress
@@ -42,11 +43,11 @@ Updated with each version of the mod.
 <!-- languages -->
 | Language | Folder | Files that change with most updates | Files that rarely change |
 | :--- | :--- | ---: | ---: |
-| Deutsch | `de` | 1,088 of 1,513 | 266 of 1,882 |
-| Español | `es` | 1,057 of 1,513 | 90 of 1,882 |
-| Português (BR) | `pt` | 1,103 of 1,513 | 267 of 1,882 |
-| Română | `ro` | 1,057 of 1,513 | 90 of 1,882 |
-| Русский | `ru` | 1,431 of 1,513 | 1,869 of 1,882 |
+| Deutsch | `de` | 1,958 of 1,970 | 842 of 3,555 |
+| Español | `es` | 1,958 of 1,970 | 841 of 3,555 |
+| Português (BR) | `pt` | 1,959 of 1,970 | 842 of 3,555 |
+| Română | `ro` | 1,958 of 1,970 | 841 of 3,555 |
+| Русский | `ru` | 1,966 of 1,970 | 2,297 of 3,555 |
 <!-- end -->
 
 ## Names from the game
@@ -60,6 +61,16 @@ Some sentences contain a proper name, for example a clue that mentions a store, 
 ```text
 In the back room of the Xero Food Mart in La Perle. = Im Hinterzimmer des Xero Food Mart in La Perle.
 ```
+
+### Names in bold
+
+A name between two asterisks is shown in bold. Keep the asterisks, without spaces inside them, around the same name in your translation:
+
+```text
+After *Party Hard*, start *Bad Driver!* = Nach *Party Hard*: Starte *Bad Driver!*
+```
+
+The names of settings are translated, so use the name the menu has in your language, for example `*Einstellungen, Problem melden*`.
 
 ## Choosing files to work on
 
@@ -77,7 +88,7 @@ Each line has the English text, an equals sign and the translation:
 
 ```text
 Set route = Route setzen
-%d places, closest %s = %d Orte, nächster %s
+%d locations, closest %s = %d Orte, nächster %s
 Hide the code =
 ```
 

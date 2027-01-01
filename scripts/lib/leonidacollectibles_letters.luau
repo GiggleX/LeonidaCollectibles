@@ -95,6 +95,51 @@ end
 -- A text as the pieces a line is made of, each with what stands before it: "" or a space. Words, and single letters
 -- where a language writes without spaces (Chinese, Japanese, Thai).
 local LOOSE = "[\xE0\xE3-\xEC\xEF][\x80-\xBF][\x80-\xBF]"
+-- Names that stand out: a text has them between two stars, *like this*. For drawing they become \1 and \2, on every line anew.
+local function marked(name)
+    return "\1" .. name .. "\2"
+end
+local function bare_name(name)
+    return name
+end
+local STARS = "%*([^%s%*][^%*]*)%*" -- a code that is not shown, ****, stays as it is
+function letters.bold(text)
+    return string.find(text, "*", 1, true) == nil and text or (string.gsub(text, STARS, marked))
+end
+function letters.plainly(text) -- without: where only one kind of letters can be shown
+    return string.find(text, "*", 1, true) == nil and text or (string.gsub(text, STARS, bare_name))
+end
+-- A line that ends inside a name: it closes there, and the next line opens it again.
+function letters.broken(line, word)
+    local at, open = 1, false
+    while true do
+        local a = string.find(line, "[\1\2]", at)
+        if a == nil then
+            break
+        end
+        open, at = string.byte(line, a) == 1, a + 1
+    end
+    if open then
+        return line .. "\2", "\1" .. word
+    end
+    return line, word
+end
+-- The parts of a line: each(part, how), how is nil, "bold" or "key" (between two `).
+function letters.parts(line, each)
+    local at, how = 1, nil
+    while true do
+        local a = string.find(line, "[`\1\2]", at)
+        local part = string.sub(line, at, a == nil and #line or a - 1)
+        if part ~= "" then
+            each(part, how)
+        end
+        if a == nil then
+            return
+        end
+        local c = string.byte(line, a)
+        how, at = c == 96 and how ~= "key" and "key" or c == 1 and "bold" or nil, a + 1
+    end
+end
 function letters.pieces(text)
     local out, n = {}, 0
     if string.find(text, "[\xE0\xE3-\xEC\xEF]") == nil then

@@ -2,6 +2,9 @@
 -- To a spot at once. Off unless the player turns it on in Settings. Added for Leonida Collectibles.
 -- The place is loaded first and the player only then put there. The way it waits: VISE's own example, leonida_tour (MIT).
 local teleport = { busy = false }
+-- Where to land instead of at the entry itself. The beached whale: the game only puts it there when the player comes into its zone of 210 m from
+-- outside. This is 265 m away, on the grass by the beach (seen in the game, 2026-12-31).
+teleport.land = { ["m--7220-1467"] = { -7357.4, 1694.3, 1.2 } }
 local job = nil
 -- The net: a place with a wrong height can be below the ground, and the player falls out of the world. So whoever lands on foot is watched for a
 -- moment. DEEP metres below where they were put, straight down and as fast as only a free fall is: back to where they came from.

@@ -45,7 +45,7 @@ local function look(x, y)
                 local areas, found = areas_in(cat), host.found
                 local at = cat.at -- the places, in a list the game keeps (tools/pack.py)
                 for _, s in ipairs(cat.spots) do
-                    if not areas and at ~= nil and (math.abs(buffer.readf32(at, s[2]) - x) > FAR or math.abs(buffer.readf32(at, s[2] + 4) - y) > FAR) then
+                    if not areas and at ~= nil and (math.abs(buffer.readf32(at, s[1]) - x) > FAR or math.abs(buffer.readf32(at, s[1] + 4) - y) > FAR) then
                         -- far away: most of them
                     elseif not found[s[1] or s.id] and apart(s, x, y) <= FAR then
                         table.insert(few, s)
@@ -92,26 +92,39 @@ end
 
 -- The closest entries of the other lists on the map that are not found yet. Nothing hidden, nothing without a place.
 local WIDE = 3000 -- metres: further away is not close
-function near.others(s, most)
-    local best = {}
+-- That can be too many entries for one tick. again: the second value of the last call, to go on with it. No second value: it is done.
+local OTHERS, CLOSER = 2500, 12 -- entries in a tick. One that is near enough to be compared with the best ones counts for as many as CLOSER
+function near.others(s, most, again)
     local sx, sy = s.x, s.y
     if s.nowhere or sx == nil then
-        return best
+        return {}
     end
-    local found, lim = host.found, WIDE -- lim: as far as an entry may be to get into the list
-    for _, cat in ipairs(host.all) do
+    local job = again or { best = {}, lim = WIDE, cat = 1, from = 1 }
+    local best, looked = job.best, 0
+    local found, lim = host.found, job.lim -- lim: as far as an entry may be to get into the list
+    for c = job.cat, #host.all do
+        local cat = host.all[c]
+        local first = if c == job.cat then job.from else 1
         if cat ~= s.cat and not cat.missions and not cat.shop and (host.shown == nil or host.shown(cat)) then
             local at = cat.at
-            for _, o in ipairs(cat.spots) do
+            local spots = cat.spots
+            for i = first, #spots do
+                local o = spots[i]
+                if looked >= OTHERS then
+                    job.cat, job.from, job.lim = c, i, lim
+                    return best, job
+                end
+                looked = looked + 1
                 -- This looks at every entry there is, so the cheap questions come first: a field that is not there costs a step (BUILDING.md)
                 local dx, dy
                 if at ~= nil then
-                    dx, dy = buffer.readf32(at, o[2]) - sx, buffer.readf32(at, o[2] + 4) - sy
+                    dx, dy = buffer.readf32(at, o[1]) - sx, buffer.readf32(at, o[1] + 4) - sy
                 else
                     dx, dy = (o.x or 1e9) - sx, (o.y or 1e9) - sy
                 end
                 if dx < lim and dx > -lim and dy < lim and dy > -lim and not found[o[1] or o.id] and dx * dx + dy * dy < lim * lim
                     and not o.nowhere and o.areas == nil and not o.mission and not o.shop and not o.garment then
+                    looked = looked + CLOSER
                     local d = math.sqrt(dx * dx + dy * dy)
                     local again = nil -- the same thing at several places: only the closest of them
                     for n, b in ipairs(best) do
@@ -162,7 +175,7 @@ end
 -- That is every entry there is, too many for one tick: again: go on with what was begun. The third value says if it is done.
 local PART = 500 -- entries in a tick
 local begun = nil
-function near.around(skip, far, vague, again)
+function near.around(skip, again)
     local x, y = host.at()
     if x == nil then
         begun = nil
@@ -188,12 +201,12 @@ function near.around(skip, far, vague, again)
             for _, o in ipairs(cat.spots) do -- every entry there is: the cheap questions first
                 local dx, dy
                 if at ~= nil then
-                    dx, dy = buffer.readf32(at, o[2]) - x, buffer.readf32(at, o[2] + 4) - y
+                    dx, dy = buffer.readf32(at, o[1]) - x, buffer.readf32(at, o[1] + 4) - y
                 else
                     dx, dy = (o.x or 1e9) - x, (o.y or 1e9) - y
                 end
                 if dx < lim and dx > -lim and dy < lim and dy > -lim and not found[o[1] or o.id] and not o.nowhere and o.areas == nil and not o.mission and not o.garment then
-                    local d = if cat.hidden and vague(o) then far(o) else math.sqrt(dx * dx + dy * dy)
+                    local d = math.sqrt(dx * dx + dy * dy)
                     n = n + (d <= CLOSE and 1 or 0)
                     if d < best_d then
                         best, best_d = o, d

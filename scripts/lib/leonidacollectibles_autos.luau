@@ -47,4 +47,9 @@ return {
     ["x-motelbooks"] = { items = { "book--5329-3445", "book--5342-3509" }, likely = true },
     ["x-bathbook"] = { item = "book--1126-240", likely = true },
     ["x-squalo"] = { item = "s-typhoon-squalo", likely = true },
+
+    -- Added 31 December 2026
+    ["x-bell"] = { task = 0x451ffbbf, likely = true },
+    ["x-pool"] = { task = 0xb7c4c9dc, likely = true },
+    ["x-motelcards"] = { items = { "c--1840--2041", "c--3361-4143", "c-2206-1222" }, likely = true },
 }

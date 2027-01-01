@@ -4,57 +4,40 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
-%d places, closest %s = %d locuri, cel mai apropiat la %s
-
 # Please check: nobody who speaks this language has read this translation yet.
 The game marks this one as collected itself. = Jocul îl marchează singur ca fiind colectat.
 
 What shows on the game's map, and its keys. = Ce apare pe harta jocului și tastele ei.
-machines = aparate
 Works at any time = Oricând
-Keyboard: on the open map. Controller: with it closed = Tastatură: pe hartă. Controler: fără hartă
-On the open map. Hold the controller button for the cards = Pe hartă. Ține apăsat butonul: fișe
-In the menu. On the lists: start a tour = În meniu. Pe liste: pornește un tur
 The version of this mod. Newer ones are at github.com/GiggleX/LeonidaCollectibles/releases, and update.bat gets them. = Versiunea acestui mod. Cele noi sunt la github.com/GiggleX/LeonidaCollectibles/releases, iar update.bat le instalează.
 In the menu. Controller: always LB = În meniu. Controller: mereu LB
 In the menu. Controller: always RB = În meniu. Controller: mereu RB
-On the open map. It asks once more = Pe harta deschisă. Întreabă încă o dată
 In the menu. Needs the mod's add-on = În meniu. Are nevoie de extensia modului
 Tab: Story & Tasks = Poveste
 Tab: What Next = Ce urmează
 Tab: Settings = Setări
-Opens after Credit Check in chapter 3. = Se deschide după Credit Check, în capitolul 3.
+Opens after *Credit Check* in chapter 3. = Se deschide după *Credit Check*, în capitolul 3.
 Complete sets of trading cards. = Completează seturi de cartonașe.
-Read magazines, books and comics. Books are on the Nature & Sea page. = Citește reviste, cărți și benzi desenate. Cărțile sunt pe pagina Natură și mare.
 Unique playlists to pick up. = Playlisturi unice de luat.
 Win different races. = Câștigă curse diferite.
 Three gold medals at most ranges. = Trei medalii de aur la majoritatea poligoanelor.
 Beat different opponents. = Învinge adversari diferiți.
 Finish each course. = Termină fiecare traseu.
-Jumps, flights and base jumps. Open for the lists. = Sărituri, zboruri și sărituri cu parașuta. Deschide pentru liste.
-The game keeps no list of these that the mod can read. Pause the game: Progress, Challenges. = Jocul nu are o listă a acestora pe care modul s-o poată citi. Pune pauză: Progres, Provocări.
 Any 300 of the 397 below. = Oricare 300 din cele 397 de mai jos.
 Books & Comics = Cărți și benzi desenate
 Where each kind of fish lives. = Unde trăiește fiecare fel de pește.
 Nine carvings in Pelican Valley, for Kirk's search. = Nouă sculpturi în Pelican Valley, pentru căutarea lui Kirk.
 Adds what a bug report needs to the log file. Then send that file with your report. = Scrie în fișierul jurnal ce trebuie pentru un raport de eroare. Apoi trimite fișierul acela cu raportul tău.
 Details were added to vise.log in your game folder. Send that file with your report. = Detaliile au fost scrise în vise.log, în folderul jocului. Trimite fișierul acela cu raportul tău.
-Not found = Negăsit
-Show areas = Arată zonele
-Hide areas = Ascunde zonele
 Press %s to show the code. = Apasă %s ca să vezi codul.
-It is somewhere in a circle of %d m. Press %s to show the exact spot. = E undeva într-un cerc de %d m. Apasă %s ca să vezi locul exact.
 Closest: %s, %s = Aproape: %s, %s
 Where you got it. = Unde l-ai luat.
 The game's map only took %d of %d. = Pe harta jocului au încăput doar %d din %d.
-Only if you skipped it at Jason's house in chapter 1. =
-Which ones this list shows. = Ce arată această listă.
-The order of this list, and of the others you open. = Ordinea acestei liste și a celorlalte pe care le deschizi.
-Go to the T-shirts and turn on "show jacket": the jacket is the vest. Then pick a T-shirt. =
-Hostile Super400 Shotgun. A member reports you also need to hit the safe inside to get all key valuables =
-The colour of this list's icons on the map. Found ones stay grey. =
-grille =
-left front fender =
+Only if you skipped it at Jason's house in chapter 1. = Doar dacă ai sărit peste el la casa lui Jason în capitolul 1.
+Go to the T-shirts and turn on "show jacket": the jacket is the vest. Then pick a T-shirt. = Mergi la tricouri și pornește "arată jacheta": jacheta este vesta. Apoi alege un tricou.
+Hostile Super400 Shotgun. A member reports you also need to hit the safe inside to get all key valuables = Pușca Super400 „Hostile”. Un membru spune că trebuie jefuit și seiful dinăuntru ca să iei toate obiectele de valoare
+grille = grilă
+left front fender = aripă stânga față
 Compared with %s = Comparativ cu %s
 Interior decoration = Decor interior
 

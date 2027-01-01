@@ -68,18 +68,42 @@ inline void look_at(RAWINPUT* in) noexcept
 }
 
 // One place can lead to another one, and so here twice in one call: only the outer one looks at what came.
+// The same place twice in one call is a circle: another mod's function was put over ours and ours leads to it again, which would only end
+// with the stack. Windows' own function is asked then, and if even that one leads back here, the answer is an error.
 inline const DWORD g_tls = TlsAlloc();
+inline std::atomic<DataFn> g_windows_data{nullptr};
+inline std::atomic<BufferFn> g_windows_buffer{nullptr};
+inline std::atomic<unsigned long> g_circles{0};
+enum class Way { on, windows, none };
 struct Inside {
     DWORD error = GetLastError(); // the caller may ask for it, and TlsGetValue changes it
-    bool outer = g_tls == TLS_OUT_OF_INDEXES || !TlsGetValue(g_tls);
-    Inside() noexcept
+    Inside* first = g_tls == TLS_OUT_OF_INDEXES ? nullptr : static_cast<Inside*>(TlsGetValue(g_tls));
+    bool outer = !first;
+    std::uint32_t inside = 0; // of the first one: the places this call is in
+    bool asked_windows = false;
+    const std::uint32_t bit;
+    Way way = Way::on;
+    explicit Inside(int slot) noexcept : bit(1u << slot)
     {
-        if (outer && g_tls != TLS_OUT_OF_INDEXES)
-            TlsSetValue(g_tls, this);
+        if (outer) {
+            first = this;
+            if (g_tls != TLS_OUT_OF_INDEXES)
+                TlsSetValue(g_tls, this);
+        }
+        if (first->inside & bit) {
+            way = first->asked_windows ? Way::none : Way::windows;
+            first->asked_windows = true;
+            g_circles.fetch_add(1);
+        }
+        first->inside |= bit;
         SetLastError(error);
     }
     ~Inside()
     {
+        if (way == Way::on)
+            first->inside &= ~bit;
+        else if (way == Way::windows)
+            first->asked_windows = false;
         if (outer && g_tls != TLS_OUT_OF_INDEXES)
             TlsSetValue(g_tls, nullptr);
         SetLastError(error);
@@ -87,21 +111,36 @@ struct Inside {
     Inside(const Inside&) = delete;
     Inside& operator=(const Inside&) = delete;
 };
+// Where this call goes on. Null: nowhere.
+template <class Fn> Fn next_of(const Inside& in, int slot, Fn windows) noexcept
+{
+    return in.way == Way::on ? reinterpret_cast<Fn>(g_slots[slot].original.load()) : in.way == Way::windows ? windows : nullptr;
+}
 
 template <int I> UINT WINAPI on_data(HRAWINPUT handle, UINT command, LPVOID data, PUINT size, UINT header)
 {
-    Inside in;
-    const UINT got = reinterpret_cast<DataFn>(g_slots[I].original.load())(handle, command, data, size, header);
+    Inside in(I);
+    const DataFn next = next_of(in, I, g_windows_data.load());
+    if (!next) {
+        in.error = ERROR_INVALID_FUNCTION;
+        return static_cast<UINT>(-1);
+    }
+    const UINT got = next(handle, command, data, size, header);
     in.error = GetLastError();
-    if (in.outer && data && command == RID_INPUT && got != static_cast<UINT>(-1) && got >= offsetof(RAWINPUT, data) + sizeof(RAWMOUSE))
+    if (in.outer && data && command == RID_INPUT && got != static_cast<UINT>(-1) && got >= offsetof(RAWINPUT, data) + sizeof(RAWKEYBOARD))
         look_at(static_cast<RAWINPUT*>(data));
     return got;
 }
 
 template <int I> UINT WINAPI on_buffer(PRAWINPUT data, PUINT size, UINT header)
 {
-    Inside in;
-    const UINT count = reinterpret_cast<BufferFn>(g_slots[I].original.load())(data, size, header);
+    Inside in(I);
+    const BufferFn next = next_of(in, I, g_windows_buffer.load());
+    if (!next) {
+        in.error = ERROR_INVALID_FUNCTION;
+        return static_cast<UINT>(-1);
+    }
+    const UINT count = next(data, size, header);
     in.error = GetLastError();
     if (!in.outer || !data || count == static_cast<UINT>(-1))
         return count;
@@ -135,6 +174,10 @@ inline void take(void** place, void* now, bool buffer) noexcept
     while (i < g_slot_count && g_slots[i].place != place) // one that was taken before and has been written again since
         ++i;
     if (!now || ours(now) || i >= kSlots)
+        return;
+    // Something else was put over ours, and it most likely calls ours. With that as our original, the two would call each other for ever.
+    // Only when our original is back (somebody put it back) do we go in again.
+    if (i < g_slot_count && now != g_slots[i].original.load())
         return;
     void* const hook = buffer ? g_hooks.buffer[i] : g_hooks.data[i];
     DWORD old = 0, ignored = 0;
@@ -268,6 +311,10 @@ inline int install(bool (*wanted)()) noexcept
     if (g_looks++ == 0) {
         g_wanted = wanted;
         g_saw = buttons_down();
+        if (const HMODULE user = GetModuleHandleW(L"user32.dll")) {
+            g_windows_data = reinterpret_cast<DataFn>(GetProcAddress(user, "GetRawInputData"));
+            g_windows_buffer = reinterpret_cast<BufferFn>(GetProcAddress(user, "GetRawInputBuffer"));
+        }
     }
     const HMODULE exe = GetModuleHandleW(nullptr);
     HMODULE self = nullptr;
@@ -309,7 +356,7 @@ inline void uninstall() noexcept
         InterlockedCompareExchangePointer(g_slots[i].place, g_slots[i].original.load(), g_slots[i].hook);
         VirtualProtect(g_slots[i].place, sizeof(void*), old, &ignored);
     }
-    g_slot_count = g_looks = 0; // the originals stay: a thread can still be on its way through
+    g_looks = 0; // the places and their originals stay: a thread can still be on its way through, and another mod's function may still lead here
     g_seen = false;
 }
 

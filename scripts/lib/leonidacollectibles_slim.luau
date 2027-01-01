@@ -1,5 +1,5 @@
 -- Entries of a list that is not one of leonidacollectibles_rows, but still has many entries of the same kind: missables, missions, stores.
--- Such an entry is { id, false, number }: a number in second place would be taken for a place in leonidacollectibles_rows.
+-- Such an entry is { id, false, number }: a number in the first place would be one of leonidacollectibles_rows.
 -- A field is a column for all of them. A table of its own with 15 fields takes 600 bytes,
 -- with 17 it takes 1,100. s.name, s.note = "..." and so on work as ever, but pairs(s) and # do not.
 -- In plain Lua, for the tests.

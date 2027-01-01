@@ -14,6 +14,15 @@ local function count(n, of, known)
     return { n = n, of = of, part = of > 0 and n / of or 0, known = known }
 end
 
+-- The lists that count toward this line too: how many are found, and how many there are.
+function whole.others(l)
+    local n, of = 0, 0
+    for _, id in ipairs(l.with or {}) do
+        n, of = n + host.lists[id].found, of + host.lists[id].total
+    end
+    return n, of
+end
+
 -- For one line of a page, after the menu has read it. l.raw: the game's count, l.share: its percentage of what 100% needs.
 function whole.line(l)
     l.green, l.gold = nil, nil
@@ -52,10 +61,14 @@ function whole.line(l)
             l.gold = l.green or count(l.raw or 0, l.of, l.raw ~= nil)
         else
             local n = math.max(cat.found, cat.seen or 0) -- the game's own number, if it has more
+            local others, of_them = whole.others(l)
             if l.units == nil and l.raw ~= nil then
-                n = math.max(n, l.raw)
+                n = math.max(n, l.inside and l.raw or l.raw - others)
             end
             l.gold = count(n, cat.total, not cat.waiting)
+            if l.inside and cat.total > of_them then -- those have a line of their own: in a percentage they count there
+                l.gold.own = l.gold.known and math.max(0, math.min(1, (n - others) / (cat.total - of_them))) or 0
+            end
         end
     end
 end
@@ -63,7 +76,7 @@ end
 -- For a card on the map, by the rules of the menu's lines: one count, gold in Completionist Mode or where 100% needs nothing of it, else green.
 -- l: the list's line, all: Completionist Mode, hidden: the extras are hidden, set, n, of: the set of a trading card, if it has one. nil: no bar.
 function whole.card(l, all, hidden, L, short, set, n, of)
-    if l == nil or l.gold == nil or hidden and l.green == nil then
+    if l == nil or l.gold == nil or hidden and l.green == nil and l.toward == nil then
         return nil
     end
     local gold = all or l.green == nil
@@ -86,7 +99,7 @@ function whole.page(page)
     if page.name == "Missables" then
         local n, all = 0, 0
         for _, s in ipairs(host.missed.spots) do
-            if not host.missed.gone(s) then
+            if not host.missed.gone(s) and (host.veil == nil or host.veil.need(s.id) == nil) then
                 all = all + 1
                 n = n + (host.found[s.id] and 1 or 0)
             end
@@ -108,7 +121,7 @@ function whole.page(page)
             a, an = a + l.green.part, an + 1
         end
         if l.gold ~= nil then
-            b, bn = b + l.gold.part, bn + 1
+            b, bn = b + (l.gold.own or l.gold.part), bn + 1
         end
     end
     return average(a, an), average(b, bn)
@@ -120,7 +133,7 @@ function whole.avg(page, which, group)
     for _, l in ipairs(page.lines) do
         local c = l[which]
         if c ~= nil and (group == nil or l.group == group) then
-            sum, n = sum + c.part, n + 1
+            sum, n = sum + (c.own or c.part), n + 1
         end
     end
     return average(sum, n)
@@ -141,7 +154,7 @@ function whole.part(pages)
         elseif page.tab then
             for _, l in ipairs(page.lines) do
                 if l.gold ~= nil then
-                    sum, n = sum + l.gold.part, n + 1
+                    sum, n = sum + (l.gold.own or l.gold.part), n + 1
                 end
             end
         end

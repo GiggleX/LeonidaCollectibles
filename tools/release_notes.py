@@ -11,4 +11,4 @@ if f'name = "Leonida Collectibles", fixed = true, icon = "book", value = "{ours}
 parts = re.split(r'^## +', (root / 'CHANGELOG.md').read_text(encoding='utf-8'), flags=re.M)[1:]
 notes = {p.split()[0]: p.partition('\n')[2].strip() for p in parts if p.strip()}
 if not notes.get(tag[1:]): sys.exit(f'CHANGELOG.md has nothing about {tag[1:]}')
-print(notes[tag[1:]] + '\n\n**Install:** close the game, unzip `LeonidaCollectibles.zip` anywhere and double-click `install.bat`. Requires game version 1.0.2.1 and VISE 1.1.0 or newer. The mod was tested with VISE 1.2.0.')
+print(notes[tag[1:]] + f'\n\n**Install:** close the game, unzip `LeonidaCollectibles-{ours}.zip` anywhere and double-click `install.bat`. Requires game version 1.0.2.1 and VISE 1.1.0 or newer. The mod was tested with VISE 1.2.5.')

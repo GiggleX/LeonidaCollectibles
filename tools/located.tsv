@@ -1,0 +1,37 @@
+# Locations and hints found after the lists were made: tools/bake_entries.py puts them over what the lists say. Sources: the game's files; GTAVIMap by jeanropke
+# (the bars); Open GTA 6 Map, CC BY 4.0 (Big Bucks Cap, Ragdoll, Sperm Whale). radius: an animal's area in metres; areas_of: it lives where this one does. No x: only a hint.
+id	x	y	z	radius	areas_of	note
+sh-faf10e3f	1740	-227	9			This is most likely correct. If it isn't, please report it.
+sh-287d8848	-6737	265	18			In Capri. This is most likely correct. If it isn't, please report it.
+sh-fbbcc305	-481	-247	26			This is most likely correct. If it isn't, please report it.
+sh-4096e371	1964	65	4			This is most likely correct. If it isn't, please report it.
+k-b1ac303b	-5552.8	-6717.5	1.6			Under the hatch in the deck of the wrecked spy vessel. Take a boat.
+clothing-hollow-earth-cap-0b00	1683.3	1843.7	4.1			On the globe in the Hotel Sapphire, near the bar. Talk to the man at the table.
+clothing-verdant-shades-19a8	-6127.7	391.3	59.5			On a beam at the top of the bridge, beside the bungee ropes. Climb the ladders. Possibly only Jason can take them.
+clothing-cone-castle-cap-449c	-4108.2	-2473.6	21.3			On an umbrella in front of Cone Castle. The marker is close to it.
+clothing-dino-golf-cap-19b9	-4481.5	3866.2	21.4			On the nose horn of the triceratops at Dino Golf. The marker shows the mini golf course, not the exact location.
+clothing-j-baseball-cap-163f	-4074.8	7398.0	29.1			In the paper mill ruins. Smoke the bong, then jump into the block that appears above the roof. The marker shows the ruins, not the exact location.
+clothing-l-baseball-cap-327c	-4074.8	7398.0	29.1			In the paper mill ruins. Smoke the bong, then jump into the block that appears above the roof. The marker shows the ruins, not the exact location.
+clothing-us-flag-aviators-51ab	-5526.5	-5996.3	1.8			On a table at the floating bar in the sea east of Southwind. Take a boat. The marker shows the bar, not the exact table.
+clothing-big-bucks-cap-3d12	-2609	6878	147.5			In a tree beside the dead brother and the red ATV, east of Dawson Dam.
+clothing-tuff-baseball-cap-52ca	-2595.1	-3116.6	8.3			At the abandoned pool with the BMX ramps in Hamlet. This is most likely correct. If it isn't, please report it.
+a-cat_ragdoll	-847	1392	2.7	1		On the bed on the first floor. This is most likely correct. If it isn't, please report it.
+a-whale_sperm	650	6938	0	60		Off the coast. Bring scuba gear. This is most likely correct. If it isn't, please report it.
+a-dodo	-4283.8	2682.8	10.7	15		In the dodo pavilion of the Emerald Springs Zoo. It hatches in the mission *Dodo, Rise!*. This is most likely correct. If it isn't, please report it.
+a-crab_secrearo	-4543.1	-4605.2	0.3	150		A giant crab on the island in Wetman Bay, after the events at the research station. This is most likely correct. If it isn't, please report it.
+a-duck_rare_colorful					a-duck_mottled	A rare kind among Mottled Ducks. This is most likely correct. If it isn't, please report it.
+a-iguana_green_rare_red					a-iguana_green	A rare kind among Green Iguanas. This is most likely correct. If it isn't, please report it.
+k-d7c5bf8c	-1586.5	2748.0	11.2			Somewhere on the Cellerica campus in Belville. The marker shows the campus, not the exact location. This is most likely correct. If it isn't, please report it.
+a-jellyfish_manowar						Floats on the surface of the open sea.
+a-cat_blotchedtabby						Lives in the streets and yards of towns. No fixed location is known.
+a-cat_mainecoon						Lives in the streets and yards of towns. No fixed location is known.
+a-cat_chocolatelonghair						Lives in the streets and yards of towns. No fixed location is known.
+a-cat_gingerlonghair						Lives in the streets and yards of towns. No fixed location is known.
+a-cat_feral						Lives in the streets and yards of towns. No fixed location is known.
+a-group_cat						Any cat counts.
+k-b637068f						On a trailer in a driveway on Sunset Drive, Key Lento. This is most likely correct. If it isn't, please report it.
+s-yagos-elegy						Yours after the mission *Brother to Brother*, as Jason. This is most likely correct. If it isn't, please report it.
+s-audacity-sanchez						Belongs to the stunts for Papa AudaCity. This is most likely correct. If it isn't, please report it.
+s-audacity-sandking						Belongs to the stunts for Papa AudaCity. This is most likely correct. If it isn't, please report it.
+k-818f19bc						Comes with the *Ultimate Edition*. Look in the weapon locker. This is most likely correct. If it isn't, please report it.
+k-599a84fe						Comes with the *Ultimate Edition*. Look in the weapon locker. This is most likely correct. If it isn't, please report it.

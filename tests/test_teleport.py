@@ -58,6 +58,9 @@ def test_heights():   # nothing we added is at 0 or below, and unknown heights e
     t = (HERE.parent / 'scripts/lib/leonidacollectibles_added.luau').read_text(encoding='utf-8'); z = {i: float(h) for i, h in re.findall(r'(?m)^(?:\["|\{ ")([^"]+)"(?:\] = \{|,) -?[\d.]+, -?[\d.]+, (-?[\d.]+)', t)}
     assert len(z) > 150 and not [i for i, h in z.items() if h <= 0], [i for i, h in z.items() if h <= 0]; assert z['k-712b218c'] == z['k-1cbc0434'] == z['k-e4a8586c'] == 3.5
     h = dict(re.findall(r'\["([^"]+)"\] = ([\d.]+)', re.search(r'(?m)^heights = .*$', t)[0])); assert len(h) > 150 and all(float(v) > 0 for v in h.values()) and float(h['r-a1eac464']) > 20
+def test_whale():   # the meteorite in it only comes when the player arrives from outside the whale's zone of 210 m
+    main = (HERE.parent / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8'); lib = (HERE.parent / 'scripts/lib/leonidacollectibles_teleport.luau').read_text(encoding='utf-8'); assert 'parts.teleport.land[s.id]' in main
+    x, y, z = map(float, re.search(r'\["m--7220-1467"\] = \{ (\S+), (\S+), (\S+) \}', lib).groups()); assert 230 < ((x + 7219.9) ** 2 + (y - 1467.3) ** 2) ** .5 < 300 and z > 1
 if __name__ == '__main__':
     bad = 0
     for n, f in list(globals().items()):

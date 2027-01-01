@@ -78,6 +78,8 @@ def no_codes(t):
     t = re.sub(part, '****', ' '.join(keep))
     return re.sub(r'(password:?\s*)[A-Z]{4,}\b', r'\1****', t).strip()
 # Mixed up in the source: the game's own description of these four places says it the other way round
+SWAP = {'r-03aa7058': (('Robbery: Teller', 'Robbery: Vault'), ('$15,000 - $45,000', '$95,000 - $140,000')),   # and which of the two banks has the vault
+    'r-1dcac6d7': (('Robbery: Vault', 'Robbery: Teller'), ('$95,000 - $140,000', '$15,000 - $45,000'))}
 GAME = {'r-03aa7058': ('Small bank with', 'Large bank with'),
     'r-1dcac6d7': ('Large bank with', 'Small bank with'),
     'r-16ac21b3': ('Large, low-end jewelry store with a range of merchandise.', 'Large, high-end jewelry store with luxury pieces for wealthy clientele.'),
@@ -92,6 +94,7 @@ for lid, spots in lists.items():
         if DULL.match(clue) or words(clue) in (words(s['name']), words(s['note'])): clue = ''
         clue = better(clue)
         if s['id'] in GAME: a, b = GAME[s['id']]; assert a in clue; clue = clue.replace(a, b)
+        for a, b in SWAP.get(s['id'], ()): assert a in clue; clue = clue.replace(a, b)
         pic = re.sub(r'[^A-Za-z0-9-]', '_', s['id']) if r.get('screenshot') else None
         if pic: pics.append((r['screenshot'], pic))
         if pic and have is not None and pic not in have: pic = None

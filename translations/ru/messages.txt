@@ -8,18 +8,18 @@ Press again to teleport = Нажмите ещё раз, чтобы телепо�
 Teleport = Телепорт
 Route removed = Маршрут удален
 Route set to %s = Маршрут установлен на %s
-The place did not load, so you stay where you are. = Страница не загрузилась, поэтому оставайтесь на месте.
-There is no ground at this place, so you go back to where you were. = В этом месте нет земли, поэтому вы возвращаетесь туда, где были.
+The location did not load, so you stay where you are. = Место не загрузилось, поэтому вы остаётесь там, где стоите.
+There is no ground at this location, so you go back to where you were. = В этом месте нет земли, поэтому вы возвращаетесь туда, где были.
 sets = наборы
 Keybinds = Сочетания клавиш
-Hover cards on the map are on. = На карте включена функция всплывающих карточек.
-Hover cards on the map are off. = Отображение всплывающих карточек на карте отключено.
+Marker cards on the map are on. = Карточки меток на карте включены.
+Marker cards on the map are off. = Карточки меток на карте выключены.
 Update for Leonida Collectibles available = Доступно обновление для Leonida Collectibles
-Areas shown on the map, route to the closest one = Места, указанные на карте, маршрут до ближайшего из них
+Locations shown on the map, route to the closest one = Места показаны на карте, маршрут до ближайшего
 Reset Settings = Сброс настроек
 All settings are back to default. = Все настройки возвращены к значениям по умолчанию.
 Pictures can't be shown with your current VISE setting. Set frame_gen_compat to off in vise.ini and restart the game. This may turn off frame generation. = При текущих настройках VISE отображение изображений невозможно. Укажите в файле vise.ini параметр frame_gen_compat = off и перезапустите игру. Это может отключить генерацию кадров.
-The full menu and the map cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on. = Не удаётся отобразить полное меню и карты: отсутствует или заблокирован дополнение к модификации, а собственный слой рисования VISE отключён. Закройте игру и запустите файл install.bat заново. В файле readme описано, что делать, если антивирус удалил дополнение.
+The full menu and the marker cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on. = Не удаётся показать полное меню и карточки меток: дополнение мода отсутствует или заблокировано, а собственный слой рисования VISE отключён. Закройте игру и снова запустите install.bat. В файле readme описано, что делать, если антивирус удаляет дополнение.
 Press %s now to read more. = Нажмите %s прямо сейчас, чтобы узнать больше.
 Not used from your keybind file, leonidacollectibles_keys.luau: %s. The keybinds in the menu's settings still work. = Не используется из вашего файла настроек клавиш leonidacollectibles_keys.luau: %s. Настройки клавиш в меню по-прежнему работают.
 Link copied = Ссылка скопирована
@@ -30,9 +30,7 @@ VODKA uses %s itself, so your shortcut on it is back to its first key. The menu 
 # Please check: nobody who speaks this language has read this translation yet.
 Removed from Collected because the game says no: %d. vise.log names them. = Убрано из собранного, потому что в игре этого нет: %d. Список в vise.log.
 
-Menu Pages = Страницы меню
-Some markers are missing = Некоторые метки отсутствуют
-The map is full. Not all markers are shown for: %s. Turn off lists you don't need in the menu (%s), then turn the missing ones on again. = Карта переполнена. Не все метки отображаются для: %s. Отключите в меню ненужные списки (%s), а затем снова включите отсутствующие.
+Menu Categories = Категории меню
 
 # Please check: nobody who speaks this language has read this translation yet.
 The menu can't be shown = Меню показать нельзя
@@ -65,20 +63,19 @@ Close = Закрыть
 All collected. = Всё собрано.
 
 Nothing here yet. = Пока здесь ничего нет.
-The game did not take the destination. = Игра не достигла цели.
+The game did not accept the waypoint. = Игра не приняла путевую точку.
 Next: %s, %s. = Далее: %s, %s.
 %s done = %s выполнено
 That was the last stop. = Это была последняя остановка.
 Stop %d of %d: %s = Остановка %d линии %d: %s
-Nothing here has a place to go to. = Здесь ничто не может никуда уйти.
-%s is close. Look around. = %s — это где-то рядом. Оглянись вокруг.
+Nothing here has a location to go to. = Здесь нет ничего с местом, куда можно отправиться.
 It lives around here. = Оно живет где-то здесь.
 
 # Please check: nobody who speaks this language has read this translation yet.
 %d collected entries were brought over from your other copy of the mod. = Перенесено собранных записей из другой копии мода: %d.
 
 # Please check: nobody who speaks this language has read this translation yet.
-Marked in this list. The count on the page is the game's own: it goes up when the game counts it. = Отмечено в этом списке. Счётчик на странице берётся из игры: он растёт, когда это засчитывает игра.
+Marked in this subcategory. The count in the category is the game's own: it goes up when the game counts it. = Отмечено в этой подкатегории. Счётчик в категории берётся из игры: он растёт, когда это засчитывает игра.
 
 # Please check: nobody who speaks this language has read this translation yet.
 %d of %d collected. The collected ones are grey. = Собрано %d из %d. Собранные показаны серым.
@@ -94,59 +91,60 @@ What you marked could not be saved. = Ваши отметки не удалос�
 That was the last one. Press again to start over. = Это был последний раз. Нажмите ещё раз, чтобы начать сначала.
 
 # Please check: nobody who speaks this language has read this translation yet.
-This one is counted from what is collected in your lists. = Считается по собранному в ваших списках.
+This one is counted from what is collected in your subcategories. = Считается по собранному в ваших подкатегориях.
 
-This page always stays, so that you can bring the others back. = Эта страница останется здесь навсегда, чтобы вы могли вернуть остальные.
+This category always stays, so that you can bring the others back. = Эта категория остаётся всегда, чтобы вы могли вернуть остальные.
 
 # Please check: nobody who speaks this language has read this translation yet.
 The game keeps this itself: it is marked as collected once you own it. = Игра сама это запоминает: отметится как собранное, как только появится у вас.
 
-Leonida Collectibles = Коллекционные предметы «Леонида»
+Leonida Collectibles =
 
 # Please check: nobody who speaks this language has read this translation yet.
-Too many places for the map. Neighbouring ones more than 2 km from you share an icon. = Слишком много мест для карты. Соседние, что дальше 2 км от вас, делят один значок.
+Higher Map Marker Limit (experimental) = Больше меток на карте (экспериментально)
 
-# Please check: nobody who speaks this language has read this translation yet.
-The map is full = Карта заполнена
-
-# Please check: nobody who speaks this language has read this translation yet.
-Splitting markers needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Для разделения меток нужна новейшая версия дополнения мода. Его нет, оно заблокировано или у игры другая версия.
-
-# Please check: nobody who speaks this language has read this translation yet.
-Split Markers (experimental) = Разделять метки (экспериментально)
-
-# Please check: nobody who speaks this language has read this translation yet.
-Splitting markers stopped and stays off until you restart the game. The markers work as without it. = Разделение меток остановлено и не включится до перезапуска игры. Метки работают как без него.
-
-# Please check: nobody who speaks this language has read this translation yet.
-Higher Map Marker Limit (experimental) = Больше маркеров на карте (экспериментально)
-
-Story & Missables = Сюжет и пропущенные элементы
-Missables: Warning = Что можно пропустить: Предупреждение
 Settings = Настройки
+
 # Please check: nobody who speaks this language has read this translation yet.
 Open the menu = Откройте меню
+
 # Please check: nobody who speaks this language has read this translation yet.
-Pick the lists for your map and see what is left to collect. = Выберите списки для карты и посмотрите, что ещё осталось собрать.
+Pick the subcategories for your map and see what is left to collect. = Выберите подкатегории для карты и посмотрите, что ещё осталось собрать.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Hold the first button, then press the second. = Удерживайте первую кнопку и нажмите вторую.
+
 # Please check: nobody who speaks this language has read this translation yet.
 The user guide on GitHub shows all features and how to use them: = В руководстве на GitHub описаны все функции и как ими пользоваться:
-# Please check: nobody who speaks this language has read this translation yet.
-A warning before it is gone = Предупреждение, пока не поздно
-# Please check: nobody who speaks this language has read this translation yet.
-Some things close for good as the story goes on. The mod can tell you a few missions before. This is off at first. Turn it on here: = Кое-что по ходу сюжета пропадает навсегда. Мод может предупредить за несколько миссий. Сначала это выключено. Включить можно здесь:
+
 # Please check: nobody who speaks this language has read this translation yet.
 You see this once, on your first start. It stays until you open the menu. = Это показывается один раз, при первом запуске, и остаётся, пока вы не откроете меню.
+
 # Please check: nobody who speaks this language has read this translation yet.
 The menu can't be shown yet = Меню пока недоступно
+
 # Please check: nobody who speaks this language has read this translation yet.
 Press this key to see why and what helps. = Нажмите эту клавишу, чтобы узнать причину и решение.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Press these buttons to see why and what helps. = Нажмите эти кнопки, чтобы узнать причину и решение.
+
 # Please check: nobody who speaks this language has read this translation yet.
 User guide on GitHub: = Руководство на GitHub:
+
 # Please check: nobody who speaks this language has read this translation yet.
 Shown once. It stays until you press the key. = Показывается один раз, пока вы не нажмёте клавишу.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Shown once. It stays until you press them. = Показывается один раз, пока вы их не нажмёте.
+
+Map markers = Метки на карте
+It can start around here. = Оно может начаться где-то здесь.
+Location %d = Место %d
+Help & About = Справка и информация
+It begins with a short setup = Сначала короткая настройка
+One page: what you want to track, and a warning before something closes for good. You can open it again here: = Одна страница: что вы хотите отслеживать и предупреждение, прежде чем что-то закроется навсегда. Открыть её снова можно здесь:
+The last selection is back on the map. = Последний выбор снова на карте.
+There is nothing to put back. = Возвращать нечего.
+Stop the vehicle first. = Сначала остановите транспорт.
+Sorted by: %s = Сортировка: %s

@@ -3,24 +3,26 @@
 -- the picked one with all its choices in the details. The keybinds take the last two columns.
 -- Added for Leonida Collectibles. What a setting is and does stays leonidacollectibles.luau's: this finds its line there and says which
 -- choice was picked. leonidacollectibles_wide hands over the keys and its drawing tools (the kit).
-local options = {}
+local HEX = require("leonidacollectibles_hex")
+local UNITS = require("leonidacollectibles_units")
+local options = { hex = HEX }
 
 -- A group: its name, its icon, and parts that begin with a header. "@": the name of a line that is no setting. A setting that is
 -- in none of them would be nowhere, tests/test_options.py looks for that.
 local GROUPS = {
-    { "General", "gear", { "Look", "lang", "theme", "scale", "glyphs" }, { "Order", "@Menu Pages", "order", "sort" }, { "While you play", "box" } },
-    { "Counting", "check", { "What counts", "complete", "hide_extras" }, { "Marking", "manual", "@Sessions" } },
-    { "Story & Missables", "story", { "Story", "story", "titles" }, { "Missables", "missables", "warn", "later" } },
-    { "Map", "map", { "Your lists", "icons", "rows", "shown", "crowd", "split", "limit", "@Icon Colours" }, { "Cards and circles", "hover", "size" }, { "Do now", "@Everything for 100%", "@Clear the Map" } },
-    { "Nearby & Routes", "near", { "Nearby", "reach", "say", "hint" }, { "Routes", "go_on", "tour", "teleport" } },
+    { "General", "gear", { "Look", "lang", "theme", "scale", "glyphs" }, { "Order", "@Menu Categories", "order", "sort" }, { "While you play", "box" } },
+    { "Counting", "check", { "What counts", "complete", "hide_extras", "meteorites", "others" }, { "Marking", "manual", "@Sessions" } },
+    { "Story & Missables", "story", { "Story", "story", "titles" }, { "Missables", "missables", "warn", "warn_style", "later" }, { "Spoilers", "gear", "cheats" } },
+    { "Map", "map", { "Your subcategories", "icons", "rows", "shown", "limit", "@Icon Colours" }, { "Combining", "apart", "@Combined Subcategories" }, { "Marker cards and circles", "hover", "size" }, { "Do now", "@Everything for 100%", "@Clear the Map", "@Restore Last Selection" } },
+    { "Nearby & Routes", "near", { "Nearby", "reach", "say", "also" }, { "Routes", "go_on", "tour", "teleport" } },
     { "Keybinds", "arcade" },
-    { "Help & About", "book", { "Help", "@Menu Guide", "@Report a Problem" }, { "Updates", "updates" }, { "Reset", "@Reset Settings" }, { "About", "@Based on Save Garage", "@Based on CompletionistVI" } },
+    { "Help & About", "book", { "Help", "@Menu Guide", "@Setup", "@Report a Problem" }, { "Updates", "updates" }, { "Reset", "@Reset Settings" }, { "About", "@Fluxer", "@Based on Save Garage", "@Based on CompletionistVI" } },
 }
 options.GROUPS = GROUPS
 local KEYBINDS = 6
-local HEADS = { "Any time", "With the menu closed", "On the open map", "In the menu" } -- of the keybinds, by their row's head
-local HINTS = { rows = "Where your lists are on the big map." } -- for a setting whose own hint is one for each choice
-local ROW_H, ROW_GAP, HEAD_H = 46, 5, 33
+local HEADS = { "Any time", "With the menu closed", "On the map", "In the menu" } -- of the keybinds, by their row's head
+local HINTS = { rows = "Where your subcategories are on the map." } -- for a setting whose own hint is one for each choice
+local ROW_H, ROW_GAP, HEAD_H = 38, 4, 28
 local BIND_H, BIND_GAP = 42, 4
 
 local host, K = nil, nil -- K: the drawing tools
@@ -41,6 +43,7 @@ function options.use(with, kit)
     host, K = with, kit
 end
 function options.rest() -- another page, or the menu closed
+    HEX.stop()
     at, sub, row, top, from = "groups", nil, 1, 0, 1
 end
 function options.reset()
@@ -111,7 +114,7 @@ local function now_of(s) -- which choice counts
         now = s.now()
     end
     for i, c in ipairs(s.choices or {}) do
-        if c[1] == now then
+        if c[1] == now or c[1] == "hex" and HEX.is(now) then
             return i
         end
     end
@@ -140,7 +143,13 @@ end
 
 -- The keys -----------------------------------------------------------------------------------
 
-local function turn(line, to) -- to: which choice
+local function turn(line, to) -- to: which choice. true: it asks for more first
+    if line.set.choices[to][1] == "hex" then
+        local now = host.set[line.set.id]
+        HEX.start(HEX.is(now) and now or HEX.of(host.rgb(now)), host.Input)
+        at, pick = "choices", to
+        return true
+    end
     local by = to - now_of(line.set)
     if by ~= 0 then
         host.set_to(line, by)
@@ -182,6 +191,38 @@ local function up(from_row) -- one column back
         sub, row, top = nil, back_row, 0
     else
         at = "groups"
+    end
+end
+
+-- While a colour code is written, everything that is pressed is for that. M: the mouse, or nil.
+function options.writing(M)
+    local say = nil
+    if M ~= nil then
+        local l, r, notch = M.take()
+        local what, one = M.on()
+        if l or r or notch ~= 0 then
+            host.Input.set_device("keyboard")
+        end
+        if r then
+            say = "out"
+        elseif notch ~= 0 then
+            HEX.turn(notch)
+        elseif l and what == "digit" then
+            HEX.go(one)
+        elseif l and what == "key" and (one == "accept" or one == "back") then
+            say = one == "accept" and "done" or "out"
+        end
+    end
+    say = say or HEX.tick()
+    if say == "done" then
+        local _, all = items()
+        HEX.stop()
+        if all[row] ~= nil and all[row].set ~= nil and all[row].set.list ~= nil then
+            host.set_to(all[row], 0, HEX.value())
+        end
+        at = "rows"
+    elseif say == "out" then
+        HEX.stop()
     end
 end
 
@@ -238,8 +279,7 @@ function options.update(fresh)
         elseif back or left then
             at = "rows"
         elseif I.pressed("accept") then
-            turn(line, pick)
-            at = "rows"
+            at = turn(line, pick) and "choices" or "rows"
         end
     elseif by ~= 0 and #all > 0 then
         row = (row - 1 + by) % #all + 1
@@ -271,8 +311,7 @@ function options.click(what, one, two)
     elseif what == "choice" then
         local _, all = items()
         if all[row] ~= nil and all[row].set ~= nil then
-            turn(all[row], one)
-            at = "rows"
+            at = turn(all[row], one) and "choices" or "rows"
         end
     elseif what == "bind" then
         local again = at == "binds" and bind == one and col == two
@@ -306,7 +345,10 @@ local function word(l) -- on the right of its row
     local s = l.set
     if s ~= nil then
         local c = s.choices[now_of(s)]
-        return c ~= nil and host.L(c[2]) or "", is_switch(s) and (c[2] == "On" and "on" or "off") or "value"
+        if c ~= nil and c[1] == "hex" then
+            return host.set[s.id], "value"
+        end
+        return c ~= nil and UNITS.text(host.L(c[2])) or "", is_switch(s) and (c[2] == "On" and "on" or "off") or "value"
     elseif l.page ~= nil or l.action ~= nil and not l.legend or l.cat ~= nil then
         return "", "arrow"
     end
@@ -333,7 +375,7 @@ function options.build(m, keys_on, cat, list, i, about_line, hint)
                 head = r.head
                 table.insert(o.binds, { head = host.L(HEADS[head]) })
                 if head == 3 then
-                    table.insert(o.binds, { info = host.F("On its open map, the game uses some keys and buttons itself, and those may not work here. On a controller, take %s. %s and the D-pad may not work.", names_of(host.binds.SURE), names_of({ "LT", "RT" })) })
+                    table.insert(o.binds, { info = host.F("On the map, the game uses some keys and buttons itself, and those may not work here. On a controller, take %s. %s and the D-pad may not work.", names_of(host.binds.SURE), names_of({ "LT", "RT" })) })
                 end
             end
             local one = { nth = nth, name = host.L(r.name), note = r.note ~= nil and host.L(r.note) or "" }
@@ -362,13 +404,13 @@ function options.build(m, keys_on, cat, list, i, about_line, hint)
             hint(m.right, "accept", "Set a new key")
         end
     elseif cat ~= nil then -- Menu Pages
-        o.title = host.L("Menu Pages")
+        o.title = host.L("Menu Categories")
         for n, s in ipairs(list) do
             local r = host.inner_row(n, n == i)
             table.insert(o.rows, { nth = n, name = r.label, value = r.value, how = "plain", icon = r.icon, dim = r.dim, on = n == i, entry = true })
         end
         o.at = keys_on and "rows" or ""
-        m.detail = about_line(host.open_line() or lines["@Menu Pages"])
+        m.detail = about_line(host.open_line() or lines["@Menu Categories"])
         if keys_on then
             hint(m.left, "left", "Move")
             hint(m.left, "extra", "Reset")
@@ -407,17 +449,27 @@ function options.build(m, keys_on, cat, list, i, about_line, hint)
             local own = { name = host.L(line.name), icon = sub ~= nil and host.icon(line) or GROUPS[g][2], tint = s.list ~= nil and host.rgb(host.set[s.id]) or nil, group = host.L(sub or GROUPS[g][1]),
                 hint = s.say ~= nil and (s.say() or "") or host.L(HINTS[s.id] or s.hint or ""), choices = {}, now = now_of(s), pick = o.at == "choices" and pick or nil, id = s.id, dim = dimmed(s) }
             for n, c in ipairs(s.choices) do
-                own.choices[n] = { name = host.L(c[2]), text = c[3] ~= nil and host.L(c[3]) or nil, default = c[1] == s.start,
+                own.choices[n] = { name = UNITS.text(host.L(c[2])), text = c[3] ~= nil and host.L(c[3]) or nil, default = c[1] == s.start,
                     colours = s.id == "theme" and K.theme(c[1]) or s.list ~= nil and { host.rgb(c[1]) } or nil }
+                if c[1] == "hex" then
+                    local one, code = own.choices[n], HEX.on and HEX.value() or host.set[s.id]
+                    one.writing = HEX.on
+                    if HEX.is(code) then
+                        one.name, one.colours = one.name .. "  " .. code, { HEX.rgb(code) }
+                    end
+                end
             end
             o.about = own
         end
         if o.at == "groups" then
             hint(m.right, "accept", "Open")
         elseif o.at == "choices" then
-            hint(m.right, "accept", "Change")
+            hint(m.right, "accept", HEX.on and "Save" or "Change")
+            if HEX.on then -- Q and E turn no page now
+                table.remove(m.left, 1)
+            end
         elseif o.at == "rows" and line ~= nil and (line.set ~= nil or line.page ~= nil or line.cat ~= nil or line.action ~= nil) then
-            hint(m.right, "accept", line.set ~= nil and "Change" or line.action == "reset" and "Reset" or line.action == "newest" and "Check for updates" or line.action ~= nil and "Choose" or "Open", line.set ~= nil and dimmed(line.set))
+            hint(m.right, "accept", line.set ~= nil and "Change" or line.action == "reset" and "Reset" or line.action == "newest" and "Check for updates" or line.action == "setup" and "Open" or line.action == "fluxer" and "Copy link" or line.action ~= nil and "Choose" or "Open", line.set ~= nil and dimmed(line.set))
         end
     end
     if o.at == "groups" and g == KEYBINDS then
@@ -434,7 +486,7 @@ local function switch(x, y, on, lit, C)
     K.rect(on and x + 23 or x + 3, y + 3, 20, 20, WHITE, K.LOOK.box)
 end
 local function sized(text, size, weight, room) -- a little smaller where it has no room
-    while size > 20 and K.width(text, size, weight) > room do
+    while size > 16 and K.width(text, size, weight) > room do
         size = size - 1
     end
     return size
@@ -449,10 +501,10 @@ local function groups_draw(o, C, x, y, w)
         local ink = lit and C.ink or C.text
         K.row_box(x, y, w, ROW_H, C, one.on, lit, n == #o.groups)
         K.zone("group", x, y, w, ROW_H, n)
-        K.icon(one.icon, x + 12, y + 11, 24, lit and C.ink or C.accent)
-        arrow(x + w - 10, y + 23, lit and C.ink or C.soft)
+        K.icon(one.icon, x + 12, y + ROW_H / 2 - 11, 22, lit and C.ink or C.accent)
+        arrow(x + w - 10, y + ROW_H / 2, lit and C.ink or C.soft)
         local size = sized(one.name, K.ROW, 1, w - 80)
-        K.write(one.name, x + 44, y + 23 - size * K.CAPS, size, ink, 1, 0, w - 44 - 36)
+        K.write(one.name, x + 43, y + ROW_H / 2 - size * K.CAPS, size, ink, 1, 0, w - 44 - 36)
         y = y + ROW_H + ROW_GAP
     end
 end
@@ -481,15 +533,15 @@ local function rows_draw(o, C, x, y, w, room)
         if ry < y - 1 or ry + (r.head ~= nil and HEAD_H or ROW_H) > y + room + 1 then
             -- not in view
         elseif r.head ~= nil then
-            K.write(r.head, x + 4, ry + 18 - K.FAR * K.CAPS, K.FAR, C.accent, 1, 0, w - 8)
+            K.write(r.head, x + 4, ry + 15 - K.FAR * K.CAPS, K.FAR, C.accent, 1, 0, w - 8)
         else
-            local lit, mid = r.on and o.at == "rows", ry + 23
+            local lit, mid = r.on and o.at == "rows", ry + ROW_H / 2
             local open = r.on and o.at == "choices"
             K.row_box(x, ry, w, ROW_H, C, open, lit, o.rows[n + 1] == nil or o.rows[n + 1].head ~= nil)
             K.zone(r.entry and "entry" or "option", x, ry, w, ROW_H, r.nth)
             local ink, right, left = lit and C.ink or C.text, x + w - 14, x + 14
             if r.icon ~= nil then
-                K.icon(r.icon, x + 12, ry + 11, 24, lit and C.ink or r.tint or r.dim and C.soft or C.accent)
+                K.icon(r.icon, x + 12, ry + ROW_H / 2 - 11, 22, lit and C.ink or r.tint or r.dim and C.soft or C.accent)
                 left = x + 46
             end
             if r.how == "on" or r.how == "off" then
@@ -511,7 +563,7 @@ local function rows_draw(o, C, x, y, w, room)
 end
 
 local function about_draw(a, C, x, y, w, bottom)
-    y = K.top({ name = a.name, icon = a.icon, tint = a.tint, chips = { { a.group, "accent" } } }, C)
+    y = K.top({ name = a.name, icon = a.icon, tint = a.tint }, C, { a.group, "accent" }) + 12
     if a.hint ~= "" then
         for _, line in ipairs(K.lines_of(a.hint, K.FAR, w - 16)) do
             K.write(line, x + 8, y, K.FAR, C.text)
@@ -519,14 +571,14 @@ local function about_draw(a, C, x, y, w, bottom)
         end
         y = y + 12
     end
-    K.write(host.L("Choices"), x + 8, y, K.FAR, C.accent, 1, 0, w - 16)
-    y = y + 30
+    K.label("Choices", x + 8, y, C.accent, w - 16)
+    y = y + 25
     -- how high each of them is
     local wraps, high, gap = {}, {}, ROW_GAP
     local fits = 0
     for n, c in ipairs(a.choices) do
         wraps[n] = c.text ~= nil and K.lines_of(c.text, K.SMALL, w - 60) or {}
-        high[n] = #wraps[n] > 0 and 39 + #wraps[n] * K.SMALL + 7 or 40
+        high[n] = #wraps[n] > 0 and 33 + #wraps[n] * K.SMALL + 7 or 35
         fits = fits + high[n] + gap
     end
     local want = a.pick or a.now
@@ -554,7 +606,7 @@ local function about_draw(a, C, x, y, w, bottom)
             local lit, now = a.pick == n, a.now == n
             K.row_box(x, y, w, high[n], C, now, lit, n == #a.choices)
             K.zone("choice", x, y, w, high[n], n)
-            local ink, soft, mid = lit and C.ink or C.text, lit and C.ink or C.soft, y + 20
+            local ink, soft, mid = lit and C.ink or C.text, lit and C.ink or C.soft, y + 17.5
             K.rect(x + 14, mid - 9, 19, 19, lit and C.ink or now and C.accent or C.soft, 9.5)
             K.rect(x + 16, mid - 7, 15, 15, lit and C.accent or now and C.open or C.lists1, 7.5)
             if now then
@@ -569,9 +621,19 @@ local function about_draw(a, C, x, y, w, bottom)
                 right = right - K.write(host.L("Default"), right, mid - K.SMALL * K.CAPS, K.SMALL, soft, 0, 2, 120) - 10
             end
             local size = sized(c.name, K.ROW, 1, right - x - 50)
-            K.write(c.name, x + 46, mid - size * K.CAPS, size, ink, 1, 0, right - x - 50, a.dim and 0.6 or 1)
+            if c.writing then
+                K.write("#", x + 46, mid - K.ROW * K.CAPS, K.ROW, ink, 1)
+                for i, d in ipairs(HEX.digits) do
+                    local cx, here = x + 64 + (i - 1) * 31, HEX.at == i
+                    K.zone("digit", cx - 1, mid - 16, 30, 32, i)
+                    K.rect(cx, mid - 15, 28, 30, here and C.text or C.lists1, 5)
+                    K.write(d, cx + 14, mid - K.ROW * K.CAPS, K.ROW, here and C.lists1 or C.text, 1, 1)
+                end
+            else
+                K.write(c.name, x + 46, mid - size * K.CAPS, size, ink, 1, 0, right - x - 50, a.dim and 0.6 or 1)
+            end
             for q, line in ipairs(wraps[n]) do
-                K.write(line, x + 46, y + 36 + (q - 1) * K.SMALL, K.SMALL, soft)
+                K.write(line, x + 46, y + 31 + (q - 1) * K.SMALL, K.SMALL, soft)
             end
             y = y + high[n] + gap
         end
@@ -583,8 +645,8 @@ end
 local function binds_draw(o, C, x, y, right, room)
     local px = right - 170
     local kx = px - 200
-    K.write(host.L("Keyboard"), kx + 65, y - 29 - K.SMALL * K.CAPS, K.SMALL, C.soft, 0, 1, 190)
-    K.write(host.L("Controller"), px + 85, y - 29 - K.SMALL * K.CAPS, K.SMALL, C.soft, 0, 1, 190)
+    K.write(host.L("Keyboard"), kx + 65, y - 23 - K.SMALL * K.CAPS, K.SMALL, C.soft, 0, 1, 190)
+    K.write(host.L("Controller"), px + 85, y - 23 - K.SMALL * K.CAPS, K.SMALL, C.soft, 0, 1, 190)
     for _, b in ipairs(o.binds) do
         if b.info ~= nil then
             b.lines = K.lines_of(b.info, 20, right - x - 4)
@@ -601,7 +663,7 @@ local function binds_draw(o, C, x, y, right, room)
         if ry < y - 1 or ry + (b.head ~= nil and HEAD_H or b.tall ~= nil and b.tall - BIND_GAP or BIND_H) > y + room + 1 then
             -- not in view
         elseif b.head ~= nil then
-            K.write(b.head, x + 4, ry + 18 - K.FAR * K.CAPS, K.FAR, C.accent, 1, 0, kx - x - 20)
+            K.write(b.head, x + 4, ry + 15 - K.FAR * K.CAPS, K.FAR, C.accent, 1, 0, kx - x - 20)
         elseif b.info ~= nil then
             for q, line in ipairs(b.lines) do
                 K.write(line, x + 4, ry + (q - 1) * 24, 20, C.soft)
@@ -654,7 +716,7 @@ function options.draw(m, box)
     K.heading(o.title, x, w, C, w - 8)
     rows_draw(o, C, x, box.y, w, room)
     if o.about ~= nil then
-        about_draw(o.about, C, box.side + 8, box.y - 39, box.right - box.side - 21, box.bottom - 10)
+        about_draw(o.about, C, box.side + 8, box.y - 30, box.right - box.side - 21, box.bottom - 10)
     end
 end
 

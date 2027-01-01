@@ -36,7 +36,7 @@ function cars.load(saved, set)
 end
 
 function cars.kind(s)
-    return KINDS.of[s[1] or s.id] or #KINDS.names -- without one: Other
+    return KINDS.of[s.id] or #KINDS.names -- without one: Other
 end
 function cars.kind_name(s)
     return host.L(KINDS.names[cars.kind(s)])

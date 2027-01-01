@@ -10,7 +10,7 @@ These parts go online:
 | `install.bat` | GitHub | Only if VISE is missing and you agree to install it | Downloads VISE from its release page |
 | [Included add-on](mouse-add-on.md#network-access) | GitHub | At the start of the game and every 30 minutes while **Update Notice** is on, or when you select the update check | Reads the number of the newest version |
 
-On Linux, neither `install-linux.sh` nor the mod goes online, because the included add-on does not run there. PengVIn downloads VISE, and VISE asks GitHub for its own newest version when the game starts. See [Linux: Network access](linux.md#network-access).
+VISE is a separate program. Versions before 1.2.5 ask GitHub for VISE's own newest version when the game starts. Since 1.2.5, VISE for Windows no longer goes online for that.
 
 None of these parts sends information about you. As with any website, GitHub sees your IP address.
 

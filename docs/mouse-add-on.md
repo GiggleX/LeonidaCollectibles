@@ -1,6 +1,6 @@
 # Included add-on
 
-Leonida Collectibles consists of scripts and one small program file, the add-on `leonida_collectibles_addon.asi`. It does what a VISE script cannot do itself. Since version 1.3.0 it is part of the mod. Earlier versions offered it as a separate, optional download.
+Leonida Collectibles consists of scripts and one small program file, the add-on `leonida_collectibles_addon.asi`. It does what a VISE script cannot do itself. It has been part of the download since version 1.3.0 and is required since 1.5.0, because the markers on the map need it. Before 1.3.0, it was a separate, optional download.
 
 - [Functions](#functions)
 - [Installing, updating and uninstalling](#installing-updating-and-uninstalling)
@@ -11,16 +11,16 @@ Leonida Collectibles consists of scripts and one small program file, the add-on 
 
 ## Functions
 
-- **Display:** draws the menu and the map cards where VISE's own drawing layer is turned off, for example by its setting for frame generation. Where VISE's layer is on, VISE draws them.
+- **Display:** draws the menu and the marker cards where VISE's own drawing layer is turned off, for example by its setting for frame generation. Where VISE's layer is on, VISE draws them.
 - **Mouse support in the menu:** point, click and scroll. The camera does not move while the menu is open. A right-click goes back.
 - **Update notice:** a message in the game when a newer version of the mod is available.
 - **Link copying:** copies the link of a missables guide to the clipboard.
-- **Split Markers** (experimental, off by default): moves the mod's own markers in the game's memory while the map is open, and puts them back when it closes.
+- **Markers on the map:** while the map is open, the add-on moves the mod's own markers and changes their icons in the game's memory, so that they combine and separate as you zoom. It keeps the locations of the entries for this. It also removes the empty black box that the game could draw next to the selected marker. When the map closes, it puts everything back. See [Many subcategories on the map](user-guide.md#many-subcategories-on-the-map) and [Performance and map system](performance.md).
 - **Higher Map Marker Limit** (experimental, off by default): changes one instruction of the game in memory while the game starts, so that it takes 3,100 markers instead of 2,350.
 
-The last two only run if you turn them on. They do not change the game's files or your savegames. See [Experimental map settings](user-guide.md#experimental-map-settings).
+**Higher Map Marker Limit** only runs if you turn it on. See [Experimental map setting](user-guide.md#experimental-map-setting). Neither of the last two changes the game's files, your savegames or other mods' markers.
 
-The add-on requires VISE 1.1.0 or newer and game version 1.0.2.1. On other versions of the game it stays off. It does not run on [Linux](linux.md).
+The add-on requires VISE 1.1.0 or newer and game version 1.0.2.1. On other versions of the game it stays off.
 
 ## Installing, updating and uninstalling
 
@@ -32,18 +32,19 @@ The add-on keeps the setting **Higher Map Marker Limit** in a small text file ne
 
 ## Antivirus warnings
 
-Antivirus programs may wrongly report the add-on as harmful. The file is new and has no digital signature. It also reads mouse input while the menu is open, which some harmful programs do as well. In addition, it can write links to the clipboard, go online and, with the experimental map settings, change values in the game's memory.
+Antivirus programs may wrongly report the add-on as harmful. The file is new and has no digital signature. It also reads mouse input while the menu is open, which some harmful programs do as well. In addition, it can write links to the clipboard, go online and change values in the game's memory for the map markers.
 
 If your antivirus removes or blocks the file, the mod keeps working:
 
 | | Without the add-on |
 |---|---|
 | Progress tracking, and keyboard and controller support | Not affected |
-| Mouse support, update notice, link copying, experimental map settings | Not available |
-| Menu and map cards, if VISE's drawing layer is on | Not affected |
-| Menu and map cards, if VISE's drawing layer is off | Not available. A message explains why when you open the menu. |
+| Markers on the map | Not available. A message explains why. |
+| Mouse support, update notice, link copying, higher marker limit | Not available |
+| Menu and marker cards, if VISE's drawing layer is on | Not affected |
+| Menu and marker cards, if VISE's drawing layer is off | Not available. A message explains why when you open the menu. |
 
-`install.bat` tells you if the file disappears during the installation. If it disappears later, a message appears in the game, but only if VISE's drawing layer is off. The removal by an actual antivirus program has not been tested.
+`install.bat` tells you if the file disappears during the installation. If it disappears later, a message appears in the game when a subcategory is on the map, or when VISE's drawing layer is off. The removal by an actual antivirus program has not been tested.
 
 You do not need to turn off your antivirus to use the mod. If you want to check the file, the [source code](../addon/README.md) is public, and you can build it yourself. With every change, GitHub builds the file again and checks that it is identical to the one in the download. You can also send the file to the maker of your antivirus program for review.
 

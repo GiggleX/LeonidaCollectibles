@@ -10,11 +10,11 @@ local KEPT = "first" -- in the storage, until the menu was opened
 local ADDRESS = "github.com/GiggleX/LeonidaCollectibles"
 local TEXT = {
     open = "Open the menu",
-    what = "Pick the lists for your map and see what is left to collect.",
+    what = "Pick the subcategories for your map and see what is left to collect.",
     hold = "Hold the first button, then press the second.",
     guide = "The user guide on GitHub shows all features and how to use them:",
-    tip = "A warning before it is gone",
-    why = "Some things close for good as the story goes on. The mod can tell you a few missions before. This is off at first. Turn it on here:",
+    tip = "It begins with a short setup",
+    why = "One page: what you want to track, and a warning before something closes for good. You can open it again here:",
     stays = "You see this once, on your first start. It stays until you open the menu.",
 }
 local SHORT = {
@@ -25,9 +25,10 @@ local SHORT = {
     stays = "Shown once. It stays until you press the key.",
     stays_pad = "Shown once. It stays until you press them.",
 }
-local PATH = { "Settings", "Story & Missables", "Missables: Warning" }
+local PATH = { "Settings", "Help & About", "Setup" }
 first.TEXT, first.SHORT, first.PATH = TEXT, SHORT, PATH
 local EDGE, PAD = 48, 22
+local HEAD, TEXTS = NOTICE.HEAD, NOTICE.TEXT -- the sizes of all messages
 local CAPS = 0.548 -- where the middle of a capital is
 local host = nil
 local age, told = 0, false
@@ -88,26 +89,26 @@ local function lay(Draw, id, key, pad, short)
         p.below = p.high + 14
     end
     local room, down = W - x - PAD, p.below or 0
-    down = lines(L(T.open), x, top + down - 2, 30, "bold", room, 34, "text", 1) - top - 32
-    local at = lines(L(short and pad and T.what_pad or T.what), x, top + down + 38, 21, "plain", room, 26, "soft", 1)
+    down = lines(L(T.open), x, top + down - 2, HEAD, "bold", room, 27, "text", 1) - top
+    local at = lines(L(short and pad and T.what_pad or T.what), x, top + down + 4, TEXTS, "plain", room, 25, "soft", 1)
     if pad and not short and string.find(key, "+", 1, true) ~= nil then
-        at = lines(L(TEXT.hold), x, at + 6, 18, "plain", room, 23, "soft", 0.8)
+        at = lines(L(TEXT.hold), x, at + 6, TEXTS, "plain", room, 25, "soft", 0.8)
     end
     local high = math.max(p.high + (p.pad and 0 or 6), at - top)
     p.top = p.pad and top + (high - p.high) / 2 or top
-    at = lines(L(T.guide), PAD, top + high + 14, 20, "plain", inner, 25, "soft", 1) + 2
-    table.insert(p.texts, { ADDRESS, PAD, at, 21, "bold", "text", 1, inner })
+    at = lines(L(T.guide), PAD, top + high + 14, TEXTS, "plain", inner, 25, "soft", 1) + 2
+    table.insert(p.texts, { ADDRESS, PAD, at, TEXTS, "bold", "text", 1, inner })
     at = at + 28
     if not short then
         p.line = at + 16
         local tip = p.line + 17
         p.tip = tip
-        lines(L(TEXT.tip), PAD + 18, tip, 23, "bold", inner - 18, 30, "gold", 1)
-        at = lines(L(TEXT.why), PAD + 18, tip + 30, 20, "plain", inner - 34, 25, "text", 1) + 6
+        lines(L(TEXT.tip), PAD + 18, tip, HEAD, "bold", inner - 18, 28, "gold", 1)
+        at = lines(L(TEXT.why), PAD + 18, tip + 30, TEXTS, "plain", inner - 34, 25, "text", 1) + 6
         local cx = PAD + 18
         for i, name in ipairs(PATH) do
             local text = L(name)
-            local w = Draw.measure(text, 19, "bold") + 20
+            local w = Draw.measure(text, TEXTS, "bold") + 20
             if cx > PAD + 18 and cx + w > W - PAD then
                 cx, at = PAD + 18, at + 36
             end
@@ -117,7 +118,7 @@ local function lay(Draw, id, key, pad, short)
         at = at + 36
         p.tip_end = at - 6
     end
-    at = lines(L(short and pad and T.stays_pad or T.stays), PAD, at + (short and 12 or 14), 18, "plain", inner, 23, "soft", 0.75)
+    at = lines(L(short and pad and T.stays_pad or T.stays), PAD, at + (short and 12 or 14), TEXTS, "plain", inner, 25, "soft", 0.75)
     p.h = at + 13
     return p
 end
@@ -146,7 +147,7 @@ function first.draw(Draw, C, id, top)
     end
     Draw.set_alpha(age)
     NOTICE.box(Draw, C, x, top, p.W, p.h, NOTICE.BIG)
-    NOTICE.logo(Draw, C, x + PAD, top + 9, 28, 22, 10)
+    NOTICE.logo(Draw, C, x + PAD - 8, top + 9, 28, HEAD, 8)
     local ky = top + p.top
     if p.pad then
         Draw.buttons(key, x + PAD, ky, p.high, C)
@@ -166,7 +167,7 @@ function first.draw(Draw, C, id, top)
     end
     for _, c in ipairs(p.chips) do
         Draw.rect(x + c[2], top + c[3], c[4], 30, C.s2, 2)
-        Draw.text(c[1], x + c[2] + 10, top + c[3] + 15 - 19 * CAPS, { size = 19, color = C.text, face = "bold" })
+        Draw.text(c[1], x + c[2] + 10, top + c[3] + 15 - TEXTS * CAPS, { size = TEXTS, color = C.text, face = "bold" })
         if c[5] then
             Draw.text("›", x + c[2] + c[4] + 8, top + c[3] + 12 - 24 * CAPS, { size = 24, color = C.soft, face = "bold" })
         end

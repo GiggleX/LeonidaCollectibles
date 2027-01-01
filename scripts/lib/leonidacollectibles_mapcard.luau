@@ -23,7 +23,24 @@ local scale = 1
 local function width(text, size, weight)
     return (vise.ui.measure_text_px(text, size * scale, weight or 0)) / scale
 end
+-- A line with bold names in it (LETTERS.bold).
+local function rich_width(text, size, weight)
+    if string.find(text, "[\1\2]") == nil then
+        return width(text, size, weight)
+    end
+    local w = 0
+    LETTERS.parts(text, function(part, how)
+        w = w + width(part, size, how == "bold" and 2 or weight)
+    end)
+    return w
+end
 local function fit(text, size, weight, room)
+    if string.find(text, "[\1\2]") ~= nil then
+        if rich_width(text, size, weight) <= room then
+            return text
+        end
+        text = string.gsub(text, "[\1\2]", "") -- it is cut: without bold names
+    end
     if width(text, size, weight) <= room then
         return text
     end
@@ -43,11 +60,12 @@ local function fit(text, size, weight, room)
 end
 -- The lines of a text, at most `most`; what is cut ends in "...".
 local function wrap(text, size, weight, room, most)
-    local out, line, all = {}, "", LETTERS.pieces(text)
+    local out, line, all = {}, "", LETTERS.pieces(LETTERS.bold(text))
     for i = 2, #all, 2 do
         local word = all[i]
         local try = line == "" and word or line .. all[i - 1] .. word
-        if line ~= "" and width(try, size, weight) > room then
+        if line ~= "" and rich_width(try, size, weight) > room then
+            line, word = LETTERS.broken(line, word)
             table.insert(out, line)
             line = word
             if #out == most then
@@ -64,22 +82,27 @@ local function wrap(text, size, weight, room, most)
     return out
 end
 
--- d: name, list, far (where it is), high (above or below), found (the word) or nil, colour, icon, texts, facts { { label, value } }, bars { name, text, part, gold, done, enough },
--- needs: leonidacollectibles_jobs.of, with the words needed, open ("Not taken"), dark ("Not known") and rest ("and %d more"),
--- parts, looks: leonidacollectibles_hover.unique, "card" and "looks", shop { { name, count, part, state, kinds, names } }, foot { how, text, key, pad }, flip { count, text, key, pad, id, wide, at, marks = { true: found, false } }, picture { file, w, h }.
+-- One size for all texts, as on the page of an entry: what is too long is cut, never smaller.
+local BODY, LINE, LABEL, LESS = 20, 22, 17, 18
+-- d: name, list, far (where it is), high (above or below), found (the word) or nil, colour, icon, text (the game's description), hint, info { { text, all of it } }, facts { { label, value, what = its English label, level } }, bars { name, text, part, gold, done, enough },
+-- say(text): in the language, caps(text): in capitals,
+-- needs: leonidacollectibles_jobs.of, with the words needed, open ("Not taken"), taken, dark ("Not known") and rest ("and %d more"),
+-- parts: leonidacollectibles_hover.unique "card", looks { names, about replacing them }, shop: leonidacollectibles_wide.wears, foot { how, text, key, pad }, flip { count, text, key, pad, id, wide, at, marks = { true: found, false } }, picture { file, w, h }, shape: "wide", "tall" or nil for an entry whose subcategory has pictures.
 function card.make(d, k, C)
-    local c = card.sized(d, k, C, 23)
-    for size = 21, 17, -2 do -- smaller letters where it gets too high
-        if c.high <= 600 then
-            break
-        end
-        c = card.sized(d, k, C, size)
+    local c = card.sized(d, k, C, 3)
+    if c.high > 600 and (d.picture ~= nil or d.shape ~= nil) then -- less of the texts, never smaller ones
+        c = card.sized(d, k, C, 2)
+    end
+    if c.high > 1000 then -- else it is higher than the screen
+        c = card.sized(d, k, C, 1)
     end
     return c
 end
 -- The frame and the ground. Returns the place of the last of them in ops: its height, and the frame's, are known at the end.
-local function ground(ops, w, C)
-    ops[1] = { "rect", 0, 0, w, 0, C.edge or C.s2, ROUND }
+-- top: the colour the frame starts with, down to that of the theme.
+local function ground(ops, w, C, top)
+    local edge = C.edge or C.s2
+    ops[1] = { "run", 0, 0, w, 0, top or edge, ROUND, edge, 1 }
     ops[2] = { "run", EDGE, EDGE, w - 2 * EDGE, 0, C.col1 or C.side, ROUND - EDGE, C.col2 or C.side, 1 }
 end
 -- Only two lines, for when there is no memory left for a whole card: no wrapping, no picture. The open map never cleans up.
@@ -95,46 +118,48 @@ function card.small(name, under, k, C)
     return c
 end
 -- The parts of a standout or a weapon variant: the name, what it changes, and what shops have. Those that all say the same about
--- shops get one line each, and that sentence once. Returns where it ends.
-local function parts_box(parts, y, ops, C, size, rect, text)
-    local left, room, big, less = PAD + 12, INNER - 24, size - 1, size - 3
+-- shops say that sentence once. Returns where it ends.
+local function parts_box(parts, y, ops, C, title, rect, text)
+    local left, room = PAD + 12, INNER - 24
     local same = #parts > 1
     for _, p in ipairs(parts) do
         same = same and not p.own and p.below == parts[1].below
     end
     rect(PAD, y, INNER, 0, C.s1, BOX)
     local back, from = #ops, y
-    y = y + 9
+    y = y + 8
+    text(fit(title, LABEL, 2, room), left, y, LABEL, C.accent, 2)
+    y = y + 22
     local function pairs_at(list, wide, right)
         local x = right and left + room - wide or left
         for _, one in ipairs(list) do
             if x > left and x + one.w > left + room + 0.5 then
-                x, y = left, y + big + 3
+                x, y = left, y + LINE
             end
-            text(one[1], x, y, big, C.text)
-            text(one[2], x + one.name, y, big, one[3] and C.gold or C.loss, 2)
+            text(one[1], x, y + 1, LESS, C.text)
+            text(one[2], x + one.name, y + 1, LESS, one[3] and C.gold or C.loss, 2)
             x = x + one.w + 14
         end
-        y = y + big + 3
+        y = y + LINE
     end
     local function below(what)
-        for _, line in ipairs(wrap(what, less, 0, room, 2)) do
-            text(line, left, y, less, C.soft)
-            y = y + less + 2
+        for _, line in ipairs(wrap(what, LESS, 0, room, 2)) do
+            text(line, left, y, LESS, C.soft)
+            y = y + LESS + 2
         end
     end
     for i, p in ipairs(parts) do
-        y = y + (i == 1 and 0 or same and 4 or 8)
+        y = y + (i == 1 and 0 or same and 2 or 6)
         local wide = -14
         for _, one in ipairs(p.pairs) do
-            one.name = width(one[1] .. " " .. one[2], big, 0) - width(one[2], big, 0)
-            one.w = one.name + width(one[2], big, 2)
+            one.name = width(one[1] .. " " .. one[2], LESS, 0) - width(one[2], LESS, 0)
+            one.w = one.name + width(one[2], LESS, 2)
             wide = wide + one.w + 14
         end
-        text(fit(p.name, big, 2, room), left, y, big, C.text, 2)
-        local beside = same and width(p.name, big, 2) + 14 + wide <= room
+        text(fit(p.name, 19, 2, room), left, y, 19, C.text, 2)
+        local beside = width(p.name, 19, 2) + 14 + wide <= room
         if not beside then
-            y = y + big + 3
+            y = y + LINE
         end
         pairs_at(p.pairs, wide, beside)
         if not same then
@@ -144,19 +169,28 @@ local function parts_box(parts, y, ops, C, size, rect, text)
     if same then
         below(parts[1].below)
     end
-    ops[back][5] = y + 10 - from
-    return y + 10
+    ops[back][5] = y + 8 - from
+    return y + 8
 end
--- size: of its texts, as the height of a line.
-function card.sized(d, k, C, size)
+-- most: how many lines the description, the hint and each part of the info get.
+function card.sized(d, k, C, most)
     scale = k
     local c = { k = k, wide = W, ops = {} }
     local ops, y = c.ops, 0
-    local less, step = size - 2, size + 3
+    local say, caps = d.say or tostring, d.caps or string.upper
+    local less = BODY
     local function rect(x, top, w, h, colour, round)
         table.insert(ops, { "rect", x, top, w, h, colour, round or 0 })
     end
     local function text(what, x, top, size, colour, weight, align, after)
+        if type(what) == "string" and string.find(what, "[\1\2]") ~= nil then -- lines of a longer text: always from the left
+            LETTERS.parts(what, function(part, how)
+                local w = how == "bold" and 2 or weight or 0
+                table.insert(ops, { "text", part, x, top, size, colour, w, 0 })
+                x = x + width(part, size, w)
+            end)
+            return
+        end
         table.insert(ops, { "text", what, x, top, size, colour, weight or 0, align or 0, after })
     end
     local function icon(name, x, top, size, colour)
@@ -171,7 +205,7 @@ function card.sized(d, k, C, size)
     local function pressed(x, top, w, h, round) -- in the colours of the menu's cursor
         table.insert(ops, { "run", x, top, w, h, C.accent, round, C.accent2 or C.accent, 0 })
     end
-    ground(ops, W, C)
+    ground(ops, W, C, mix(C.edge or C.s2, d.colour, 0.75))
     local box = C.s1
 
     -- the head: the colour of the list runs into the ground, on it the marker, the name, the list and where it is
@@ -193,7 +227,7 @@ function card.sized(d, k, C, size)
     local from = mix(ground_c, d.colour, 0.42)
     ops[#ops + 1] = { "rect", EDGE, EDGE, ROUND * 2, ROUND * 2, from, ROUND - EDGE }
     ops[#ops + 1] = { "rect", EDGE, EDGE + ROUND, ROUND, high - ROUND - EDGE, from, 0 }
-    ops[#ops + 1] = { "run", EDGE + ROUND, EDGE, W - 2 * (EDGE + ROUND), high - EDGE, from, 0, ground_c, 0 }
+    ops[#ops + 1] = { "run", EDGE + ROUND, EDGE, W - 2 * EDGE - ROUND, high - EDGE, from, 0, from, 0, 0 } -- up to the edge, where nothing is left of it
     y = (high - 48) / 2
     rect(PAD - 3, y - 3, 54, 54, DARK, 13)
     rect(PAD, y, 48, 48, d.colour, 10)
@@ -218,17 +252,32 @@ function card.sized(d, k, C, size)
     end
     y = high
 
-    if d.picture ~= nil then
+    if d.picture ~= nil or d.shape ~= nil then
         local p = d.picture
-        if p.h > p.w then -- upright: all of it
+        if p ~= nil and p.h > p.w or p == nil and d.shape == "tall" then -- upright: all of it
             local tall = 246
-            table.insert(ops, { "picture", p.file, (W - tall * p.w / p.h) / 2, y + GAP, tall * p.w / p.h, tall })
+            local wide = p ~= nil and tall * p.w / p.h or 176
+            if p ~= nil then
+                table.insert(ops, { "picture", p.file, (W - wide) / 2, y + GAP, wide, tall })
+            else
+                rect((W - wide) / 2, y + GAP, wide, tall, C.s1)
+                icon(d.icon, (W - tall * 0.4) / 2, y + GAP + tall * 0.24, tall * 0.4, C.bar)
+            end
             y = y + GAP + tall
         else -- from edge to edge
             local x, wide, tall = EDGE, W - 2 * EDGE, 200
-            local s = math.max(wide / p.w, tall / p.h)
-            table.insert(ops, { "picture", p.file, x + (wide - p.w * s) / 2, y + (tall - p.h * s) / 2, p.w * s, p.h * s, x, y, wide, tall })
+            if p ~= nil then
+                local s = math.max(wide / p.w, tall / p.h)
+                table.insert(ops, { "picture", p.file, x + (wide - p.w * s) / 2, y + (tall - p.h * s) / 2, p.w * s, p.h * s, x, y, wide, tall })
+            else -- as high without one, so that the texts of all entries begin at the same place
+                rect(x, y, wide, tall, C.s1)
+                icon(d.icon, (W - 80) / 2, y + 42, 80, C.bar)
+            end
             y = y + tall
+        end
+        if p == nil and d.no_picture ~= nil then
+            local tall = d.shape == "tall"
+            text(fit(d.no_picture, LESS, 0, tall and 168 or INNER), W / 2, tall and y - 72 or y - 64, LESS, C.soft, 0, 1)
         end
     end
 
@@ -266,141 +315,208 @@ function card.sized(d, k, C, size)
         y = y + 42
     end
 
-    -- what is known about it
-    local most, lines = d.needs ~= nil and #d.needs.rows > 2 and 2 or (d.picture ~= nil or d.needs ~= nil) and 3 or 5, {}
-    for i, one in ipairs(d.texts or {}) do
-        for n, line in ipairs(wrap(one, size, 0, INNER, i == 1 and (d.long and math.max(most, 5) or most) or d.long and 8 or 3)) do
-            table.insert(lines, { line, n == 1 and #lines > 0 })
-        end
+    -- what is known about it: the same parts in the same order as on the page of an entry
+    local function title(what, x, top, colour, room, size)
+        text(fit(caps(say(what)), size or LABEL, 2, room), x, top, size or LABEL, colour, 2)
     end
-    if #lines > 0 then
-        y = y + GAP - 2
-        for _, line in ipairs(lines) do
-            y = y + (line[2] and 6 or 0)
-            text(line[1], PAD, y, size, C.text)
-            y = y + step
-        end
-    end
-    if d.parts ~= nil and #d.parts > 0 then -- what its parts do for the ratings
-        y = parts_box(d.parts, y + GAP - 2, ops, C, size, rect, text)
-    end
-    if d.looks ~= nil then
-        y = y + GAP - 2
-        local note = wrap(d.looks, less, 0, INNER - 24, 4)
-        rect(PAD, y, INNER, #note * (less + 1) + 15, box, BOX)
-        for n, line in ipairs(note) do
-            text(line, PAD + 12, y + 7 + (n - 1) * (less + 1), less, C.soft)
-        end
-        y = y + #note * (less + 1) + 15
-    end
-    -- what has to be taken here: one line for each thing
-    if d.needs ~= nil then
-        local n, most = d.needs, 6
-        local shown = math.min(#n.rows, most)
-        local note = n.note ~= nil and wrap(n.note, 16, 0, INNER - 24, 3) or {}
+    if d.shop == nil then
+        local none = d.text == nil or d.text == ""
+        local lines = wrap(none and say("No description available.") or d.text, BODY, 0, INNER - 24, most)
         y = y + GAP
-        rect(PAD, y, INNER, (#n.rows > 0 and 40 + shown * 30 or 32) + (#n.rows > most and 24 or 0) + #note * 21 + 6, box, BOX)
-        local right = W - PAD - 12
-        if n.head ~= nil then
-            text(n.head, right, y + 8, 17, n.done and C.good or n.got ~= nil and C.gold or C.soft, 1, 2)
-            right = right - width(n.head, 17, 1) - 10
-        end
-        text(fit(d.needed, 18, 2, right - PAD - 12), PAD + 12, y + 7, 18, C.text, 2)
-        y = y + (#n.rows > 0 and 38 or 32)
-        for i = 1, shown do
-            local o = n.rows[i]
-            right = W - PAD - 12
-            icon(o.icon, PAD + 12, y + 3, 22, o.taken and C.good or C.accent)
-            if o.taken then
-                icon("check", right - 20, y + 4, 20, C.good)
-                right = right - 30
-            elseif o.taken == false then
-                text(d.open, right, y + 2, 16, C.gold, 0, 2)
-                right = right - width(d.open, 16, 0) - 10
-            elseif n.partly then
-                text(d.dark, right, y + 2, 16, C.soft, 0, 2)
-                right = right - width(d.dark, 16, 0) - 10
-            end
-            local size = 17
-            local what = o.unsure and not o.taken and o.name .. " (?)" or o.name
-            while size > 14 and width(what, size, 0) > right - PAD - 44 do
-                size = size - 1
-            end
-            text(fit(what, size, 0, right - PAD - 44), PAD + 44, y + 13 - size * 0.68, size, C.text)
-            y = y + 30
-        end
-        if #n.rows > most then
-            text(string.format(d.rest, #n.rows - most), PAD + 44, y, 16, C.soft)
-            y = y + 24
-        end
-        for _, line in ipairs(note) do
-            text(line, PAD + 12, y, 16, C.soft)
-            y = y + 21
+        rect(PAD, y, INNER, 7 + 21 + #lines * LINE + 8, box, BOX)
+        title("Description", PAD + 12, y + 7, C.soft, INNER - 24)
+        y = y + 28
+        for _, line in ipairs(lines) do
+            text(line, PAD + 12, y, BODY, none and C.soft or C.text)
+            y = y + LINE
         end
         y = y + 8
     end
-    if d.facts ~= nil and #d.facts > 0 then
-        y = y + GAP
-        local w = (INNER - (#d.facts - 1) * 8) / #d.facts
-        for i, f in ipairs(d.facts) do
-            local x = PAD + (i - 1) * (w + 8)
-            rect(x, y, w, 60, box, BOX)
-            text(fit(f[1], 16, 0, w - 24), x + 12, y + 7, 16, C.soft)
-            text(fit(f[2], 18, 2, w - 24), x + 12, y + 29, 18, C.text, 2)
+    local function note(sign, name, all, colour, ground_c) -- a box with a bar and a sign in its colour
+        local lines, left = {}, PAD + 41
+        for i, one in ipairs(all) do
+            for n, line in ipairs(wrap(one[1], BODY, 0, W - PAD - 12 - left, one[2] and 12 or most)) do
+                table.insert(lines, { line, i > 1 and n == 1 and 4 or 0 })
+            end
         end
-        y = y + 60
+        if #lines == 0 then
+            return
+        end
+        local high = 7 + 23 + 8
+        for _, line in ipairs(lines) do
+            high = high + LINE + line[2]
+        end
+        y = y + 10
+        rect(PAD, y, INNER, high, ground_c, BOX)
+        rect(PAD, y, BOX * 2, high, colour, BOX)
+        rect(PAD + 4, y, BOX * 2, high, ground_c)
+        rect(PAD + 14, y + 9, 17, 17, colour, 8.5)
+        text(sign, PAD + 22.5, y + 10, 14, on(colour), 2, 1)
+        text(fit(say(name), BODY, 1, W - PAD - 12 - left), left, y + 7, BODY, colour, 1)
+        local at = y + 30
+        for _, line in ipairs(lines) do
+            at = at + line[2]
+            text(line[1], left, at, BODY, C.text)
+            at = at + LINE
+        end
+        y = y + high
+    end
+    if d.hint ~= nil and d.hint ~= "" then
+        note("!", "Hint", { { d.hint } }, C.gold, C.warn or box)
+    end
+    note("i", "Info", d.info or {}, C.accent, box)
+    if d.parts ~= nil and #d.parts > 0 then -- what its parts do for the ratings
+        y = parts_box(d.parts, y + 10, ops, C, caps(say("Unique parts")), rect, text)
+    end
+    if d.looks ~= nil then
+        y = y + 10
+        local room, label = INNER - 24, say("Only for the looks") .. ":"
+        local all = width(label .. " " .. d.looks[1], 19, 1)
+        local names = all > room and wrap(d.looks[1], 19, 1, room, 2) or {}
+        local under = wrap(d.looks[2], LABEL, 0, room, 2)
+        local high = 7 + (1 + #names) * 21 + #under * 19 + 7
+        rect(PAD, y, INNER, high, mix(box, d.colour, 0.12), BOX)
+        text(fit(label, 19, 1, room), PAD + 12, y + 7, 19, bright, 1)
+        if #names == 0 then
+            text(d.looks[1], PAD + 12 + all - width(d.looks[1], 19, 1), y + 7, 19, C.text, 1)
+        end
+        local at = y + 28
+        for _, line in ipairs(names) do
+            text(line, PAD + 12, at, 19, C.text, 1)
+            at = at + 21
+        end
+        for _, line in ipairs(under) do
+            text(line, PAD + 12, at, LABEL, C.soft)
+            at = at + 19
+        end
+        y = y + high
+    end
+    -- what has to be taken here: one line for each thing
+    if d.needs ~= nil then
+        local n, top = d.needs, 6
+        local shown = math.min(#n.rows, top)
+        local lines = n.note ~= nil and wrap(n.note, LESS, 0, INNER - 24, 3) or {}
+        y = y + 10
+        rect(PAD, y, INNER, 35 + shown * 30 + (#n.rows > top and 24 or 0) + #lines * 20 + (#lines > 0 and 5 or 0) + 3, box, BOX)
+        local right = W - PAD - 12
+        if n.head ~= nil then
+            text(n.head, right, y + 8, LESS, n.done and C.good or n.got ~= nil and C.gold or C.soft, 1, 2)
+            right = right - width(n.head, LESS, 1) - 10
+        end
+        title("Needed to complete", PAD + 12, y + 9, C.accent, right - PAD - 12)
+        y = y + 35
+        for i = 1, shown do
+            local o = n.rows[i]
+            right = W - PAD - 12
+            if i > 1 then
+                rect(PAD + 12, y, INNER - 24, 1, C.rule or C.bar)
+            end
+            local tint = o.tint or C.accent
+            rect(PAD + 12, y + 4, 22, 22, tint, 5)
+            icon(o.icon, PAD + 15, y + 7, 16, on(tint))
+            local state = o.taken and d.taken or o.taken == false and d.open or n.partly and d.dark or nil
+            if state ~= nil then
+                text(state, right, y + 5, LESS, o.taken and C.good or o.taken == false and C.gold or C.soft, 1, 2)
+                right = right - width(state, LESS, 1) - 6
+                if o.taken then
+                    icon("check", right - 15, y + 8, 15, C.good)
+                    right = right - 21
+                end
+            end
+            local what = o.unsure and not o.taken and o.name .. " (?)" or o.name
+            text(fit(what, 19, 1, right - PAD - 52), PAD + 44, y + 4, 19, C.text, 1)
+            y = y + 30
+        end
+        if #n.rows > top then
+            text(string.format(d.rest, #n.rows - top), PAD + 44, y, LESS, C.soft)
+            y = y + 24
+        end
+        y = y + (#lines > 0 and 5 or 0)
+        for _, line in ipairs(lines) do
+            text(line, PAD + 12, y, LESS, C.soft)
+            y = y + 20
+        end
+        y = y + 3
+    end
+    if d.code ~= nil then -- of a safe: hidden until its key is pressed
+        local o, right = d.code, W - PAD - 10
+        local lines = wrap(o.value, 22, 2, INNER - 24, 2)
+        y = y + 10
+        rect(PAD, y, INNER, 38 + #lines * 24 + 6, box, BOX)
+        if o.pad or o.key ~= nil then
+            local wide = o.pad and o.wide or width(o.key, 18, 1) + 20
+            local word = fit(o.text, LESS, 0, INNER - 20 - wide - 8 - width(caps(say("Code")), LABEL, 2) - 14)
+            right = right - width(word, LESS, 0)
+            text(word, right, y + 10, LESS, C.soft)
+            right = right - 8 - wide
+            if o.pad then
+                table.insert(ops, { "button", right, y + 6, 26, o.id })
+            else
+                rect(right, y + 6, wide, 28, C.bar, KEY)
+                text(o.key, right + 10, y + 8, 18, C.text, 1)
+            end
+        end
+        text(caps(say("Code")), PAD + 12, y + 11, LABEL, C.soft, 2)
+        for i, line in ipairs(lines) do
+            text(line, PAD + 12, y + 37 + (i - 1) * 24, 22, o.on and C.gold or C.soft, 2)
+        end
+        y = y + 38 + #lines * 24 + 6
+    end
+    if d.facts ~= nil and #d.facts > 0 then -- always the same ones for all entries of its subcategory
+        y = y + 10
+        local half = (INNER - 6) / 2
+        for i, f in ipairs(d.facts) do
+            local w = i == #d.facts and i % 2 == 1 and INNER or half
+            local x = PAD + (i % 2 == 1 and 0 or half + 6)
+            rect(x, y, w, 56, box, BOX)
+            text(fit(caps(f[1]), LABEL, 2, w - 24), x + 12, y + 6, LABEL, C.soft, 2)
+            local size = 22
+            while size > 17 and width(f[2], size, 2) > w - 24 do
+                size = size - 1
+            end
+            local colour = f[2] == "-" and C.soft or f.what == "Security" and (f.level == "Low" and C.green or f.level == "High" and C.loss or C.gold) or string.sub(f[2], 1, 1) == "$" and C.green or C.text
+            text(fit(f[2], size, 2, w - 24), x + 12, y + 26, size, colour, 2)
+            y = y + ((i % 2 == 0 or i == #d.facts) and 56 + (i < #d.facts and 6 or 0) or 0)
+        end
     end
 
     -- a clothing store: what each of the two still misses
     if d.shop ~= nil then
         y = y + GAP
-        local w, tall, boxes = (INNER - 8) / 2, 0, {}
+        local w, low = (INNER - 14) / 2, y
         for i, one in ipairs(d.shop) do
-            local x, at = PAD + (i - 1) * (w + 8), y
-            table.insert(boxes, #ops + 1)
-            rect(x, y, w, 0, box, BOX)
-            local count = width(one.count, 18, 1)
-            text(one.count, x + w - 12, at + 11, 18, C.gold, 1, 2)
-            text(fit(one.name, 20, 2, w - 32 - count), x + 12, at + 9, 20, C.text, 2)
-            bar(x + 12, at + 42, w - 24, 6, one.part, C.gold)
-            at = at + 58
+            local x, at = PAD + (i - 1) * (w + 14), y
+            text(one.count, x + w, at, 21, not one.known and C.soft or one.full and C.good or C.gold, 1, 2)
+            text(fit(one.name, 21, 1, w - 10 - width(one.count, 21, 1)), x, at, 21, C.text, 1)
+            bar(x, at + 26, w, 5, one.part, one.full and C.good or C.gold)
+            at = at + 36
             if one.state ~= nil then
-                local from = x + 12
-                if one.full then
-                    icon("check", from, at + 1, 20, C.good)
-                    from = from + 28
+                for _, line in ipairs(wrap(one.state, LESS, 0, w, 4)) do
+                    text(line, x, at + 3, LESS, C.soft)
+                    at = at + 21
                 end
-                for _, line in ipairs(wrap(one.state, 17, 0, x + w - 12 - from, 3)) do
-                    text(line, from, at, 17, one.full and C.text or C.soft)
-                    at = at + 22
-                end
-            else
-                text(d.missing, x + 12, at, 16, C.soft)
-                at = at + 26
-                for _, o in ipairs(one.names or {}) do
-                    icon(o.icon, x + 12, at, 22, C.accent)
-                    for _, line in ipairs(wrap(o.name, 17, 0, w - 54, 3)) do
-                        text(line, x + 42, at, 17, C.text)
-                        at = at + 22
+            elseif #one.rows > 0 then
+                local missing = fit(caps(say("Missing")), 16, 2, w * 0.6)
+                text(missing, x + w, at, 16, C.soft, 2, 2)
+                title("Kind", x, at, C.soft, w - 8 - width(missing, 16, 2), 16)
+                at = at + 20
+                for _, o in ipairs(one.rows) do
+                    rect(x, at, w, 1, C.rule or C.bar)
+                    icon(o.icon, x, at + 3, 17, o.n > 0 and C.soft or C.bar)
+                    local far = 15
+                    if o.n > 0 then
+                        text(string.format("%d", o.n), x + w, at + 2, LESS, C.text, 1, 2)
+                        far = width(string.format("%d", o.n), LESS, 1)
+                    else
+                        icon("check", x + w - 15, at + 4, 15, C.good)
                     end
-                    at = at + 4
-                end
-                for _, o in ipairs(one.kinds or {}) do
-                    if o.icon ~= nil then
-                        icon(o.icon, x + 12, at, 22, C.accent)
-                    end
-                    local left = o.icon ~= nil and 42 or 12
-                    text(fit(o.name, 17, 0, w - left - 20 - width(tostring(o.n), 17, 0)), x + left, at, 17, o.icon ~= nil and C.text or C.soft)
-                    text(tostring(o.n), x + w - 12, at, 17, C.soft, 0, 2)
-                    at = at + 27
+                    text(fit(o.name, LESS, 0, w - 24 - 8 - far), x + 24, at + 2, LESS, o.n > 0 and C.text or C.soft)
+                    at = at + 23
                 end
             end
-            tall = math.max(tall, at + 8 - y)
+            low = math.max(low, at)
         end
-        for _, at in ipairs(boxes) do
-            ops[at][5] = tall
-        end
-        y = y + tall
+        y = low
     end
 
     if d.bars ~= nil then
@@ -482,7 +598,7 @@ function card.draw(c, x, y, with)
     local ui, k, shift = vise.ui, c.k, 0
     for _, o in ipairs(c.ops) do
         local what = o[1]
-        if what == "run" then -- from one colour to another: down (1) or across (0). Round corners: an end of each colour, and VISE's own in between
+        if what == "run" then -- from one colour to another: down (1) or across (0), o[10]: how solid the second one is. Round corners: an end of each colour, and VISE's own in between
             local a, b, r, down = o[6], o[8], o[7] * k, o[9] == 1
             local px, py, w, h = x + o[2] * k, y + o[3] * k, o[4] * k, o[5] * k
             if r > 0 then
@@ -494,7 +610,7 @@ function card.draw(c, x, y, with)
                     px, w = px + r, w - r * 2
                 end
             end
-            if ui.draw_rect_gradient == nil or ui.draw_rect_gradient(px, py, w, h, a[1] / 255, a[2] / 255, a[3] / 255, 1, b[1] / 255, b[2] / 255, b[3] / 255, 1, o[9]) ~= true then
+            if ui.draw_rect_gradient == nil or ui.draw_rect_gradient(px, py, w, h, a[1] / 255, a[2] / 255, a[3] / 255, 1, b[1] / 255, b[2] / 255, b[3] / 255, o[10] or 1, o[9]) ~= true then
                 ui.draw_rect(px, py, w, h, a[1] / 255, a[2] / 255, a[3] / 255, 1, 0)
             end
         elseif what == "rect" then

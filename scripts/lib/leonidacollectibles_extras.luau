@@ -1,9 +1,9 @@
 --!nonstrict
--- Completionist Mode and Hide Extras, the first page's lines, and the four kinds of stunts as one list.
+-- Completionist Mode and Hide Completionist (hide_extras: its name up to 1.4), the first page's lines, and the four kinds of stunts as one list.
 -- Added for Leonida Collectibles. In plain Lua, for tests/test_extras.py.
 local extras = { skip = nil } -- skip: the lists that are hidden now, by id; nil: none
 
--- On unless it was turned off. Extras are only hidden without it.
+-- On unless it was turned off. What only completionists need is only hidden without it. The Extras (group 3) count for nothing and stay.
 function extras.all(set)
     return set.complete ~= false
 end
@@ -11,25 +11,96 @@ function extras.hidden(set)
     return set.complete == false and set.hide_extras == true
 end
 
--- Takes the lines that 100% does not need off their pages, or puts them back. True: something changed.
--- Ticks and counts go on. The map follows with extras.map().
-local taken = {}
-function extras.lines(pages, set)
-    local hide = extras.hidden(set)
-    if hide == (extras.skip ~= nil) then
-        return false
-    elseif not hide then
-        for i = #taken, 1, -1 do
-            table.insert(taken[i][1], math.min(taken[i][2], #taken[i][1] + 1), taken[i][3])
+-- Lines whose part depends: Wyman's cars are only in the Ultimate Edition, and meteorites come back, so the player says.
+-- owns: does the player have that edition (leonidacollectibles_veil)?
+function extras.counts(kind, set, owns)
+    if kind == "wyman" then
+        return owns == true
+    end
+    return set.meteorites == true
+end
+-- True: one has changed.
+function extras.kinds(pages, set, owns)
+    local changed = false
+    local function look(l)
+        if l.kind ~= nil then
+            local on = extras.counts(l.kind, set, owns)
+            if on ~= (l.group == 2) then
+                l.group, l.misc, changed = on and 2 or 3, not on, true
+            end
         end
-        taken, extras.skip = {}, nil
+    end
+    for _, page in ipairs(pages) do
+        for _, l in ipairs(page.tab and page.lines or {}) do
+            look(l)
+        end
+    end
+    extras.each(look)
+    return changed
+end
+
+-- Takes the lines that 100% does not need off their pages, or puts them back. True: something changed.
+-- Those that also count toward a 100% list stay until that one is full. Ticks and counts go on. The map follows with extras.map().
+local taken, last = {}, nil -- last: which ones were taken, as a text
+local function give_back()
+    for i = #taken, 1, -1 do
+        table.insert(taken[i][1], math.min(taken[i][2], #taken[i][1] + 1), taken[i][3])
+    end
+    taken = {}
+end
+extras.veiled = {} -- lists of an edition the player does not have: off whatever the settings are, by id
+local function any_veiled()
+    for _, on in pairs(extras.veiled) do
+        if on == true then
+            return true
+        end
+    end
+    return false
+end
+local function gone(l, full, hidden)
+    return l.cat ~= nil and extras.veiled[l.cat] == true or hidden and l.group == 2 and (l.toward == nil or full[l.toward] == true)
+end
+function extras.lines(pages, set)
+    local hidden = extras.hidden(set)
+    if not hidden and not any_veiled() then
+        if extras.skip == nil then
+            return false
+        end
+        give_back()
+        extras.skip, last = nil, nil
         return true
     end
+    local full, names = {}, {}
+    for _, page in ipairs(pages) do
+        for _, l in ipairs(page.tab and page.lines or {}) do
+            if l.with ~= nil then
+                full[l.cat] = l.green ~= nil and l.green.known == true and l.green.part >= 0.9999
+            end
+        end
+    end
+    local function name(l)
+        if gone(l, full, hidden) then
+            table.insert(names, l.cat or l.name)
+        end
+    end
+    for _, page in ipairs(pages) do
+        for _, l in ipairs(page.tab and page.lines or {}) do
+            name(l)
+        end
+    end
+    extras.each(name)
+    table.sort(names)
+    local now = table.concat(names, " ")
+    if now == last then
+        return false
+    end
+    give_back()
+    last = now
     local skip, needed = {}, {}
     for _, page in ipairs(pages) do
         for i = page.tab and #page.lines or 0, 1, -1 do
             local l = page.lines[i]
-            if l.group == 2 then
+            if gone(l, full, hidden) then
                 l.n = nil -- nothing to say about it since last time
                 skip[l.cat or l.name] = true
                 table.insert(taken, { page.lines, i, l })
@@ -65,7 +136,7 @@ end
 local MOST = 11
 extras.first = {
     { first = true, name = "Closest To You", cat = "near", hint = "Everything still to collect or do, the closest first." },
-    { first = true, name = "Search", hint = "Find any spot by its name, or by the name of its list.", action = "search" },
+    { first = true, name = "Search", hint = "Find any entry by its name, or by the name of its subcategory.", action = "search" },
 }
 function extras.next(lines, pages, needed, set, note)
     local a, part = {}, {}
@@ -130,6 +201,15 @@ function extras.map()
         extras.aside = {}
         with.back(lines)
     else
+        local back = {}
+        for i = #extras.aside, 1, -1 do -- one that is not hidden any more
+            if not extras.away(string.match(extras.aside[i], "^[^:]+")) then
+                table.insert(back, 1, table.remove(extras.aside, i))
+            end
+        end
+        if #back > 0 then
+            with.back(back)
+        end
         for i = #with.shades, 1, -1 do
             local s = with.shades[i]
             if string.sub(s.key, 1, 5) == "list-" and extras.away(s.cat.id) then

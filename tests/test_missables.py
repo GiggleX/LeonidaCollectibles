@@ -20,7 +20,7 @@ class World:
             type=lambda v: 'nil' if v is None else 'boolean' if isinstance(v, bool) else 'number' if isinstance(v, (int, float)) else 'string' if isinstance(v, str) else 'table',
             table=T(insert=insert, sort=sort, clear=lambda t: t.d.clear(), concat=lambda t, s='', a=1, b=None: s.join(show(t.d[i]) for i in range(int(a), int(t.n() if b is None else b) + 1))), math=T(max=max, min=min), string=base()['string'], tonumber=base()['tonumber'])
         src = {n: (LIB / (n + '.luau')).read_text(encoding='utf-8') for n in ('leonidacollectibles_story', 'leonidacollectibles_details', 'leonidacollectibles_tasks', 'leonidacollectibles_missables', 'leonidacollectibles_autos', 'leonidacollectibles_slim', 'leonidacollectibles_missed')}
-        src['leonidacollectibles_missed'] = re.sub(r'(\w+): (?:any|number|string|boolean)(?=[,)])', r'\1', re.sub(r'\): (?:string|number|boolean)\n', ')\n', src['leonidacollectibles_missed'])).replace('local host: any', 'local host')
+        src['leonidacollectibles_missed'] = re.sub(r'(\w+): (?:any|number|string|boolean)(?=[,)])', r'\1', re.sub(r'\): (?:string|number|boolean)\??\n', ')\n', src['leonidacollectibles_missed'])).replace('local host: any', 'local host')
         if data: src['leonidacollectibles_missables'] = data(src['leonidacollectibles_missables'])
         g['require'] = lambda n: one(Lua(g).run(src[n], n)); w.story = [[m.get(1), m.get(2)] + [m.get(k) for k in range(3, m.n() + 1)] for m in (g['require']('leonidacollectibles_story').get(i) for i in range(1, 98))]
         w.done = set(); w.tasks = set(); w.other = {}; w.said = []; w.logs = []; w.found = T(); w.set = T(warn=warn, later=later); w.m = g['require']('leonidacollectibles_missed')
@@ -30,13 +30,17 @@ class World:
         w.host = T(set=w.set, found=w.found, log=w.logs.append, task=lambda i: i in w.tasks, F=lambda f, *a: (re.sub(r'%[ds]', lambda m, i=iter(a): str(int(v) if isinstance(v := next(i), float) else v), f) if a else f), notify=lambda t, h, s=None: w.said.append((h, t)), read=read); w.m.get('use')(w.host); w.play(*done)
     def play(w, *names): [w.done.update(m[2:]) for m in w.story if m[1] in names]; w.m.get('look')()
     def until(w, name): w.play(*[m[1] for m in w.story[:[m[1] for m in w.story].index(name)]])
-    def go(w, sec=60): [w.m.get('warn')(0.5) for _ in range(sec * 2)]; s, w.said = w.said, []; return s
+    def go(w, sec=60):   # every message; a warning is read and closed at once
+        for _ in range(sec * 2):
+            w.m.get('warn')(0.5); a = w.m.get('alert')
+            if a is not None: w.said.append(('Last chance' if a.get('n') == 0 else 'Closing soon', one(w.m.get('lead')(a)) + ' ' + ', '.join(a.get('spots').get(i).get('name') for i in range(1, a.get('spots').n() + 1)))); w.m.get('unwarn')()
+        s, w.said = w.said, []; return s
     def spots(w): t = w.m.get('spots'); return {t.get(i).get('id'): t.get(i) for i in range(1, t.n() + 1)}
     def lines(w): t = w.m.get('page').get('lines'); return [(t.get(i).get('name'), t.get(i).get('value'), t.get(i).get('cat')) for i in range(1, t.n() + 1)]
     def rows(w, c, view=1):
         l = T(); w.m.get('rows')(w.m.get('cats').get(c), view, l); return [('#' if l.get(i).get('head') else '') + l.get(i).get('name') for i in range(1, l.n() + 1)]
 def test_data():
-    w = World(); t = w.m.get('trouble'); assert t.n() == 0, [t.get(i) for i in range(1, t.n() + 1)]; assert len(w.spots()) == 118
+    w = World(); t = w.m.get('trouble'); assert t.n() == 0, [t.get(i) for i in range(1, t.n() + 1)]; assert len(w.spots()) == 128
     known = set()
     for f in LIB.glob('leonidacollectibles_*.luau'):
         if 'missa' not in f.name: known |= set(re.findall(r'^\s*\{ "([^"]+)"', f.read_text(encoding='utf-8'), re.M))
@@ -56,7 +60,7 @@ def test_doubts_steps_links():
         if x.get('glitch'): assert x.get('link').startswith('https://') and len(x.get('link')) < 300, i
         if x.get('link'): a = flat(w.m.get('about')(x))[-1]; assert a[0] == 'Guide' and 'https' not in a[1], a
     assert len(note('x-diablo')[0]) == 4 and note('x-diablo')[1][0] == 'i' and not note('x-couple'); assert len(note('x-bell')) == 1
-    st = flat(w.m.get('steps')(s['x-hivis'])); assert len(st) == 9 and st[0][0] == '1'; assert 'Not certain' not in one(w.m.get('text')(s['x-dumpster'])) and 'Not certain: ' in one(w.m.get('whole')(s['x-shades' if s['x-shades'].get('unsure') else 'x-repairs']))
+    st = flat(w.m.get('steps')(s['x-hivis'])); assert len(st) == 9 and st[0][0] == '1'; assert 'Not certain' not in one(w.m.get('text')(s['x-dumpster'])) and 'Not certain: ' in one(w.m.get('whole')(s['x-dumpster']))
     assert flat(w.m.get('about')(s['x-hivis']))[-1][1] == 'General list on Reddit: redd.it/1ytprkb'
 def test_wait():   # clothes of chapter 1: nothing by itself before chapter 2, and no 'missed' for want of a tick
     w = World(); s = w.spots(); s['x-clive'].set('item', 'thing'); w.found.set('thing', True); w.until('Swamped'); assert w.found.get('x-clive') is None

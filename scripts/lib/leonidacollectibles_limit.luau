@@ -14,7 +14,7 @@ end
 function limit.say()
     local p, L = limit.state, host.L
     if p == nil then
-        return L("This needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version.")
+        return L("This needs the newest version of the mod's add-on. It is missing or blocked.")
     elseif p.raised == true then
         return L("Active: up to 3,100 map markers.")
     elseif p.why == "file" then

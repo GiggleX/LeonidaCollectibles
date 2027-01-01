@@ -4,6 +4,25 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
+Removed = Удалено
+Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. = Предупреждает, когда что-то, чего у вас ещё нет, скоро закроется навсегда: за столько сюжетных миссий и ещё раз, когда эта миссия будет следующей. Предупреждение остаётся, пока вы его не закроете.
+Also: = Также:
+Closing soon = Скоро недоступно
+He pays more than Brian. = Он платит больше, чем Брайан.
+Last chance = Последний шанс
+Right after *Tourist Trap*: call Andy, and get to her car unseen. = Сразу после *Tourist Trap*: позвоните Энди и незаметно доберитесь до её машины.
+Strength. It is offered once, in its mission: say yes. = Сила. Она дается только один раз, в рамках своей миссии: скажи «да».
+Whether Kingpin Bowling has a second one. = Есть ли у «Kingpin Bowling» второй зал.
+clothing = одежда
+mission = миссия
+Go to the garage in north Port Gellhorn alone, after midnight. = Приди после полуночи в одиночку к гаражу на севере Port Gellhorn.
+Open the @1010 post as soon as you see it. = Открой пост @1010, как только увидишь его.
+Spare Felipe. = Пощади Фелипе.
+How long it stays: we haven't measured it. = Как долго это остаётся: мы не измеряли.
+
+# Please check: nobody who speaks this language has read this translation yet.
+The map is full = Карта заполнена
+
 Hold: Teleport = Удерживать: телепорт
 Off the map = Убрать с карты
 Tour = Экскурсия
@@ -19,9 +38,6 @@ Mark as done = Пометить как выполненное
 Remove from Collected = Убрать из собранного
 
 Hide the code = Скрыть код
-Chapter %d = Глава %d
-place %d of %d = место %d из %d
-It is somewhere in a circle of %d m. = Это где-то в окружности %d м.
 Cancel = Отменить
 To do = Что нужно сделать
 The game only keeps a count here. = Здесь игра лишь ведет подсчет.
@@ -67,7 +83,6 @@ Jobs = Задания
 By set = По набору
 All cards = Все карты
 Hidden to avoid spoilers. = Скрыто, чтобы избежать спойлеров.
-Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings. = Раздел «Сюжет и задания» скрыт, чтобы избежать спойлеров. Его можно включить в настройках.
 Missions are hidden and not tracked, to avoid spoilers. To track them, open the menu (%s) and turn on Story & Tasks in Settings. = Миссии скрыты и не отслеживаются во избежание спойлеров. Чтобы включить отслеживание, откройте меню (%s) и активируйте пункт «Сюжет и задания» в настройках.
 Needed for 100% = Требуется для достижения 100%
 Close without a change = Закрыть без изменений
@@ -89,10 +104,10 @@ No stats = Статистика отсутствует
 # Please check: nobody who speaks this language has read this translation yet.
 What you collected and did in this session and in the ones before. = Что вы собрали и выполнили в этой и прошлых сессиях.
 
-The colour of each list's icons on the map. = Цвет значков каждого списка на карте.
+The colour of each subcategory's icons on the map. = Цвет значков каждой подкатегории на карте.
 Icon Colours = Цвета значков
 Completionist: %s = «Комплетист»: %s
-How this list is counted = Как формируется этот список
+How this subcategory is counted = Как считается эта подкатегория
 The game says = В игре говорится:
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -115,7 +130,7 @@ Both counts match = Оба пункта совпадают
 %d too many marked as collected = Лишнее в собранном: %d
 
 # Please check: nobody who speaks this language has read this translation yet.
-You mark this list yourself = Этот список вы отмечаете сами
+You mark these entries yourself = Эти записи вы отмечаете сами
 
 # Please check: nobody who speaks this language has read this translation yet.
 Automatically marked as collected = Отмечаются собранными автоматически
@@ -123,7 +138,7 @@ Automatically marked as collected = Отмечаются собранными а
 Only a total = Всего
 Two different counts = Два разных счёта
 No count = Без подсчёта
-No list = Список отсутствует
+No entries = Нет записей
 Not read yet = Еще не прочитал
 The cause isn't known yet. = Причина пока неизвестна.
 
@@ -141,7 +156,7 @@ Look through Collected and remove what you don't have. = Просмотрите 
 # Please check: nobody who speaks this language has read this translation yet.
 You marked %d of them yourself. One of those may be wrong. = Отмечено вами вручную: %d. Возможно, одна из отметок ошибочна.
 
-The game also counts places that are not among the 39 for 100%%: %d of yours. = Игра также учитывает места, которые не входят в число 39 для вашего кода 100%%: %d.
+The game also counts locations that are not among the 39 for 100%%: %d of yours. = Игра также считает места, которые не входят в число 39 для 100%%: %d из ваших.
 The mod can't tell %d of the standouts apart for certain yet. = Модификация пока не может с уверенностью отличить %d от других выдающихся моделей.
 The game only keeps the amount you have earned. = В игре сохраняется только та сумма, которую вы заработали.
 
@@ -151,11 +166,8 @@ The game counts full decks. The animals on them are marked automatically. = Иг
 # Please check: nobody who speaks this language has read this translation yet.
 The game counts complete sets. The cards are marked as collected automatically, one by one. = Игра считает полные наборы. Карточки отмечаются собранными автоматически, по одной.
 
-The game counts every task. This list only has the ones with a name. = В игре учитываются все задания. В этом списке перечислены только те из них, у которых есть название.
 opponents = противники
-games = игры
 decks = палубы
-animals = животные
 tasks = задачи
 tasks with a name = задачи с именем
 magazines = журналы
@@ -165,7 +177,7 @@ The shortcuts of this mod, for keyboard and controller. = Сочетания к�
 What shows on the game's map. = Что отображается на карте игры.
 Already used by "%s". This one stays off until you pick another. = Уже используется «%s». Этот вариант останется отключенным, пока вы не выберете другой.
 Standout Stats = Выдающиеся статистические показатели
-Also near this place = Также неподалеку от этого места
+Also nearby = Также неподалеку от этого места
 Security = Безопасность
 Take value = Принять значение
 Key valuables = Основные ценности
@@ -173,17 +185,17 @@ Key valuables = Основные ценности
 # Please check: nobody who speaks this language has read this translation yet.
 The game marks this one itself = Игра сама это отмечает
 
-Hover cards on = Включить всплывающие карточки
-Hover cards off = Отключить всплывающие карточки
-Collectibles on = Предметы коллекционирования на
-Collectibles off = Отключить коллекционные предметы
-Collectibles on once you close the map = Коллекционные предметы появляются, как только вы закроете карту
-Collectibles off once you close the map = Предметы коллекции исчезают после закрытия карты
-Collectibles are off. Press %s to show them = Коллекционные предметы скрыты. Нажмите %s, чтобы их отобразить
-Collectibles are off in the mod's settings = В настройках мода отключена функция «Коллекционные предметы»
-They are hidden now: press %s on the open map. = Сейчас они скрыты: нажмите %s на открытой карте.
+Marker cards on = Карточки меток включены
+Marker cards off = Карточки меток выключены
+Markers on = Метки видны
+Markers off = Метки скрыты
+Markers on once you close the map = Метки появятся, когда вы закроете карту
+Markers off once you close the map = Метки скроются, когда вы закроете карту
+Markers are off. Press %s to show them = Метки скрыты. Нажмите %s, чтобы их показать
+Markers are off in the mod's settings = Метки выключены в настройках мода
+They are hidden now: press %s on the map. = Сейчас они скрыты: нажмите %s на карте.
 They are hidden now, see the settings. = Сейчас они скрыты, посмотрите в настройках.
-Ready. No list is switched on for the map. = Готово. Для этой карты не включен ни один список.
+Ready. No subcategory is switched on for the map. = Готово. Для карты не включена ни одна подкатегория.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Press again: yes, I collected it = Нажмите ещё раз: да, собрано
@@ -193,24 +205,20 @@ Press again: yes, take it away = Нажмите ещё раз: да, убери�
 # Please check: nobody who speaks this language has read this translation yet.
 collected = собрано
 
-Missing = Отсутствует
-Other kinds = Другие виды
-Has it all = Здесь есть всё
-Play as %s once = Сыграйте за персонажа %s один раз
+Missing = Не хватает
+Play as %s once = Сыграйте один раз за %s
 Could not be read = Не удалось прочитать
 Nothing here = Здесь ничего нет
 Also here: %s = Также здесь: %s
-The menu can show its code. = В меню может отображаться его код.
-Tops = Топы
+Tops = Верх
 Jackets = Куртки
 Pants = Брюки
 Dresses = Платья
 Swimwear = Купальники
 Shoes = Обувь
-Hats = Шляпы
-Masks = Маски
+Hats = Головные уборы
 Glasses = Очки
-Jewelry = Ювелирные изделия
+Jewelry = Украшения
 Clothing Stores = Магазины одежды
 Shoe Stores = Магазины обуви
 Gun Stores = Магазины оружия
@@ -222,10 +230,7 @@ Needed to complete = Необходимо для завершения
 Taken = Снято
 Not taken = Не принято
 not certain = не уверен
-The mod can't see which of these you have already taken. = Мод не может определить, какие из них вы уже взяли.
-It isn't clear yet what the game wants from a store. To be safe, take the register and the safe, if there is one. = Пока не совсем понятно, что именно требуется в магазине для прохождения игры. На всякий случай заберите кассу и сейф, если он есть.
 Luxury watch = Роскошные часы
-Cash = Наличные
 Cash drawer = Кассовый ящик
 Vault = Хранилище
 Back room safe = Сейф в подсобном помещении
@@ -234,7 +239,7 @@ Jewelry and goods = Ювелирные изделия и товары
 Your VISE lacks something this mod needs. Please update VISE to 1.0.1 or newer: until then, parts of the mod may be missing or not work. = В вашей версии VISE отсутствует функция, необходимая для работы этого мода. Пожалуйста, обновите VISE до версии 1.0.1 или более поздней: до тех пор некоторые элементы мода могут отсутствовать или не работать.
 Not known = Неизвестно
 The sources disagree on whether the things marked as not certain are needed. = Источники расходятся во мнениях относительно того, нужны ли те вещи, которые отмечены как «неопределённые».
-The list has %d with a name, %d of them done. = В списке указаны модели %d с указанием названия и %d, которые уже изготовлены.
+This subcategory has %d with a name, %d of them done. = В этой подкатегории %d с названием, из них сделано %d.
 At least 273 different ones are known. The game does not show a total. = Известно как минимум 273 различных варианта. В игре общее количество не отображается.
 Plays = Пьесы
 For = Для
@@ -242,7 +247,7 @@ Tip = Совет
 Sources disagree on some of this. = Источники расходятся во мнениях по некоторым из этих вопросов.
 
 # Please check: nobody who speaks this language has read this translation yet.
-A robbery only counts for the game when everything was taken. It gives the total, but not the places, so the mod can't mark them. = Ограбление засчитывается в игре, только если забрать всё. Игра даёт общее число, но не места, поэтому мод не может их отметить.
+A robbery only counts for the game when everything was taken. It gives the total, but not the locations, so the mod can't mark them. = Ограбление засчитывается в игре, только если забрать всё. Игра даёт общее число, но не места, поэтому мод не может их отметить.
 
 The mod can't read %d of these one by one yet. = Модификация пока не может считывать значения %d по одному.
 
@@ -256,7 +261,7 @@ New ones are marked automatically = Новые отмечаются автома
 Some are marked automatically = Некоторые отмечаются автоматически
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game adds the watches you collected to the style magazines. The magazines in this list are marked as collected automatically. = Игра прибавляет собранные часы к журналам о стиле. Журналы в этом списке отмечаются собранными автоматически.
+The game adds the watches you collected to the style magazines. The magazines in this subcategory are marked as collected automatically. = Игра прибавляет собранные часы к журналам о стиле. Журналы в этой подкатегории отмечаются собранными автоматически.
 
 styles and watches = аксессуары и часы
 The game doesn't say which ones. = В игре не указано, какие именно.
@@ -268,7 +273,7 @@ Navigate = Навигация
 Vehicles & Weapons = Транспортные средства и оружие
 Nature & Sea = Природа и море
 Almost done = Почти готово
-Finds any spot by its name, or by the name of its list or group. = Находит любое место по его названию или по названию списка или группы, в которую оно входит.
+Finds any entry by its name, or by the name of its subcategory or group. = Находит любую запись по названию или по названию её подкатегории или группы.
 Go to the matches = Перейти к матчам
 By type = По типу
 
@@ -283,21 +288,18 @@ What is marked as collected stays as it is. = Отмеченное как соб
 The game's number has the kinds of fish in it: %d animals and %d fish. = В номере игры указаны виды рыб: животные %d и рыбы %d.
 Misc = Разное
 No store sells it. It may come from a mission, a gift or loot. = В магазинах его не продают. Его можно получить в миссии, в качестве подарка или в качестве добычи.
-The game has these under Fast Food Joints, not on its Stick Ups list. = В игре они указаны в разделе «Заведения быстрого питания», а не в списке «Ограбления».
-The game may also count drive-throughs here: you robbed %d of them. They are under Misc. = В игре здесь также могут учитываться «драйв-сквозь»: вы лишили %d возможности их совершать. Они находятся в разделе «Разное».
 Close the map: the teleport starts then = Закройте карту: после этого начнётся телепортация
 Ready. = Готово.
-Copy link = Скопировать ссылку
-From chapter 2 on = Начиная со 2-й главы
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game marks this one itself. Is it wrong? Please send a report: Settings, Report a Problem. = Игра сама это отмечает. Ошибка? Пожалуйста, отправьте отчёт: «Настройки», «Сообщить о проблеме».
+The game marks this one itself. Is it wrong? Please send a report: *Settings, Report a Problem*. = Игра сама это отмечает. Ошибка? Пожалуйста, отправьте отчёт: *Настройки, Сообщить о проблеме*.
 
-Please send a report: Settings, Report a Problem. = Пожалуйста, отправьте отчет: «Настройки», «Сообщить о проблеме».
+Please send a report: *Settings, Report a Problem*. = Пожалуйста, отправьте отчёт: *Настройки, Сообщить о проблеме*.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Automatically marks as collected = Отмечается собранным автоматически
 
+Automatically marks as visited = Отмечается посещённым автоматически
 Writes what a report needs to vise.log. Then run report.bat from the mod's download. = Запишите в файл vise.log, что должно содержаться в отчете. Затем запустите файл report.bat из загруженного мода.
 How it works = Как это работает
 Press the button here, then run report.bat. It puts copies into one zip, shows you what is in it, and opens the mod's page on GitHub. Nothing is sent by itself: you add the zip to your report there, or you don't. = Нажмите кнопку здесь, а затем запустите файл report.bat. Программа соберет копии в один ZIP-архив, покажет его содержимое и откроет страницу мода на GitHub. Сама по себе программа ничего не отправляет: вы сами решаете, добавлять ли этот ZIP-архив в свой отчет или нет.
@@ -319,10 +321,10 @@ Enough for 100% already. Only completionists need the rest. = Этого уже 
 Check at the end = Проверьте в конце
 
 # Please check: nobody who speaks this language has read this translation yet.
-Collected, or a list with nothing left. = Собрано, или список, в котором ничего не осталось.
+Collected, or a subcategory with nothing left. = Собрано, или подкатегория, в которой ничего не осталось.
 
 Map sign = Указатель на карте
-This list shows on the game's map right now. = Этот список в данный момент отображается на карте игры.
+This subcategory shows on the game's map right now. = Эта подкатегория сейчас показана на карте игры.
 Good to know = Полезно знать
 The numbers are right, and something about them is explained. = Цифры верны, и в них есть нечто, что поддается объяснению.
 Look here = Посмотрите сюда
@@ -341,7 +343,7 @@ You have the newest version. = У вас установлена самая но�
 The game keeps no total here. This is how many it says you have, one by one. = В игре здесь не ведётся общий счёт. Здесь просто указано, сколько у вас есть — по одному за раз.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game counts the places of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Игра считает места одной машины, но не говорит, какие именно. Все они отмечаются автоматически, когда машина собрана.
+The game counts the locations of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Игра считает места одной машины, но не говорит, какие именно. Все они отмечаются автоматически, когда машина собрана.
 
 The same as Variants under Collections in the game. The number under Progress, Weapons is a different count. = То же самое, что и «Варианты» в разделе «Коллекции» в игре. Число в разделах «Прогресс» и «Оружие» — это другой подсчёт.
 
@@ -352,7 +354,7 @@ You marked some yourself = Некоторые отметили вы сами
 Marked automatically = Отмечается автоматически
 
 Clothes are tracked from chapter 2 on. Luxury watches count from the start. = Одежда учитывается начиная со 2-й главы. Роскошные часы учитываются с самого начала.
-Typing is experimental = Ввод текста находится на стадии экспериментальной реализации
+Typing is experimental = Экспериментальный ввод
 Other mods also react to the keys you press here. To avoid that, give their shortcuts keys that aren't letters, or search with a controller. = Другие моды также реагируют на нажатие клавиш в этом окне. Чтобы этого избежать, назначьте для их команд горячие клавиши, не содержащие букв, или используйте для поиска игровой контроллер.
 Partly automatic = Частично автоматический
 
@@ -360,16 +362,13 @@ Partly automatic = Частично автоматический
 Most of these are marked automatically. An entry says so when that is not certain. Mark the others yourself. = Большинство отмечается автоматически. Если это не точно, запись об этом говорит. Остальные отметьте сами.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The mod can't read these from the game, so mark the ones you have yourself. = Мод не может прочитать это из игры, поэтому отметьте сами то, что у вас есть.
-
-# Please check: nobody who speaks this language has read this translation yet.
 %d of %d entries are marked automatically. The mod can't read the others from the game, so mark those yourself. = Автоматически отмечается %d из %d. Остальные мод не может прочитать из игры, поэтому отметьте их сами.
 
-The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (Settings, Report a Problem). = В игре для каждой записи указано, есть ли она у вас, в том числе и до установки мода. Что-то отсутствует или неверно? Это ошибка: пожалуйста, отправьте отчет (Настройки, Сообщить о проблеме).
+The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (*Settings, Report a Problem*). = В игре для каждой записи указано, есть ли она у вас, в том числе и до установки мода. Что-то отсутствует или неверно? Это ошибка: пожалуйста, отправьте отчет (*Настройки, Сообщить о проблеме*).
 The closest one = Самый близкий
 Within 500 m = В пределах 500 м
 Also close = Также рядом
-%d places = %d знаков
+%d locations = мест: %d
 What Next = Что дальше?
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -378,15 +377,11 @@ What Next = Что дальше?
 100% Checklist = Контрольный список «100%»
 Discovery = Открытия
 Optional Tasks = Дополнительные задания
-Side tasks from friends and strangers. = Побочные задания от друзей и незнакомцев.
 Narcotics Fenced = Сбыт наркотиков
 Jewelry Fenced = Сбыт украшений
 Marked Bills = Заклейменные купюры
 Vaults Hit = Попадания в хранилища
 Vehicles Fenced = Сбыт автомобилей
-Each place counts once for Jason and once for Lucia. = Каждое место учитывается один раз для Джейсона и один раз для Люсии.
-Style magazines show new looks. = В модных журналах представлены новые образы.
-Play each arcade game. = Сыграйте в каждую аркадную игру.
 All Stunts = Все трюки
 Closest To You = Ближе всего к тебе
 
@@ -403,7 +398,6 @@ Clear = Очистить
 Collected = Собрано
 
 Back = Назад
-Show on map = Показать на карте
 Remove = Удалить
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -422,20 +416,16 @@ around here = здесь
 Jason still has to. = Джейсону всё ещё приходится это делать.
 Lucia still has to. = Люсии это ещё предстоит сделать.
 Set: = Набор:
-It is somewhere around here. Look for it. = Это где-то здесь. Поищи.
-It needs a code. The menu can show it. = Для этого нужен код. Его можно посмотреть в меню.
 %s is right here. = %s находится прямо здесь.
 Since last time: %s = С прошлого раза: %s
-The 200 closest spots that still count for 100%, from every list, on the game's map. = 200 ближайших точек, которые по-прежнему приносят 100 % очков, из каждого списка на карте игры.
+The 200 closest entries that still count for 100%, from every subcategory, on the game's map. = 200 ближайших записей, которые ещё идут в 100%, из всех подкатегорий, на карте игры.
 Clear the Map = Очистить карту
-Takes every list off the game's map. Your route stays. = Удаляет все списки с карты игры. Ваш маршрут остаётся.
-Spot = Спот
+Takes every subcategory off the game's map. Your route stays. = Убирает все подкатегории с карты игры. Ваш маршрут остаётся.
 NE = NE
 SE = SE
 Shop = Магазин
 Stone circle on Mount Kalaga. Opens after the others. = Каменный круг на горе Калага. Открывается позже остальных.
 Range = Диапазон
-Safe = Сейф
 Standout vehicle = Выдающийся автомобиль
 Weapon variant = Вариант оружия
 %d an hour = %d в час
@@ -462,9 +452,9 @@ Before = До
 Delete = Удалить
 
 # Please check: nobody who speaks this language has read this translation yet.
-Everything on your lists that was marked, by the game or by you. = Всё, что отмечено в ваших списках игрой или вами.
+Everything in your subcategories that was marked, by the game or by you. = Всё, что отмечено в ваших подкатегориях игрой или вами.
 
-Find any spot by its name, or by the name of its list. = Найдите любое место по его названию или по названию списка, в котором оно находится.
+Find any entry by its name, or by the name of its subcategory. = Найдите любую запись по её названию или по названию её подкатегории.
 Not done = Не завершено
 Nothing found. = Ничего не найдено.
 Progress = Прогресс
@@ -475,14 +465,13 @@ Sessions = Сессии
 Collected and Done = Собрано и выполнено
 
 The game has not given its counts yet. This takes about a minute. = Игра пока не подвела итоги. На это уходит около минуты.
-The game's own count says that this one is done. = Согласно собственному счетчику игры, эта игра завершена.
 The game's own percentage, then and now. = Процент успеха в игре: тогда и сейчас.
 This Session = Данная сессия
 Trophies = Трофеи
 Type = Тип
 Type at least two letters. = Введите не менее двух букв.
 Sort = Сортировать
-List = Список
+Subcategory = Подкатегория
 How long you have played in this session. = Как долго вы играли в этой сессии.
 Deck: = Палуба:
 
@@ -506,20 +495,18 @@ Change your shoes. = Смени обувь.
 Closest store: = Ближайший магазин:
 Coupe = Купе
 Don't lose the police too early: that starts a cutscene, and the glitch no longer works. = Не теряйте полицию слишком рано: это запускает видеоролик, и глюк перестанет работать.
-Finish the mission. = Заверши миссию.
-Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is on the Missables page. = Подарки, трофеи и награды за выполнение миссий. Не факт, что вам удастся получить их все. То, что вы можете пропустить, указано на странице «Пропущенные предметы».
+Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is in the Missables category. = Подарки, добыча и награды за миссии. Неизвестно, можно ли получить их все. То, что можно упустить, есть в категории пропускаемого.
 Go back to Dre'Quan and wait for the cutscene. = Вернитесь к Дре'Куану и дождитесь появления видеоролика.
 Go to Suburban. Put any glasses on and off, then change shoes and pants. = Иди в «Suburban». Надень и сними любые очки, а затем переобуйся и переоденься.
 Go to the Eris store and buy any hat. Put it on and take it off again. = Зайдите в магазин «Эрис» и купите любую шляпу. Наденьте её, а затем снова снимите.
 Go to your garage, open the trunk of your car and change into one of the saved outfits. = Пойди в гараж, открой багажник машины и надень один из сохраненных нарядов.
 Locations = Местоположения
-Make a manual save, then play Fresh Evidence as Jason, up to the escape in the speedboat. = Сохраните игру вручную, а затем пройдите миссию «Fresh Evidence» в роли Джейсона до момента побега на скоростном катере.
-Make a manual save, then start Power Play. = Сохраните игру вручную, а затем запустите режим «Power Play».
-Make a manual save, then start Twin Flames as Jason. = Сохраните игру вручную, а затем запустите игру «Twin Flames» в роли Джейсона.
+Make a manual save, then play *Fresh Evidence* as Jason, up to the escape in the speedboat. = Сохраните игру вручную, а затем пройдите миссию *Fresh Evidence* в роли Джейсона до момента побега на скоростном катере.
+Make a manual save, then start *Power Play*. = Сохраните игру вручную, а затем запустите режим *Power Play*.
+Make a manual save, then start *Twin Flames* as Jason. = Сохраните игру вручную, а затем запустите игру *Twin Flames* в роли Джейсона.
 Once you have the truck, drive it to a store with a dressing room, before you do anything else. = Как только вы получите грузовик, прежде чем делать что-либо другое, отправляйтесь на нём в магазин, где есть примерочная.
 PAGEUP = PgUp
 Piece = Пьеса
-Places = Места
 Play as = Играйте за
 Put on any glasses and take them off again. = Наденьте любые очки и снова снимите их.
 Save a few outfits to the trunk of that car. = Сложите несколько нарядов в багажник этой машины.
@@ -527,12 +514,11 @@ Save the outfit. = Сохранить наряд.
 Save the outfit. The respirator is gone then, the vest and the gloves stay. = Сохраните комплект. Респиратор снимается, а жилет и перчатки остаются.
 Say yes and drive to the hospital. = Согласитесь и отправляйтесь в больницу.
 Switch back to Lucia, open the trunk again and put on the outfit that is not saved. = Вернитесь к Люсии, снова откройте багажник и наденьте наряд, который не был сохранен.
-TBD = Н/Д
-The icons did not load. Load your save again or restart the game. = Значки не загрузились. Загрузите сохранение заново или перезапустите игру.
-The lists are on the map, but without their own icons. A restart of the game may help. = Списки отображаются на карте, но без собственных значков. Возможно, поможет перезапуск игры.
-The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. = Меню и большинство списков: CompletionistVI от bigFloofster (MIT). Все остальные указаны в файле CREDITS.md. Гарантия не предоставляется; вы можете распространять этот файл в соответствии с лицензией GPL-3.0.
+The markers did not load. Load your save again or restart the game. = Метки не загрузились. Загрузите сохранение ещё раз или перезапустите игру.
+The subcategories are on the map, but without their own icons. A restart of the game may help. = Подкатегории есть на карте, но без своих значков. Может помочь перезапуск игры.
+The menu and most of the data: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. = Меню и большая часть данных: CompletionistVI от bigFloofster (MIT). Все остальные указаны в CREDITS.md. Без гарантии; распространять можно по лицензии GPL-3.0.
 When you are told to steal a vehicle, don't take one on the highway. Jump off the highway: now you have to lose the police. = Если тебе поручат угнать машину, не бери ту, что едет по шоссе. Сверни с шоссе: теперь тебе придётся уходить от полиции.
-Which pages this menu has, and in what order. = Какие страницы входят в это меню и в каком порядке.
+Which categories this menu has, and in what order. = Какие категории есть в этом меню и в каком порядке.
 Wide = Широкий
 You still wear the outfit. Go straight to a clothing store and save it. = Ты всё ещё носишь этот наряд. Сразу же отправляйся в магазин одежды и спаси его.
 about = примерно
@@ -577,7 +563,7 @@ wings = антикрылья
 All off the map = Убрать все с карты
 
 # Please check: nobody who speaks this language has read this translation yet.
-List all on map = Показать все на карте
+Show all on map = Показать все на карте
 
 # Please check: nobody who speaks this language has read this translation yet.
 A store leaves the map once Lucia and Jason own everything it sells. = Магазин исчезает с карты, когда у Люсии и Джейсона есть всё, что в нём продаётся.
@@ -628,10 +614,7 @@ It does not count. = Не учитывается.
 The game does not offer it. = Игра это не предлагает.
 
 # Please check: nobody who speaks this language has read this translation yet.
-It may be a leftover that nobody can get. = Возможно, это остаток, который нельзя получить.
-
-# Please check: nobody who speaks this language has read this translation yet.
-Not enough markers: %d places in view are missing. Zoom in to see them. = Не хватает меток: мест на экране без метки: %d. Приблизьте карту, чтобы их увидеть.
+Not enough markers: %d entries in view are missing. Zoom in to see them. = Не хватает меток: записей на экране без метки: %d. Приблизьте карту, чтобы их увидеть.
 
 # Please check: nobody who speaks this language has read this translation yet.
 No ratings in the game = В игре нет показателей
@@ -750,10 +733,7 @@ Don't replace = Не заменяй
 If you replace it = Если заменить
 
 # Please check: nobody who speaks this language has read this translation yet.
-This needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Нужна новейшая версия дополнения мода. Его нет, оно заблокировано или у игры другая версия.
-
-# Please check: nobody who speaks this language has read this translation yet.
-Active: up to 3,100 map markers. = Включено: до 3100 маркеров на карте.
+Active: up to 3,100 map markers. = Включено: до 3100 меток на карте.
 
 # Please check: nobody who speaks this language has read this translation yet.
 The add-on can't save this switch. Check that its folder can be written to. = Дополнение не может сохранить этот переключатель. Проверьте, разрешена ли запись в его папку.
@@ -762,39 +742,30 @@ The add-on can't save this switch. Check that its folder can be written to. = Д
 VISE's setting enable_plugin_watch has to be off for this. = Для этого настройка VISE enable_plugin_watch должна быть выключена.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The limit could not be raised on this launcher. The map markers work as without it. = Не удалось повысить предел в этом лаунчере. Маркеры карты работают как обычно.
+The limit could not be raised on this launcher. The map markers work as without it. = Не удалось повысить предел в этом лаунчере. Метки на карте работают как обычно.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Restart the game to use it. = Перезапустите игру, чтобы это заработало.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game crashed while the higher map marker limit was in use, so it is switched off now. The crash may have had another cause. You can switch it on again in Settings. = Игра вылетела, когда был включён повышенный предел маркеров, поэтому он теперь выключен. Причина могла быть другой. Его можно снова включить в настройках.
+The game crashed while the higher map marker limit was in use, so it is switched off now. The crash may have had another cause. You can switch it on again in Settings. = Игра вылетела, когда был включён повышенный предел меток, поэтому он теперь выключен. Причина могла быть другой. Его можно снова включить в настройках.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The last start with the higher map marker limit did not get into the game, so it is switched off now. You can switch it on again in Settings. = Последний запуск с повышенным пределом маркеров не дошёл до игры, поэтому он теперь выключен. Его можно снова включить в настройках.
-
-# Please check: nobody who speaks this language has read this translation yet.
-Full: some places are left out = Полно: часть мест не показана
-
-# Please check: nobody who speaks this language has read this translation yet.
-Map markers = Маркеры карты
+The last start with the higher map marker limit did not get into the game, so it is switched off now. You can switch it on again in Settings. = Последний запуск с повышенным пределом меток не дошёл до игры, поэтому он теперь выключен. Его можно снова включить в настройках.
 
 Loading, please wait = Загрузка, подождите
 
 # Please check: nobody who speaks this language has read this translation yet.
-The colour of this list's icons on the map. Collected ones stay grey. = Цвет значков этого списка на карте. Собранные остаются серыми.
+The colour of this subcategory's icons on the map. Collected ones stay grey. = Цвет значков этой подкатегории на карте. Собранные остаются серыми.
 
 %d m above you = %d m выше вас
 %d m below you = %d m ниже вас
 
 # Please check: nobody who speaks this language has read this translation yet.
-Place %s of %s = Место %s из %s
+Entry %s of %s = Запись %s из %s
 
 # Please check: nobody who speaks this language has read this translation yet.
 Next = Далее
-
-# Please check: nobody who speaks this language has read this translation yet.
-against the %s = сравнение: %s
 
 # Please check: nobody who speaks this language has read this translation yet.
 best in shops: %s = лучшее в магазине: %s
@@ -853,5 +824,146 @@ Can't be modified = Нельзя изменить
 # Please check: nobody who speaks this language has read this translation yet.
 only on this car = только у этой машины
 
-# Please check: nobody who speaks this language has read this translation yet.
-only on this weapon = только у этого оружия
+machines = машины
+The map markers need the mod's add-on, and it is missing or blocked. Close the game and run install.bat again. = Меткам на карте нужно дополнение мода, а его нет или оно заблокировано. Закройте игру и снова запустите install.bat.
+If your antivirus removed it, restore it there first. The menu and your progress work without it. = Если его удалил антивирус, сначала восстанови его там. Меню и твой прогресс работают и без него.
+The map markers stopped working. Restart the game to bring them back. = Метки на карте перестали работать. Перезапустите игру, чтобы вернуть их.
+This needs the newest version of the mod's add-on. It is missing or blocked. = Нужна новейшая версия дополнения мода. Его нет или оно заблокировано.
+Combined Subcategories = Объединённые подкатегории
+Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so. = Какие подкатегории объединяют свои метки друг с другом, когда карта отдалена. Метки одной подкатегории объединяются всегда. Если меток не хватает, родственные подкатегории объединяются, даже если здесь они выключены, и карточка метки об этом сообщает.
+Different subcategories are combined here because the map has no room for more markers. Zoom in or show fewer subcategories to see single markers. = Здесь объединены разные подкатегории, потому что на карте нет места для новых меток. Приблизьте карту или покажите меньше подкатегорий, чтобы увидеть отдельные метки.
+Still loading: %d%%. Close the map and the rest of the markers will follow. = Ещё загружается: %d%%. Закройте карту, и появятся остальные метки.
+Own Colour = Свой цвет
+Type a colour code such as #FF8800, or set each digit with up and down. = Введите код цвета, например #FF8800, или меняйте каждую цифру кнопками вверх и вниз.
+Some subcategories did not load and are missing on the map. Load your save again or restart the game. = Некоторые подкатегории не загрузились, и их нет на карте. Загрузите сохранение ещё раз или перезапустите игру.
+Entry = Запись
+Pants, Shorts and Skirts = Брюки, шорты и юбки
+Dresses and One-Pieces = Платья и комбинезоны
+Swimwear and Underwear = Купальники и бельё
+Hats and Helmets = Головные уборы и шлемы
+Masks and Bandanas = Маски и банданы
+Jewelry and Watches = Украшения и часы
+Not Sold in Stores = Не продаётся в магазинах
+Events & Secrets = События и секреты
+Also counts toward %s (100%%). = Учитывается также в «%s» (100%%).
+%d here, %d from %s and %d from %s. = %d здесь, %d из «%s» и %d из «%s».
+%d here, %d from %s. = %d здесь, %d из «%s».
+The game's number has drive-throughs in it: %d stick ups and %d drive-throughs. = В число игры входят окна выдачи заказов: ограблений — %d, окон выдачи — %d.
+The game's trophies, and how far you are with each. = Трофеи игры и ваш прогресс по каждому.
+How the mod looks, what it counts, and its keybinds. = Внешний вид мода, что он учитывает, и клавиши.
+The game has these under Fast Food Joints, and they count toward Stick Ups too. = В игре они относятся к заведениям быстрого питания. Они учитываются и в ограблениях.
+You need a tool that you get later. = Нужен инструмент, который вы получите позже.
+Open it with a tool that you get later. = Откройте его инструментом, который вы получите позже.
+Open them with a tool that you get later. = Откройте их инструментом, который вы получите позже.
+Use a tool that you get later. = Используйте инструмент, который вы получите позже.
+Use a tool that you get later to find it. = Чтобы найти его, используйте инструмент, который вы получите позже.
+Dig it up with a tool that you get later. = Выкопайте его инструментом, который вы получите позже.
+Drive the blue Banshee out through the showroom window in the south of Vice City. You need a tool that you get later. = Выезжайте на синей «Банши» через витрину автосалона на юге Вайс-Сити. Нужен инструмент, который вы получите позже.
+%d safes = Сейфы: %d
+Cash register = Кассовый аппарат
+%d cash registers = Кассовые аппараты: %d
+Lockbox = Денежный ящик
+%d lockboxes = Денежные ящики: %d
+Not available yet. = Пока недоступно.
+The game has one of two meteorites with the same record, but doesn't say which. = В игре отмечен один из двух метеоритов с одной и той же записью, но она не сообщает какой.
+You have collected this meteorite or the one about 115 m away. The game doesn't say which, so mark the right one yourself. = Вы собрали этот метеорит или другой, примерно в 115 м отсюда. Игра не сообщает какой, поэтому отметьте нужный сами.
+Oddities, hidden references and jokes. = Странности, скрытые отсылки и шутки.
+Sell stolen drugs. = Продавать похищенные наркотики.
+Sell stolen jewelry. = Продавать похищенные ювелирные изделия.
+Sell stolen vehicles. = Продажа угнанных автомобилей.
+Most of them are under water. = Большинство из них находятся под водой.
+Doubloons of the N.S. del Ocio. = Дублоны N.S. del Ocio.
+The codes stay hidden until you ask for them. = Коды остаются скрытыми, пока вы не запросите их.
+The wrecks with the relics for Kenton's sets. = Затонувшие корабли с реликвиями для наборов «Кентон».
+What each cheat does and how to unlock it. = Что делает каждый чит-код и как его открыть.
+Missions, vehicles, weapons and clothing that you can only get for a limited time. = Миссии, транспорт, оружие и одежда, которые можно получить только в течение ограниченного времени.
+The game also counts tasks without a name, such as deliveries, drug labs and meditation. This subcategory only lists the tasks with a name. = Игра учитывает и задания без названия, например доставки, нарколаборатории и медитации. В этой подкатегории есть только задания с названием.
+It may be a leftover that you can't get. = Возможно, это остаток, который нельзя получить.
+You can't collect this entry: it needs the *Ultimate Edition*, which isn't active in your game. = Эту запись нельзя собрать: для неё нужно издание *Ultimate Edition*, которое не активно в вашей игре.
+You can't collect this entry: it needs the *Vintage Vice City Pack*, which isn't active in your game. = Эту запись нельзя собрать: для неё нужен *Vintage Vice City Pack*, который не активен в вашей игре.
+You can't collect this entry: it needs *GTA+*, which isn't active in your game. = Эту запись нельзя собрать: для неё нужна подписка *GTA+*, которая не активна в вашей игре.
+Open the containers with a tool that you get later. = Откройте контейнеры инструментом, который вы получите позже.
+You can't do Payday Loan Jobs yet: you need the *Dye Pack Jammer*. = Ограбления микрофинансовых организаций пока недоступны: нужен *Dye Pack Jammer*.
+You can't do Payday Loan Jobs yet: you need a tool that you get later. = Ограбления микрофинансовых организаций пока недоступны: нужен инструмент, который вы получите позже.
+You can't complete Bank Jobs yet: you need the *Dye Pack Jammer*. = Ограбления банков пока нельзя завершить: нужен *Dye Pack Jammer*.
+You can't complete Bank Jobs yet: you need a tool that you get later. = Ограбления банков пока нельзя завершить: нужен инструмент, который вы получите позже.
+You robbed this location before, but left some of the loot. The location counts once you have taken all of it. = Вы уже грабили это место, но оставили часть добычи. Место засчитается, когда вы заберёте всё.
+Tools should be marked automatically. If a tool isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Инструменты должны отмечаться автоматически. Если инструмент не отмечен, отметьте его сами и, пожалуйста, отправьте отчёт (*Настройки, Сообщить о проблеме*).
+Entries in this subcategory are marked automatically, and automated tests of the tracking were successful. If an entry isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Записи этой подкатегории отмечаются автоматически, и автоматические проверки прошли успешно. Если запись не отмечена, отметьте её сами и, пожалуйста, отправьте отчёт (*Настройки, Сообщить о проблеме*).
+The mod can't read the entries of this subcategory from the game, so mark collected entries yourself. = Мод не может прочитать записи этой подкатегории из игры, поэтому отмечайте собранные записи сами.
+Story missions and optional tasks are hidden to avoid spoilers. You can turn them on in Settings. = Сюжетные миссии и дополнительные задания скрыты, чтобы не раскрывать сюжет. Их можно включить в настройках.
+For Jason alone, so it counts once. = Только для Джейсона, так что это считается один раз.
+Easiest to grab when the story takes you there. = Проще всего ухватиться за сюжет, когда он сам тебя туда увлекает.
+Unique shotgun, in the open trunk of a police car. Surrender to the Capri police in the town center with 1 or 2 stars, then break out. = Уникальный дробовик, лежит в открытом багажнике полицейской машины. Сдайтесь полиции Капри в центре города, когда у вас будет 1 или 2 звездочки, а затем сбегите.
+The game doesn't say which of these you have already taken. = Игра не сообщает, какие из них вы уже взяли.
+Study, hunt or photograph an animal to discover it. To study an animal, look at it through a sniper scope. = Изучите, добудьте или сфотографируйте животное, чтобы открыть его. Чтобы изучить животное, посмотрите на него в оптический прицел.
+Gang = Банда
+No description available. = Описания нет.
+Scroll details = Прокрутить подробности
+High = Высокий
+Low = Низкий
+No picture in the game = В игре нет картинки
+Unique parts = Уникальные детали
+1 location = 1 место
+Set: %s = Набор: %s
+higher = выше
+lower = ниже
+Remove the circle = Убрать круг
+Clothes are tracked from chapter 2 on. = Одежда отслеживается со 2-й главы.
+Mark as visited? = Отметить как посещённое?
+Mark as not visited? = Отметить как непосещённое?
+Mark as visited = Отметить как посещённое
+Mark as not visited = Отметить как непосещённое
+Press again: yes, I visited it = Нажмите ещё раз: да, посещено
+Not visited = Не посещено
+Visited = Посещено
+visited = посещено
+All visited. = Всё посещено.
+%d of %d visited. The visited ones are grey. = Посещено %d из %d. Посещённые показаны серым.
+%d of %d visited. The visited ones are small and faded. = Посещено %d из %d. Посещённые маленькие и бледные.
+Group, %d of %d visited = Группа, посещено %d из %d
+Mark as found? = Отметить как найденное?
+Mark as not found? = Отметить как ненайденное?
+Mark as found = Отметить как найденное
+Mark as not found = Отметить как ненайденное
+Press again: yes, I found it = Нажмите ещё раз: да, найдено
+Not found = Не найдено
+found = найдено
+All found. = Всё найдено.
+%d of %d found. The found ones are grey. = Найдено %d из %d. Найденные показаны серым.
+%d of %d found. The found ones are small and faded. = Найдено %d из %d. Найденные маленькие и бледные.
+Group, %d of %d found = Группа, найдено %d из %d
+Removed when you close the map = Исчезнет, когда вы закроете карту
+Warning closed = Предупреждение закрыто
+%d of %d, changes every %d seconds = %d из %d, меняется каждые %d с
+Also closing: = Также закрывается:
+Open in the menu = Открыть в меню
+What do you want to track? = Что вы хотите отслеживать?
+Nothing changes unless you change it here. = Ничего не изменится, пока вы не измените это здесь.
+Helpers that are off at first = Помощники, выключенные сначала
+Preset = Шаблон
+Selected = Выбрано
+Off by default = По умолчанию выкл.
+Preview = Просмотр
+Off at first. Turn the subcategory on here, or all of them with "Show all on map". = Сначала выключена. Включите подкатегорию здесь или все сразу через «Показать все на карте».
+Hold: close the warning = Удерживать: закрыть предупреждение
+A starting point. You can adjust the tracked subcategories in the menu later. = Это отправная точка. Отслеживаемые подкатегории можно изменить позже в меню.
+Nothing changes unless you pick one. It also changes which subcategories are on the map. = Ничего не изменится, пока вы не выберете. Выбор меняет и то, какие подкатегории на карте.
+New since your last version = Новое с вашей прошлой версии
+Select = Выбрать
+It needs a code. = Нужен код.
+Press %s now to see it in the menu. = Нажмите %s, чтобы увидеть это в меню.
+Code = Код
+Back to %s = Назад: %s
+Back to = Назад:
+Back to entries = Назад к записям
+Go to entry = К записи
+Animals that live here = Животные, которые здесь живут
+Restore Last Selection = Вернуть последний выбор
+Puts the subcategories back on the map that "Clear the Map" or "All off the map" took off last. What is on the map now stays. = Возвращает на карту подкатегории, которые в последний раз убрали «Очистить карту» или «Убрать все с карты». То, что сейчас на карте, остаётся.
+%d ft above you = На %d ft выше вас
+%d ft below you = На %d ft ниже вас
+The game says that this one is done. = По данным игры, это уже выполнено.
+Hunting areas should be marked automatically once you have discovered them. If one isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Охотничьи угодья должны отмечаться автоматически, когда вы их откроете. Если какое-то не отмечено, отметьте его сами и отправьте сообщение (*Настройки, Сообщить о проблеме*).
+A safe is marked here that the game has not counted for the operation yet. = Здесь отмечен сейф, который игра ещё не засчитала для операции.
+Sort: %s = Сортировка: %s

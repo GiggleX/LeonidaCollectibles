@@ -1,13 +1,13 @@
 -- Which pages the menu shows, and in what order. Added for Leonida Collectibles. A hidden page only leaves the menu:
 -- its ticks, map icons and warnings go on. In plain Lua, for tests/test_pages.py.
 
-local pages = { n = 0, cat = { id = "x-pages", name = "Menu Pages", one = "Page", spots = {}, found = 0, total = 0, placed = false, fixed = true, bare = true } }
+local pages = { n = 0, cat = { id = "x-pages", name = "Menu Categories", one = "Category", spots = {}, found = 0, total = 0, placed = false, fixed = true, bare = true } }
 
 local ALWAYS = "Settings" -- the way back to all others
-local LAST = "= Misc is last"
+local LAST = "= Misc is last" -- up to 1.4 there was a category Misc: the older version reads this
 -- What a page is called on the screen, where that differs. The settings keep the names on the left, so that the pages someone
 -- has hidden or moved stay the same pages.
-local TITLES = {}
+local TITLES = { Crime = "Crime & Loot" }
 local NOW = { Jobs = "Crime" } -- pages that have another name since then
 
 function pages.title(name)
@@ -16,7 +16,7 @@ end
 local subs = {}
 local host, all, start = nil, nil, {} -- keep; the menu's own list, sorted here; its first order
 local order, off = {}, {}
-pages.story, pages.missables = false, true -- are these shown?
+pages.story, pages.missables = false, true -- are these shown? story: with anything in it (its missions and tasks can be hidden)
 local function gone(name) -- not hidden by the player, but not there either
     return name == "Story & Tasks" and not pages.story or name == "Missables" and not pages.missables
 end
@@ -27,7 +27,7 @@ function pages.text()
     for i, name in ipairs(order) do
         out[i] = (off[name] and "-" or "") .. name
     end
-    table.insert(out, LAST) -- saved after Misc went down to the settings
+    table.insert(out, LAST)
     return table.concat(out, "\n")
 end
 
@@ -85,12 +85,9 @@ function pages.use(list, saved, keep)
         end
         saved = ""
     end
-    local moved = string.find(saved, LAST, 1, true) ~= nil
     for sign, name in string.gmatch(saved, "(%-?)([^\n]+)") do
         name = NOW[name] or name
-        if name == "Misc" and not moved then -- it had its first place further up: only hidden stays hidden
-            off[name] = sign == "-" or nil
-        elseif known[name] and not seen[name] then
+        if known[name] and not seen[name] then
             seen[name] = true
             table.insert(order, name)
             off[name] = sign == "-" and name ~= ALWAYS or nil
@@ -103,9 +100,6 @@ function pages.use(list, saved, keep)
             for k, other in ipairs(order) do
                 if other == start[i - 1] then
                     at = k + 1
-                elseif name == "Misc" and other == ALWAYS then
-                    at = k
-                    break
                 end
             end
             table.insert(order, at, name)
@@ -173,7 +167,7 @@ function pages.rows(list, icons)
     table.clear(list)
     for _, name in ipairs(order) do
         local i = #list + 1
-        local hint = name == ALWAYS and "This page always stays, so that you can bring the others back." or off[name] and "Hidden. Its marking, map icons and warnings go on."
+        local hint = name == ALWAYS and "This category always stays, so that you can bring the others back." or off[name] and "Hidden. Its marking, map markers and warnings go on."
             or "Shown."
         list[i] = not gone(name) and { id = "x-page" .. i, name = pages.title(name), cat = pages.cat, x = 0, y = 0, z = 0, dist = 0, nowhere = true, page = name, icon = icons[name] or "check",
             tag = name == ALWAYS and "Always" or off[name] and "Hidden" or "Shown", state = off[name] and "closed" or "open", note = hint } or nil

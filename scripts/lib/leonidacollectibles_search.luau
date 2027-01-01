@@ -4,26 +4,30 @@
 
 local UI: any = require("leonidacollectibles_ui")
 local TEXTS: any = require("leonidacollectibles_texts")
+local HEX: any = require("leonidacollectibles_hex")
 local Input = UI.input
 
 local search = {}
 
 local LEAST = 2 -- letters, before it looks; one is enough where it is half a word
 local KEEP = 60 -- matches kept of those to find, and of the found ones
-local A_TICK = 100 -- spots looked at in one tick: VISE stops a script that does too much at once
+local A_TICK = 100 -- spots looked at in one tick, one like the entry before it is a quarter: VISE stops a script that does too much at once
+local spent = 0 -- of these
+-- The entry before: many in a row have the same name, such as the ATMs, and what was found out about it goes for them too.
+local was: { cat: any, name: string?, english: string?, group: string?, rank: number?, text: string, note: string?, note_rank: number? } = { text = "" }
 
--- The menu's side (set by search.use): L, F, log, lists (all of them), found, vague, distance, where, fold, capitals and
+-- The menu's side (set by search.use): L, F, log, lists (all of them), found, distance, where, fold, capitals and
 -- show (opens the list of matches).
 local host: any = nil
 
-search.cat = { id = "search", name = "Search", one = "Spot", spots = {}, found = 0, total = 0, mixed = true, more = true, rank = {} } :: any
+search.cat = { id = "search", name = "Search", one = "Entry", spots = {}, found = 0, total = 0, mixed = true, more = true, rank = {} } :: any
 search.query = ""
 search.wanted = false -- the matches are to be shown as soon as the search is through
 
 -- Letters as they are typed: small, without their marks.
 local LETTERS: any = require("leonidacollectibles_letters")
 function search.plain(s: string): string
-    return (string.gsub(LETTERS.plain(s), "%-", " ")) -- "T-Shirt" is found with a space as well
+    return (string.gsub(LETTERS.plain(LETTERS.plainly(s)), "%-", " ")) -- "T-Shirt" is found with a space as well
 end
 
 local list_i, at = 0, 1 -- the next spot to look at: its list (0: not looking) and where it is in there
@@ -33,7 +37,7 @@ local kinds: { [any]: string } = {} -- a list's own name, as it is searched
 local met: { [string]: boolean } = {} -- matches: some spots are in two lists
 local wear = 0 -- the next group of clothes to look at, 0: none
 local by_note = 0 -- how many only match with the note about them
-local best: { { any } }, ranks: { { number } } = { {}, {} }, { {}, {} } -- to find, found
+local best: { { any } }, ranks: { { number } } = { {}, {} }, { {}, {} } -- to find, found: KEEP of each, so that neither pushes the other out
 local seen_all = 0
 
 local function has_all(text: string): boolean
@@ -47,16 +51,15 @@ end
 
 -- 1: its name starts with what was typed. 2: all the words are in its name. 3: ... or in the name of its list.
 -- 4: ... or in the note about it, unless the hint area hides that.
-local function rank_of(s: any): number?
-    local name = search.plain(s.name)
-    local english = host.english[s] -- it has another name in this language: both are looked for
+local function name_rank(s: any, own: string, english: string?, group: string?): any
+    local name = search.plain(own)
     if english ~= nil then
         english = search.plain(english)
     end
     if string.sub(name, 1, #whole) == whole or english ~= nil and string.sub(english, 1, #whole) == whole then
-        return 1
+        return 1, name
     elseif has_all(name) or english ~= nil and has_all(english) then
-        return 2
+        return 2, name
     elseif english ~= nil then
         name ..= " " .. english
     end
@@ -66,22 +69,31 @@ local function rank_of(s: any): number?
         kinds[s.cat] = kind
     end
     name ..= " " .. kind
-    local group = host.folds.kind(s)
     if group ~= nil then
         kinds[group] = kinds[group] or search.plain(host.L(group))
         name ..= " " .. kinds[group]
     end
-    if has_all(name) then
-        return 3
+    return if has_all(name) then 3 else nil, name :: any
+end
+local function rank_of(s: any): number?
+    local name, note = s.name, s.note
+    local english, group = host.english[s], host.folds.kind(s) -- english: it has another name in this language, and both are looked for
+    if name ~= was.name or s.cat ~= was.cat or english ~= was.english or group ~= was.group then
+        was.name, was.cat, was.english, was.group, was.note = name, s.cat, english, group, nil
+        was.rank, was.text = name_rank(s, name, english, group)
+        spent += 0.75
     end
-    if type(s.note) == "string" and not host.vague(s) and has_all(name .. " " .. search.plain(host.peek(s.note))) then
-        return 4
+    if was.rank ~= nil or type(note) ~= "string" then
+        return was.rank
+    elseif note ~= was.note then
+        was.note, was.note_rank = note, if has_all(was.text .. " " .. search.plain(host.peek(note))) then 4 else nil
+        spent += 0.25
     end
-    return nil
+    return was.note_rank
 end
 
 search.rev = 0 -- another one, another list of matches
--- What the wide menu shows: the entries, those to find before the others.
+-- What the wide menu shows: the entries, the best matches first. Of those that match equally well, the ones to find come before the found ones.
 function search.rows(list: { any })
     table.clear(list)
     for _, s in ipairs(search.cat.spots) do
@@ -113,7 +125,7 @@ search.done, search.some = true, false
 function search.count()
     local n = 0
     for _, s in ipairs(search.cat.spots) do
-        n += if host.found[s.id] then 1 else 0
+        n += if host.found[s[1] or s.id] then 1 else 0
     end
     search.cat.found = n
 end
@@ -159,7 +171,9 @@ function search.step()
         return
     end
     local found = host.found
-    for _ = 1, A_TICK do
+    spent, was.name = 0, nil -- the language can be another one by now
+    while spent < A_TICK do
+        spent += 0.25
         while host.lists[list_i] ~= nil and at > #host.lists[list_i].spots do
             list_i, at = list_i + 1, 1
         end
@@ -172,7 +186,7 @@ function search.step()
         at += 1
         local rank = if host.hidden(s.cat, s) then nil else rank_of(s)
         if rank ~= nil then
-            add(s, rank, found[s.id] == true)
+            add(s, rank, found[s[1] or s.id] == true)
         end
     end
 end
@@ -194,10 +208,14 @@ function search.finish(part: boolean?) -- part: the clothes are still to come, b
         seen_all, by_note = seen_all - by_note, 0
     end
     local all, rank = {}, {}
-    for which = 1, 2 do
-        for k, s in ipairs(best[which]) do
-            table.insert(all, s)
-            rank[s.id] = ranks[which][k] // 1e7
+    for r = 1, 4 do
+        for which = 1, 2 do
+            for k, s in ipairs(best[which]) do
+                if ranks[which][k] // 1e7 == r then
+                    table.insert(all, s)
+                    rank[s.id] = r
+                end
+            end
         end
     end
     cat.spots, cat.rank, cat.found, cat.total = all, rank, #best[2], #all
@@ -214,6 +232,9 @@ search.matches = 0
 local field: any = nil -- the wide menu's
 -- Is the player typing on a real keyboard right now?
 function search.by_keyboard(): boolean
+    if HEX.typing() then -- or a colour code
+        return true
+    end
     local kb = if search.here then field else nil
     return kb ~= nil and kb.quiet > 0
 end
@@ -305,7 +326,8 @@ function search.type(dt: number): string?
         for action in pairs(table.clone(p)) do
             local key = ({ up = "UP", down = "DOWN", left = "LEFT", right = "RIGHT" } :: any)[action]
             local ok, down = pcall((vise.input :: any).is_down, key or "UP")
-            if key == nil or not ok or down ~= true then
+            local ok2, hit = pcall((vise.input :: any).just_pressed, key or "UP") -- a short press can be over already
+            if key == nil or not (ok and down == true or ok2 and hit == true) then
                 p[action] = nil
             end
         end

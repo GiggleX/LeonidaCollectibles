@@ -3,7 +3,7 @@ usage: python -X utf8 -I tests/test_warning.py"""
 import re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); LIB = HERE.parent / 'scripts/lib'
-from minilua import Lua, Table as T
+from minilua import Lua, Table as T, BOLD
 from test_wide import base
 src = (LIB / 'leonidacollectibles_warning.luau').read_text(encoding='utf-8')
 PIECES = 340   # of 360: the message about something else may still be there, and the panel is made of a dozen
@@ -14,7 +14,7 @@ def world(words):
         n[0] += len(re.sub(r'\s', '', s)); seen.append(s); return [len(s) * 11.0, 30.0]
     def piece(k): return lambda *a: n.__setitem__(0, n[0] + k)
     asked = lambda s, *a: (seen.__class__, calls.append(s), len(s) * 11.0)[2]; draw = T(text=text, measure=asked, line_height=lambda *a: 30.0, font_source=lambda: 'kit', width=lambda: 1920.0, height=lambda: 1080.0, set_alpha=lambda a: None)
-    mods = {'leonidacollectibles_ui': T(draw=draw, input=T(name=lambda a: 'Backspace')), 'leonidacollectibles_look': T(colours=T(), panel=piece(9), pill=piece(3)), 'leonidacollectibles_letters': T(pieces=lambda s: T([v for w in s.split() for v in (' ', w)])), 'leonidacollectibles_layer': T()}
+    mods = {'leonidacollectibles_ui': T(draw=draw, input=T(name=lambda a: 'Backspace')), 'leonidacollectibles_look': T(colours=T(), panel=piece(9), pill=piece(3)), 'leonidacollectibles_letters': T(pieces=lambda s: T([v for w in s.split() for v in (' ', w)]), **BOLD), 'leonidacollectibles_layer': T()}
     G = dict(require=lambda name: mods[name], string=base()['string'], table=base()['table'], tostring=str, ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)))
     mods['leonidacollectibles_notice'] = (lambda r: r[0] if isinstance(r, list) else r)(Lua(dict(G)).run((LIB / 'leonidacollectibles_notice.luau').read_text(encoding='utf-8'), 'notice'))
     w = Lua(dict(require=lambda name: mods[name], string=base()['string'], table=base()['table'], ipairs=lambda t: ([i, t.get(i)] for i in range(1, t.n() + 1)))).run(src, 'warning'); w = w[0] if isinstance(w, list) else w

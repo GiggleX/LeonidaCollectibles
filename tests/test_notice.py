@@ -3,13 +3,13 @@ usage: python -X utf8 -I tests/test_notice.py"""
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-from minilua import Lua, Table as T
+from minilua import Lua, Table as T, BOLD
 src = (HERE.parent / 'scripts/lib/leonidacollectibles_notice.luau').read_text(encoding='utf-8')
 IMAGE = [None]   # what leonidacollectibles_layer's image() does
 import re
 from test_wide import base
 base()
-LETTERS = T(pieces=lambda s: T([v for w in s.split() for v in (' ', w)]))
+LETTERS = T(pieces=lambda s: T([v for w in s.split() for v in (' ', w)]), **BOLD)
 def world():
     on = dict(open=False, hidden=False); out = []
     def remove(t, i): 
@@ -33,7 +33,7 @@ long = ('x' * 23 + ' ') * 9 + 'x' * 24
 one = lambda r: r[0] if isinstance(r, list) and r else r if r != [] else None
 m, on, frame = world(); assert frame() == []
 m.get('show')(long, T(title='Chapter 4')); m.get('show')(long, T(title='Chapter 4')); m.get('show')('two', None)
-o = frame(); assert ' '.join(x[0] for x in o if x[1] == 20) == 'Chapter 4 ' + long, o; n = len(m.asked); frame(); assert len(m.asked) == n > 0          # nothing cut, wrapped in the box
+o = frame(); assert ' '.join(x[0] for x in o if x[1] in (20, 22)) == 'Chapter 4 ' + long and ('Chapter 4', 22) in o, o; n = len(m.asked); frame(); assert len(m.asked) == n > 0          # nothing cut, wrapped in the box
 assert o[0][3] > 24 * 6 and o[0][0] + o[0][2] <= 1920 - 48
 on['hidden'] = True
 for _ in range(500): assert frame() == []

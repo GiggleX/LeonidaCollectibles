@@ -47,7 +47,7 @@ def lex(src, name):
             t = m[0]
             if k == 'name' and t in KW: k = 'op'
             if k == 'num': t = int(t, 16) if t[:2] == '0x' else float(t) if set(t) & set('.e') else int(t)
-            if k == 'str': t = re.sub(r'\\(.)', lambda e: {'n': '\n', 't': '\t'}.get(e[1], e[1]), t[1:-1])
+            if k == 'str': t = re.sub(r'\\(\d{1,3}|.)', lambda e: chr(int(e[1])) if e[1].isdigit() else {'n': '\n', 't': '\t'}.get(e[1], e[1]), t[1:-1])
             out.append((k, t, line))
         line += m[0].count('\n'); i = m.end()
     return out + [('eof', None, line)]
@@ -161,7 +161,18 @@ def pieces(s):
     out = []
     for w in s.split(): out += [' ', w]
     return Table(out)
-STAND_INS = {'leonidacollectibles_letters': Table(up=lambda s: s.upper(), low=lambda s: s.lower(), plain=lambda s: s.lower(), count=len, pieces=pieces), 'leonidacollectibles_words': Table(of=lambda s: s)}
+# Names that stand out, as in leonidacollectibles_letters (tests/test_bold.py has the real ones)
+STARS = re.compile(r'\*([^\s*][^*]*)\*')
+def broken(line, word):
+    marks = re.findall('[\1\2]', line); return [line + '\2', '\1' + word] if marks and marks[-1] == '\1' else [line, word]
+def parts(line, each):
+    how = None
+    for x in re.split('([`\1\2])', line):
+        if x == '`': how = None if how == 'key' else 'key'
+        elif x in ('\1', '\2'): how = 'bold' if x == '\1' else None
+        elif x: each(x, how)
+BOLD = dict(bold=lambda s: STARS.sub('\1\\1\2', s), plainly=lambda s: STARS.sub(r'\1', s), broken=broken, parts=parts)
+STAND_INS = {'leonidacollectibles_letters': Table(up=lambda s: s.upper(), low=lambda s: s.lower(), plain=lambda s: s.lower(), count=len, pieces=pieces, **BOLD), 'leonidacollectibles_words': Table(of=lambda s: s)}
 class Lua:
     def __init__(s, globals_): globals_.setdefault('setmetatable', setmetatable); s.g = globals_; s.line = 0; s.name = '?'
     def run(s, src, name):

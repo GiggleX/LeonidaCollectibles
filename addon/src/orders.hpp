@@ -5,6 +5,7 @@
 #include <string>
 #include <string_view>
 
+#undef small // a macro of Windows with Visual Studio
 namespace addon::layer {
 
 inline constexpr float kHere = 7001.f; // the answer to a question that is asked as a text to measure

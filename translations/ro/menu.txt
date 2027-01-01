@@ -4,6 +4,22 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
+Removed = Eliminat
+Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. = Te avertizează când ceva ce nu ai încă e pe cale să se închidă definitiv: cu atâtea misiuni de poveste înainte și încă o dată când acea misiune urmează. Avertismentul rămâne până îl închizi.
+Also: = Și:
+Closing soon = Se închide curând
+He pays more than Brian. = Plătește mai bine decât Brian.
+Last chance = Ultima șansă
+Right after *Tourist Trap*: call Andy, and get to her car unseen. = Imediat după *Tourist Trap*: sun-o pe Andy și ajungi nevăzut la mașina ei.
+Strength. It is offered once, in its mission: say yes. = Forță. Se oferă o singură dată, în misiunea ei: spune da.
+Whether Kingpin Bowling has a second one. = Dacă există al doilea la Kingpin Bowling.
+clothing = îmbrăcăminte
+mission = misiune
+Go to the garage in north Port Gellhorn alone, after midnight. = Mergi singur la garajul din nordul orașului Port Gellhorn, după miezul nopții.
+Open the @1010 post as soon as you see it. = Deschide postarea @1010 imediat ce o vezi.
+Spare Felipe. = Cruță-l pe Felipe.
+How long it stays: we haven't measured it. = Cât timp rămâne: nu am măsurat.
+The map is full = Harta este plină
 Hold: Teleport = Ține apăsat: teleportare
 Off the map = Scoate de pe hartă
 Tour = Tur
@@ -19,9 +35,6 @@ Mark as done = Marchează ca făcut
 Remove from Collected = Scoate din Colectate
 
 Hide the code = Ascunde codul
-Chapter %d = Capitolul %d
-place %d of %d = locul %d din %d
-It is somewhere in a circle of %d m. = Este undeva într-un cerc de %d m.
 Cancel = Anulează
 To do = De făcut
 The game only keeps a count here. = Aici jocul ține doar numărul.
@@ -67,7 +80,6 @@ Jobs = Lovituri
 By set = Pe seturi
 All cards = Toate
 Hidden to avoid spoilers. = Ascuns ca să nu dezvăluie nimic.
-Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings. = Povestea și sarcinile sunt ascunse ca să nu dezvăluie nimic. Le poți porni din setări.
 Missions are hidden and not tracked, to avoid spoilers. To track them, open the menu (%s) and turn on Story & Tasks in Settings. = Misiunile sunt ascunse și nu sunt urmărite, ca să nu dezvăluie nimic. Ca să le urmărești, deschide meniul (%s) și pornește Poveste și sarcini din setări.
 Needed for 100% = Necesar pentru 100%
 Close without a change = Închide fără schimbări
@@ -89,10 +101,10 @@ No stats = Fără date
 # Please check: nobody who speaks this language has read this translation yet.
 What you collected and did in this session and in the ones before. = Ce ai colectat și făcut în sesiunea asta și în cele de dinainte.
 
-The colour of each list's icons on the map. = Culoarea pictogramelor fiecărei liste pe hartă.
+The colour of each subcategory's icons on the map. = Culoarea pictogramelor fiecărei subcategorii pe hartă.
 Icon Colours = Culorile pictogramelor
 Completionist: %s = Completist: %s
-How this list is counted = Cum se numără lista asta
+How this subcategory is counted = Cum se numără această subcategorie
 The game says = Jocul spune
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -115,7 +127,7 @@ Both counts match = Ambele numere se potrivesc
 %d too many marked as collected = În plus, marcate drept colectate: %d
 
 # Please check: nobody who speaks this language has read this translation yet.
-You mark this list yourself = Lista asta o marchezi tu
+You mark these entries yourself = Aceste elemente le marchezi tu
 
 # Please check: nobody who speaks this language has read this translation yet.
 Automatically marked as collected = Marcate automat drept colectate
@@ -123,7 +135,7 @@ Automatically marked as collected = Marcate automat drept colectate
 Only a total = Doar un total
 Two different counts = Două numărători diferite
 No count = Fără număr
-No list = Fără listă
+No entries = Fără elemente
 Not read yet = Încă necitit
 The cause isn't known yet. = Cauza nu se știe încă.
 
@@ -141,7 +153,7 @@ Look through Collected and remove what you don't have. = Uită-te la Colectat ș
 # Please check: nobody who speaks this language has read this translation yet.
 You marked %d of them yourself. One of those may be wrong. = Ai marcat chiar tu %d. Una dintre marcări poate fi greșită.
 
-The game also counts places that are not among the 39 for 100%%: %d of yours. = Jocul numără și locuri care nu sunt printre cele 39 pentru 100%%: %d dintre ale tale.
+The game also counts locations that are not among the 39 for 100%%: %d of yours. = Jocul numără și locații care nu sunt printre cele 39 pentru 100%%: %d dintre ale tale.
 The mod can't tell %d of the standouts apart for certain yet. = Modul nu poate deosebi încă sigur %d dintre vehiculele deosebite.
 The game only keeps the amount you have earned. = Jocul reține doar suma câștigată.
 
@@ -151,11 +163,8 @@ The game counts full decks. The animals on them are marked automatically. = Jocu
 # Please check: nobody who speaks this language has read this translation yet.
 The game counts complete sets. The cards are marked as collected automatically, one by one. = Jocul numără seturile complete. Cărțile se marchează automat drept colectate, una câte una.
 
-The game counts every task. This list only has the ones with a name. = Jocul numără toate sarcinile. Lista asta le are doar pe cele cu nume.
 opponents = adversari
-games = jocuri
 decks = pachete
-animals = animale
 tasks = sarcini
 tasks with a name = sarcini cu nume
 magazines = reviste
@@ -165,7 +174,7 @@ The shortcuts of this mod, for keyboard and controller. = Scurtăturile acestui 
 What shows on the game's map. = Ce apare pe harta jocului.
 Already used by "%s". This one stays off until you pick another. = Deja folosit de "%s". Rămâne oprit până alegi altceva.
 Standout Stats = Date Standout
-Also near this place = Și în apropiere
+Also nearby = Și în apropiere
 Security = Securitate
 Take value = Valoarea prăzii
 Key valuables = Obiecte principale
@@ -173,17 +182,17 @@ Key valuables = Obiecte principale
 # Please check: nobody who speaks this language has read this translation yet.
 The game marks this one itself = Jocul îl marchează singur
 
-Hover cards on = Fișe pornite
-Hover cards off = Fișe oprite
-Collectibles on = Colecționabile vizibile
-Collectibles off = Colecționabile ascunse
-Collectibles on once you close the map = Colecționabile vizibile după ce închizi harta
-Collectibles off once you close the map = Colecționabile ascunse după ce închizi harta
-Collectibles are off. Press %s to show them = Colecționabile ascunse. Apasă %s ca să le vezi
-Collectibles are off in the mod's settings = Colecționabilele sunt oprite în setări
-They are hidden now: press %s on the open map. = Acum sunt ascunse: apasă %s pe harta deschisă.
+Marker cards on = Fișe pornite
+Marker cards off = Fișe oprite
+Markers on = Marcaje vizibile
+Markers off = Marcaje ascunse
+Markers on once you close the map = Marcaje vizibile după ce închizi harta
+Markers off once you close the map = Marcaje ascunse după ce închizi harta
+Markers are off. Press %s to show them = Marcaje ascunse. Apasă %s ca să le vezi
+Markers are off in the mod's settings = Marcajele sunt oprite în setările modului
+They are hidden now: press %s on the map. = Acum sunt ascunse: apasă %s pe hartă.
 They are hidden now, see the settings. = Acum sunt ascunse, vezi setările.
-Ready. No list is switched on for the map. = Gata. Nicio listă nu este pornită pentru hartă.
+Ready. No subcategory is switched on for the map. = Gata. Nicio subcategorie nu este pornită pentru hartă.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Press again: yes, I collected it = Apasă din nou: da, l-am colectat
@@ -194,13 +203,10 @@ Press again: yes, take it away = Apasă din nou: da, scoate-o
 collected = colectat
 
 Missing = Lipsesc
-Other kinds = Alte feluri
-Has it all = Are tot
 Play as %s once = Joacă o dată cu %s
 Could not be read = Nu s-a putut citi
 Nothing here = Nimic aici
 Also here: %s = Tot aici: %s
-The menu can show its code. = Meniul poate arăta codul.
 Tops = Topuri
 Jackets = Jachete
 Pants = Pantaloni
@@ -208,7 +214,6 @@ Dresses = Rochii
 Swimwear = Costume de baie
 Shoes = Pantofi
 Hats = Pălării
-Masks = Măști
 Glasses = Ochelari
 Jewelry = Bijuterii
 Clothing Stores = Magazine de haine
@@ -222,10 +227,7 @@ Needed to complete = Necesar pentru finalizare
 Taken = Luat
 Not taken = Lipsește
 not certain = nu e sigur
-The mod can't see which of these you have already taken. = Modul nu poate vedea pe care dintre ele le-ai luat deja.
-It isn't clear yet what the game wants from a store. To be safe, take the register and the safe, if there is one. = Încă nu e clar ce cere jocul la un magazin. Ca să fii sigur, golește casa de marcat și seiful, dacă există.
 Luxury watch = Ceas de lux
-Cash = Bani
 Cash drawer = Sertar cu bani
 Vault = Tezaur
 Back room safe = Seiful din spate
@@ -234,7 +236,7 @@ Jewelry and goods = Bijuterii și marfă
 Your VISE lacks something this mod needs. Please update VISE to 1.0.1 or newer: until then, parts of the mod may be missing or not work. = VISE-ului tău îi lipsește ceva de care modul are nevoie. Actualizează VISE la 1.0.1 sau mai nou: până atunci, unele părți ale modului pot lipsi sau să nu meargă.
 Not known = Nu se știe
 The sources disagree on whether the things marked as not certain are needed. = Sursele nu se pun de acord dacă lucrurile marcate ca nesigure sunt necesare.
-The list has %d with a name, %d of them done. = Lista are %d cu nume, %d făcute.
+This subcategory has %d with a name, %d of them done. = Subcategoria aceasta are %d cu nume, %d făcute.
 At least 273 different ones are known. The game does not show a total. = Se știe de cel puțin 273 diferite. Jocul nu arată un total.
 Plays = Joacă
 For = Pentru
@@ -242,7 +244,7 @@ Tip = Sfat
 Sources disagree on some of this. = Sursele nu se potrivesc la toate.
 
 # Please check: nobody who speaks this language has read this translation yet.
-A robbery only counts for the game when everything was taken. It gives the total, but not the places, so the mod can't mark them. = Un jaf contează pentru joc doar dacă ai luat tot. Dă totalul, dar nu și locurile, deci modul nu le poate marca.
+A robbery only counts for the game when everything was taken. It gives the total, but not the locations, so the mod can't mark them. = Un jaf contează pentru joc doar dacă ai luat tot. Dă totalul, dar nu și locațiile, deci modul nu le poate marca.
 
 The mod can't read %d of these one by one yet. = Modul încă nu poate citi %d dintre acestea una câte una.
 
@@ -256,7 +258,7 @@ New ones are marked automatically = Cele noi se marchează automat
 Some are marked automatically = Unele se marchează automat
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game adds the watches you collected to the style magazines. The magazines in this list are marked as collected automatically. = Jocul adună ceasurile strânse la revistele de stil. Revistele din lista asta se marchează automat drept colectate.
+The game adds the watches you collected to the style magazines. The magazines in this subcategory are marked as collected automatically. = Jocul adună ceasurile strânse la revistele de stil. Revistele din subcategoria aceasta se marchează automat drept colectate.
 
 styles and watches = stiluri și ceasuri
 The game doesn't say which ones. = Jocul nu spune care.
@@ -268,7 +270,7 @@ Navigate = Navighează
 Vehicles & Weapons = Vehicule și arme
 Nature & Sea = Natură și mare
 Almost done = Aproape gata
-Finds any spot by its name, or by the name of its list or group. = Găsește orice loc după nume sau după numele listei ori al grupului.
+Finds any entry by its name, or by the name of its subcategory or group. = Găsește orice element după nume sau după numele subcategoriei ori al grupului.
 Go to the matches = La rezultate
 By type = După tip
 
@@ -283,21 +285,18 @@ What is marked as collected stays as it is. = Ce e marcat drept colectat rămân
 The game's number has the kinds of fish in it: %d animals and %d fish. = Numărul jocului include speciile de pești: %d animale și %d pești.
 Misc = Diverse
 No store sells it. It may come from a mission, a gift or loot. = Niciun magazin nu o vinde. Poate veni dintr-o misiune, un cadou sau pradă.
-The game has these under Fast Food Joints, not on its Stick Ups list. = Jocul le are la localurile fast-food, nu pe lista de jafuri.
-The game may also count drive-throughs here: you robbed %d of them. They are under Misc. = Poate că jocul numără aici și drive-thru-urile: ai jefuit %d. Sunt la Diverse.
 Close the map: the teleport starts then = Închide harta: atunci începe
 Ready. = Gata.
-Copy link = Copiază linkul
-From chapter 2 on = Din capitolul 2
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game marks this one itself. Is it wrong? Please send a report: Settings, Report a Problem. = Jocul îl marchează singur. E greșit? Trimite un raport: Setări, Raportează o problemă.
+The game marks this one itself. Is it wrong? Please send a report: *Settings, Report a Problem*. = Jocul îl marchează singur. E greșit? Trimite un raport: *Setări, Raportează o problemă*.
 
-Please send a report: Settings, Report a Problem. = Trimite un raport: Setări, Raportează o problemă.
+Please send a report: *Settings, Report a Problem*. = Trimite un raport: *Setări, Raportează o problemă*.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Automatically marks as collected = Marcat automat drept colectat
 
+Automatically marks as visited = Se marchează automat ca vizitat
 Writes what a report needs to vise.log. Then run report.bat from the mod's download. = Scrie în vise.log ce trebuie pentru un raport. Apoi pornește report.bat din descărcarea modului.
 How it works = Cum funcționează
 Press the button here, then run report.bat. It puts copies into one zip, shows you what is in it, and opens the mod's page on GitHub. Nothing is sent by itself: you add the zip to your report there, or you don't. = Apasă butonul aici, apoi pornește report.bat. Pune copii într-un zip, îți arată ce conține și deschide pagina modului pe GitHub. Nimic nu se trimite singur: tu adaugi zipul la raport acolo, sau nu.
@@ -319,10 +318,10 @@ Enough for 100% already. Only completionists need the rest. = Ajunge deja pentru
 Check at the end = Bifă la capăt
 
 # Please check: nobody who speaks this language has read this translation yet.
-Collected, or a list with nothing left. = Colectat, sau o listă în care nu mai lipsește nimic.
+Collected, or a subcategory with nothing left. = Colectat, sau o subcategorie în care nu mai lipsește nimic.
 
 Map sign = Semnul hărții
-This list shows on the game's map right now. = Lista aceasta se vede acum pe harta jocului.
+This subcategory shows on the game's map right now. = Subcategoria aceasta se vede acum pe harta jocului.
 Good to know = Bine de știut
 The numbers are right, and something about them is explained. = Numerele sunt corecte și ceva despre ele este explicat.
 Look here = Uită-te aici
@@ -341,7 +340,7 @@ You have the newest version. = Ai cea mai nouă versiune.
 The game keeps no total here. This is how many it says you have, one by one. = Jocul nu ține un total aici. Atâtea spune că ai, luate una câte una.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game counts the places of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Jocul numără locurile unei mașini, dar nu spune care. Toate se marchează automat când mașina e completă.
+The game counts the locations of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Jocul numără locațiile unei mașini, dar nu spune care. Toate se marchează automat când mașina e completă.
 
 The same as Variants under Collections in the game. The number under Progress, Weapons is a different count. = La fel ca Variante la Colecții în joc. Numărul de la Progres, Arme este altă numărătoare.
 
@@ -360,16 +359,13 @@ Partly automatic = Parțial automat
 Most of these are marked automatically. An entry says so when that is not certain. Mark the others yourself. = Cele mai multe se marchează automat. O intrare spune când asta nu e sigur. Marchează-le tu pe celelalte.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The mod can't read these from the game, so mark the ones you have yourself. = Modul nu le poate citi din joc, așa că marchează tu ce ai.
-
-# Please check: nobody who speaks this language has read this translation yet.
 %d of %d entries are marked automatically. The mod can't read the others from the game, so mark those yourself. = %d din %d intrări se marchează automat. Pe celelalte modul nu le poate citi din joc, așa că marchează-le tu.
 
-The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (Settings, Report a Problem). = Jocul spune pentru fiecare intrare dacă o ai, și dinainte de mod. Lipsește ceva sau e greșit? E o eroare: trimite un raport (Setări, Raportează o problemă).
+The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (*Settings, Report a Problem*). = Jocul spune pentru fiecare intrare dacă o ai, și dinainte de mod. Lipsește ceva sau e greșit? E o eroare: trimite un raport (*Setări, Raportează o problemă*).
 The closest one = Cel mai apropiat
 Within 500 m = Pe o rază de 500 m
 Also close = Și în apropiere
-%d places = %d locuri
+%d locations = %d locații
 What Next = Ce urmează
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -378,15 +374,11 @@ What Next = Ce urmează
 100% Checklist = Lista pentru 100%
 Discovery = Descoperiri
 Optional Tasks = Sarcini opționale
-Side tasks from friends and strangers. = Sarcini secundare de la prieteni și străini.
 Narcotics Fenced = Droguri vândute
 Jewelry Fenced = Bijuterii vândute
 Marked Bills = Bancnote marcate
 Vaults Hit = Seifuri mari
 Vehicles Fenced = Vehicule vândute
-Each place counts once for Jason and once for Lucia. = Fiecare loc contează o dată pentru Jason și o dată pentru Lucia.
-Style magazines show new looks. = Revistele de stil arată ținute noi.
-Play each arcade game. = Joacă fiecare joc arcade.
 All Stunts = Toate cascadoriile
 Closest To You = Cele mai apropiate
 
@@ -403,7 +395,6 @@ Clear = Anulează
 Collected = Colectat
 
 Back = Înapoi
-Show on map = Arată pe hartă
 Remove = Scoate
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -422,20 +413,16 @@ around here = pe aici
 Jason still has to. = Mai trebuie Jason.
 Lucia still has to. = Mai trebuie Lucia.
 Set: = Set:
-It is somewhere around here. Look for it. = E pe undeva pe aici. Caută-l.
-It needs a code. The menu can show it. = Are nevoie de un cod. Meniul ți-l poate arăta.
 %s is right here. = %s e chiar aici.
 Since last time: %s = De data trecută: %s
-The 200 closest spots that still count for 100%, from every list, on the game's map. = Cele mai apropiate 200 de locuri care mai contează pentru 100%, din toate listele, pe harta jocului.
+The 200 closest entries that still count for 100%, from every subcategory, on the game's map. = Cele mai apropiate 200 de elemente care mai contează pentru 100%, din toate subcategoriile, pe harta jocului.
 Clear the Map = Golește harta
-Takes every list off the game's map. Your route stays. = Scoate toate listele de pe harta jocului. Traseul tău rămâne.
-Spot =
-NE =
-SE =
-Shop =
-Stone circle on Mount Kalaga. Opens after the others. =
-Range =
-Safe = Seif
+Takes every subcategory off the game's map. Your route stays. = Scoate toate subcategoriile de pe harta jocului. Traseul tău rămâne.
+NE = NE
+SE = SE
+Shop = Magazin
+Stone circle on Mount Kalaga. Opens after the others. = Cerc de piatră pe Mount Kalaga. Se deschide după celelalte.
+Range = Poligon
 Standout vehicle = Vehicul deosebit
 Weapon variant = Variantă de armă
 %d an hour = %d pe oră
@@ -454,9 +441,9 @@ Before = Anterior
 Delete = Șterge
 
 # Please check: nobody who speaks this language has read this translation yet.
-Everything on your lists that was marked, by the game or by you. = Tot ce a fost marcat în listele tale, de joc sau de tine.
+Everything in your subcategories that was marked, by the game or by you. = Tot ce a fost marcat în subcategoriile tale, de joc sau de tine.
 
-Find any spot by its name, or by the name of its list. = Găsește orice loc după numele lui sau al listei lui.
+Find any entry by its name, or by the name of its subcategory. = Găsește orice element după numele lui sau al subcategoriei lui.
 Not done = Nu e gata
 Nothing found. = Nu s-a găsit nimic.
 Progress = Progres
@@ -467,14 +454,13 @@ Sessions = Sesiuni
 Collected and Done = Colectate și făcute
 
 The game has not given its counts yet. This takes about a minute. = Jocul nu și-a trimis încă numerele. Durează cam un minut.
-The game's own count says that this one is done. = După numărătoarea jocului, trofeul ăsta e gata.
 The game's own percentage, then and now. = Procentul jocului, atunci și acum.
 This Session = Sesiunea asta
 Trophies = Trofee
 Type = Scrie
 Type at least two letters. = Scrie cel puțin două litere.
 Sort = Sortare
-List = Listă
+Subcategory = Subcategorie
 How long you have played in this session. = Cât ai jucat în această sesiune.
 Deck: = Pachet:
 Test file = Fișier de test
@@ -485,59 +471,56 @@ Styles = Stiluri
 NW = NV
 SW = SV
 Based on CompletionistVI =
-Based on Save Garage =
-Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM. =
-Before the mission: buy the 7th Avenue Garage in Salton and park one of Lucia's cars in it. =
-Change your shoes. =
+Based on Save Garage = Bazat pe Save Garage
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM. = Bazat pe Save Garage de NotHGM (https://github.com/NotHGM/save-garage). O versiune modificată, nu cea oficială, care nu e făcută, verificată sau susținută de NotHGM.
+Before the mission: buy the 7th Avenue Garage in Salton and park one of Lucia's cars in it. = Înainte de misiune: cumpără 7th Avenue Garage din Salton și parchează acolo una dintre mașinile Luciei.
+Change your shoes. = Schimbă-ți pantofii.
 Closest store: = Cel mai apropiat magazin:
-Coupe =
-Don't lose the police too early: that starts a cutscene, and the glitch no longer works. =
-Finish the mission. =
-Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is on the Missables page. =
-Go back to Dre'Quan and wait for the cutscene. =
-Go to Suburban. Put any glasses on and off, then change shoes and pants. =
-Go to the Eris store and buy any hat. Put it on and take it off again. =
-Go to your garage, open the trunk of your car and change into one of the saved outfits. =
-Locations =
-Make a manual save, then play Fresh Evidence as Jason, up to the escape in the speedboat. =
-Make a manual save, then start Power Play. =
-Make a manual save, then start Twin Flames as Jason. =
-Once you have the truck, drive it to a store with a dressing room, before you do anything else. =
+Coupe = Coupé
+Don't lose the police too early: that starts a cutscene, and the glitch no longer works. = Nu scăpa de poliție prea devreme: asta pornește o scenă cinematică și trucul nu mai merge.
+Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is in the Missables category. = Cadouri, pradă și recompense din misiuni. Nu e sigur că le poți obține pe toate. Ce poți rata e în categoria cu ce poți rata.
+Go back to Dre'Quan and wait for the cutscene. = Întoarce-te la Dre'Quan și așteaptă scena cinematică.
+Go to Suburban. Put any glasses on and off, then change shoes and pants. = Mergi la Suburban. Pune-ți și scoate-ți orice ochelari, apoi schimbă pantofii și pantalonii.
+Go to the Eris store and buy any hat. Put it on and take it off again. = Mergi la magazinul Eris și cumpără orice pălărie. Pune-o și scoate-o.
+Go to your garage, open the trunk of your car and change into one of the saved outfits. = Mergi la garajul tău, deschide portbagajul mașinii și îmbracă una dintre ținutele salvate.
+Locations = Locații
+Make a manual save, then play *Fresh Evidence* as Jason, up to the escape in the speedboat. = Salvează manual, apoi joacă *Fresh Evidence* cu Jason până la evadarea cu șalupa.
+Make a manual save, then start *Power Play*. = Salvează manual, apoi pornește *Power Play*.
+Make a manual save, then start *Twin Flames* as Jason. = Salvează manual, apoi pornește *Twin Flames* cu Jason.
+Once you have the truck, drive it to a store with a dressing room, before you do anything else. = Când ai camioneta, du-o la un magazin cu cabină de probă, înainte de orice altceva.
 PAGEUP =
-Piece =
-Places =
-Play as =
-Put on any glasses and take them off again. =
-Save a few outfits to the trunk of that car. =
-Save the outfit. =
-Save the outfit. The respirator is gone then, the vest and the gloves stay. =
-Say yes and drive to the hospital. =
-Switch back to Lucia, open the trunk again and put on the outfit that is not saved. =
-TBD =
-The icons did not load. Load your save again or restart the game. =
-The lists are on the map, but without their own icons. A restart of the game may help. =
-The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. =
-When you are told to steal a vehicle, don't take one on the highway. Jump off the highway: now you have to lose the police. =
-Which pages this menu has, and in what order. =
-Wide =
-You still wear the outfit. Go straight to a clothing store and save it. =
-about =
-chapter %d =
-not done =
+Piece = Piesă
+Play as = Joacă cu
+Put on any glasses and take them off again. = Pune-ți orice ochelari și scoate-i la loc.
+Save a few outfits to the trunk of that car. = Salvează câteva ținute în portbagajul acelei mașini.
+Save the outfit. = Salvează ținuta.
+Save the outfit. The respirator is gone then, the vest and the gloves stay. = Salvează ținuta. Masca de protecție dispare, vesta și mănușile rămân.
+Say yes and drive to the hospital. = Spune da și condu până la spital.
+Switch back to Lucia, open the trunk again and put on the outfit that is not saved. = Revino la Lucia, deschide din nou portbagajul și îmbracă ținuta care nu e salvată.
+The markers did not load. Load your save again or restart the game. = Marcajele nu s-au încărcat. Încarcă din nou salvarea sau repornește jocul.
+The subcategories are on the map, but without their own icons. A restart of the game may help. = Subcategoriile sunt pe hartă, dar fără pictogramele lor. O repornire a jocului poate ajuta.
+The menu and most of the data: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. = Meniul și majoritatea datelor: CompletionistVI de bigFloofster (MIT). Toți ceilalți sunt în CREDITS.md. Fără garanție; îl poți distribui sub GPL-3.0.
+When you are told to steal a vehicle, don't take one on the highway. Jump off the highway: now you have to lose the police. = Când ți se spune să furi un vehicul, nu lua unul de pe autostradă. Sari de pe autostradă: acum trebuie să scapi de poliție.
+Which categories this menu has, and in what order. = Ce categorii are acest meniu și în ce ordine.
+Wide = Lat
+You still wear the outfit. Go straight to a clothing store and save it. = Încă porți ținuta. Mergi direct la un magazin de haine și salveaz-o.
+about = circa
+chapter %d = capitolul %d
+not done = nefăcut
 not offered = nu se oferă
-Robbery =
-accessory =
-badge or sticker =
-exterior decoration =
-front bumper sirens =
-front right seat =
-interior accessories =
-interior decoration =
+Robbery = Jaf
+accessory = accesoriu
+badge or sticker = emblemă sau abțibild
+exterior decoration = decorațiune exterioară
+front bumper sirens = sirene pe bara din față
+front right seat = scaunul din dreapta față
+interior accessories = accesorii interioare
+interior decoration = decorațiune interioară
 muzzle = gura țevii
 speakers = difuzoare
-wings =
+wings = eleroane
 All off the map = Toate de pe hartă
-List all on map = Toate pe hartă
+Show all on map = Toate pe hartă
 A store leaves the map once Lucia and Jason own everything it sells. = Un magazin dispare de pe hartă când Lucia și Jason au tot ce vinde.
 They sell caps, shirts, neck gaiters, bandanas and body armor too. = Vând și șepci, tricouri, eșarfe tubulare, bandane și veste antiglonț.
 Gas stations, gyms and stands: sunglasses, and often a shirt or two of their own. = Benzinării, săli și tarabe: ochelari de soare și adesea un tricou sau două proprii.
@@ -554,8 +537,7 @@ Missing: = Lipsesc:
 It is on a store's list, but the game does not offer it. = Este pe lista unui magazin, dar jocul nu îl oferă.
 It does not count. = Nu se numără.
 The game does not offer it. = Jocul nu îl oferă.
-It may be a leftover that nobody can get. = Poate fi o rămășiță pe care nimeni nu o poate obține.
-Not enough markers: %d places in view are missing. Zoom in to see them. = Prea puține marcaje: %d locuri din imagine lipsesc. Apropie harta ca să le vezi.
+Not enough markers: %d entries in view are missing. Zoom in to see them. = Prea puține marcaje: %d elemente din imagine lipsesc. Apropie harta ca să le vezi.
 No ratings in the game = Fără valori în joc
 Weapon Stats = Datele armei
 Damage = Daune
@@ -658,9 +640,6 @@ Don't replace = Nu înlocui
 If you replace it = Dacă o înlocuiești
 
 # Please check: nobody who speaks this language has read this translation yet.
-This needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Asta are nevoie de cea mai nouă versiune a suplimentului modului. Lipsește sau e blocat, ori jocul are altă versiune.
-
-# Please check: nobody who speaks this language has read this translation yet.
 Active: up to 3,100 map markers. = Activ: până la 3.100 de marcaje pe hartă.
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -681,28 +660,19 @@ The game crashed while the higher map marker limit was in use, so it is switched
 # Please check: nobody who speaks this language has read this translation yet.
 The last start with the higher map marker limit did not get into the game, so it is switched off now. You can switch it on again in Settings. = Ultima pornire cu limita mai mare de marcaje nu a ajuns în joc, așa că acum e oprită. O poți porni din nou în Setări.
 
-# Please check: nobody who speaks this language has read this translation yet.
-Full: some places are left out = Plin: unele locuri lipsesc
-
-# Please check: nobody who speaks this language has read this translation yet.
-Map markers = Marcaje pe hartă
-
 Loading, please wait = Se încarcă, așteaptă
 
 # Please check: nobody who speaks this language has read this translation yet.
-The colour of this list's icons on the map. Collected ones stay grey. = Culoarea pictogramelor acestei liste pe hartă. Cele colectate rămân gri.
+The colour of this subcategory's icons on the map. Collected ones stay grey. = Culoarea pictogramelor acestei subcategorii pe hartă. Cele colectate rămân gri.
 
 %d m above you = %d m deasupra ta
 %d m below you = %d m sub tine
 
 # Please check: nobody who speaks this language has read this translation yet.
-Place %s of %s = Locul %s din %s
+Entry %s of %s = Elementul %s din %s
 
 # Please check: nobody who speaks this language has read this translation yet.
 Next = Următorul
-
-# Please check: nobody who speaks this language has read this translation yet.
-against the %s = față de: %s
 
 # Please check: nobody who speaks this language has read this translation yet.
 best in shops: %s = cel mai bun din magazin: %s
@@ -761,5 +731,146 @@ Can't be modified = Nu poate fi modificată
 # Please check: nobody who speaks this language has read this translation yet.
 only on this car = doar la mașina asta
 
-# Please check: nobody who speaks this language has read this translation yet.
-only on this weapon = doar la arma asta
+machines = aparate
+The map markers need the mod's add-on, and it is missing or blocked. Close the game and run install.bat again. = Marcajele hărții au nevoie de suplimentul modului, iar acesta lipsește sau e blocat. Închide jocul și rulează din nou install.bat.
+If your antivirus removed it, restore it there first. The menu and your progress work without it. = Dacă antivirusul l-a șters, restaurează-l mai întâi de acolo. Meniul și progresul tău funcționează și fără el.
+The map markers stopped working. Restart the game to bring them back. = Marcajele hărții nu mai funcționează. Repornește jocul ca să revină.
+This needs the newest version of the mod's add-on. It is missing or blocked. = Asta are nevoie de cea mai nouă versiune a suplimentului modului. Lipsește sau e blocat.
+Combined Subcategories = Subcategorii combinate
+Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so. = Ce subcategorii își combină marcajele între ele când harta e micșorată. Marcajele din aceeași subcategorie se combină mereu. Dacă nu ajung marcajele, subcategoriile înrudite se combină chiar dacă aici sunt oprite, iar fișa marcajului o spune.
+Different subcategories are combined here because the map has no room for more markers. Zoom in or show fewer subcategories to see single markers. = Subcategorii diferite sunt combinate aici pentru că pe hartă nu mai este loc de marcaje. Mărește harta sau arată mai puține subcategorii ca să vezi marcaje separate.
+Still loading: %d%%. Close the map and the rest of the markers will follow. = Încă se încarcă: %d%%. Închide harta și apar și celelalte marcaje.
+Own Colour = Culoare proprie
+Type a colour code such as #FF8800, or set each digit with up and down. = Scrie un cod de culoare precum #FF8800 sau schimbă fiecare cifră cu sus și jos.
+Some subcategories did not load and are missing on the map. Load your save again or restart the game. = Unele subcategorii nu s-au încărcat și lipsesc de pe hartă. Încarcă din nou salvarea sau repornește jocul.
+Entry = Element
+Pants, Shorts and Skirts = Pantaloni, șorturi și fuste
+Dresses and One-Pieces = Rochii și salopete
+Swimwear and Underwear = Costume de baie și lenjerie
+Hats and Helmets = Pălării și căști
+Masks and Bandanas = Măști și bandane
+Jewelry and Watches = Bijuterii și ceasuri
+Not Sold in Stores = Nu se vând în magazine
+Events & Secrets = Evenimente și secrete
+Also counts toward %s (100%%). = Contează și pentru %s (100%%).
+%d here, %d from %s and %d from %s. = %d aici, %d din %s și %d din %s.
+%d here, %d from %s. = %d aici, %d din %s.
+The game's number has drive-throughs in it: %d stick ups and %d drive-throughs. = Numărul jocului include drive-thru-uri: %d jafuri armate și %d drive-thru-uri.
+The game's trophies, and how far you are with each. = Trofeele jocului și cât de departe ești cu fiecare.
+How the mod looks, what it counts, and its keybinds. = Cum arată modul, ce numără și tastele lui.
+The game has these under Fast Food Joints, and they count toward Stick Ups too. = Jocul le are la localurile fast-food. Contează și pentru Jafuri armate.
+You need a tool that you get later. = Îți trebuie o unealtă pe care o primești mai târziu.
+Open it with a tool that you get later. = Deschide-l cu o unealtă pe care o primești mai târziu.
+Open them with a tool that you get later. = Deschide-le cu o unealtă pe care o primești mai târziu.
+Use a tool that you get later. = Folosește o unealtă pe care o primești mai târziu.
+Use a tool that you get later to find it. = Ca să-l găsești, folosește o unealtă pe care o primești mai târziu.
+Dig it up with a tool that you get later. = Dezgroapă-l cu o unealtă pe care o primești mai târziu.
+Drive the blue Banshee out through the showroom window in the south of Vice City. You need a tool that you get later. = Ieși cu Banshee-ul albastru prin vitrina showroomului din sudul orașului Vice City. Îți trebuie o unealtă pe care o primești mai târziu.
+%d safes = %d seifuri
+Cash register = Casă de marcat
+%d cash registers = %d case de marcat
+Lockbox = Casetă de bani
+%d lockboxes = %d casete de bani
+Not available yet. = Încă nu este disponibil.
+The game has one of two meteorites with the same record, but doesn't say which. = Jocul are unul dintre doi meteoriți cu aceeași înregistrare, dar nu spune care.
+You have collected this meteorite or the one about 115 m away. The game doesn't say which, so mark the right one yourself. = Ai colectat acest meteorit sau pe cel aflat la aproximativ 115 m. Jocul nu spune care, așa că marchează-l tu pe cel corect.
+Oddities, hidden references and jokes. = Ciudățenii, referințe ascunse și glume.
+Sell stolen drugs. = Vinde droguri furate.
+Sell stolen jewelry. = Vinde bijuterii furate.
+Sell stolen vehicles. = Vinde vehicule furate.
+Most of them are under water. = Cei mai mulți sunt sub apă.
+Doubloons of the N.S. del Ocio. = Dublonii de pe N.S. del Ocio.
+The codes stay hidden until you ask for them. = Codurile rămân ascunse până le ceri.
+The wrecks with the relics for Kenton's sets. = Epavele cu relicvele pentru seturile lui Kenton.
+What each cheat does and how to unlock it. = Ce face fiecare cod și cum îl deblochezi.
+Missions, vehicles, weapons and clothing that you can only get for a limited time. = Misiuni, vehicule, arme și haine pe care le poți obține doar pentru o perioadă limitată.
+The game also counts tasks without a name, such as deliveries, drug labs and meditation. This subcategory only lists the tasks with a name. = Jocul numără și sarcini fără nume, cum ar fi livrări, laboratoare de droguri și meditație. Subcategoria aceasta conține doar sarcinile cu nume.
+It may be a leftover that you can't get. = Poate fi o rămășiță pe care nu o poți obține.
+You can't collect this entry: it needs the *Ultimate Edition*, which isn't active in your game. = Nu poți colecta această intrare: necesită *Ultimate Edition*, care nu este activă în jocul tău.
+You can't collect this entry: it needs the *Vintage Vice City Pack*, which isn't active in your game. = Nu poți colecta această intrare: necesită *Vintage Vice City Pack*, care nu este activ în jocul tău.
+You can't collect this entry: it needs *GTA+*, which isn't active in your game. = Nu poți colecta această intrare: necesită *GTA+*, care nu este activ în jocul tău.
+Open the containers with a tool that you get later. = Deschide containerele cu o unealtă pe care o primești mai târziu.
+You can't do Payday Loan Jobs yet: you need the *Dye Pack Jammer*. = Nu poți face încă Jafuri la cămătari: îți trebuie *Dye Pack Jammer*.
+You can't do Payday Loan Jobs yet: you need a tool that you get later. = Nu poți face încă Jafuri la cămătari: îți trebuie o unealtă pe care o primești mai târziu.
+You can't complete Bank Jobs yet: you need the *Dye Pack Jammer*. = Nu poți finaliza încă Jafuri la bănci: îți trebuie *Dye Pack Jammer*.
+You can't complete Bank Jobs yet: you need a tool that you get later. = Nu poți finaliza încă Jafuri la bănci: îți trebuie o unealtă pe care o primești mai târziu.
+You robbed this location before, but left some of the loot. The location counts once you have taken all of it. = Ai jefuit deja această locație, dar ai lăsat o parte din pradă. Locația contează după ce iei totul.
+Tools should be marked automatically. If a tool isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Uneltele ar trebui marcate automat. Dacă o unealtă nu este marcată, marcheaz-o tu și trimite un raport (*Setări, Raportează o problemă*).
+Entries in this subcategory are marked automatically, and automated tests of the tracking were successful. If an entry isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Intrările din această subcategorie se marchează automat, iar testele automate ale urmăririi au reușit. Dacă o intrare nu este marcată, marcheaz-o tu și trimite un raport (*Setări, Raportează o problemă*).
+The mod can't read the entries of this subcategory from the game, so mark collected entries yourself. = Modul nu poate citi din joc intrările acestei subcategorii, așa că marchează tu intrările colectate.
+Story missions and optional tasks are hidden to avoid spoilers. You can turn them on in Settings. = Misiunile poveștii și sarcinile opționale sunt ascunse pentru a evita spoilerele. Le poți porni din setări.
+For Jason alone, so it counts once. = Doar pentru Jason, deci contează o dată.
+Easiest to grab when the story takes you there. = Cel mai ușor de luat când te duce povestea acolo.
+Unique shotgun, in the open trunk of a police car. Surrender to the Capri police in the town center with 1 or 2 stars, then break out. = Pușcă unică, în portbagajul deschis al unei mașini de poliție. Predă-te poliției din Capri în centrul orașului cu 1 sau 2 stele, apoi evadează.
+The game doesn't say which of these you have already taken. = Jocul nu spune pe care dintre ele le-ai luat deja.
+Study, hunt or photograph an animal to discover it. To study an animal, look at it through a sniper scope. = Studiază, vânează sau fotografiază un animal ca să-l descoperi. Ca să-l studiezi, privește-l printr-o lunetă.
+Gang = Bandă
+No description available. = Nicio descriere disponibilă.
+Scroll details = Derulează detaliile
+High = Înalt
+Low = Jos
+No picture in the game = Fără imagine în joc
+Unique parts = Piese unice
+1 location = 1 locație
+Set: %s = Set: %s
+higher = mai sus
+lower = mai jos
+Remove the circle = Elimină cercul
+Clothes are tracked from chapter 2 on. = Hainele sunt urmărite din capitolul 2.
+Mark as visited? = Marchezi ca fiind vizitat?
+Mark as not visited? = Marchezi ca nevizitat?
+Mark as visited = Marchează ca fiind vizitat
+Mark as not visited = Marchează ca nevizitat
+Press again: yes, I visited it = Apasă din nou: da, l-am vizitat
+Not visited = Nevizitat
+Visited = Vizitat
+visited = vizitat
+All visited. = Totul a fost vizitat.
+%d of %d visited. The visited ones are grey. = %d din %d vizitate. Cele vizitate sunt gri.
+%d of %d visited. The visited ones are small and faded. = %d din %d vizitate. Cele vizitate sunt mici și șterse.
+Group, %d of %d visited = Grup, %d din %d vizitate
+Mark as found? = Marchezi ca fiind găsit?
+Mark as not found? = Marchezi ca negăsit?
+Mark as found = Marchează ca fiind găsit
+Mark as not found = Marchează ca negăsit
+Press again: yes, I found it = Apasă din nou: da, l-am găsit
+Not found = Negăsit
+found = găsit
+All found. = Totul a fost găsit.
+%d of %d found. The found ones are grey. = %d din %d găsite. Cele găsite sunt gri.
+%d of %d found. The found ones are small and faded. = %d din %d găsite. Cele găsite sunt mici și șterse.
+Group, %d of %d found = Grup, %d din %d găsite
+Removed when you close the map = Se elimină când închizi harta
+Warning closed = Avertisment închis
+%d of %d, changes every %d seconds = %d din %d, se schimbă la fiecare %d secunde
+Also closing: = Se închid și:
+Open in the menu = Deschide în meniu
+What do you want to track? = Ce vrei să urmărești?
+Nothing changes unless you change it here. = Nu se schimbă nimic dacă nu schimbi aici.
+Helpers that are off at first = Ajutoare oprite la început
+Preset = Presetare
+Selected = Selectat
+Off by default = Oprit implicit
+Preview = Previzualizare
+Off at first. Turn the subcategory on here, or all of them with "Show all on map". = Oprită la început. Pornește subcategoria aici sau pe toate cu "Toate pe hartă".
+Hold: close the warning = Ține apăsat: închide avertismentul
+A starting point. You can adjust the tracked subcategories in the menu later. = Un punct de plecare. Poți ajusta mai târziu în meniu subcategoriile urmărite.
+Nothing changes unless you pick one. It also changes which subcategories are on the map. = Nu se schimbă nimic dacă nu alegi una. Schimbă și ce subcategorii sunt pe hartă.
+New since your last version = Nou de la ultima ta versiune
+Select = Alege
+It needs a code. = Are nevoie de un cod.
+Press %s now to see it in the menu. = Apasă acum %s ca să-l vezi în meniu.
+Code = Cod
+Back to %s = Înapoi la %s
+Back to = Înapoi la
+Back to entries = Înapoi la elemente
+Go to entry = Mergi la element
+Animals that live here = Animale care trăiesc aici
+Restore Last Selection = Restaurează ultima selecție
+Puts the subcategories back on the map that "Clear the Map" or "All off the map" took off last. What is on the map now stays. = Pune înapoi pe hartă subcategoriile scoase ultima dată de "Golește harta" sau "Toate de pe hartă". Ce e acum pe hartă rămâne.
+%d ft above you = %d ft deasupra ta
+%d ft below you = %d ft sub tine
+The game says that this one is done. = Jocul spune că acesta e făcut.
+Hunting areas should be marked automatically once you have discovered them. If one isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Zonele de vânătoare ar trebui marcate automat după ce le descoperi. Dacă una nu e marcată, marcheaz-o tu și trimite un raport (*Setări, Raportează o problemă*).
+A safe is marked here that the game has not counted for the operation yet. = Aici e marcat un seif pe care jocul nu l-a numărat încă pentru operațiune.
+Sort: %s = Sortare: %s

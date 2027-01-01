@@ -20,6 +20,8 @@ for f in sorted(there.glob('names_*.tsv')):
         assert ' ' not in r['entry'] and (r['entry'] not in seen or r['kind'] == 'drug'), (f, r)   # a gang's place that is a drug site too
         seen.setdefault(r['entry'], code)
 assert not own, own
+says = [l.split() for l in (there / 'official.txt').read_text(encoding='utf-8').splitlines()]; assert len(dict(says)) == len(says)
+(root / 'scripts/lib/leonidacollectibles_official.luau').write_text('-- Entries with a description of the game: c - the first part of our clue is it, n - the note is it. All other clues and notes are hints. Made by tools/build_labels.py.\nreturn { text = "\\n' + ''.join(f'{i} {h}\\n' for i, h in says) + '" }\n', encoding='utf-8', newline='\n')
 told = {r['entry']: r['label'] + dict(clue='', challenge='c', note='n', mission='m').get(r['place'], 'cn') for r in read('descriptions.tsv')}; assert all(re.fullmatch('[0-9a-f]{8}[cnm]*', x) for x in told.values())
 t = '-- The game\'s labels for the names of entries: see leonidacollectibles_names. Made by tools/build_labels.py.\nreturn [==[\n' + ''.join(f'{i} {h}\n' for i, h in seen.items()) + ''.join(f'>{i} {h}\n' for i, h in told.items()) + ']==]\n'
 assert len(t) < 220 * 1024, len(t); (root / 'scripts/lib/leonidacollectibles_labels.luau').write_text(t, encoding='utf-8', newline='\n')

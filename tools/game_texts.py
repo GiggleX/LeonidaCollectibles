@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 KINDS = {'vehicles': 'vehicle standout wyman', 'weapons': 'weapon variant', 'animals and fish': 'animal fish fishing deck', 'trading cards': 'card',
          'stores, banks and pawn shops': 'stickup drivethru smash bank vault payday', 'properties': 'garage', 'watches and books': 'watch book',
          'races and race challenges': 'race trial', 'challenges': 'challenge', 'video games': 'videogame', 'murals and playlists': 'mural playlist',
-         'places of activities': 'range drone pool golf gym dive', 'labs, gang places and meditation spots': 'drug gang sit'}
+         'places of activities': 'range drone pool golf gym dive', 'labs, gang places and meditation spots': 'gang sit',
+         'map regions, hunting areas and golf courses': 'region hunting golfcourse', 'cheats': 'cheat', 'clothing': 'unique', 'shops and services': 'salon food store fuel money leisure'}
 KIND = {k: n for n, v in KINDS.items() for k in v.split()}
 SMALL = {'of', 'the', 'and', 'a', 'in', 'on', 'at', 'for', 'de', 'del', 'la', 'to', 'y'}
 def only_names(s):   # nothing but capitals: a name, or several
@@ -32,7 +33,7 @@ def find(T, small, lists, cards, where):
     i = small['linked']; put('watches and books', [s for s in strings(i) if re.match(r"(B&G|Crowex|Novak|Kronos|Gaulle)\b.*", s)])
     for f in ('activities', 'lists', 'extra'): put('sets and series', [T.un(m[1]) for m in re.finditer(r'\bset = "((?:[^"\\]|\\.)*)"', small[f])])
     put('sets and series', re.findall(r'\{ name = "([^"]+)", total', small['proof']))
-    notes = [s for f in ('data', 'extra', 'activities', 'more', 'animals', 'lists', 'added') for s in strings(small[f])]
+    notes = [s for f in ('data', 'extra', 'activities', 'more', 'animals', 'lists', 'finds', 'finds2', 'finds3', 'services', 'added') for s in strings(small[f])]
     put('sets and series', [s for s in notes if re.match(r'(Set|Deck): ', s)])
     put('descriptions of gang places, banks and shops', [s for s in [*notes, *cards, *(t for f in small.values() for t in strings(f))] if len(s) > 30 and re.search(r'Take value: |Key valuables: ', s)])
     put('challenges of the stunt jumps', [s for s in notes if s.startswith('Challenge: ')])
@@ -43,7 +44,7 @@ def find(T, small, lists, cards, where):
         if kind in ('standout', 'dive'): put('descriptions of standout vehicles and treasures', [s, *(b for b in re.split(r'; |(?<=\.) ', s) if len(b) > 12)])
         if s.startswith('Challenge: '): put('challenges of the stunt jumps', [s])
         if kind in ('gang', 'bank', 'smash', 'stickup', 'payday', 'vault', 'drivethru'): put('descriptions of gang places, banks and shops', [s, *s.split('; '), *re.split(r'; |(?<=\.) ', s)])
-    for s in ('The coins are on the Nature & Sea page.', 'Unnamed utility vehicle', 'In a safe.', 'Route 1', 'Route 2', 'Unnamed Race'): out.pop(s, None)   # our own words among them
+    for s in ('The coins are in the Nature & Sea category.', 'Unnamed utility vehicle', 'In a safe.', 'Route 1', 'Route 2', 'Unnamed Race', 'ATM', 'Electric Vehicle Charger', 'Car rental'): out.pop(s, None)   # our own words among them
     put('places', [s for f in small.values() for s in strings(f) if re.fullmatch(r'Location: [^.]+', s)] + [s for s in cards if re.fullmatch(r'Location: [^.]+', s)])
     for l in (ROOT / 'tools/not_ours.txt').read_text(encoding='utf-8').split('\n'):
         if l.startswith('## '): what = l[3:].strip()

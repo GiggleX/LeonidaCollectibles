@@ -7,31 +7,32 @@ local listen = require("leonidacollectibles_listen")
 local binds = { live = {}, listen = listen, rows = {
     { name = "Open and close the menu", head = 1, file = "open_menu", key = "key", pad = "pad" },
     { name = "Go to the nearest one", head = 2, file = "nearest", key = "near_key", pad = "near_pad" },
-    { name = "Hover cards on and off", head = 3, note = "Controller: with the map closed", file = "cards", key = "hover_key", pad = "hover_pad", key_at = "map" },
-    { name = "Mark what the card shows", head = 3, note = "Controller: hold for the cards", file = "tick", key = "mark_key", pad = "map_pad", at = "map" },
-    { name = "Collectibles on and off", head = 3, file = "collectibles", key = "icons_key", pad = "icons_pad", at = "map" },
-    { name = "Next place on a shared marker", head = 3, note = "Controller: a short press", file = "next_shared", key = "flip_key", pad = "flip_pad", at = "map", short = true },
-    { name = "Nearest", head = 4, file = "menu_nearest", key = "extra_key", pad = "extra_pad", at = "menu" },
-    { name = "Mark as collected", head = 4, note = "On the lists: start a tour", file = "menu_mark", key = "alt_key", pad = "alt_pad", at = "menu" },
-    { name = "List on map", head = 4, file = "menu_list_on_map", key = "map_key", pad = "map_list_pad", at = "menu" },
+    { name = "Marker cards on and off", head = 3, note = "Controller: with the map closed", file = "cards", key = "hover_key", pad = "hover_pad", key_at = "map" },
+    { name = "Mark what the card shows", head = 3, note = "Controller: hold for the marker cards", file = "tick", key = "mark_key", pad = "map_pad", at = "map" },
+    { name = "Markers on and off", head = 3, file = "collectibles", key = "icons_key", pad = "icons_pad", at = "map" },
+    { name = "Next entry on a combined marker", head = 3, note = "Controller: a short press", file = "next_shared", key = "flip_key", pad = "flip_pad", at = "map", short = true },
+    { name = "Show the code on the card", head = 3, note = "Controller: a short press", file = "card_code", key = "card_code_key", pad = "card_code_pad", at = "map", short = true },
+    { name = "Nearest", head = 4, file = "menu_nearest", key = "extra_key", pad = "extra_pad", at = "menu", share = "code" },
+    { name = "Sort entries", head = 4, file = "menu_sort", key = "sort_key", pad = "sort_pad", at = "menu" },
+    { name = "Mark as collected", head = 4, note = "On subcategories: start a tour", file = "menu_mark", key = "alt_key", pad = "alt_pad", at = "menu" },
+    { name = "Show on map", head = 4, file = "menu_list_on_map", key = "map_key", pad = "map_list_pad", at = "menu" },
     { name = "To collect / Collected / All", head = 4, file = "menu_filter", key = "show_key", pad = "show_pad", at = "menu" },
-    { name = "By set, categories and sorting", head = 4, file = "menu_sets", key = "sets_key", pad = "sets_pad", at = "menu", share = true },
-    { name = "Next place", head = 4, file = "menu_next_place", key = "next_key", pad = "next_pad", at = "menu", share = true },
-    { name = "Reveal a mission", head = 4, file = "menu_reveal", key = "reveal_key", pad = "reveal_pad", at = "menu", share = true },
-    { name = "Show the code", head = 4, file = "menu_code", key = "code_key", pad = "code_pad", at = "menu" },
-    { name = "Copy the guide's link", head = 4, note = "Needs the mod's add-on", file = "menu_copy", key = "copy_key", pad = "copy_pad", at = "menu", share = true },
+    { name = "Groups on and off", head = 4, file = "menu_sets", key = "sets_key", pad = "sets_pad", at = "menu", share = "sets" },
+    { name = "Reveal a mission", head = 4, file = "menu_reveal", key = "reveal_key", pad = "reveal_pad", at = "menu", share = "sets" },
+    { name = "Show the code", head = 4, file = "menu_code", key = "code_key", pad = "code_pad", at = "menu", share = "code" },
+    { name = "Copy the guide's link", head = 4, note = "Needs the mod's add-on", file = "menu_copy", key = "copy_key", pad = "copy_pad", at = "menu", share = "sets" },
     { name = "Category to the left", head = 4, note = "Controller: always LB", file = "menu_left", key = "left_key", at = "menu" },
     { name = "Category to the right", head = 4, note = "Controller: always RB", file = "menu_right", key = "right_key", at = "menu" },
     { name = "Teleport to what the card shows", head = 3, note = "Controller: hold it. It asks once more", file = "teleport", key = "tele_key", pad = "tele_pad", at = "map", long = true },
     { name = "Teleport", head = 4, file = "menu_teleport", key = "teleport_key", pad = "teleport_pad", at = "menu" }, -- the last two: only there while it is on
 } }
 -- What the menu calls these actions, and their settings.
-binds.menu = { extra = { "extra_key", "extra_pad" }, alt = { "alt_key", "alt_pad" }, map = { "map_key", "map_list_pad" }, show = { "show_key", "show_pad" },
-    sets = { "sets_key", "sets_pad" }, next = { "next_key", "next_pad" }, reveal = { "reveal_key", "reveal_pad" }, code = { "code_key", "code_pad" }, copy = { "copy_key", "copy_pad" },
+binds.menu = { extra = { "extra_key", "extra_pad" }, sort = { "sort_key", "sort_pad" }, alt = { "alt_key", "alt_pad" }, map = { "map_key", "map_list_pad" }, show = { "show_key", "show_pad" },
+    sets = { "sets_key", "sets_pad" }, reveal = { "reveal_key", "reveal_pad" }, code = { "code_key", "code_pad" }, copy = { "copy_key", "copy_pad" },
     teleport = { "teleport_key", "teleport_pad" }, tab_left = { "left_key" }, tab_right = { "right_key" } }
 -- The settings of the keys in the menu, behind the others of the keybinds: name, key and button at the start.
-local KEYS = { extra = { "Nearest", "F", "Y" }, alt = { "Mark as collected", "SPACE", "X" }, map = { "List on map", "M", "LT" }, show = { "To collect / Collected / All", "V", "View" },
-    sets = { "By set, categories and sorting", "G", "RS" }, next = { "Next place", "N", "RS" }, reveal = { "Reveal a mission", "R", "RS" }, code = { "Show the code", "C", "LS" }, copy = { "Copy the guide's link", "L", "RS" },
+local KEYS = { extra = { "Nearest", "F", "LS" }, sort = { "Sort entries", "Y", "Y" }, alt = { "Mark as collected", "SPACE", "X" }, map = { "Show on map", "M", "LT" }, show = { "To collect / Collected / All", "V", "View" },
+    sets = { "Groups on and off", "G", "RS" }, reveal = { "Reveal a mission", "R", "RS" }, code = { "Show the code", "C", "LS" }, copy = { "Copy the guide's link", "L", "RS" },
     teleport = { "Teleport", "T", "RT" }, tab_left = { "Category to the left", "Q" }, tab_right = { "Category to the right", "E" } }
 local function choices(all)
     local out = {}
@@ -46,8 +47,8 @@ function binds.add(list)
     for i, s in ipairs(list) do
         at = s.id == "icons_pad" and i or at
     end
-    local keys, buttons = choices("F SPACE G M V N R C T X Z B K L Q E"), choices("X Y LT RT View LS RS")
-    for _, action in ipairs({ "extra", "alt", "map", "show", "sets", "next", "reveal", "code", "copy", "tab_left", "tab_right", "teleport" }) do
+    local keys, buttons = choices("F SPACE G M V N R C T X Z B K L Q E Y"), choices("X Y LT RT View LS RS")
+    for _, action in ipairs({ "extra", "sort", "alt", "map", "show", "sets", "reveal", "code", "copy", "tab_left", "tab_right", "teleport" }) do
         local k, ids = KEYS[action], binds.menu[action]
         local spoils = action == "teleport" or nil
         table.insert(list, at + 1, { id = ids[1], name = k[1], start = k[2], hint = "The key for this in the menu.", choices = keys, spoils = spoils })
@@ -57,11 +58,15 @@ function binds.add(list)
             at = at + 1
         end
     end
-    local flip = "On the open map: when the marker under the cursor stands for several places, its card goes on to the next one."
-    table.insert(list, at + 1, { id = "flip_key", name = "Next Place on the Map: Key", start = "N", hint = flip, choices = keys })
-    table.insert(list, at + 2, { id = "flip_pad", name = "Next Place on the Map: Controller", start = "X", hint = flip, choices = choices("X Y View LS RS") })
+    local flip = "On the map: when the marker under the cursor is a combined marker, its card goes on to the next entry."
+    table.insert(list, at + 1, { id = "flip_key", name = "Next Entry on the Map: Key", start = "N", hint = flip, choices = keys })
+    table.insert(list, at + 2, { id = "flip_pad", name = "Next Entry on the Map: Controller", start = "X", hint = flip, choices = choices("X Y View LS RS") })
     at = at + 2
-    local hint = "On the open map: takes you to what the card shows, once you close the map. It asks once more. On the controller, hold the button."
+    local code = "On the map: shows the code of a safe on its marker card, and hides it again."
+    table.insert(list, at + 1, { id = "card_code_key", name = "Show the Code on the Map: Key", start = "C", hint = code, choices = keys })
+    table.insert(list, at + 2, { id = "card_code_pad", name = "Show the Code on the Map: Controller", start = "LS", hint = code, choices = choices("X Y View LS RS") })
+    at = at + 2
+    local hint = "On the map: takes you to what the card shows, once you close the map. It asks once more. On the controller, hold the button."
     table.insert(list, at + 1, { id = "tele_key", name = "Teleport on the Map: Key", start = "T", hint = hint, choices = keys, spoils = true })
     table.insert(list, at + 2, { id = "tele_pad", name = "Teleport on the Map: Controller", start = "X", hint = hint, choices = buttons, spoils = true })
 end
@@ -85,7 +90,7 @@ end
 local function clash(one, other, col)
     local a, b = col == "key" and one.key_at or one.at, col == "key" and other.key_at or other.at
     if a == b then
-        return not (col == "pad" and one.share and other.share) -- never of use at the same time
+        return not (col == "pad" and one.share ~= nil and one.share == other.share) -- never of use at the same time: an entry with a code has no Nearest then
     end
     return col == "key" and (a == nil or b == nil) -- a key that opens the menu works everywhere
 end
@@ -168,6 +173,30 @@ function binds.make_room()
         end
     end
     set.flip_pad = s.start
+end
+-- Settings from before the button for sorting: it is Y now, where Nearest was. Nearest goes to LS or a free one, and what the player has put on Y stays there.
+function binds.make_sort(own)
+    local function free(id, value)
+        for n = 1, #binds.rows - (own.teleport == true and 0 or 1) do
+            local row = binds.rows[n]
+            local col = where[id][2]
+            if row.at == "menu" and row[col] ~= id and own[row[col]] == value and not (col == "pad" and row.share ~= nil and row.share == binds.rows[where[id][1]].share) then
+                return false
+            end
+        end
+        return true
+    end
+    if own.extra_pad == "Y" then
+        own.extra_pad = "off"
+        for _, name in ipairs({ "LS", "RS", "View", "X", "LT" }) do
+            if own.extra_pad == "off" and free("extra_pad", name) then
+                own.extra_pad = name
+            end
+        end
+    end
+    for id, start in pairs({ sort_key = "Y", sort_pad = "Y" }) do
+        own[id] = free(id, start) and start or "off"
+    end
 end
 -- with: set, settings (the list of all), change (a setting, by)
 function binds.use(with)

@@ -1,5 +1,5 @@
 name: Report a problem
-description: Something does not work, is tracked incorrectly or is shown in the wrong place.
+description: Something does not work, is tracked incorrectly or is shown at the wrong location.
 labels: [bug]
 body:
   - type: markdown
@@ -14,7 +14,7 @@ body:
       label: What is the problem about?
       options:
         - The mod or its menu does not start
-        - Menu, map icons or map cards
+        - Menu, markers or marker cards
         - An entry is not marked, or marked by mistake
         - A location, clue or other information is wrong
         - Mouse, keyboard or controller
@@ -27,7 +27,7 @@ body:
     id: what
     attributes:
       label: What happens?
-      description: Describe what you did, what happened and what you expected. For a wrong entry, name the list and the entry.
+      description: Describe what you did, what happened and what you expected. For a wrong entry, name the subcategory and the entry.
     validations:
       required: true
   - type: dropdown
@@ -39,7 +39,6 @@ body:
         - Vodka-continued
         - Tequila Native
         - Darner
-        - PengVIn on Linux (experimental)
         - Another one (please name it in the description above)
     validations:
       required: true
@@ -48,7 +47,7 @@ body:
     attributes:
       label: Version of Leonida Collectibles
       description: In the menu, see Settings > Help & About > Menu Guide. If the menu does not open, enter the version you downloaded.
-      placeholder: 1.4.0
+      placeholder: 1.5.0
     validations:
       required: true
   - type: input
@@ -66,8 +65,6 @@ body:
         3. Add the zip file here.
 
         The zip file can contain your newest savegame, `vise.log` (messages of VISE and all your mods, with mod names and folders), `leonidacollectibles.json` (your marks, settings, owned clothing and the times of your last sessions) and your keybind file. `report.bat` lets you choose which of them to include. In version 1.4.0 and newer, you type the numbers of the files you want. In older versions, you type the numbers of the files to leave out. Anyone who downloads your savegame can probably continue playing from it. Your Windows user name and the name of your PC are removed from the text files. See [Contents of a problem report](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/privacy.md#contents-of-a-problem-report).
-
-        On Linux, `report.bat` does not run. Add `vise.log` instead, and remove your user name from it first. See [Linux: Feedback](https://github.com/GiggleX/LeonidaCollectibles/blob/main/docs/linux.md#feedback).
 
         If `report.bat` does not work or you do not want to share these files, add a screenshot of the problem instead.
     validations:

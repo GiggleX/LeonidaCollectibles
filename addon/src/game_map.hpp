@@ -16,9 +16,11 @@ constexpr unsigned char kCodeIs[8] = {0x56, 0x48, 0x83, 0xEC, 0x30, 0x48, 0x89, 
 // 1 done, 0 the memory is gone. ReadProcessMemory would do as well, but takes 100 times as long under Wine.
 extern "C" int leonida_copy(void* to, const void* from, std::size_t size);
 extern "C" char leonida_copy_at, leonida_copy_gone;
+#ifdef __GNUC__ // otherwise tests/msvc.asm
 __asm__(".text\n.globl leonida_copy\nleonida_copy:\n  push %rdi\n  push %rsi\n  mov %rcx, %rdi\n  mov %rdx, %rsi\n  mov %r8, %rcx\n"
         ".globl leonida_copy_at\nleonida_copy_at:\n  rep movsb\n  mov $1, %eax\n  pop %rsi\n  pop %rdi\n  ret\n"
         ".globl leonida_copy_gone\nleonida_copy_gone:\n  xor %eax, %eax\n  pop %rsi\n  pop %rdi\n  ret\n");
+#endif
 
 inline bool copy(std::uint64_t at, void* out, std::size_t size) noexcept
 {
@@ -36,11 +38,13 @@ template <class T> T part(const void* from, std::size_t at) noexcept
 extern "C" int leonida_swap8(volatile std::uint64_t* at, std::uint64_t from, std::uint64_t to);
 extern "C" int leonida_swap4(volatile std::uint32_t* at, std::uint32_t from, std::uint32_t to);
 extern "C" char leonida_swap8_at, leonida_swap4_at, leonida_swap_gone;
+#ifdef __GNUC__
 __asm__(".text\n.globl leonida_swap8\nleonida_swap8:\n  mov %rdx, %rax\n.globl leonida_swap8_at\nleonida_swap8_at:\n"
         "  lock cmpxchgq %r8, (%rcx)\n  sete %al\n  movzbl %al, %eax\n  ret\n"
         ".globl leonida_swap4\nleonida_swap4:\n  mov %edx, %eax\n.globl leonida_swap4_at\nleonida_swap4_at:\n"
         "  lock cmpxchgl %r8d, (%rcx)\n  sete %al\n  movzbl %al, %eax\n  ret\n"
         ".globl leonida_swap_gone\nleonida_swap_gone:\n  mov $2, %eax\n  ret\n");
+#endif
 inline LONG CALLBACK on_fault(EXCEPTION_POINTERS* e) noexcept
 {
     if (e->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION)
@@ -89,6 +93,14 @@ inline std::uint32_t selected(std::uint64_t base) noexcept
     std::uint64_t at = 0;
     std::uint32_t id = 0;
     return read(base + kSelected, at) && read(at + 0x650, id) ? id : 0;
+}
+
+// The one the picture stays on while it zooms: mostly the same, but it can come earlier and go later. Seen in the game.
+inline std::uint32_t anchor(std::uint64_t base) noexcept
+{
+    std::uint64_t map = 0;
+    std::uint32_t id = 0;
+    return read(base + kMapManager, map) && read(map + 0x4BC, id) ? id : 0;
 }
 
 // The camera of the open map. The same way as leonidacollectibles_mapview.luau.
@@ -188,6 +200,8 @@ inline Spot spot(const pins::Place& p) noexcept
 struct Marker {
     std::uint32_t id = 0, style = 0;
     Spot home, now, before; // where it was when the map opened, where it is, and where it was before that
+    bool fresh = false;     // it has another look that the game has not drawn yet
+    bool late = false;      // the game brings its copy of the place up to date itself, and draws the marker anew then
 };
 
 // The marker's record and where its position is, when it still is the script's own point. Null, or why not.
@@ -226,6 +240,20 @@ inline const char* take(std::uint64_t base, Marker& m) noexcept
     if (!(std::fabs(x[0]) < 40000 && std::fabs(x[1]) < 40000))
         return "a marker is nowhere";
     m.home = m.now = m.before = a;
+    m.late = m.fresh = false;
+    return nullptr;
+}
+
+// The game draws a marker with its new colour once its place and the game's copy of that differ: seen in the game. So they have to.
+inline const char* renew(std::uint64_t base, Marker& m) noexcept
+{
+    std::uint64_t record = 0, place = 0, xy = 0;
+    if (const char* why = find(base, m, record, place))
+        return why;
+    m.late = true;
+    m.fresh = false;
+    if (read(record + 0xD0, xy) && xy == m.now.xy)
+        (void)leonida_swap8(reinterpret_cast<volatile std::uint64_t*>(record + 0xD0), xy, xy ^ 1);
     return nullptr;
 }
 
@@ -242,7 +270,9 @@ inline const char* move(std::uint64_t base, Marker& m, const Spot& to) noexcept
         return "a marker can't be read";
     if (is != m.now)
         return "something else moved a marker";
-    if ((copy.xy != m.now.xy && copy.xy != m.before.xy) || (copy.z != m.now.z && copy.z != m.before.z))
+    if (copy == m.now)
+        m.late = false;
+    if (!m.late && ((copy.xy != m.now.xy && copy.xy != m.before.xy) || (copy.z != m.now.z && copy.z != m.before.z)))
         return "the map has another place for a marker";
     const Spot from = m.now;
     if (is.z != to.z) {
@@ -257,6 +287,8 @@ inline const char* move(std::uint64_t base, Marker& m, const Spot& to) noexcept
         m.before.xy = from.xy;
         m.now.xy = to.xy;
     }
+    if (m.late || m.fresh)
+        return renew(base, m);
     // The game brings its copy up to date by itself. This only saves the wait, so a miss is no trouble.
     if (!find(base, m, record, place)) {
         if (copy.z != to.z)
@@ -264,6 +296,40 @@ inline const char* move(std::uint64_t base, Marker& m, const Spot& to) noexcept
         if (copy.xy != to.xy)
             (void)leonida_swap8(reinterpret_cast<volatile std::uint64_t*>(record + 0xD0), copy.xy, to.xy);
     }
+    return nullptr;
+}
+
+// What a marker looks like: its style, its picture with the number of that, the colour of its plate, and one more number that goes with the style.
+struct Look {
+    std::uint64_t picture = 0;
+    std::uint32_t style = 0, key = 0, colour = 0, other = 0;
+    bool operator==(const Look&) const = default;
+};
+inline bool looks(std::uint64_t record, Look& l) noexcept
+{
+    return read(record + 0x88, l.style) && read(record + 0xE0, l.picture) && read(record + 0xF4, l.colour) && read(record + 0x100, l.key) && read(record + 0x110, l.other);
+}
+// Null, or why not: then it looks as before. The map draws the marker anew when the picture's number is another one, so that has to come
+// last: seen in the game, the other way round it sometimes kept the old picture. With another style, move() or renew() has to follow.
+inline const char* wear(std::uint64_t base, Marker& m, const Look& to) noexcept
+{
+    std::uint64_t record = 0, place = 0;
+    Look is;
+    if (const char* why = find(base, m, record, place))
+        return why;
+    if (!looks(record, is))
+        return "a marker's look can't be read";
+    const auto four = [&](int at, std::uint32_t from, std::uint32_t now) { return from == now || leonida_swap4(reinterpret_cast<volatile std::uint32_t*>(record + at), from, now) == 1; };
+    const auto all = [&](const Look& from, const Look& now) {
+        return four(0x88, from.style, now.style) & (from.picture == now.picture || leonida_swap8(reinterpret_cast<volatile std::uint64_t*>(record + 0xE0), from.picture, now.picture) == 1) &
+               four(0xF4, from.colour, now.colour) & four(0x110, from.other, now.other) & four(0x100, from.key, now.key);
+    };
+    if (!all(is, to)) {
+        (void)all(to, is);
+        return "a marker's look changed just now";
+    }
+    m.fresh |= is != to; // a picture alone too: the game may be reading the marker right now and keep half of each look
+    m.style = to.style;
     return nullptr;
 }
 

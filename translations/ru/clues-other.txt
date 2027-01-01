@@ -5,17 +5,14 @@
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 # The English texts: Open GTA 6 Map by fbritoferreira, CC BY 4.0. A translation keeps this credit.
 
+Ultimate Edition = Ultimate Edition
 tables = таблицы
-Gang = Банда
 Challenge: = Задача:
-High = Высокий
 Independent = Независимый
 Location = Местоположение
-Low = Низкий
-Medium = Средний
 Other Criminals = Другие преступники
 Other Criminals. A safe at the back holds cash and completes the hideout = Другие преступники. В сейфе в задней части помещения хранятся наличные деньги, что делает это укрытие полностью укомплектованным
-Ultimate Edition only. = Только в версии Ultimate Edition.
+*Ultimate Edition* only. = Только в версии *Ultimate Edition*.
 
 # Please check: nobody who speaks this language has read this translation yet.
 barrel = ствол
@@ -61,8 +58,6 @@ The final meditation, in the stone circle at the summit of Mount Kalaga. It only
 
 # Please check: the English text was reworded after this was translated.
 Near the summit of Mount Kalaga. = Недалеко от вершины горы Калага
-
-A member reports the mini golf is abandoned and the club is gone after finishing the story. = Один из членов клуба сообщает, что поле для мини-гольфа заброшено, а сам клуб прекратил существование после завершения этой истории.
 
 # Please check: the English text was reworded after this was translated.
 On the side of the diner. = Найдено на стене закусочной
@@ -211,7 +206,6 @@ In the small office in the north-east corner. = В небольшом кабин
 The code is marked on the wall of a side room. = Код нанесен на стену боковой комнаты.
 The code is on a sticky note on the fridge. = Код написан на стикере, приклеенном к холодильнику.
 Two safes here, in different rooms or on different floors. The other needs no code. = Здесь два сейфа: в разных комнатах или на разных этажах. Для второго код не требуется.
-Safe inside the Fleeca bank. = В безопасности в банке «Флика».
 The safe code is in the highlighted numbers over the computers. = Код сейфа указан цифрами, выделенными подсветкой над компьютерами.
 A safe with $9,000 in it. = Сейф, в котором лежало 9 000 долларов.
 In the upstairs office of the warehouse. = В кабинете на верхнем этаже склада.
@@ -281,7 +275,6 @@ There are two safes inside the building. = В здании находятся д
 Four safes here, in different rooms or on different floors. They need a code that is set in the game: look for it nearby, on a note, a computer or a person. = Здесь четыре сейфа: в разных комнатах или на разных этажах. Для их открытия нужен код, заданный в игре: ищите его поблизости — на записке, на компьютере или у кого-нибудь из персонажей.
 In the back room. The code is on a paper in the desk, also in the back room. = В задней комнате. Код написан на листе бумаги, который лежит в столе, тоже в задней комнате.
 In the house: a bit of cash and a gun. = В доме: немного наличных и пистолет.
-In the house, next to the bedroom. = В доме, рядом со спальней.
 
 # Please check: the English text was reworded after this was translated.
 In the bedroom, with a little cash. = Пару баксов в сейфе в спальне
@@ -303,52 +296,51 @@ On the cabinet in the bank's office. No code needed. = На шкафу в офи
 Small safe with jewelry on the first floor. = Небольшой сейф с драгоценностями на первом этаже.
 Small safe with jewelry in the garage. = Небольшой сейф с драгоценностями в гараже.
 The code is on a sticky note on the second table as you walk in. = Код написан на стикере, который прикреплён к второму столику сразу у входа.
-Open them with the Cut-Off Tool. One is blocked with wood: drive into it to get access. = Откройте их с помощью инструмента для отрезания. Один из них заблокирован куском дерева: пробейте его, чтобы получить доступ.
+Open them with the *Cut-Off Tool*. One is blocked with wood: drive into it to get access. = Откройте их инструментом *Cut-Off Tool*. Один завален деревом: въедьте в него, чтобы получить доступ.
 
 # Please check: the English text was reworded after this was translated.
 A freight container with a vehicle inside. = Грузовой контейнер с автомобилем внутри.
 
-In the yard behind the tractors, next to the red shed. Open it with the Cut-Off Tool. = Во дворе за тракторами, рядом с красным сараем. Откройте его с помощью инструмента для отрезания.
-Open it with the Cut-Off Tool. A container full of guns on the island. = Откройте его с помощью инструмента «Отсечение». На острове находится контейнер, заполненный оружием.
+In the yard behind the tractors, next to the red shed. Open it with the *Cut-Off Tool*. = Во дворе за тракторами, рядом с красным сараем. Откройте инструментом *Cut-Off Tool*.
+Open it with the *Cut-Off Tool*. A container full of guns on the island. = Откройте инструментом *Cut-Off Tool*. Контейнер на острове, полный оружия.
 Hidden behind some large bales: move them with a vehicle. = Спрятано за несколькими большими тюками: отодвиньте их с помощью транспортного средства.
 
 # Please check: the English text was reworded after this was translated.
-A SCOOP container. Open it with the Cut-Off Tool, which you get in chapter 3. = Контейнер «Scoop Shipping» — требуется режущий инструмент из главы 3
+A SCOOP container. Open it with the *Cut-Off Tool*, which you get in chapter 3. = Контейнер SCOOP. Откройте инструментом *Cut-Off Tool*, который вы получите в 3-й главе.
 
-Move the green dumpster with a dozer and open the container with the Cut-Off Tool: a huge weapons cache. = Переместите зелёный мусорный контейнер с помощью бульдозера и откройте его с помощью отрезающего инструмента: там вы найдёте огромный тайник с оружием.
+Move the green dumpster with a dozer and open the container with the *Cut-Off Tool*: a huge weapons cache. = Отодвиньте зелёный мусорный контейнер бульдозером и откройте контейнер инструментом *Cut-Off Tool*: внутри огромный тайник с оружием.
 Round the back of the building, in front of the van. = Сзади здания, напротив фургона.
 Next to the big building at the airport. = Рядом с большим зданием в аэропорту.
 A classic muscle car is inside. = Внутри стоит классический масл-кар.
 On top of some blue containers: you need a bigger vehicle to climb up. Can contain a retro bike, drugs and a magazine. = На верху нескольких синих контейнеров: чтобы забраться туда, понадобится более крупное транспортное средство. Внутри могут находиться ретро-велосипед, наркотики и журнал.
-Open it with the Cut-Off Tool. Boxes block the door: drive into them. = Откройте её с помощью инструмента «Отсечение». Двери загорожены ящиками: врежьтесь в них.
+Open it with the *Cut-Off Tool*. Boxes block the door: drive into them. = Откройте инструментом *Cut-Off Tool*. Дверь загорожена ящиками: въедьте в них.
 Next to the building. Lots of jewelry inside. = Рядом со зданием. Внутри много украшений.
-Open it with the Cut-Off Tool; it can contain Molotov cocktails. = Откройте его с помощью инструмента «Cut-Off»; внутри могут находиться коктейли Молотова.
-Open it with the Cut-Off Tool. Scuba diving gear may be inside. = Откройте его с помощью инструмента «Отрезать». Внутри может находиться снаряжение для подводного плавания.
+Open it with the *Cut-Off Tool*; it can contain Molotov cocktails. = Откройте инструментом *Cut-Off Tool*; внутри могут быть коктейли Молотова.
+Open it with the *Cut-Off Tool*. Scuba diving gear may be inside. = Откройте инструментом *Cut-Off Tool*. Внутри может быть снаряжение для дайвинга.
 Move a couple of crates with the forklift. = Переместите несколько ящиков с помощью вилочного погрузчика.
 Force it open. Can contain a Shrewsbury Hobo shotgun or a Deever Tech GLR40 grenade launcher. = Откройте его силой. Внутри может находиться дробовик «Шрусбери Хобо» или гранатомет «Deever Tech GLR40».
-Open it with the Cut-Off Tool. A yellow container on the island. = Откройте его с помощью инструмента «Отсечение». Жёлтый контейнер на острове.
+Open it with the *Cut-Off Tool*. A yellow container on the island. = Откройте инструментом *Cut-Off Tool*. Жёлтый контейнер на острове.
 
 # Please check: the English text was reworded after this was translated.
 Acid inside. = Внутри содержатся кислотные вещества (наркотики).
 
-Behind the buildings, in the corner. Open it with the Cut-Off Tool. = За зданиями, в углу. Откройте его с помощью инструмента «Отрезать».
+Behind the buildings, in the corner. Open it with the *Cut-Off Tool*. = За зданиями, в углу. Откройте инструментом *Cut-Off Tool*.
 A Hillinger Boomer inside. = Внутри — «Хиллингер Бумер».
 Between the two buildings behind the store. = Между двумя зданиями за магазином.
-Open it with the Cut-Off Tool. = Откройте его с помощью инструмента «Обрезка».
-Open it with the Cut-Off Tool. Can contain a Wyman kit car. = Откройте его с помощью инструмента «Cut-Off Tool». Внутри может находиться автомобиль-конструктор Wyman.
-Two containers close to each other. Open them with the Cut-Off Tool. = Два контейнера, расположенные рядом друг с другом. Откройте их с помощью инструмента «Cut-Off Tool».
-Open it with the Cut-Off Tool. Inside, in the brick shed (rightmost stall) on a server-farm shelf. Can contain the Chico Bonez card (Backyard Wrestling). = Откройте его с помощью инструмента «Cut-Off Tool». Внутри, в кирпичном сарае (самая правая кабина) на полке серверной фермы. Может содержать карту «Чико Бонез» (Backyard Wrestling).
+Open it with the *Cut-Off Tool*. Can contain a Wyman kit car. = Откройте его с помощью инструмента *Cut-Off Tool*. Внутри может находиться автомобиль-конструктор Wyman.
+Two containers close to each other. Open them with the *Cut-Off Tool*. = Два контейнера, расположенные рядом друг с другом. Откройте их с помощью инструмента *Cut-Off Tool*.
+Open it with the *Cut-Off Tool*. Inside, in the brick shed (rightmost stall) on a server-farm shelf. Can contain the Chico Bonez card (Backyard Wrestling). = Откройте его с помощью инструмента *Cut-Off Tool*. Внутри, в кирпичном сарае (самая правая кабина) на полке серверной фермы. Может содержать карту «Чико Бонез» (Backyard Wrestling).
 Use the dozer to move the other shipping containers. = Используйте бульдозер, чтобы переместить остальные грузовые контейнеры.
 Behind the building with the fireplace. Can contain rocket ammo. = За зданием с камином. Может содержать ракетные боеприпасы.
 Can contain a Monster Futo. = Может содержать «Монстр Футо».
 Hidden by abandoned buildings. = Скрыто за заброшенными зданиями.
-In the lot right next to the hideout. Open it with the Cut-Off Tool. = На участке прямо рядом с укрытием. Откройте его с помощью инструмента для обрезания.
+In the lot right next to the hideout. Open it with the *Cut-Off Tool*. = На участке рядом с убежищем. Откройте инструментом *Cut-Off Tool*.
 On top of other containers. = Сверху на другие контейнеры.
-Behind the red container. Open it with the Cut-Off Tool. = За красным контейнером. Откройте его с помощью инструмента «Cut-Off Tool».
-On the dock. Open it with the Cut-Off Tool; it can contain sticky bombs. = На причале. Откройте его с помощью инструмента «Отрезатель»; внутри могут находиться липкие бомбы.
-Open it with the Cut-Off Tool. Scuba gear and a wrench inside. Things block the door: push them away with a car. = Откройте её с помощью инструмента «Cut-Off Tool». Внутри — снаряжение для подводного плавания и гаечный ключ. Дверь заблокирована предметами: отодвиньте их с помощью автомобиля.
+Behind the red container. Open it with the *Cut-Off Tool*. = За красным контейнером. Откройте его с помощью инструмента *Cut-Off Tool*.
+On the dock. Open it with the *Cut-Off Tool*; it can contain sticky bombs. = На причале. Откройте инструментом *Cut-Off Tool*; внутри могут быть бомбы-липучки.
+Open it with the *Cut-Off Tool*. Scuba gear and a wrench inside. Things block the door: push them away with a car. = Откройте её с помощью инструмента *Cut-Off Tool*. Внутри — снаряжение для подводного плавания и гаечный ключ. Дверь заблокирована предметами: отодвиньте их с помощью автомобиля.
 Against the container across from the parking lot. Can contain frag grenades. = Рядом с контейнером напротив парковки. В нём могут находиться осколочные гранаты.
-A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = Деревянный ящик SCOOP: его можно просто разбить, инструмент для вскрытия не требуется. Содержимое подбирается случайным образом.
+A wooden SCOOP crate: break it open, no *Cut-Off Tool* needed. Random contents. = Деревянный ящик SCOOP: разбейте его, *Cut-Off Tool* не нужен. Содержимое случайное.
 Full of weapons. Near the drone racing tent. = Там полно оружия. Рядом с палаткой для гонок дронов.
 In the lumber yard. Can contain sticky bombs. = На складе пиломатериалов. Может содержать липкие бомбы.
 Behind the third boat storage bay. = За третьим отсеком для хранения лодок.
@@ -360,7 +352,7 @@ A SCOOP container with money inside. = Контейнер для сбора с �
 # Please check: the English text was reworded after this was translated.
 In the parking lot, in a pile of containers. = На парковке, в куче контейнеров
 
-In the main warehouse: through the front roller door, by the shelves on the right. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = На главном складе: через передние рольставни, мимо стеллажей справа. Деревянный ящик SCOOP: разбейте его, инструмент для разрезания не требуется. Содержимое случайное.
+In the main warehouse: through the front roller door, by the shelves on the right. A wooden SCOOP crate: break it open, no *Cut-Off Tool* needed. Random contents. = На главном складе: через передние рольставни, у стеллажей справа. Деревянный ящик SCOOP: разбейте его, *Cut-Off Tool* не нужен. Содержимое случайное.
 Move some things out of the way first. Inside, blow up the propane tank: the cash can then be taken from the ATMs. = Сначала уберите с дороги некоторые предметы. Внутри взорвите баллон с пропаном: после этого можно будет забрать наличные из банкоматов.
 
 # Please check: the English text was reworded after this was translated.
@@ -407,7 +399,7 @@ In front of the cargo containers. = Перед грузовыми контейн
 # Please check: the English text was reworded after this was translated.
 A SCOOP container with sticky bombs inside. = Контейнер SCOOP для хранения липких бомб
 
-Open it with the Cut-Off Tool. Random contents: can contain a collectible card and some cash. = Откройте его с помощью инструмента «Cut-Off Tool». Содержимое может быть различным: внутри может оказаться коллекционная карточка и немного наличных.
+Open it with the *Cut-Off Tool*. Random contents: can contain a collectible card and some cash. = Откройте его с помощью инструмента *Cut-Off Tool*. Содержимое может быть различным: внутри может оказаться коллекционная карточка и немного наличных.
 
 # Please check: the English text was reworded after this was translated.
 In a container next to the Bravado. = В контейнере рядом с «Бравадо»
@@ -419,7 +411,7 @@ East of the Industrial Weed Grow, on top of other containers. Shoot the propane 
 
 Inside the warehouse. Can contain Molotov cocktails. = Внутри склада. Возможно, там находятся бутылки с зажигательной смесью.
 On the boat right in front of the construction site. = На лодке прямо напротив строительной площадки.
-At the back of the warehouse, to the right of the reception. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = В задней части склада, справа от стойки регистрации. Деревянный ящик SCOOP: его можно вскрыть, инструмент для вскрытия не требуется. Содержимое случайное.
+At the back of the warehouse, to the right of the reception. A wooden SCOOP crate: break it open, no *Cut-Off Tool* needed. Random contents. = В задней части склада, справа от стойки регистрации. Деревянный ящик SCOOP: разбейте его, *Cut-Off Tool* не нужен. Содержимое случайное.
 
 # Please check: the English text was reworded after this was translated.
 Contains a Dinka Donk Verus. = Содержит Dinka Donk Verus
@@ -433,12 +425,12 @@ In a warehouse. Can contain weed. = На складе. Может содержа
 There is a second container between the lobster traps and the dumpster. A member found jewelry in both. = Между ловушками для омаров и мусорным контейнером стоит ещё один контейнер; в обоих контейнерах, расположенных в этой зоне, я нашёл украшения
 
 # Please check: the English text was reworded after this was translated.
-On the cargo barge, with a bed inside. Open it with the Cut-Off Tool. Can contain money. = На грузовой барже, внутри которой находится ящик. Откройте его с помощью отрезного инструмента. Внутри могут быть деньги.
+On the cargo barge, with a bed inside. Open it with the *Cut-Off Tool*. Can contain money. = На грузовой барже, внутри стоит кровать. Откройте инструментом *Cut-Off Tool*. Внутри могут быть деньги.
 
 # Please check: the English text was reworded after this was translated.
 Security guards will attack you. A '72 Cliffhanger is inside. = Охрана не пощадит. Внутри стоит «Клиффхэнгер» 72-го года.
 
-Inside the warehouse, towards the north end. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. = Внутри склада, ближе к северному концу. Деревянный ящик SCOOP: его можно вскрыть без использования инструмента Cut-Off Tool. Содержимое случайное.
+Inside the warehouse, towards the north end. A wooden SCOOP crate: break it open, no *Cut-Off Tool* needed. Random contents. = Внутри склада, ближе к северному концу. Деревянный ящик SCOOP: его можно вскрыть без использования инструмента *Cut-Off Tool*. Содержимое случайное.
 
 # Please check: the English text was reworded after this was translated.
 A SCOOP crate with cigars, right at the loading bay. = Ящик для сигар, расположенный прямо у погрузочной площадки
@@ -478,7 +470,7 @@ Near the construction workers. = Рядом со строителями.
 Behind the building, next to some paving stones. = За зданием, рядом с брусчаткой
 
 Behind the citrus store at the gas station. = За магазином цитрусовых на заправке.
-A SCOOP crate with two $1,200 bricks of cocaine. It is also a stop in Boobie Time: don't pick it up during that mission, it glitches and you lose it. = Ящик SCOOP с двумя «кирпичами» кокаина по 1 200 долларов. Это также одна из точек в миссии «Boobie Time»: не подбирайте его во время этой миссии, иначе возникнет глюк, и вы его потеряете.
+A SCOOP crate with two $1,200 bricks of cocaine. It is also a stop in *Boobie Time*: don't pick it up during that mission, it glitches and you lose it. = Ящик SCOOP с двумя «кирпичами» кокаина по 1 200 долларов. Это также одна из точек в миссии *Boobie Time*: не подбирайте его во время этой миссии, иначе возникнет глюк, и вы его потеряете.
 Yellow container: use the forklift to move the boxes and open it. = Жёлтый контейнер: переместите ящики с помощью вилочного погрузчика и откройте его.
 Next to the farm machinery. = Рядом с сельскохозяйственной техникой.
 Move the crate with a forklift: cocaine inside. = Переместите ящик с помощью вилочного погрузчика: внутри находится кокаин.
@@ -515,7 +507,7 @@ On the tracks behind the boxcars. = На путях за товарными ва
 Inside, where the drift car is. = Внутри, где стоит дрифт-кар.
 
 # Please check: the English text was reworded after this was translated.
-Open it with the Cut-Off Tool. Can contain medicine. = Откройте его с помощью инструмента «Отрезать». Внутри находится лекарство.
+Open it with the *Cut-Off Tool*. Can contain medicine. = Откройте инструментом *Cut-Off Tool*. Внутри могут быть лекарства.
 
 Some stuff is blocking it: move it with a truck or a forklift. = Его что-то загораживает: переместите его с помощью грузовика или вилочного погрузчика.
 Move the object blocking the door. = Уберите предмет, загораживающий дверь.
@@ -536,10 +528,10 @@ Close to the blue building. = Рядом с синим зданием
 A small box with a speargun inside. = Небольшая коробка с подводным ружьём внутри
 
 Full of weapons and ammunition. = Полный оружия и боеприпасов.
-A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: can contain sticky bombs and Molotov cocktails. = Деревянный ящик SCOOP: его можно разбить, инструмент для разрезания не требуется. Содержимое случайное: может содержать липкие бомбы и коктейли Молотова.
+A wooden SCOOP crate: break it open, no *Cut-Off Tool* needed. Random contents: can contain sticky bombs and Molotov cocktails. = Деревянный ящик SCOOP: разбейте его, *Cut-Off Tool* не нужен. Содержимое случайное: могут быть бомбы-липучки и коктейли Молотова.
 
 # Please check: the English text was reworded after this was translated.
-Close to the parking lot. Open it with the Cut-Off Tool. = Нужен режущий круг недалеко от автостоянки
+Close to the parking lot. Open it with the *Cut-Off Tool*. = Недалеко от автостоянки. Откройте инструментом *Cut-Off Tool*.
 
 To the right of the yellow excavator. = Справа от желтого экскаватора.
 
@@ -551,7 +543,14 @@ Round the back of the gun shop. Can contain a grenade launcher. = Сзади о�
 # Please check: the English text was reworded after this was translated.
 Two bags of cocaine, worth $400 each. = 2 пакета кокаина (по 400 долларов каждый)
 
-A small SCOOP crate, not a container: break it open (e.g. with a crowbar), no Cut-Off Tool needed. = Небольшая коробка SCOOP, а не контейнер: разбейте её (например, ломом), инструмент Cut-Off Tool не требуется.
+A small SCOOP crate, not a container: break it open (e.g. with a crowbar), no *Cut-Off Tool* needed. = Небольшая коробка SCOOP, а не контейнер: разбейте её (например, ломом), инструмент *Cut-Off Tool* не требуется.
 Open the garage and walk in. = Откройте гараж и войдите внутрь.
 On the 14th floor of the building under construction. = На 14-м этаже строящегося здания.
 Inside the warehouse. Contents are random. = Внутри склада. Содержимое подбирается случайным образом.
+
+# The English text changed. Please translate it again.
+# Before: A member reports the mini golf is abandoned and the club is gone after finishing the story.
+# Old translation: Один из членов клуба сообщает, что поле для мини-гольфа заброшено, а сам клуб прекратил существование после завершения этой истории.
+The mini golf is abandoned. A member reports the club is gone after finishing the story. =
+
+Found =

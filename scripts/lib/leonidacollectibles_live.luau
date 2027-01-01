@@ -4,7 +4,7 @@
 local NAMES: any = require("leonidacollectibles_mapnames")
 local live = { n = 0, xy = buffer.create(64 * 8) }
 local words = buffer.create(64 * 2) -- the number of its name in NAMES, or 0
-local ids: { number }, what: { any } = {}, {} -- what: the entry, or { plain = true, spot, cat, name } where that says something else
+local ids: { number }, what: { any } = {}, {} -- what: the entry, or { plain = true, spot, cat, name, circle = of which entry's circles } where that says something else
 
 local picked: any, picked_id, picked_what = nil, nil, nil
 
@@ -62,7 +62,7 @@ function live.at(id: number): any
     local of = what[i]
     if picked_id ~= id or picked_what ~= of then
         picked_id, picked_what = id, of
-        picked = { id = id, spot = if of.plain then of.spot else of, cat = of.cat, name = of.name,
+        picked = { id = id, spot = if of.plain then of.spot else of, cat = of.cat, name = of.name, circle = of.circle,
             x = buffer.readf32(live.xy, i * 8 - 8), y = buffer.readf32(live.xy, i * 8 - 4) }
     end
     picked.words = NAMES.of(buffer.readu16(words, i * 2 - 2))

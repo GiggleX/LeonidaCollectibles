@@ -425,7 +425,7 @@ function UI.keyboard(o)
             return press(self, row[self.col].id)
         elseif Input.pressed("alt") then
             self:delete()
-        elseif Input.pressed("extra") then
+        elseif Input.pressed("extra") or Input.pressed("sort") then
             return tell(self.on_done, self.value)
         elseif Input.pressed("back") then
             return tell(self.on_cancel)

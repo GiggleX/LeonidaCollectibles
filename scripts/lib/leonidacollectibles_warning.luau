@@ -10,7 +10,8 @@ local C = LOOK.colours
 local warning = { why = nil }
 
 local WAIT = 0.7 -- seconds: a menu that is only late needs no warning
-local W, PAD = 820, 36
+local W, PAD = 640, 22
+local HEAD, TEXT, BAND = NOTICE.HEAD, NOTICE.TEXT, NOTICE.BIG -- as all messages
 local WORDS = {
     layer = "The mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again.",
     old = "Your VISE is too old for this menu. Close the game, update VISE and start the game again.",
@@ -48,16 +49,16 @@ local function lay(L, key)
     local wide = W - PAD * 2
     local parts = { L(WORDS[warning.why]), L("Still not working? Please report it:"), L("1. Close the game and run report.bat. It makes a zip file."),
         L("2. Open a bug report on GitHub and add the zip file:") .. " GiggleX/LeonidaCollectibles" }
-    local lines, at, high = {}, 96, Draw.line_height(26, "plain")
+    local lines, at, high = {}, BAND + 14, 25
     for i, text in ipairs(parts) do
-        for _, line in ipairs(NOTICE.wrap(Draw, text, 26, "plain", wide)) do
+        for _, line in ipairs(NOTICE.wrap(Draw, text, TEXT, "plain", wide)) do
             table.insert(lines, { line, at, i == 2 })
             at = at + high
         end
-        at = at + (i == 1 and 26 or 10)
+        at = at + (i == 1 and 16 or 6)
     end
     local name = Input.name("back")
-    return { key = key, h = at + 76, lines = lines, name = name, w = Draw.measure(name, 24, "bold") + 28 }
+    return { key = key, h = at + 54, lines = lines, name = name, w = Draw.measure(name, TEXT, "bold") + 24 }
 end
 
 function warning.draw(L)
@@ -70,15 +71,15 @@ function warning.draw(L)
     end
     local x, y, h = (Draw.width() - W) / 2, (Draw.height() - page.h) / 2, page.h
     Draw.set_alpha(1)
-    LOOK.panel(x, y, W, h, 72)
-    Draw.text(L("The menu can't be shown"), x + PAD, y + 14, { size = 38, color = C.text, face = "condensed", max_width = W - PAD * 2 })
+    LOOK.panel(x, y, W, h, BAND)
+    Draw.text(L("The menu can't be shown"), x + PAD, y + BAND / 2 - HEAD * 0.548, { size = HEAD, color = C.text, face = "bold", max_width = W - PAD * 2 })
     for _, line in ipairs(page.lines) do
-        Draw.text(line[1], x + PAD, y + line[2], { size = 26, color = line[3] and C.accent or C.text })
+        Draw.text(line[1], x + PAD, y + line[2], { size = TEXT, color = line[3] and C.accent or C.text })
     end
     -- the button that closes it, like a key
-    LOOK.pill(x + PAD, y + h - 60, page.w, 38, C.accent)
-    Draw.text(page.name, x + PAD + 14, y + h - 56, { size = 24, color = C.ink, face = "bold" })
-    Draw.text(L("Close"), x + PAD + page.w + 12, y + h - 56, { size = 24, color = C.text })
+    LOOK.pill(x + PAD, y + h - 46, page.w, 32, C.accent)
+    Draw.text(page.name, x + PAD + 12, y + h - 30 - TEXT * 0.548, { size = TEXT, color = C.ink, face = "bold" })
+    Draw.text(L("Close"), x + PAD + page.w + 12, y + h - 30 - TEXT * 0.548, { size = TEXT, color = C.text })
 end
 
 return warning

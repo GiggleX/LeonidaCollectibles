@@ -8,18 +8,18 @@ Press again to teleport = Apasă din nou pentru teleportare
 Teleport = Teleportare
 Route removed = Ruta a fost ștearsă
 Route set to %s = Rută setată: %s
-The place did not load, so you stay where you are. = Locul nu s-a încărcat, așa că rămâi unde ești.
-There is no ground at this place, so you go back to where you were. = În acest loc nu există teren, așa că te întorci unde erai.
+The location did not load, so you stay where you are. = Locul nu s-a încărcat, așa că rămâi unde ești.
+There is no ground at this location, so you go back to where you were. = La această locație nu există teren, așa că te întorci unde erai.
 sets = seturi
 Keybinds = Scurtături
-Hover cards on the map are on. = Fișele de pe hartă sunt pornite.
-Hover cards on the map are off. = Fișele de pe hartă sunt oprite.
+Marker cards on the map are on. = Fișele marcajelor de pe hartă sunt pornite.
+Marker cards on the map are off. = Fișele marcajelor de pe hartă sunt oprite.
 Update for Leonida Collectibles available = Actualizare pentru Leonida Collectibles disponibilă
-Areas shown on the map, route to the closest one = Zone pe hartă, traseu spre cea mai apropiată
+Locations shown on the map, route to the closest one = Locații pe hartă, traseu spre cea mai apropiată
 Reset Settings = Resetează setările
 All settings are back to default. = Toate setările sunt din nou cele inițiale.
 Pictures can't be shown with your current VISE setting. Set frame_gen_compat to off in vise.ini and restart the game. This may turn off frame generation. = Cu setarea ta actuală din VISE nu se pot afișa imagini. Pune frame_gen_compat = off în vise.ini și repornește jocul. Asta poate opri generarea de cadre.
-The full menu and the map cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on. = Meniul complet și cardurile de pe hartă nu pot fi afișate: extensia modului lipsește sau este blocată, iar stratul de desenare al VISE este oprit. Închide jocul și pornește din nou install.bat. Fișierul readme spune ce să faci dacă un antivirus șterge extensia.
+The full menu and the marker cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on. = Meniul complet și fișele marcajelor nu pot fi afișate: extensia modului lipsește sau este blocată, iar stratul de desenare al VISE este oprit. Închide jocul și pornește din nou install.bat. Fișierul readme spune ce să faci dacă un antivirus șterge extensia.
 Press %s now to read more. = Apasă %s acum ca să citești mai mult.
 Not used from your keybind file, leonidacollectibles_keys.luau: %s. The keybinds in the menu's settings still work. = Nefolosit din fișierul tău de taste, leonidacollectibles_keys.luau: %s. Tastele din setările meniului funcționează în continuare.
 Link copied = Link copiat
@@ -30,9 +30,7 @@ VODKA uses %s itself, so your shortcut on it is back to its first key. The menu 
 # Please check: nobody who speaks this language has read this translation yet.
 Removed from Collected because the game says no: %d. vise.log names them. = Scoase din Colectate pentru că jocul spune nu: %d. vise.log le numește.
 
-Menu Pages = Paginile meniului
-Some markers are missing = Lipsesc unele marcaje
-The map is full. Not all markers are shown for: %s. Turn off lists you don't need in the menu (%s), then turn the missing ones on again. = Harta este plină. Nu se văd toate marcajele pentru: %s. Oprește în meniu (%s) listele de care nu ai nevoie, apoi pornește-le din nou pe cele care lipsesc.
+Menu Categories = Categoriile meniului
 The menu can't be shown = Meniul nu poate fi afișat
 The mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. = Extensia modului lipsește sau este blocată, iar stratul de desenare al VISE este oprit. Închide jocul și pornește din nou install.bat.
 Your VISE is too old for this menu. Close the game, update VISE and start the game again. = VISE este prea vechi pentru acest meniu. Închide jocul, actualizează VISE și pornește jocul din nou.
@@ -48,20 +46,19 @@ Close = Închide
 All collected. = Totul a fost colectat.
 
 Nothing here yet. = Încă nimic aici.
-The game did not take the destination. = Jocul nu a acceptat destinația.
+The game did not accept the waypoint. = Jocul nu a acceptat punctul de traseu.
 Next: %s, %s. = Următorul: %s, %s.
 %s done = %s: gata
 That was the last stop. = Asta a fost ultima oprire.
 Stop %d of %d: %s = Oprirea %d din %d: %s
-Nothing here has a place to go to. = Nimic de aici nu are un loc unde să mergi.
-%s is close. Look around. = %s e aproape. Uită-te în jur.
+Nothing here has a location to go to. = Nimic de aici nu are o locație la care să mergi.
 It lives around here. = Trăiește pe aici.
 
 # Please check: nobody who speaks this language has read this translation yet.
 %d collected entries were brought over from your other copy of the mod. = Au fost aduse %d intrări colectate din cealaltă copie a modului.
 
 # Please check: nobody who speaks this language has read this translation yet.
-Marked in this list. The count on the page is the game's own: it goes up when the game counts it. = Marcat în această listă. Numărul de pe pagină este al jocului: crește când îl numără jocul.
+Marked in this subcategory. The count in the category is the game's own: it goes up when the game counts it. = Marcat în această subcategorie. Numărul din categorie este al jocului: crește când îl numără jocul.
 
 # Please check: nobody who speaks this language has read this translation yet.
 %d of %d collected. The collected ones are grey. = %d din %d colectate. Cele colectate sunt gri.
@@ -77,49 +74,60 @@ What you marked could not be saved. = Ce ai marcat nu a putut fi salvat.
 That was the last one. Press again to start over. = Ăsta a fost ultimul. Apasă din nou ca s-o iei de la capăt.
 
 # Please check: nobody who speaks this language has read this translation yet.
-This one is counted from what is collected in your lists. = Acesta se numără din ce e colectat în listele tale.
+This one is counted from what is collected in your subcategories. = Acesta se numără din ce e colectat în subcategoriile tale.
 
-This page always stays, so that you can bring the others back. = Această pagină rămâne mereu, ca să le poți aduce înapoi pe celelalte.
+This category always stays, so that you can bring the others back. = Această categorie rămâne mereu, ca să le poți aduce înapoi pe celelalte.
 
 # Please check: nobody who speaks this language has read this translation yet.
 The game keeps this itself: it is marked as collected once you own it. = Jocul ține minte asta singur: se marchează ca fiind colectat imediat ce îl ai.
 
 Leonida Collectibles =
-Too many places for the map. Neighbouring ones more than 2 km from you share an icon. = Prea multe locuri pentru hartă. Cele vecine, la peste 2 km de tine, împart o pictogramă.
-The map is full = Harta este plină
-Splitting markers needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Pentru separarea marcajelor e nevoie de cea mai nouă versiune a suplimentului modului. Lipsește sau este blocat, ori jocul are altă versiune.
-Split Markers (experimental) = Separă marcajele (experimental)
-Splitting markers stopped and stays off until you restart the game. The markers work as without it. = Separarea marcajelor s-a oprit și rămâne dezactivată până repornești jocul. Marcajele funcționează ca fără ea.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Higher Map Marker Limit (experimental) = Mai multe marcaje pe hartă (experimental)
 
-Story & Missables = Poveste și ratabile
-Missables: Warning = Ratabile: avertisment
 Settings = Setări
+
 # Please check: nobody who speaks this language has read this translation yet.
 Open the menu = Deschide meniul
+
 # Please check: nobody who speaks this language has read this translation yet.
-Pick the lists for your map and see what is left to collect. = Alege listele pentru hartă și vezi ce a mai rămas de adunat.
+Pick the subcategories for your map and see what is left to collect. = Alege subcategoriile pentru hartă și vezi ce a mai rămas de colectat.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Hold the first button, then press the second. = Ține apăsat primul buton, apoi apasă-l pe al doilea.
+
 # Please check: nobody who speaks this language has read this translation yet.
 The user guide on GitHub shows all features and how to use them: = Ghidul de pe GitHub arată toate funcțiile și cum se folosesc:
-# Please check: nobody who speaks this language has read this translation yet.
-A warning before it is gone = Un avertisment înainte să dispară
-# Please check: nobody who speaks this language has read this translation yet.
-Some things close for good as the story goes on. The mod can tell you a few missions before. This is off at first. Turn it on here: = Unele lucruri se închid definitiv pe măsură ce avansează povestea. Modul te poate anunța cu câteva misiuni înainte. La început este oprit. Pornește-l aici:
+
 # Please check: nobody who speaks this language has read this translation yet.
 You see this once, on your first start. It stays until you open the menu. = Vezi asta o singură dată, la prima pornire. Rămâne până deschizi meniul.
+
 # Please check: nobody who speaks this language has read this translation yet.
 The menu can't be shown yet = Meniul nu poate fi afișat încă
+
 # Please check: nobody who speaks this language has read this translation yet.
 Press this key to see why and what helps. = Apasă tasta ca să vezi de ce și ce ajută.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Press these buttons to see why and what helps. = Apasă butoanele ca să vezi de ce și ce ajută.
+
 # Please check: nobody who speaks this language has read this translation yet.
 User guide on GitHub: = Ghid pe GitHub:
+
 # Please check: nobody who speaks this language has read this translation yet.
 Shown once. It stays until you press the key. = Apare o dată. Rămâne până apeși tasta.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Shown once. It stays until you press them. = Apare o dată. Rămâne până le apeși.
+
+Map markers = Marcajele hărții
+It can start around here. = Poate începe pe aici.
+Location %d = Locația %d
+Help & About = Ajutor și info
+It begins with a short setup = Începe cu o scurtă configurare
+One page: what you want to track, and a warning before something closes for good. You can open it again here: = O pagină: ce vrei să urmărești și un avertisment înainte ca ceva să se închidă definitiv. O poți deschide din nou aici:
+The last selection is back on the map. = Ultima selecție e din nou pe hartă.
+There is nothing to put back. = Nu e nimic de restaurat.
+Stop the vehicle first. = Oprește mai întâi vehiculul.
+Sorted by: %s = Sortare: %s

@@ -16,7 +16,7 @@ def activities(t):   # one name for each title: the place is not part of it
 { "book--628-1921", -628.2, 1919.0, 2.1, "Special Friends Force", note = "In the magazine rack of the Xero Food Mart in La Perle, beside Ratface." },'''
     names = re.findall(r'(?m)^\{ "book[^"]+", [^"]*"([^"]+)"', part); assert len(names) == 92 and len(set(names)) == 27, (len(names), len(set(names)))
     t = t[:i] + part + t[j:]
-    t = swap(t, "Only if you skipped it at Jason's house in chapter 1.", "Jason alone can meditate here, so it counts once. Only needed if you skipped it at his house in chapter 1.")   # seen in saves: one mark, and the game counts 1 for it
+    t = swap(t, "Only if you skipped it at Jason's house in chapter 1.", "Only for Jason, so it counts once. It opens in chapter 2 if you skipped the meditation on the balcony in chapter 1, and counts the same.")   # seen in saves: one mark, and the game counts 1 for it
     t = swap(t, "Stone circle on Mount Kalaga. Opens after the others.", "Stone circle on Mount Kalaga. Opens after the others. It counts only once.")
     t = swap(t, '{ "s60b335d5", -6638.0, -6998.0, 0.0,', '{ "s60b335d5", -6638.0, -6998.0, 4.0,')   # no height for the ramp: that of the run-up (stunts.py)
     return places(t)

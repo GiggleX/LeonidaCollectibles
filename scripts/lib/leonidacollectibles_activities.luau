@@ -415,7 +415,7 @@ return {
 { "s555feac5", -3060.2, 7141.2, 161.2, "Jutting Cliff", stat = { 0x555feac5, 0x7c6a1448 }, both = true, note = "Cliff by a tower over the mine in Mount Kalaga." },
 { "s67c08f86", -4354.1, 1978.2, 7.4, "Worn Stone", stat = { 0x67c08f86, 0x4e7cb866 }, both = true, note = "Emerald River bank at Camp Moonflower." },
 { "s2eeb9ddd", -8691.6, 1085.7, 1.4, "Smooth Sand", stat = { 0x2eeb9ddd, 0xa0cfdd13 }, both = true, note = "Sandbar off the west coast of Capri. Take a boat." },
-{ "s8335543e", -5920.0, 3389.0, 60.6, "Learn to Meditate", stat = { 0x8335543e }, note = "Jason alone can meditate here, so it counts once. Only needed if you skipped it at his house in chapter 1." },
+{ "s8335543e", -5920.0, 3389.0, 60.6, "Learn to Meditate", stat = { 0x8335543e }, note = "Only for Jason, so it counts once. It opens in chapter 2 if you skipped the meditation on the balcony in chapter 1, and counts the same." },
 { "s64a7f37a", -3406.7, 6322.0, 399.2, "Ascent", stat = { 0x64a7f37a }, note = "Stone circle on Mount Kalaga. Opens after the others. It counts only once." },
 } },
 { id = "race", name = "Races", one = "Race", spots = {
@@ -529,7 +529,7 @@ return {
 { "pool--2835-834", -2834.6, 833.7, 3.6, "Zotico's" },
 } },
 { id = "golf", name = "Mini Golf", one = "Course", spots = {
-{ "golf--4510-3830", -4510.3, 3830.3, 20.2, "Dino Golf", note = "Players say this one is abandoned." },
+{ "golf--4510-3830", -4510.3, 3830.3, 20.2, "Dino Golf", note = "This mini golf is abandoned." },
 { "golf--279-3736", -278.9, 3735.6, 8.7, "Frontier Mini Golf" },
 { "golf--3881-706", -3880.6, 705.8, 5.1, "King Gator Adventure Golf" },
 } },
@@ -657,9 +657,9 @@ return {
 { "challenge-02cabaef", "Train Jump", set = "Vehicle", note = "Two motorcycle jumps of 23 meters or more onto a moving train within 20 minutes." },
 } },
 { id = "videogame", name = "Video Games", one = "Video Game", spots = {
-{ "videogame-c8a2cac4", "Street Trash III Dezombifier", note = "See Arcade Machines for places. Playing it once is enough." },
+{ "videogame-c8a2cac4", "Street Trash III Dezombifier", note = "See Arcade Machines for locations. Playing it once is enough." },
 { "videogame-8186e29e", "Tenebrae Lux", note = "No machine with it is known yet. Playing it once is enough." },
-{ "videogame-898af4d3", "Bang for Your Buck", note = "See Arcade Machines for places. Playing it once is enough." },
+{ "videogame-898af4d3", "Bang for Your Buck", note = "See Arcade Machines for locations. Playing it once is enough." },
 { "videogame-7143df04", "Time Jackers Rewind", note = "No machine with it is known yet. Playing it once is enough." },
 } },
 { id = "gym", name = "Gyms", one = "Gym", spots = {

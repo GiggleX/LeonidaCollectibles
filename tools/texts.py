@@ -44,15 +44,16 @@ def problems(path):
 
 un = lambda s: re.sub(r'\\(.)', lambda m: {'n': '\n'}.get(m[1], m[1]), s)
 # Put together while the mod runs: leonidacollectibles_speak finds the parts (made).
-MADE = {"Can't be modified": 'wide', 'only on this car': 'wide', 'only on this weapon': 'wide', "No shop sells one for any car.": 'hover', "No shop sells one for this car.": 'hover', "Shops sell none for this car, but some normal Elegys have the same one.": 'hover', "No gun store sells a part for this slot.": 'hover', "No shop sells this for this car.": 'hover', "Don't replace": 'hover', "If you replace it": 'hover',
-    'closes in %d': 'missed', 'closes in ~%d': 'missed', '%d missables.': 'missed', 'They show once you are in this chapter, or now with Later Chapters on the Settings page.': 'missed',
+MADE = {"Can't be modified": 'wide', 'only on this car': 'wide', "No shop sells one for any car.": 'hover', "No shop sells one for this car.": 'hover', "Shops sell none for this car, but some normal Elegys have the same one.": 'hover', "No gun store sells a part for this slot.": 'hover', "No shop sells this for this car.": 'hover', "Don't replace": 'hover', "If you replace it": 'hover',
+    'closes in %d': 'missed', 'closes in ~%d': 'missed', '%d missables.': 'missed', 'They show once you are in this chapter, or now with Later Chapters in Settings.': 'missed',
     '%d closed and not marked: mark those you have.': 'missed', '%d more in later chapters.': 'missed', 'One chance each, but no closing point.': 'missed',
     'What closes in this chapter, the soonest first.': 'missed', 'The number is how many story missions you have left, at the least.': 'missed',
     'A store leaves the map once Lucia and Jason own everything it sells.': 'clothes', 'They sell caps, shirts, neck gaiters, bandanas and body armor too.': 'clothes',
     'Gas stations, gyms and stands: sunglasses, and often a shirt or two of their own.': 'clothes', 'The number is how many are done.': 'clothes', 'Closest store:': 'clothes',
     '? of %d, play as Lucia once': 'clothes', '? of %d, play as Jason once': 'clothes', '? of %d, tracked from chapter 2 on': 'clothes', '%d of %d': 'clothes', '%d owned': 'clothes', 'nothing here': 'clothes', 'what this store has could not be read': 'clothes',
     'Play as Lucia once: the game only shows the wardrobe of the one you play.': 'clothes', 'Play as Jason once: the game only shows the wardrobe of the one you play.': 'clothes', 'Missing:': 'clothes',
-    "It is on a store's list, but the game does not offer it.": 'clothes', 'It does not count.': 'clothes', 'The game does not offer it.': 'clothes', 'It may be a leftover that nobody can get.': 'clothes'}
+    "It is on a store's list, but the game does not offer it.": 'clothes', 'It does not count.': 'clothes', 'The game does not offer it.': 'clothes', "It may be a leftover that you can't get.": 'clothes',
+    **{s: 'stores' for s in ('Tops', 'Jackets', 'Pants, Shorts and Skirts', 'Dresses and One-Pieces', 'Swimwear and Underwear', 'Shoes', 'Hats and Helmets', 'Masks and Bandanas', 'Glasses', 'Jewelry and Watches', 'Other', 'Not Sold in Stores')}}   # "Lucia: Tops": the groups of clothing
 def missables():   # (is it a name?, text)
     t = re.sub(r'(?m)^\s*--.*$', '', (LIB / 'leonidacollectibles_missables.luau').read_text(encoding='utf-8')); out = []
     for l in t.split('\n'):
@@ -77,27 +78,48 @@ def in_code():   # what the scripts ask for by name
     for m in re.finditer(r'= "((?:[^"\\\n]|\\.)+)",$', (LIB / 'leonidacollectibles_said.luau').read_text(encoding='utf-8'), re.M): out.setdefault(un(m[1]), 'leonidacollectibles_said.luau')   # "done" for "collected"
     for m in re.finditer(r'(?m)^\s*hint\(\w+, "\w+", (.*)$', (LIB / 'leonidacollectibles_wide.luau').read_text(encoding='utf-8')):   # the keys at the bottom
         for s in re.findall(r'(?:^|and |or )"((?:[^"\\\n]|\\.)+)"', m[1]): out.setdefault(un(s).strip(), 'leonidacollectibles_wide.luau')
+    for f, what in ((ROOT / 'scripts/leonidacollectibles.luau', 'about_it'), (LIB / 'leonidacollectibles_counts.luau', 'why')):   # what a category is, and why a list counts as it does
+        for m in re.finditer(r'\b' + what + r' = "((?:[^"\\\n]|\\.)+)"', f.read_text(encoding='utf-8')): out.setdefault(un(m[1]), f.name)
     t = (ROOT / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8'); t = t[t.index('local SETTINGS: '):]; t = t[:t.index('\n}\n')]   # the settings: names, hints and choices
-    for m in re.finditer(r'\b(?:name|hint) = "((?:[^"\\\n]|\\.)+)"|\{ (?:"[^"\n]*"|true|false|\d+), "((?:[^"\\\n]|\\.)+)"(?:, "((?:[^"\\\n]|\\.)+)")?', t):
+    for m in re.finditer(r'\b(?:name|hint|about_it) = "((?:[^"\\\n]|\\.)+)"|\{ (?:"[^"\n]*"|true|false|\d+), "((?:[^"\\\n]|\\.)+)"(?:, "((?:[^"\\\n]|\\.)+)")?', t):
         for s in m.groups():
             if s and re.search('[a-z]{3}', s) and s not in ('Home', 'PlayStation', 'Xbox'): out.setdefault(un(s).strip(), 'leonidacollectibles.luau')
+    two = lambda *found: [out.setdefault(un(s).strip(), name) for m in found for s in (m if isinstance(m, tuple) else (m,)) if re.search('[a-z]{3}', s)]
+    name = 'leonidacollectibles.luau'; two(*re.findall(r'(?m)^\t\t?(?:for _, sub in ipairs\(\{ )?\{ "([^"\n]+)", "\w+", "([^"\n]+)", [\w.]+', (ROOT / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8')))   # the pages behind a line of the settings
+    name = 'leonidacollectibles_merge.luau'; t = (LIB / name).read_text(encoding='utf-8')   # which places share an icon
+    two(*re.findall(r'\b(?:name|hint) = "([^"\n]+)"', t), *re.findall(r'\{ \d+, "([^"\n]+)", "([^"\n]+)" \}', t), *re.findall(r'\{ "\w+", "([^"\n]+)", (?:true|false), \{[^}]*\}, "([^"\n]+)" \}', t))
+    name = 'leonidacollectibles_options.luau'; t = (LIB / name).read_text(encoding='utf-8'); two(*re.findall(r'\{ "([^"\n@]+)", "', t[t.index('local GROUPS'):t.index('options.GROUPS')]))   # the groups of the settings, and their heads
+    name = 'leonidacollectibles_colours.luau'; two(*re.findall(r'\{ "hex", "([^"\n]+)", "([^"\n]+)" \}', (LIB / name).read_text(encoding='utf-8')))   # a colour of one's own
     for s, name in MADE.items():
         piece = max(re.split(r'%d', s), key=len).strip(' ,.~'); assert piece in (LIB / f'leonidacollectibles_{name}.luau').read_text(encoding='utf-8') or 'Lucia' in s or 'Jason' in s, f'not in the scripts any more: {s}'
         out.setdefault(s, f'leonidacollectibles_{name}.luau')
+    for name in ('finds', 'finds2', 'finds3', 'services'):   # the headings that entries lie under
+        for s in re.findall(r'\bset = "([^"]+)"', (LIB / f'leonidacollectibles_{name}.luau').read_text(encoding='utf-8')): out.setdefault(un(s), f'leonidacollectibles_{name}.luau')
     for name, s in missables():
         if not name: out.setdefault(s, 'leonidacollectibles_missables.luau')
     for s in unique_parts(): out.setdefault(s, 'leonidacollectibles_unique.luau')
-    for name, what in (('first', r'(?m)^    \w+ = "((?:[^"\\\n]|\\.)+)",$'), ('binds', r'\b(?:name|note|hint|flip) = "((?:[^"\\\n]|\\.)+)"'), ('lines', r'\b(?:name|hint|short) = "((?:[^"\\\n]|\\.)+)"'), ('linked', r'(?m)^        \["[^"]+"\] = "((?:[^"\\\n]|\\.)+\.)",$')):   # the pages, and what is said of single places
+    for name, what in (('first', r'(?m)^    \w+ = "((?:[^"\\\n]|\\.)+)",$'), ('binds', r'\b(?:name|note|hint|flip) = "((?:[^"\\\n]|\\.)+)"'), ('lines', r'\b(?:name|hint|short|about_it) = "((?:[^"\\\n]|\\.)+)"'), ('linked', r'(?m)^        \["[^"]+"\] = "((?:[^"\\\n]|\\.)+\.)",$')):   # the pages, and what is said of single places
         for m in re.finditer(what, (LIB / f'leonidacollectibles_{name}.luau').read_text(encoding='utf-8')): out.setdefault(un(m[1]).strip(), f'leonidacollectibles_{name}.luau')
+    name = 'leonidacollectibles_veil.luau'; two(*re.findall(r'"([A-Z][^"\n]+ [^"\n]+\.)"', (LIB / name).read_text(encoding='utf-8')))   # what is missing for an entry, and texts without a tool's name
+    for name in ('folds', 'trophies'):   # what a group is, and what to do for a trophy
+        two(*re.findall(r'"([A-Z0-9][^"\n]* [^"\n]+[^."\n]\.)"', re.sub(r'(?m)--.*$', '', (LIB / f'leonidacollectibles_{name}.luau').read_text(encoding='utf-8'))))
+    two(*re.findall(r'\{ "[i!]", "[^"\n]+", "([^"\n]+)" \}', (ROOT / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8')), *re.findall(r'parts\.story_line = .*hint = "([^"\n]+)"', (ROOT / 'scripts/leonidacollectibles.luau').read_text(encoding='utf-8')),
+        *re.findall(r'\{ "[i!]", "[^"\n]+", "([^"\n]+)" \}', (LIB / 'leonidacollectibles_missed.luau').read_text(encoding='utf-8')))   # the notes about how entries are marked
+    name = 'leonidacollectibles_jobs.luau'; t = (LIB / name).read_text(encoding='utf-8'); two(*re.findall(r'"([A-Z][a-z ]+|%d [a-z ]+)"', t[t.index('local KINDS = {'):t.index('local SLOTS')]))
+    name = 'leonidacollectibles.luau'; two(*[s for l in re.findall(r's\.left = (.*)', (ROOT / 'scripts' / name).read_text(encoding='utf-8')) for s in re.findall(r'"([A-Z][^"%]+\.)"', l)])
     return out
 
+def located(): return [r[6] for r in (l.split('\t') for l in (ROOT / 'tools/located.tsv').read_text(encoding='utf-8').splitlines() if l and l[0] != '#') if r[0] != 'id']   # locations and hints found later
+def notes_of(text): return [x for m in re.finditer(r'note = "((?:[^"\\]|\\.)*)"|\] = "((?:[^"\\]|\\.)*)",$', text, re.M) for x in m.groups() if x]   # of the entries added in 1.5
 def of_group(group):   # the English texts of a group, in their order
     lua = lambda name: (LIB / f'leonidacollectibles_{name}.luau').read_text(encoding='utf-8'); out = []
     if group == 'clothes': out = [n for m in re.finditer(r'(?m)^    "((?:[^"\\]|\\.)*)",$', lua('stores_names')) for n in un(m[1]).split('\n')]
     if group == 'about':
         for f in ('cards3', 'cards1', 'cards2'): out += [l.split(' ', 1)[1][1:] for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', lua(f)) for l in un(m[1]).split('\n') if ' ' in l]
+        out += located()
+        for f in ('finds', 'finds2', 'finds3', 'hints', 'data', 'lists', 'services', 'activities', 'more', 'extra', 'animals'): out += [un(x) for x in notes_of(lua(f))]
     if group == 'names':
-        for f in ('data', 'extra', 'activities', 'more', 'animals', 'lists', 'added'): out += [un(m[1]) for m in re.finditer(r'\{ ?"[^"]+", ?(?:-?[\d.]+, ?){0,3}"((?:[^"\\]|\\.)*)"', lua(f))]
+        for f in ('data', 'extra', 'activities', 'more', 'animals', 'lists', 'finds', 'finds2', 'finds3', 'services', 'added'): out += [un(m[1]) for m in re.finditer(r'\{ ?"[^"]+", ?(?:-?[\d.]+, ?){0,3}"((?:[^"\\]|\\.)*)"', lua(f))]
         out += [s for name, s in missables() if name]
         menu = {r[0] for p in files() if group_of(p) == 'menu' for r in read(p) if isinstance(r, tuple)}; out = [s for s in out if s not in menu]
     if group == 'names':   # "Landmark 1" to "Landmark 31": the word alone is enough

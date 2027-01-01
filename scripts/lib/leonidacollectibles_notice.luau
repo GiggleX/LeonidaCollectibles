@@ -8,6 +8,9 @@ local notice = { L = nil, open = nil, hidden = nil } -- fold: for the letters it
 local waiting = {}
 local drawn = false
 local WIDTH, PAD = 460, 18
+-- All messages have the same two sizes: this one for every heading, bold, and that one for every other text. Both begin at the same left edge.
+local HEAD, TEXT = 22, 20
+notice.HEAD, notice.TEXT = HEAD, TEXT
 
 -- VISE can draw in a window of its own (frame_gen_compat = auto or safe). Text and boxes are there then, but no picture ever.
 -- Tried with the mod's own drawing, one pixel nobody can see. Called on every frame that is drawn, until one is there.
@@ -34,7 +37,7 @@ end
 
 -- Like UI.notify.
 function notice.show(text, o)
-    local words = tostring(text)
+    local words = LETTERS.plainly(tostring(text)) -- a message has one kind of letters
     local fold = notice.fold or tostring
     local item = { text = fold(words), title = if o ~= nil and o.title ~= nil then fold(tostring(o.title)) else "", left = 5 + #words / 25, age = 0, about = if o ~= nil then o.about else nil, keep = o ~= nil and o.keep == true } -- keep: it stays when another row is picked
     if notice.open() then
@@ -126,7 +129,8 @@ function notice.box(Draw, C, x, y, w, h, band)
     Draw.shade(x, y, w, band, C.head, C.head2, 3)
     Draw.shade(x, y + 6, w, band - 6, C.head, C.head2)
 end
--- The name of the mod: a plate and a word. h: of the plate; size: of the letters; pad: beside them on the plate.
+-- The name of the mod: a plate and a word. h: of the plate; size: of the letters; pad: beside them on the plate. x is where the plate begins:
+-- for letters in line with a text below, that is pad further left.
 function notice.logo(Draw, C, x, y, h, size, pad)
     local face = Draw.shade == nil and "bold" or "heavy"
     local w = Draw.measure("LEONIDA", size, face)
@@ -150,8 +154,12 @@ function notice.wait(text)
         if at ~= nil then
             table.remove(waiting, at)
         end
-    elseif at == nil then
-        table.insert(waiting, 1, { text = (notice.fold or tostring)(text), title = "", left = 1, age = 0, wait = true })
+    elseif at ~= nil then
+        if waiting[at].of ~= text then -- another percentage
+            waiting[at].text, waiting[at].of, waiting[at].font = (notice.fold or tostring)(text), text, nil
+        end
+    else
+        table.insert(waiting, 1, { text = (notice.fold or tostring)(text), of = text, title = "", left = 1, age = 0, wait = true })
     end
 end
 
@@ -167,10 +175,10 @@ function notice.draw(Draw, C, top)
     if item.font ~= font then
         local wide = WIDTH - PAD * 2
         item.font = font
-        item.head = if item.title ~= "" and item.title ~= "Leonida Collectibles" then notice.wrap(Draw, item.title, 20, face, wide) else {}
-        item.lines = notice.wrap(Draw, item.text, 20, "plain", wide)
+        item.head = if item.title ~= "" and item.title ~= "Leonida Collectibles" then notice.wrap(Draw, item.title, HEAD, face, wide) else {}
+        item.lines = notice.wrap(Draw, item.text, TEXT, "plain", wide)
     end
-    local band = #item.head > 0 and 12 + #item.head * 24 or 36
+    local band = #item.head > 0 and 14 + #item.head * 26 or 40
     if Draw.shade ~= nil then
         C = Draw.colours()
     end
@@ -178,13 +186,13 @@ function notice.draw(Draw, C, top)
     Draw.set_alpha(math.max(0, math.min(1, item.age / 0.2, item.left / 0.3)))
     notice.box(Draw, C, x, y, WIDTH, band + 12 + #item.lines * 25 + 13, band)
     if #item.head == 0 then
-        notice.logo(Draw, C, x + PAD, y + 7, 22, 17, 8)
+        notice.logo(Draw, C, x + PAD - 8, y + 6, 28, HEAD, 8)
     end
     for i, line in ipairs(item.head) do
-        Draw.text(line, x + PAD, y + band / 2 + (i - (#item.head + 1) / 2) * 24 - 20 * 0.548, { size = 20, color = C.text, face = face })
+        Draw.text(line, x + PAD, y + band / 2 + (i - (#item.head + 1) / 2) * 26 - HEAD * 0.548, { size = HEAD, color = C.text, face = face })
     end
     for i, line in ipairs(item.lines) do
-        Draw.text(line, x + PAD, y + band + 12 + (i - 1) * 25, { size = 20, color = C.text })
+        Draw.text(line, x + PAD, y + band + 12 + (i - 1) * 25, { size = TEXT, color = C.text })
     end
     Draw.set_alpha(1)
 end

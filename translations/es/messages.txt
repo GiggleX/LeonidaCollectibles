@@ -8,18 +8,18 @@ Press again to teleport = Pulsa otra vez para teletransportarte
 Teleport = Teletransporte
 Route removed = Ruta quitada
 Route set to %s = Ruta marcada: %s
-The place did not load, so you stay where you are. = El lugar no cargó, así que te quedas donde estás.
-There is no ground at this place, so you go back to where you were. = En este lugar no hay suelo, así que vuelves a donde estabas.
+The location did not load, so you stay where you are. = El lugar no cargó, así que te quedas donde estás.
+There is no ground at this location, so you go back to where you were. = En esta ubicación no hay suelo, así que vuelves a donde estabas.
 sets = colecciones
 Keybinds = Atajos
-Hover cards on the map are on. = Las fichas del mapa están activadas.
-Hover cards on the map are off. = Las fichas del mapa están desactivadas.
+Marker cards on the map are on. = Las fichas de los marcadores están activadas.
+Marker cards on the map are off. = Las fichas de los marcadores están desactivadas.
 Update for Leonida Collectibles available = Actualización de Leonida Collectibles disponible
-Areas shown on the map, route to the closest one = Zonas en el mapa, ruta a la más cercana
+Locations shown on the map, route to the closest one = Ubicaciones en el mapa, ruta a la más cercana
 Reset Settings = Restablecer ajustes
 All settings are back to default. = Todos los ajustes vuelven a sus valores iniciales.
 Pictures can't be shown with your current VISE setting. Set frame_gen_compat to off in vise.ini and restart the game. This may turn off frame generation. = Con tu ajuste actual de VISE no se pueden mostrar imágenes. Pon frame_gen_compat = off en vise.ini y reinicia el juego. Esto puede desactivar la generación de fotogramas.
-The full menu and the map cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on. = No se pueden mostrar el menú completo ni las tarjetas del mapa: el complemento del mod falta o está bloqueado, y la capa de dibujo de VISE está desactivada. Cierra el juego e inicia install.bat otra vez. El léeme dice qué hacer si un antivirus elimina el complemento.
+The full menu and the marker cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on. = No se pueden mostrar el menú completo ni las fichas de los marcadores: el complemento del mod falta o está bloqueado, y la capa de dibujo de VISE está desactivada. Cierra el juego e inicia install.bat otra vez. El léeme dice qué hacer si un antivirus elimina el complemento.
 Press %s now to read more. = Pulsa %s ahora para leer más.
 Not used from your keybind file, leonidacollectibles_keys.luau: %s. The keybinds in the menu's settings still work. = No usado de tu archivo de teclas, leonidacollectibles_keys.luau: %s. Las teclas de los ajustes del menú siguen funcionando.
 Link copied = Enlace copiado
@@ -30,9 +30,7 @@ VODKA uses %s itself, so your shortcut on it is back to its first key. The menu 
 # Please check: nobody who speaks this language has read this translation yet.
 Removed from Collected because the game says no: %d. vise.log names them. = Quitados de Conseguidos porque el juego dice que no: %d. vise.log los nombra.
 
-Menu Pages = Páginas del menú
-Some markers are missing = Faltan algunos marcadores
-The map is full. Not all markers are shown for: %s. Turn off lists you don't need in the menu (%s), then turn the missing ones on again. = El mapa está lleno. No se muestran todos los marcadores de: %s. Desactiva en el menú (%s) las listas que no necesites y vuelve a activar las que faltan.
+Menu Categories = Categorías del menú
 The menu can't be shown = No se puede mostrar el menú
 The mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. = Falta el complemento del mod o está bloqueado, y la capa de dibujo de VISE está desactivada. Cierra el juego e inicia install.bat otra vez.
 Your VISE is too old for this menu. Close the game, update VISE and start the game again. = Tu VISE es demasiado antiguo para este menú. Cierra el juego, actualiza VISE y vuelve a iniciar el juego.
@@ -48,20 +46,19 @@ Close = Cerrar
 All collected. = Todo conseguido.
 
 Nothing here yet. = Aún no hay nada aquí.
-The game did not take the destination. = El juego no aceptó el destino.
+The game did not accept the waypoint. = El juego no aceptó el punto de ruta.
 Next: %s, %s. = Siguiente: %s, %s.
 %s done = %s: hecho
 That was the last stop. = Era la última parada.
 Stop %d of %d: %s = Parada %d de %d: %s
-Nothing here has a place to go to. = Nada de esto tiene un lugar al que ir.
-%s is close. Look around. = %s está cerca. Mira alrededor.
+Nothing here has a location to go to. = Nada de esto tiene una ubicación a la que ir.
 It lives around here. = Vive por aquí.
 
 # Please check: nobody who speaks this language has read this translation yet.
 %d collected entries were brought over from your other copy of the mod. = Se trajeron %d entradas conseguidas de tu otra copia del mod.
 
 # Please check: nobody who speaks this language has read this translation yet.
-Marked in this list. The count on the page is the game's own: it goes up when the game counts it. = Marcado en esta lista. La cuenta de la página es la del juego: sube cuando el juego lo cuenta.
+Marked in this subcategory. The count in the category is the game's own: it goes up when the game counts it. = Marcado en esta subcategoría. La cuenta de la categoría es la del juego: sube cuando el juego lo cuenta.
 
 # Please check: nobody who speaks this language has read this translation yet.
 %d of %d collected. The collected ones are grey. = %d de %d conseguidos. Los conseguidos están en gris.
@@ -77,49 +74,60 @@ What you marked could not be saved. = No se pudo guardar lo que marcaste.
 That was the last one. Press again to start over. = Era el último. Pulsa otra vez para empezar de nuevo.
 
 # Please check: nobody who speaks this language has read this translation yet.
-This one is counted from what is collected in your lists. = Este se cuenta con lo conseguido en tus listas.
+This one is counted from what is collected in your subcategories. = Este se cuenta con lo conseguido en tus subcategorías.
 
-This page always stays, so that you can bring the others back. = Esta página siempre se queda, para que puedas recuperar las demás.
+This category always stays, so that you can bring the others back. = Esta categoría siempre se queda, para que puedas recuperar las demás.
 
 # Please check: nobody who speaks this language has read this translation yet.
 The game keeps this itself: it is marked as collected once you own it. = El juego lo guarda por sí mismo: se marca como conseguido en cuanto lo tienes.
 
 Leonida Collectibles =
-Too many places for the map. Neighbouring ones more than 2 km from you share an icon. = Demasiados lugares para el mapa. Los vecinos que están a más de 2 km de ti comparten un icono.
-The map is full = El mapa está lleno
-Splitting markers needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Para separar las marcas hace falta la versión más reciente del complemento del mod. Falta o está bloqueado, o el juego tiene otra versión.
-Split Markers (experimental) = Separar marcas (experimental)
-Splitting markers stopped and stays off until you restart the game. The markers work as without it. = La separación de marcas se ha detenido y seguirá desactivada hasta que reinicies el juego. Las marcas funcionan como sin ella.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Higher Map Marker Limit (experimental) = Más marcadores en el mapa (experimental)
 
-Story & Missables = Historia y perdibles
-Missables: Warning = Perdibles: aviso
 Settings = Ajustes
+
 # Please check: nobody who speaks this language has read this translation yet.
 Open the menu = Abre el menú
+
 # Please check: nobody who speaks this language has read this translation yet.
-Pick the lists for your map and see what is left to collect. = Elige las listas de tu mapa y mira lo que te falta por recoger.
+Pick the subcategories for your map and see what is left to collect. = Elige las subcategorías de tu mapa y mira lo que te falta por conseguir.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Hold the first button, then press the second. = Mantén el primer botón y pulsa el segundo.
+
 # Please check: nobody who speaks this language has read this translation yet.
 The user guide on GitHub shows all features and how to use them: = La guía en GitHub muestra todas las funciones y cómo usarlas:
-# Please check: nobody who speaks this language has read this translation yet.
-A warning before it is gone = Un aviso antes de que desaparezca
-# Please check: nobody who speaks this language has read this translation yet.
-Some things close for good as the story goes on. The mod can tell you a few missions before. This is off at first. Turn it on here: = Algunas cosas se cierran para siempre al avanzar la historia. El mod puede avisarte unas misiones antes. Al principio está desactivado. Actívalo aquí:
+
 # Please check: nobody who speaks this language has read this translation yet.
 You see this once, on your first start. It stays until you open the menu. = Esto se muestra una vez, en el primer inicio. Se queda hasta que abras el menú.
+
 # Please check: nobody who speaks this language has read this translation yet.
 The menu can't be shown yet = Aún no se puede mostrar el menú
+
 # Please check: nobody who speaks this language has read this translation yet.
 Press this key to see why and what helps. = Pulsa esta tecla para ver por qué y qué ayuda.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Press these buttons to see why and what helps. = Pulsa estos botones para ver por qué y qué ayuda.
+
 # Please check: nobody who speaks this language has read this translation yet.
 User guide on GitHub: = Guía en GitHub:
+
 # Please check: nobody who speaks this language has read this translation yet.
 Shown once. It stays until you press the key. = Se muestra una vez. Se queda hasta que pulses la tecla.
+
 # Please check: nobody who speaks this language has read this translation yet.
 Shown once. It stays until you press them. = Se muestra una vez. Se queda hasta que los pulses.
+
+Map markers = Marcadores del mapa
+It can start around here. = Puede empezar por aquí.
+Location %d = Ubicación %d
+Help & About = Ayuda e info
+It begins with a short setup = Empieza con una breve configuración
+One page: what you want to track, and a warning before something closes for good. You can open it again here: = Una página: qué quieres seguir y un aviso antes de que algo se cierre para siempre. Puedes volver a abrirla aquí:
+The last selection is back on the map. = La última selección vuelve a estar en el mapa.
+There is nothing to put back. = No hay nada que restaurar.
+Stop the vehicle first. = Detén primero el vehículo.
+Sorted by: %s = Orden: %s

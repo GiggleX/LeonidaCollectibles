@@ -57,6 +57,7 @@ class World:
         def remove(t, i): v = t.get(i); n = t.n(); [t.set(j, t.get(j + 1)) for j in range(int(i), n + 1)]; return v
         st = T(format=fmt, sub=lambda s, i, j=None: s[int(i) - 1:None if j is None else int(j)], byte=lambda s, i=1: s.encode()[int(i) - 1] if int(i) <= len(s.encode()) else None, gmatch=lambda s, p: ([*x] if isinstance(x, tuple) else [x] for x in re.findall(pat(p), s)),
                match=lambda s, p: list(re.match(r'^(\S+) (\d+) (\d+)$', s).groups()), gsub=lambda s, p, r: [re.sub(pat(p), r, s), 1], find=lambda s, x, i=1, plain=None: (lambda n: [n + 1, n + len(x)] if n >= 0 else [None, None])(s.find(x, int(i) - 1)))
+        import test_wide; st = test_wide.base()['string']; st.set('format', fmt)   # patterns as in Lua
         def pcall(f, *a):
             try: r = f(*a); return [True] + (r if isinstance(r, list) else [r])
             except LuaError as e: return [False, str(e)]
@@ -89,12 +90,29 @@ def test_pictures():   # its own shape; a card without one, or one that does not
 def test_follows_the_game():   # only what the game has selected, wherever the cursor is; gone when the game lets go
     w = World(selected=9); assert 'Flamingo B' in w.go()[0]; w.put(w.sel, 'I', 0); w.go(0.02); assert not w.drawn
     w.put(w.sel, 'I', 7); assert 'Flamingo A' in w.go(0.02)[0]; w.put(w.sel, 'I', 1234); w.go(0.02); assert not w.drawn, 'one of the game'
+def test_box():   # the game's own box beside the icon: under the card for as long as it is there, whatever the cursor does
+    def world(box, **k):
+        w = World(**k); w.box = box; w.with_.set('split', T(on=lambda: True, frame=lambda b: None, goal_id=lambda: None, heard=lambda: None, missing=lambda: 0, name=lambda i: None, inside=lambda i: [None, 0], forced=lambda i: False, around=lambda *a: None, label=lambda: [w.box[0] / 1920, w.box[1] / 1080, w.box[2] / 1920, w.box[3] / 1080] if w.box else [w.box])); return w
+    def panel(w): r = [d[1:5] for d in w.drawn if d[0] == 'rect' and d[3] > 200 and d[4] > 60]; return r[0] if r else None
+    def over(w): b = w.box; return any(x <= b[0] and y <= b[1] and x + W >= b[2] and y + H >= b[3] for x, y, W, H in [d[1:5] for d in w.drawn if d[0] == 'rect' and (d[8] if len(d) > 8 else 1) > 0.9])
+    w = world((990, 520, 1150, 560)); t, _ = w.go(0.02); assert 'Flamingo A' in t and over(w), (panel(w), w.box); a = panel(w); assert a[0] >= 976, a
+    w.box = (930 - 160, 520, 930, 560); w.go(0.02); assert panel(w) == a, panel(w)   # the card stays on the right, wherever the game has its box: the add-on leaves its background out
+    w.box = (990, 520, 1150, 560); w.go(0.02); assert panel(w) == a; w.put(w.sel, 'I', 0); t, _ = w.go(0.2); assert 'Flamingo A' in t and panel(w) == a and 'Flamingo A' in w.quiet   # the cursor has left, the box has not
+    w.box = False; w.go(0.02); assert not w.drawn; w.box = (990, 520, 1150, 560); w.go(0.02); assert not w.drawn
+    w.put(w.sel, 'I', 7); assert w.go(0.02)[0]; w.put(w.sel, 'I', 0); w.go(0.7); assert not w.drawn, 'never for good'
+    w.put(w.sel, 'I', 7); w.go(); w.put(w.sel, 'I', 1234); w.go(0.02); assert not w.drawn, 'a marker of the game: its name shows'
+    w = world(False); w.go(0.05); assert not w.drawn; w.box = (990, 520, 1150, 560); w.go(0.02); assert over(w)   # the card waits for the box a moment
+    w = world(False); assert 'Flamingo A' in w.go(0.2)[0]; w = world((200, 200, 300, 240)); w.go(0.05); assert not w.drawn; assert 'Flamingo A' in w.go(0.1)[0]   # none comes, or it is still that of another icon
+    w = world(None); assert 'Flamingo A' in w.go(0.02)[0]; w.put(w.sel, 'I', 0); assert 'Flamingo A' in w.go(0.1)[0]; w.go(0.2); assert not w.drawn   # nothing is known of it
+    for b, side in (((1620, 520, 1770, 560), -1), ((1830, 520, 1910, 560), -1)):   # near the edge: under the card where the game has turned it round, and else the card stays on the screen and off the icon
+        w = world(b, centre=(-1180.0, -300.0), aim=(-1180.0, -300.0)); assert w.go()[0]; q = panel(w); assert q[0] >= 7 and q[0] + q[2] <= 1784, q; assert over(w) == (b[2] < 1800)
+    at = 0x25000000 + 0x19A58; w = World(cursor=(960.0, 540.0)); w.go(); q = panel(w); w.put(at, '2f', 990.0, 575.0); w.go(); assert panel(w) == q   # the cursor moves on the icon, the card doesn't
 def test_real_code():   # the bytes of the running game lead to the markers this reads
     t = (LIB / 'leonidacollectibles_mapview.luau').read_text(encoding='utf-8'); m = re.search(r'MARKERS, MARKERS_CODE = (\w+), (\w+)', t); c = bytes(int(x, 16) for x in re.search(r'MARKERS_CHECK = \{ (.*?) \}', t)[1].split(', '))
     assert int(m[2], 16) + 7 + struct.unpack('<i', c[3:7])[0] == int(m[1], 16)
 def test_keys_without_selection():   # H and J go on when the selected marker can not be read
     w = World(); w.h.set('sees', False); calls = []; w.with_.set('show', lambda on: (calls.append(on), True)[1]); w.set.set('icons', True); w.set.set('icons_key', 'J'); assert not w.go()[0]
-    w.keys = {'H'}; assert w.go()[0] == ['Hover cards off']; w.keys = {'J'}; assert w.go()[0] == ['Collectibles off'] and calls == [False]
+    w.keys = {'H'}; assert w.go()[0] == ['Marker cards off']; w.keys = {'J'}; assert w.go()[0] == ['Markers off'] and calls == [False]
 def test_names():   # blank near the cursor and where the card is, back with H off, J off and the map closed
     w = World(selected=0); w.go(); assert w.quiet == {'Flamingo A'} and not w.drawn; w.put(w.sel, 'I', 9); w.go(); assert w.quiet == {'Flamingo A', 'Flamingo B'}
     w.keys = {'H'}; w.go(); assert w.quiet == set(); w.keys = set(); w.go(); w.keys = {'H'}; w.go(); assert w.quiet; w.put(w.mgr + 0x40D, 'B', 0); w.go(); assert w.quiet == set()
@@ -105,15 +123,42 @@ def test_shared_place():
     w = World(); c = T(name='Animals', id='animal', areas=True); w.pins = Pins(); w.with_.set('pins', w.pins)
     for i, n in enumerate(('Fox', 'Deer', 'Owl')): w.pins.set(7 + i, T(spot=T(id='a-' + n), cat=c, name=n, x=500.0 + i, y=-300.0))
     t, _ = w.go(); assert any(x.startswith('Also here: ') for x in t), t
+def test_circle():   # the marker in the middle of a circle: what it is for, and away with it once the map closes
+    w = World(); w.set.d.update(mark_key='Y', teleport=True, tele_key='T', tele_pad='X'); w.with_.set('key_name', lambda i: w.set.get(i)); w.with_.set('mark', lambda s: 'hand'); done = []; w.with_.set('tick', lambda s, on: done.append(on)); p = w.pins.get(7); c = T(name='Animals', id='animal', areas=True); p.set('cat', c); p.get('spot').set('cat', c); p.set('circle', 'fox')
+    tap = lambda k: (setattr(w, 'keys', {k}), w.go(), setattr(w, 'keys', set()), w.go()[0])[3]; line = lambda t, x: x in ' '.join(t); off = w.h.get('off')
+    t = w.go()[0]; assert line(t, 'The circle shows where this animal lives.') and 'Remove the circle' in t and 'Teleport' not in t, t
+    t = tap('T'); assert w.h.get('to') is None; t = tap('Y'); assert off.get('fox') is True and line(t, 'Removed when you close the map') and not done, t
+    t = tap('Y'); assert off.get('fox') is None and 'Remove the circle' in t and not done, t
+def test_ring():   # a circle around an entry whose marker is not the one in its middle: that of the subcategory, a combined one, one under the waypoint
+    def world(ring, **k):
+        w = World(**k); w.set.d.update(mark_key='Y', flip_key='N', flip_pad='X', teleport=True, tele_key='T', tele_pad='LS'); w.with_.set('key_name', lambda i: w.set.get(i)); w.with_.set('mark', lambda s: 'hand'); w.done = []; w.with_.set('tick', lambda s, on: w.done.append(s.get('id'))); w.asked = []
+        def at(s, x, y): w.asked.append((s.get('id'), x, y)); return ring(s, x, y)
+        w.with_.set('ring', at); w.with_.set('where', lambda s, x=None, y=None: f"{s.get('id')} at {x} {y}"); c = T(name='Animals', id='animal', areas=True); p = w.pins.get(7); p.set('id', 7); p.set('cat', c); p.get('spot').d.update(id='fox', name='Flamingo A', cat=c, areas=T([500.0, -300.0, 0.0, 200.0])); return w, c
+    tap = lambda w, k: (setattr(w, 'keys', {k}), w.go(), setattr(w, 'keys', set()), w.go()[0])[3]; has = lambda t, x: x in ' '.join(t)
+    w, c = world(lambda s, x, y: s.get('id')); off = w.h.get('off'); t = w.go()[0]; assert has(t, 'Remove the circle') and has(t, 'The circle shows where this animal lives.'), t
+    t = tap(w, 'Y'); assert off.get('fox') is True and has(t, 'Removed when you close the map') and not w.done, t; t = tap(w, 'Y'); assert off.get('fox') is None and has(t, 'Remove the circle'), t
+    w, c = world(lambda s, x, y: None); t = w.go()[0]; assert not has(t, 'ircle'), t; tap(w, 'Y'); assert w.h.get('off').n() == 0 and not w.h.get('off').d   # a location without a circle
+    w, c = world(lambda s, x, y: s.get('id') if x == 900.0 else None); deer = T(id='deer', name='Deer', x=900.0, y=-300.0, z=0.0, cat=c, areas=T([900.0, -300.0, 0.0, 200.0]))   # combined: each entry by its own place
+    w.with_.set('shared', lambda i: T([deer]) if i == 7 else None); w.with_.set('split', T(on=lambda: True, frame=lambda b: None, goal_id=lambda: None, heard=lambda: None, missing=lambda: 0, name=lambda i: None, inside=lambda i: [None, 0], forced=lambda i: False, around=lambda *a: None, place_of=lambda i, s: [1, 900.0, -300.0]))
+    t = w.go()[0]; assert not has(t, 'circle') and has(t, 'fox at 500.0 -300.0'), t; t = tap(w, 'N'); assert 'Deer' in t and has(t, 'Remove the circle') and has(t, 'deer at 900.0 -300.0'), t
+    t = tap(w, 'Y'); assert w.h.get('off').get('deer') is True and has(t, 'Removed when you close the map'), t
+    at = 0x1C01; w, c = world(lambda s, x, y: s.get('id') if abs(x - 500) < 5 else None, selected=at)   # the waypoint lies on top
+    store, rec, place = 0x30000000, 0x31000000, 0x32000000; w.put(BASE + 0x7BC6828, 'Q', store); w.put(store, 'QII', rec, 0x150, 3300); w.put(store + 0x30, 'Q', 1); r = rec + 0x150 * (at >> 8); w.put(r + 0x80, '208x'); w.put(r + 0x140, 'I', at); w.put(r + 0xD0, '2f', 500.5, -300.0); w.put(r + 0xB0, 'Q', place); w.put(place, 'Q', BASE + 0x66E0090)
+    for goal in (7, None):   # on our marker, or only on the place of the entry
+        w.with_.set('way', T(pick=lambda *a: None, turn=lambda *a: None, at=lambda x, y: T(spot=w.pins.get(7).get('spot'), x=500.0, y=-300.0))); w.with_.set('split', T(on=lambda: True, frame=lambda b: None, goal_id=lambda: goal, heard=lambda: None, missing=lambda: 0, name=lambda i: None, inside=lambda i: [None, 0], forced=lambda i: False, around=lambda *a: None))
+        t = w.go()[0]; assert has(t, 'Remove the circle'), (goal, t); t = tap(w, 'Y'); assert w.h.get('off').get('fox') is True and has(t, 'Removed when you close the map'), (goal, t); tap(w, 'Y'); assert w.h.get('off').get('fox') is None
+def test_set_hint():   # a trading card: not the set, but the rest
+    f = lambda n: World().h.get('no_set')(n); f = f if not isinstance(f('x'), list) else lambda n: World().h.get('no_set')(n)[0]
+    assert f('Set: Jack of Hearts. In a safe.') == 'In a safe.' and f('Set: Jack of Hearts.') == '' and f('Set: Jack of Hearts') == '', f('Set: Jack of Hearts')
 def test_better_parts():   # what a standout has that shops don't, or not as good: a line each, before the parts that only look different
     def say(i):
         w = World(); s = w.pins.get(7); c = T(id='variant' if i in ('k-9da186b7', 'k-1fff4d15', 'k-38065d83') else 'standout', name='Standout Vehicles'); s.set('cat', c); s.get('spot').set('cat', c); s.get('spot').set('id', i); return re.sub(r'\s+', ' ', ' '.join(w.go()[0]).replace('|', ''))
     a = say('s-bourbon-windsor')
-    assert a.index("Don't replace: Bulletproof tires, Bulletproof glass, Body armor, level 1 of 4. No shop sells one for any car.") < a.index('Bulletproof tires Strength +1.0 Bulletproof glass Strength ') < a.index('Body armor, level 1 of 4 Strength +0.25 No shop sells one for any car.') < a.index('Only for the looks, not sold in any shop: speakers. If you replace that, the look is gone.'), a
+    assert a.index("Don't replace: Bulletproof tires, Bulletproof glass, Body armor, level 1 of 4. No shop sells one for any car.") < a.index('Bulletproof tires Strength +1.0 Bulletproof glass Strength ') < a.index('Body armor, level 1 of 4 Strength +0.25 No shop sells one for any car.') < a.index('Only for the looks: speakers Not sold in any shop. If you replace that, the look is gone.'), a
     a = say('s-sals-chino'); assert "Don't replace: Turbo." in a and 'Turbo Speed +1.07 Acceleration +1.49 Off-Road Handling +0.52 Best one from a shop: Speed +1.00, Acceleration +1.39, Off-Road Handling +0.45.' in a and 'Worse' not in a, a
     a = say('k-7bad172a'); assert 'If you replace it: Handling part.' in a and 'Better:' not in a and "Don't" not in a, a
     a = say('k-fdc63d86'); assert 'Roll cage Strength about +0.7 Shops sell none for this car, but' in a and 'eplace' not in a, a
-    a = say('k-9da186b7'); assert 'Stock Accuracy -1.0 Handling +1.0 Best one from a shop: Accuracy -0.7, Handling +0.7.' in a and 'Better:' not in a and 'Only for the looks, not sold in any shop: finish.' in a and 'eplace' not in a, a
+    a = say('k-9da186b7'); assert 'Stock Accuracy -1.0 Handling +1.0 Best one from a shop: Accuracy -0.7, Handling +0.7.' in a and 'Better:' not in a and 'Only for the looks: finish Not sold in any shop.' in a and "Can't be modified." in a and 'eplace' not in a, a
     a = say('k-1fff4d15'); assert 'Muzzle device Accuracy +0.2 Handling -0.1 No gun store sells a part for this slot.' in a and 'eplace' not in a, a; a = say('k-38065d83'); assert 'uppressor' not in a, a
 def test_next_place():   # a marker for several places: N or a short press of LS goes on, and everything is about the one that shows
     at = 0x140000000 + 0x9AB1D10; w = World(); w.pins.get(7).set('id', 7); s = lambda n: T(id='p-%d' % n, name='Place %d' % n, x=1.0 * n, y=2.0, z=3.0); more = [s(n) for n in (2, 3, 4)]
@@ -122,18 +167,35 @@ def test_next_place():   # a marker for several places: N or a short press of LS
     w.with_.set('buttons_of', lambda p: T({'sticks': ['LS', 'RS'], True: ['Y'], 'off': [], None: []}.get(p, [p]))); w.with_.set('tick', lambda s, on: (done.append((s.get('id'), on)), w.found.set(s.get('id'), on or None)))
     tap = lambda k: (setattr(w, 'keys', {k}), w.go(), setattr(w, 'keys', set()), w.go()[0])[3]; push = lambda bits, sec=0.2: (w.put(at, 'I', bits), w.go(sec), w.put(at, 'I', 0), w.go()[0])[3]
     has = lambda t, name, n: name in t and n in t and 'Next' in t
-    t = w.go()[0]; assert has(t, 'Flamingo A', 'Place 1 of 4') and 'N' in t and any(x.startswith('Also here: Place 2, Place 4, Place 3') for x in t), t
-    t = tap('N'); assert has(t, 'Place 2', 'Place 2 of 4') and any('at p-2' in x for x in t), t
-    assert has(tap('N'), 'Place 4', 'Place 3 of 4') and has(tap('N'), 'Place 3', 'Place 4 of 4') and has(tap('N'), 'Flamingo A', 'Place 1 of 4')   # the found one is the last, then from the start
-    w.keys = {'N'}; w.go(2); w.keys = set(); assert has(w.go()[0], 'Place 2', 'Place 2 of 4')   # held: one step
-    tap('Y'); assert not done; t = tap('Y'); assert done == [('p-2', True)] and has(t, 'Place 4', 'Place 3 of 4'), (done, t)   # ticked: on to one that is still to find
-    tap('Y'); t = tap('N'); assert has(t, 'Place 3', 'Place 4 of 4') and 'Press again: yes, I collected it' not in t; tap('N'); assert len(done) == 1   # going on takes the question back
-    t = push(0x200); assert has(t, 'Place 2', 'Place 2 of 4'), t
+    t = w.go()[0]; assert has(t, 'Flamingo A', 'Entry 1 of 4') and 'N' in t and not any('Also here' in x for x in t), t
+    t = tap('N'); assert has(t, 'Place 2', 'Entry 2 of 4') and any('at p-2' in x for x in t), t
+    assert has(tap('N'), 'Place 4', 'Entry 3 of 4') and has(tap('N'), 'Place 3', 'Entry 4 of 4') and has(tap('N'), 'Flamingo A', 'Entry 1 of 4')   # the found one is the last, then from the start
+    w.keys = {'N'}; w.go(2); w.keys = set(); assert has(w.go()[0], 'Place 2', 'Entry 2 of 4')   # held: one step
+    tap('Y'); assert not done; t = tap('Y'); assert done == [('p-2', True)] and has(t, 'Place 4', 'Entry 3 of 4'), (done, t)   # ticked: on to one that is still to find
+    tap('Y'); t = tap('N'); assert has(t, 'Place 3', 'Entry 4 of 4') and 'Press again: yes, I collected it' not in t; tap('N'); assert len(done) == 1   # going on takes the question back
+    t = push(0x200); assert has(t, 'Place 2', 'Entry 2 of 4'), t
     push(0x200, 1.0); assert 'Place 2' in w.go()[0]; push(0x600); assert 'Place 2' in w.go()[0]   # a long press, or both sticks: something else
     w.set.set('icons', True); tap('N'); tap('T'); tap('T'); assert w.h.get('to') is more[2]   # the teleport too: Place 4
     w.found.set('f--6414-4039', True); tap('N'); tap('N'); tap('N'); tap('N'); tap('Y'); t = tap('Y'); assert done[-1] == ('p-4', True) and 'Place 4' in t, (done, t)   # nothing left to find: it stays
-    w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.found.d.clear(); w.found.set('f--6414-4039', True); w.put(w.mgr + 0x40D, 'B', 1); t = w.go()[0]; assert has(t, 'Place 2', 'Place 1 of 4'), t   # those to find first
-    w = World(); w.pins.get(7).set('id', 7); w.set.d.update(flip_key='N', flip_pad='LS'); w.with_.set('shared', lambda i: None); t = w.go()[0]; w.keys = {'N'}; u = w.go()[0]; assert t == u and 'Next place' not in t and not any('of' in x.split() for x in t), (t, u)   # an ordinary one: nothing
+    w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.found.d.clear(); w.found.set('f--6414-4039', True); w.put(w.mgr + 0x40D, 'B', 1); t = w.go()[0]; assert has(t, 'Place 2', 'Entry 1 of 4'), t   # those to find first
+    w = World(); w.pins.get(7).set('id', 7); w.set.d.update(flip_key='N', flip_pad='LS'); w.with_.set('shared', lambda i: None); t = w.go()[0]; w.keys = {'N'}; u = w.go()[0]; assert t == u and 'Next location' not in t and not any('of' in x.split() for x in t), (t, u)   # an ordinary one: nothing
+def test_code_button():   # LS alone shows the code once it is let go; LS + RS and a long press are something else
+    at = 0x140000000 + 0x9AB1D10; w = World(); s = w.pins.get(7).get('spot'); s.set('code', '4519'); w.set.d.update(card_code_key='C', card_code_pad='LS', icons_pad='sticks', flip_pad='X'); R = T(); w.with_.set('revealed', R); w.with_.set('key_name', lambda i: w.set.get(i)); w.with_.set('button_width', lambda h, i: 30)
+    w.with_.set('buttons_of', lambda p: T({'sticks': ['LS', 'RS'], True: ['Y'], 'off': [], None: []}.get(p, [p]))); push = lambda bits, sec=0.2: (w.put(at, 'I', bits), w.go(sec), w.put(at, 'I', 0), w.go()[0])[3]
+    t = w.go()[0]; assert 'Hidden' in t and '4519' not in t and 'Show the code' in t, t; assert 'Hidden' in push(0x600) and 'Hidden' in push(0x200, 1.0) and 'Hidden' in push(0x80)
+    t = push(0x200); assert '4519' in t and 'Hide the code' in t and R.get(s.get('id')) is True, t; assert 'Hidden' in push(0x200)
+    w.put(w.mgr + 0x40D, 'B', 0); w.keys = {'C'}; w.go(); w.put(w.mgr + 0x40D, 'B', 1); assert 'Hidden' in w.go()[0]   # down when the map opens: nothing
+def test_destination():   # A, Enter or a click on a marker of ours: what the card shows, and the place the marker stands on. No other button, no drag, nothing that was down when the map opened
+    at = BASE + 0x9AB1D10; got = []; w = World(); w.pins.get(7).set('id', 7); w.set.d.update(flip_key='N', flip_pad='X'); w.with_.set('shared', lambda i: T([T(id='p-2', name='Place 2', x=1.0, y=2.0, z=3.0)]) if i == 7 else None)
+    w.with_.set('buttons_of', lambda p: T([p] if isinstance(p, str) and p != 'off' else [])); turns = []; w.with_.set('way', T(pick=lambda i, s, first, x, y: got.append((i, s.get('id'), first.get('id'), x, y)), turn=lambda i, s, first, x, y, here: turns.append((i, s.get('id'), here)), at=lambda x, y: None))
+    pad = lambda b, sec=0.2: (w.put(at, 'I', b), w.go(sec), w.put(at, 'I', 0), w.go()); key = lambda k, sec=0.1: (setattr(w, 'keys', {k}), w.go(sec), setattr(w, 'keys', set()), w.go())
+    one, two = (7, 'f--6414-4039', 'f--6414-4039', 500.0, -300.0), (7, 'p-2', 'f--6414-4039', 500.0, -300.0); w.go()
+    pad(0x40, 1.0); assert got == [one], got
+    pad(0x80); assert 'Place 2' in w.go()[0]; assert turns == [(7, 'p-2', False)], turns; pad(0x20); pad(0x200); pad(0x1); assert got == [one]; pad(0x40); key(13); key(1); assert got == [one, two, two, two], got   # cycled to the second
+    key(1, 1.0); assert len(got) == 4   # a drag
+    w.put(w.sel, 'I', 0); w.go(); pad(0x40); key(1); assert len(got) == 4   # on nothing of ours
+    w.put(w.sel, 'I', 7); w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(at, 'I', 0x40); w.put(w.mgr + 0x40D, 'B', 1); w.go(); assert len(got) == 4; w.put(at, 'I', 0); w.go()
+    w.set.set('hover', False); pad(0x40); assert got[4:] == [one], got   # without cards too
 def test_other_buttons():   # Left, the start value, and LT, RT, View: from the game's own bits, for the next place. For anything else only once a press has proven them
     at = BASE + 0x9AB1D10; more = [T(id='p-2', name='Place 2', x=1.0, y=2.0, z=3.0)]
     for name, bit in (('Left', 0x8000), ('LT', 1), ('RT', 2), ('View', 0x100)):
@@ -147,6 +209,13 @@ def test_learn():   # one of them alone, a single bit, three ticks: proven, what
     tick(5); assert not got; down.add('DPAD_LEFT'); w.put(at, 'I', 0x8010); tick(5); w.put(at, 'I', 0x10); tick(5); w.put(at, 'I', 0); tick(5); assert not got
     w.put(at, 'I', 0x8000); tick(2); assert not got; tick(5); assert got == ['Left 32768'], got
     down.clear(); down.add('LT'); w.put(at, 'I', 0x4); tick(4); assert got[1:] == ['LT 4'] and v.get('bits').get('LT') == 4; down.add('RT'); w.put(at, 'I', 0x2); tick(5); assert len(got) == 2
+def test_under_the_destination():   # its own marker lies on ours: the card of ours, or of the place alone, and going on tells so
+    at = BASE + 0x9AB1D10; id = 0x1C01; w = World(selected=id); store, rec, place = 0x30000000, 0x31000000, 0x32000000; w.put(BASE + 0x7BC6828, 'Q', store); w.put(store, 'QII', rec, 0x150, 3300); w.put(store + 0x30, 'Q', 1); r = rec + 0x150 * (id >> 8)
+    w.put(r + 0x80, '208x'); w.put(r + 0x140, 'I', id); w.put(r + 0xD0, '2f', 500.5, -300.0); w.put(r + 0xB0, 'Q', place); w.put(place, 'Q', BASE + 0x66E0090); turns = []; spot = T(id='p-9', name='Place 9', cat=w.pins.get(7).get('cat'), x=500.0, y=-300.0, z=3.0); here = [None]
+    w.pins.get(7).set('id', 7); w.set.d.update(flip_key='N', flip_pad='X'); w.with_.set('shared', lambda i: T([T(id='p-2', name='Place 2', x=1.0, y=2.0, z=3.0)]) if i == 7 else None); goal = [7]
+    w.with_.set('way', T(pick=lambda *a: None, turn=lambda i, s, first, x, y, h: turns.append((i, s.get('id'), h)), at=lambda x, y: here[0])); w.with_.set('split', T(on=lambda: True, frame=lambda b: None, goal_id=lambda: goal[0], heard=lambda: None, missing=lambda: 0, name=lambda i: None, inside=lambda i: [None, 0], forced=lambda i: False, around=lambda *a: None))
+    t = w.go()[0]; assert 'Flamingo A' in t, t; w.keys = {'N'}; w.go(); w.keys = set(); assert 'Place 2' in w.go()[0] and turns == [(7, 'p-2', True)], turns
+    goal[0] = None; w.drawn = []; w.go(); assert not w.drawn; here[0] = T(spot=spot, x=500.0, y=-300.0); t = w.go()[0]; assert 'Place 9' in t, t
 def test_under_the_player():   # the player's own icon on ours, as in a shop
     def world(me=(501.0, -301.0), at=(501.0, -301.0), point=False, free=True, id=0x1C01):
         w = World(selected=id); store, rec, place = 0x30000000, 0x31000000, 0x32000000; w.put(BASE + 0x7BC6828, 'Q', store); w.put(store, 'QII', rec, 0x150, 3300); w.put(store + 0x30, 'Q', 1); r = rec + 0x150 * (id >> 8)
@@ -172,8 +241,8 @@ def bound(**more):   # a shared marker, with keys and buttons that are all not t
 def test_changed_bindings():   # the card names what is set, on both devices, and follows a change at once; what it names is what works
     w = bound(); t = w.go()[0]; assert {'key Z', 'key K', 'key B'} <= set(t) and not any(x.startswith('pad ') for x in t), t
     w.pad = True; w = bound(); w.with_.set('pad', lambda: True); t = w.go()[0]; assert {'pad RS', 'pad X', 'pad LS'} <= set(t) and not any(x.startswith('key ') for x in t), t
-    at = BASE + 0x9AB1D10; push = lambda b: (w.put(at, 'I', b), w.go(0.2), w.put(at, 'I', 0), w.go()[0])[3]; assert 'Place 2 of 2' in push(0x400) and 'Press again: yes, I collected it' not in w.go()[0]; assert 'Press again: yes, I collected it' in push(0x80)
-    w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.set.d.update(flip_pad='View', map_pad='RS'); w.put(w.mgr + 0x40D, 'B', 1); t = w.go()[0]; assert {'pad View', 'pad RS', 'pad LS'} <= set(t) and 'pad X' not in t, t; assert 'Place 2 of 2' in push(0x100)
+    at = BASE + 0x9AB1D10; push = lambda b: (w.put(at, 'I', b), w.go(0.2), w.put(at, 'I', 0), w.go()[0])[3]; assert 'Entry 2 of 2' in push(0x400) and 'Press again: yes, I collected it' not in w.go()[0]; assert 'Press again: yes, I collected it' in push(0x80)
+    w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.set.d.update(flip_pad='View', map_pad='RS'); w.put(w.mgr + 0x40D, 'B', 1); t = w.go()[0]; assert {'pad View', 'pad RS', 'pad LS'} <= set(t) and 'pad X' not in t, t; assert 'Entry 2 of 2' in push(0x100)
 def test_stick_and_mouse():   # the hints follow what moves, without a button: the left stick, or the mouse. A held key, a worn stick and the map itself don't count
     at = BASE + 0x9AB1D10; sticks = BASE + 0x9AB2178; cur = 0x25000000 + 0x19A58; pads = lambda t: 'pad RS' in t and 'key Z' not in t; keys = lambda t: 'key Z' in t and 'pad RS' not in t
     def play(w, sec, stick=None, mouse=None):   # each: what it is after so many seconds. mouse in pixels
@@ -205,7 +274,7 @@ def test_broken_pointers():
     for at in (BASE + 0x74FC260, BASE + 0x7F00518, BASE + 0x999ABD0):
         for v in (0, 3, 0x7FFFFFFF0000): w = World(); w.put(at, 'Q', v); w.go(); assert not w.drawn
 def test_key():
-    w = World(); w.go(); w.keys = {'H'}; t, _ = w.go(0.5); assert t == ['Hover cards off'] and w.h.get('dirty') is True and w.set.get('hover') is False, t
+    w = World(); w.go(); w.keys = {'H'}; t, _ = w.go(0.5); assert t == ['Marker cards off'] and w.h.get('dirty') is True and w.set.get('hover') is False, t
     w.keys = set(); w.go(2); assert not w.drawn; w.keys = {'H'}; w.go(0.1); w.keys = set(); assert 'Flamingo A' in w.go(0.5)[0]
 def test_tick():   # Y asks, Y again ticks; off the icon is no; a held key is one press
     for start in (False, True):
@@ -254,7 +323,7 @@ def test_icons():   # J on the open map; the minimap has them again when the map
     for takes in (True, False):
         w = World(); calls = []; w.with_.set('show', lambda on: (calls.append(on), takes)[1]); w.set.set('icons', True); w.set.set('icons_key', 'J'); w.go(); assert not calls
         w.keys = {'J'}; t, i = w.go(0.5); assert w.set.get('icons') is False and calls == [False] and w.h.get('dirty') is True, calls
-        assert t == ['Collectibles off' + ('' if takes else ' once you close the map')] + ([] if takes else t[1:]) and bool(i) is not takes, (takes, t, i)
+        assert t == ['Markers off' + ('' if takes else ' once you close the map')] + ([] if takes else t[1:]) and bool(i) is not takes, (takes, t, i)
         w.keys = set(); w.go(2); w.put(w.mgr + 0x40D, 'B', 0); w.go(); assert calls == ([False, True] if takes else [False]), calls
         if not takes: w.h.get('icons_on_tick')(w.with_); assert calls == [False, False]; continue
         w.put(w.mgr + 0x40D, 'B', 1); w.go(); assert calls[2:] == [False]; w.keys = {'J'}; w.go(0.5); assert calls[3:] == [True] and w.set.get('icons') is True; assert 'Flamingo A' in w.go(2)[0]
@@ -272,8 +341,8 @@ def test_by_the_small_script():   # leonidacollectibles_map reads, this one only
     w.put(w.sel, 'I', 9); assert 'Flamingo A' in w.go()[0]; step(); assert 'Flamingo B' in w.go()[0]; w.put(w.mgr + 0x40D, 'B', 0); step(); assert not w.go()[0]
     w.put(w.mgr + 0x40D, 'B', 1); ears['leonidacollectibles_map_here'][0](False); assert 'Flamingo B' in w.go()[0]
 def test_off_reminder():   # icons off since last time: said once each time the map opens, until J
-    w = World(); w.with_.set('show', lambda on: True); w.set.set('icons', False); w.set.set('icons_key', 'J'); t, i = w.go(2); assert t == ['Collectibles are off. Press J to show them'] and not i
-    w.go(5); assert not w.drawn; w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 1); assert w.go()[0]; w.keys = {'J'}; assert 'Collectibles on' in w.go(0.1)[0]; assert 'Flamingo A' in w.go(3)[0]
+    w = World(); w.with_.set('show', lambda on: True); w.set.set('icons', False); w.set.set('icons_key', 'J'); t, i = w.go(2); assert t == ['Markers are off. Press J to show them'] and not i
+    w.go(5); assert not w.drawn; w.put(w.mgr + 0x40D, 'B', 0); w.go(); w.put(w.mgr + 0x40D, 'B', 1); assert w.go()[0]; w.keys = {'J'}; assert 'Markers on' in w.go(0.1)[0]; assert 'Flamingo A' in w.go(3)[0]
     w = World(); w.set.set('icons', True); w.set.set('icons_key', 'J'); assert not any('off' in x for x in w.go()[0])
 def test_found(): w = World(); w.found.set('f--6414-4039', True); assert any(' · collected' in t for t in w.go()[0])
 def test_on_screen():

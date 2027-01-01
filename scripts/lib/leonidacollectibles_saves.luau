@@ -264,6 +264,10 @@ function saves.wait_load()
     return false
 end
 
+function saves.loads()
+    return loading == true
+end
+
 -- Once the slots were read: ticks for a slot that holds no save came there by an old mistake, and would wait for the next game in it.
 function saves.tidy()
     local any, gone = false, false

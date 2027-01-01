@@ -11,6 +11,8 @@ local PART = 100 -- entries asked for in one tick: a list with hundreds of ticks
 local WHOLE = { missables = true, book = true } -- read in one go anyway
 local at, wait, suspects, new, gone = nil, FIRST, {}, {}, 0
 local rest = nil -- the entries of this list that are still to be asked for
+local LOOK = 300 -- entries of a list gone through in one tick
+local scan = nil -- a list that is longer: how far it is
 
 -- with: lists(): the lists, ready(): is everything read and may ticks be compared, ticked, certain(s), group(s): the ids that count as one,
 -- still(list, spots): asks the game again, returns true by id for those it has, remove(ids, list)
@@ -19,23 +21,30 @@ function check.use(with)
 end
 
 function check.reset() -- another save
-    at, wait, suspects, new, gone, rest = nil, FIRST, {}, {}, 0, nil
+    at, wait, suspects, new, gone, rest, scan = nil, FIRST, {}, {}, 0, nil, nil
 end
 
--- Those with a tick by hand the game can be asked about: one of each group.
+-- Those with a tick by hand the game can be asked about: one of each group. Nil: not through the list yet.
 local function mine(list)
-    local out, had = {}, {}
     if LEAVE[list.id] then
-        return out
+        return {}
     end
-    for _, s in ipairs(list.spots) do
-        if host.ticked[s.id] and not had[s.id] and host.certain(s) then
+    scan = scan or { from = 1, out = {}, had = {} }
+    local out, had, upto = scan.out, scan.had, WHOLE[list.id] and #list.spots or math.min(#list.spots, scan.from + LOOK - 1)
+    for i = scan.from, upto do
+        local s = list.spots[i]
+        if host.ticked[s[1] or s.id] and not had[s.id] and host.certain(s) then
             for _, id in ipairs(host.group(s)) do
                 had[id] = true
             end
             table.insert(out, s)
         end
     end
+    scan.from = upto + 1
+    if upto < #list.spots then
+        return nil
+    end
+    scan = nil
     return out
 end
 
@@ -45,10 +54,10 @@ function check.tick(dt)
     if wait > 0 then
         return nil
     elseif not host.ready() then
-        at, wait, suspects, new, rest = nil, FIRST, {}, {}, nil -- from the start: what was asked before may be from another save
+        at, wait, suspects, new, rest, scan = nil, FIRST, {}, {}, nil, nil -- from the start: what was asked before may be from another save
         return nil
     end
-    if rest == nil then
+    if rest == nil and scan == nil then
         at = (at or 0) + 1
     end
     local list = host.lists()[at]
@@ -63,13 +72,13 @@ function check.tick(dt)
     end
     if rest == nil then
         rest = mine(list)
-        if #rest > PART and not WHOLE[list.id] then
+        if rest == nil or #rest > PART and not WHOLE[list.id] then
             return nil -- going through them was enough for this tick
         end
     end
     local spots = {}
     for i = #rest, math.max(1, WHOLE[list.id] and 1 or #rest - PART + 1), -1 do
-        if host.ticked[rest[i].id] then -- not taken away by the player meanwhile
+        if host.ticked[rest[i][1] or rest[i].id] then -- not taken away by the player meanwhile
             table.insert(spots, rest[i])
         end
         rest[i] = nil

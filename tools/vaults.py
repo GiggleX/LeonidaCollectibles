@@ -1,7 +1,7 @@
 """For build_mod.py: the vaults as a list of their own. A bank counts for the game without its vault, so its tick says nothing about it.
 The game has 8. Seven are known from saves and clues (build_needs.py), the eighth, Fleeca - Ocean Beach, was seen in the game."""
 import re
-SURE = ('f11a988d', '22c7ce5a', 'b23735cd', 'c55cca6c', '1dcac6d7', '4e0ef11d', 'e9f95df9', '6f955edd')
+SURE = ('f11a988d', '22c7ce5a', 'b23735cd', 'c55cca6c', '03aa7058', '4e0ef11d', 'e9f95df9', '6f955edd')
 def data(t):
     rows = {i: (at, name) for i, at, name in re.findall(r'\{ "r-(\w{8})", ([-\d.]+, [-\d.]+, [-\d.]+), "([^"]+)" \}', t.split('{ id = "bank"')[1].split('\n    } }')[0])}
     row = lambda i: f'{{ "vault-{i}", {rows[i][0]}, "{rows[i][1]}", marks = {{ {{ "vault", 0x{i}, 0, 1 }} }} }},'

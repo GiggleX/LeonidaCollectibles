@@ -4,57 +4,40 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
-%d places, closest %s = %d locais, o mais perto a %s
-
 # Please check: nobody who speaks this language has read this translation yet.
 The game marks this one as collected itself. = O jogo marca este sozinho como coletado.
 
 What shows on the game's map, and its keys. = O que aparece no mapa do jogo e suas teclas.
-machines = máquinas
 Works at any time = A qualquer momento
-Keyboard: on the open map. Controller: with it closed = Teclado: no mapa. Controle: sem o mapa
-On the open map. Hold the controller button for the cards = No mapa. Segure o botão do controle: fichas
-In the menu. On the lists: start a tour = No menu. Nas listas: iniciar um passeio
 The version of this mod. Newer ones are at github.com/GiggleX/LeonidaCollectibles/releases, and update.bat gets them. = A versão deste mod. As novas ficam em github.com/GiggleX/LeonidaCollectibles/releases e o update.bat instala.
 In the menu. Controller: always LB = No menu. Controle: sempre LB
 In the menu. Controller: always RB = No menu. Controle: sempre RB
-On the open map. It asks once more = No mapa aberto. Pergunta mais uma vez
 In the menu. Needs the mod's add-on = No menu. Precisa do complemento do mod
 Tab: Story & Tasks = História
 Tab: What Next = A seguir
 Tab: Settings = Ajustes
-Opens after Credit Check in chapter 3. = Abre depois de Credit Check, no capítulo 3.
+Opens after *Credit Check* in chapter 3. = Abre depois de *Credit Check*, no capítulo 3.
 Complete sets of trading cards. = Complete conjuntos de cartas.
-Read magazines, books and comics. Books are on the Nature & Sea page. = Leia revistas, livros e gibis. Os livros estão na página Natureza e mar.
 Unique playlists to pick up. = Playlists notáveis para pegar.
 Win different races. = Vença corridas diferentes.
 Three gold medals at most ranges. = Três medalhas de ouro na maioria dos estandes.
 Beat different opponents. = Vença adversários diferentes.
 Finish each course. = Termine cada percurso.
-Jumps, flights and base jumps. Open for the lists. = Saltos, voos e base jumps. Abra para ver as listas.
-The game keeps no list of these that the mod can read. Pause the game: Progress, Challenges. = O jogo não tem uma lista destes que o mod possa ler. Pause o jogo: Progresso, Desafios.
 Any 300 of the 397 below. = Quaisquer 300 das 397 abaixo.
 Books & Comics = Livros e gibis
 Where each kind of fish lives. = Onde vive cada tipo de peixe.
 Nine carvings in Pelican Valley, for Kirk's search. = Nove efígies no Vale Pelican, para a busca do Kirk.
 Adds what a bug report needs to the log file. Then send that file with your report. = Adiciona ao arquivo de log as informações de que um relato de erro precisa. Depois envie esse arquivo com seu relato.
 Details were added to vise.log in your game folder. Send that file with your report. = Os detalhes foram adicionados ao vise.log na pasta do jogo. Envie esse arquivo com seu relato.
-Not found = Não achado
-Show areas = Ver áreas
-Hide areas = Ocultar áreas
 Press %s to show the code. = Aperte %s para ver o código.
-It is somewhere in a circle of %d m. Press %s to show the exact spot. = Está num círculo de %d m. Aperte %s para ver o lugar exato.
 Closest: %s, %s = Mais perto: %s, %s
 Where you got it. = Onde você pegou.
 The game's map only took %d of %d. = O mapa do jogo só aceitou %d de %d.
 Only if you skipped it at Jason's house in chapter 1. = Só se você pulou essa etapa na casa do Jason, no capítulo 1.
-Which ones this list shows. = O que esta lista mostra.
-The order of this list, and of the others you open. = A ordem desta lista e das outras que você abrir.
-Go to the T-shirts and turn on "show jacket": the jacket is the vest. Then pick a T-shirt. =
-Hostile Super400 Shotgun. A member reports you also need to hit the safe inside to get all key valuables =
-The colour of this list's icons on the map. Found ones stay grey. =
-grille =
-left front fender =
+Go to the T-shirts and turn on "show jacket": the jacket is the vest. Then pick a T-shirt. = Vá às camisetas e ligue "mostrar jaqueta": a jaqueta é o colete. Depois escolha uma camiseta.
+Hostile Super400 Shotgun. A member reports you also need to hit the safe inside to get all key valuables = Escopeta Super400 "Hostile". Um membro diz que também é preciso roubar o cofre lá dentro para pegar todos os objetos de valor
+grille = grade
+left front fender = para-lama dianteiro esquerdo
 Compared with %s = Comparada com %s
 Interior decoration = Decoração interna
 

@@ -3,13 +3,14 @@
 -- Which list folds by what is all in BY; a list that is not in it stays as it is.
 
 local folds = {}
+local STEP = 16 -- as in leonidacollectibles_rows, which the tests in plain Lua cannot read
 
 folds.parents = {} -- lists that are shown inside another one, by id (the kinds of stunts)
 local function list_of(s)
     return folds.parents[s.cat.id] or s.cat
 end
-local KIND = { jump = { "Stunt Jumps", "Landing it is enough. The challenge is extra." }, base = { "Base Jumps", "Jump from here with a parachute." },
-    bridge = { "Under the Bridge", "Fly a plane or helicopter under each bridge." }, knife = { "Knife Flights", "Fly a plane on its side between the buildings." } }
+local KIND = { jump = { "Stunt Jumps", "Land the jump. The unique challenge of the jump is optional." }, base = { "Base Jumps", "Equip a parachute and jump from the marked location." },
+    bridge = { "Under the Bridge", "Fly a plane or helicopter under each bridge." }, knife = { "Knife Flights", "Fly a plane on its side through the gap between the buildings." } }
 
 -- The long lists: by type. The entries of a type are read out of one text when the list is opened first.
 local GROUPS, KINDS = require("leonidacollectibles_groups"), require("leonidacollectibles_kinds")
@@ -24,14 +25,15 @@ local function type_of(s)
         GROUPS[id].of = nil
     end
     local names = GROUPS[id].names
-    return names[types[id][s[1] or s.id] or #names]
+    return names[types[id][s.id] or #names]
 end
 local FIXED = { vehicle = KINDS.names, standout = GROUPS.standout.names, weapon = GROUPS.weapon.names, variant = GROUPS.variant.names, animal = GROUPS.animal.names }
 
-folds.ids = { "waink", "race", "challenge", "stunt", "vehicle", "standout", "weapon", "variant", "animal", "watch" } -- each with its switch in the settings, as "card"
+folds.ids = { "waink", "race", "challenge", "stunt", "vehicle", "standout", "weapon", "variant", "animal", "watch",
+    "cheat", "event", "armor", "package", "salon", "food", "store", "fuel", "money", "leisure", "scenery", "decor" } -- each with its switch in the settings, as "card"
 local BY = {
     vehicle = function(s)
-        return KINDS.names[KINDS.of[s[1] or s.id] or #KINDS.names]
+        return KINDS.names[KINDS.of[s.id] or #KINDS.names]
     end,
     standout = type_of, weapon = type_of, variant = type_of, animal = type_of,
     watch = function(s) -- the brand
@@ -53,27 +55,33 @@ local BY = {
         return s.group
     end,
 }
+for i = 11, #folds.ids do -- since 1.5: the entries say it themselves
+    BY[folds.ids[i]] = BY.race
+end
 -- WAiNK locations: the game's groups, by the English name of a spot (its shown name can be in another language).
 local WAINK = { Landmark = "Landmarks", Sign = "Curiosities", Statue = "Sculptures", Billboard = "Peewees Billboards", No = "No Flusher Tags" }
 function folds.group(name)
     return WAINK[string.match(name or "", "^%a+")]
 end
 -- Words of a list that has groups, not sets.
-local GROUP = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By group", ["All cards"] = "One list", ["Card set, %d of %d collected"] = "Group, %d of %d done" }
+local GROUP = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By group", ["All cards"] = "All entries", ["Card set, %d of %d collected"] = "Group, %d of %d done" }
 local TYPE = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By type", ["All cards"] = "All", ["Card set, %d of %d collected"] = "Group, %d of %d collected" }
-local WORDS = { vehicle = TYPE, standout = TYPE, weapon = TYPE, variant = TYPE, animal = TYPE, watch = TYPE, waink = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By group", ["All cards"] = "All places",
+local WORDS = { vehicle = TYPE, standout = TYPE, weapon = TYPE, variant = TYPE, animal = TYPE, watch = TYPE, waink = { ["Open set"] = "Open group", ["Close set"] = "Close group", ["By set"] = "By group", ["All cards"] = "All entries",
     ["Card set, %d of %d collected"] = "Group, %d of %d done" }, race = GROUP, challenge = GROUP, stunt = GROUP }
+for i = 11, #folds.ids do
+    WORDS[folds.ids[i]] = TYPE
+end
 function folds.say(cat, text)
     return cat ~= nil and WORDS[cat.id] ~= nil and WORDS[cat.id][text] or text
 end
 -- A line about a heading.
 function folds.about(head)
     if head.cat.id == "card" then
-        return "100% needs any 15 of the 18 sets."
+        return "Find all cards of any 15 of the 18 sets for 100%."
     elseif head.kind ~= nil then
         return KIND[head.kind.id][2]
     end
-    return head.name == "Peewees Billboards" and "Only there once you have seen the Snapmatic post." or nil
+    return head.name == "Peewees Billboards" and "Open Mr. Enigma's sponsored post on *Snapmatic*, then scan the 4 billboards. If a billboard can't be scanned, open the post again." or nil
 end
 folds.english = {} -- the English names of entries that are shown in another language
 local groups = {} -- by list: { order, by name }
@@ -100,13 +108,13 @@ local function of(cat)
                 head.no = #g.order
             end
             table.insert(head.spots, s)
-            low, high = math.min(low, s[2] or -1), math.max(high, s[2] or 0)
+            low, high = math.min(low, type(s[1]) == "number" and s[1] or -1), math.max(high, type(s[1]) == "number" and s[1] or 0)
         end
         if low >= 0 and high >= low and #g.order < 256 then -- which heading each entry has, by where its place starts: to work it out again costs too much for hundreds
-            g.low, g.no, g.all = low, buffer.create((high - low) / 20 + 1), table.clone(g.order)
+            g.low, g.no, g.all = low, buffer.create((high - low) / STEP + 1), table.clone(g.order)
             for _, head in ipairs(g.order) do
                 for _, s in ipairs(head.spots) do
-                    buffer.writeu8(g.no, (s[2] - low) / 20, head.no)
+                    buffer.writeu8(g.no, (s[1] - low) / STEP, head.no)
                 end
             end
         end
@@ -145,7 +153,7 @@ end
 function folds.rows(cat, list, found)
     local g, mine = of(cat), {}
     for _, s in ipairs(list) do
-        local head = if g.no ~= nil then g.all[buffer.readu8(g.no, (s[2] - g.low) / 20)] else g.by[BY[cat.id](s) or "?"]
+        local head = if g.no ~= nil then g.all[buffer.readu8(g.no, (s[1] - g.low) / STEP)] else g.by[BY[cat.id](s) or "?"]
         local own = mine[head]
         if own == nil then
             own = {}
@@ -157,9 +165,13 @@ function folds.rows(cat, list, found)
     for _, head in ipairs(g.order) do
         head.n, head.all, head.next = 0, #head.spots, nil
         for _, s in ipairs(head.spots) do
-            head.n = head.n + (found[s[1] or s.id] == true and 1 or 0)
+            if s.cat.needs_too ~= nil and s.cat.needs_too[s.id] ~= nil then
+                head.all = head.all - 1 -- not available: it counts for nothing
+            else
+                head.n = head.n + (found[s[1] or s.id] == true and 1 or 0)
+            end
         end
-        head.part, head.value = head.n / head.all, head.n .. "/" .. head.all
+        head.part, head.value = head.n / math.max(head.all, 1), head.n .. "/" .. head.all
     end
     table.sort(cat.id == "card" and g.order or {}, function(a, b)
         local p, q = a.all - a.n, b.all - b.n

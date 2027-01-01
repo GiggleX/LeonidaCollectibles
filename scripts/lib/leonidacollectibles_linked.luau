@@ -106,10 +106,10 @@ local linked = {
         ["playlist--789-476"] = "Scan any 1 of the 3 posters in The Vault nightclub.",
         ["playlist--795-482"] = "Scan any 1 of the 3 posters in The Vault nightclub.",
         ["playlist--759-482"] = "Scan any 1 of the 3 posters in The Vault nightclub.",
-        ["k2b73a5e4"] = "Only there once you have seen the Snapmatic post.",
-        ["k1889000f"] = "Only there once you have seen the Snapmatic post.",
-        ["k998181d6"] = "Only there once you have seen the Snapmatic post.",
-        ["k3d39c970"] = "Only there once you have seen the Snapmatic post.",
+        ["k2b73a5e4"] = "The hunt starts with Mr. Enigma's sponsored post on *Snapmatic*. If a billboard can't be scanned, open that post first.",
+        ["k1889000f"] = "The hunt starts with Mr. Enigma's sponsored post on *Snapmatic*. If a billboard can't be scanned, open that post first.",
+        ["k998181d6"] = "The hunt starts with Mr. Enigma's sponsored post on *Snapmatic*. If a billboard can't be scanned, open that post first.",
+        ["k3d39c970"] = "The hunt starts with Mr. Enigma's sponsored post on *Snapmatic*. If a billboard can't be scanned, open that post first.",
     },
     groups = {
         { "watch-2111-1397", "watch-1911--1646" },
@@ -292,7 +292,7 @@ end
 function linked.once(list)
     local best = {}
     for _, s in ipairs(list) do
-        local g = of[s[1] or s.id]
+        local g = of[s.id]
         if g ~= nil and (best[g] == nil or s.dist < best[g].dist) then -- with a filter on, only what passed it is here
             best[g] = s
         end

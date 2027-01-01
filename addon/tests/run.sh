@@ -8,6 +8,7 @@ sed -i 's/now - last < 10000000/false/' "$t/src/main.cpp"
 sed -i 's/30u \* 60u \* 1000u/1500u/; s/10u \* 1000u/1000u/; s/15u \* 1000u/1500u/' "$t/src/logic.hpp"
 "$t/build.sh" "$1" || exit 1
 x86_64-w64-mingw32-g++ -std=c++20 -static -I"$1/sdk/include" "$here/tests/windows_test.cpp" -o "$t/test.exe" -luser32 || exit 1
+x86_64-w64-mingw32-g++ -std=c++20 -static "$here/tests/raw_test.cpp" -o "$t/raw_test.exe" -luser32 || exit 1
 x86_64-w64-mingw32-g++ -shared -static "$here/tests/reader.cpp" -o "$t/reader.dll" -luser32 || exit 1
 cat > "$t/server.py" <<'P'
 import http.server, time
@@ -26,6 +27,7 @@ python3 -I "$t/server.py" > "$t/server.log" & server=$!
 Xvfb :19 -screen 0 1024x768x24 > /dev/null 2>&1 & screen=$!
 trap 'kill $server $screen' EXIT
 run() { env -i HOME="$HOME" PATH="$PATH" DISPLAY=:19 WINEPREFIX="${WINEPREFIX:-$HOME/.wine-addon-test}" WINEDEBUG=-all timeout 60 "${WINE:-/usr/lib/wine/wine64}" "$t/test.exe" "Z:$t/out/leonida_collectibles_addon.asi" "$@"; }
+env -i HOME="$HOME" PATH="$PATH" WINEPREFIX="${WINEPREFIX:-$HOME/.wine-addon-test}" WINEDEBUG=-all timeout 60 "${WINE:-/usr/lib/wine/wine64}" "$t/raw_test.exe" || exit 1
 sleep 1; run > "$t/log" 2>&1 & job=$!
 for _ in $(seq 150); do grep -q MOVE "$t/log" && break; sleep .2; done
 for _ in 1 2 3; do DISPLAY=:19 xdotool mousemove_relative -- 20 -10; sleep .1; done

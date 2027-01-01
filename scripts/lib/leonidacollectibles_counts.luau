@@ -17,12 +17,12 @@ local TOTAL = "The game only gives a total here, not which ones. When it goes up
 local ODD = "The mod only marks these while the single ones add up to the game's total. For some of them they don't."
 local EACH = "The game says for each one whether you have it."
 local ALONE = "The game keeps no total here. This is how many it says you have, one by one."
-local ROBBED = "A robbery only counts for the game when everything was taken. It gives the total, but not the places, so the mod can't mark them."
+local ROBBED = "A robbery only counts for the game when everything was taken. It gives the total, but not the locations, so the mod can't mark them."
 local BLIND = "The mod can't read %d of these one by one yet."
 local FROM_NOW = "The mod sees when you open one, and marks those from before that the game still has in its list. Some may be missing there."
-local CARS = "The game counts the places of a car, but doesn't say which ones. All of them are marked automatically once the car is complete."
+local CARS = "The game counts the locations of a car, but doesn't say which ones. All of them are marked automatically once the car is complete."
 local TICK = "Mark the ones you have as collected: %s on an entry."
-local REPORT = "Please send a report: Settings, Report a Problem."
+local REPORT = "Please send a report: *Settings, Report a Problem*."
 local LOOK = "Look through Collected and remove what you don't have."
 
 -- total: the game has only a number. blind: some of them have no code the mod knows. units: it counts something else than the list has.
@@ -32,33 +32,34 @@ local RULES = {
     scoop = { line = "New ones are marked automatically", why = FROM_NOW },
     wyman = { line = "Some are marked automatically", why = CARS },
     variant = { line = "Automatically marked as collected", why = "The same as Variants under Collections in the game. The number under Progress, Weapons is a different count.", auto = true },
-    drivethru = { line = "Automatically marked as done", why = "The game has these under Fast Food Joints, not on its Stick Ups list.", auto = true },
+    drivethru = { line = "Automatically marked as done", why = "The game has these under Fast Food Joints, and they count toward Stick Ups too.", auto = true },
     range = { sum = 1 }, trial = { sum = 1 }, drone = { sum = 1 }, sit = { sum = 2 },
     deck = { units = { "decks", "animals" }, why = "The game counts full decks. The animals on them are marked automatically." },
     card = { units = { "sets", "cards" }, why = "The game counts complete sets. The cards are marked as collected automatically, one by one." },
-    task = { units = { "tasks", "tasks with a name" }, why = "The game counts every task. This list only has the ones with a name." },
+    task = { units = { "tasks", "tasks with a name" }, why = "The game also counts tasks without a name, such as deliveries, drug labs and meditation. This subcategory only lists the tasks with a name." },
 }
 -- Lists whose codes are used (cat.sure, from leonidacollectibles_world's trust; cat.proof for the meteorites).
 local SURE = {
     meteorite = { blind = true }, gym = { blind = true }, stickup = { blind = true }, garage = { blind = true },
+    egg = { blind = true, part = true }, event = { blind = true, part = true }, -- part: some are marked by hand, so a difference says nothing
 }
 local LINES = { -- lines that share a list with another one
-    ["Styles"] = { units = { "styles and watches", "magazines" }, why = "The game adds the watches you collected to the style magazines. The magazines in this list are marked as collected automatically." },
+    ["Styles"] = { units = { "styles and watches", "magazines" }, why = "The game adds the watches you collected to the style magazines. The magazines in this subcategory are marked as collected automatically." },
 }
 
 -- What the mod has, in the game's own unit. by_hand: how many of the ticks are the player's; blind: open ones the game can't be asked about.
 local function mine(cat, rule)
     local n, hand, blind = 0, 0, 0
     local linked, found, ticked = host.linked, host.found, host.ticked
-    local state, same, from = nil, nil, nil
+    local state, same, needs = nil, nil, cat.needs_too -- needs: those that count for nothing (leonidacollectibles_veil)
     if host.raw ~= nil then -- in the mod: read where the ticks are kept, without a call for each entry
-        state, same, from = host.raw(cat)
+        state, same = host.raw(cat)
     end
-    for i, s in ipairs(cat.spots) do
-        local id = s[1] or s.id
-        local is = state ~= nil and buffer.readu8(state, buffer.readu16(same, (from + i) * 2)) or nil -- 1: found, 2 more: by hand
+    for _, s in ipairs(cat.spots) do
+        local id = s.id
+        local is = state ~= nil and buffer.readu8(state, buffer.readu16(same, s[1] / 16 * 2)) or nil -- 1: found, 2 more: by hand
         local odd = linked.special[id] ~= nil -- one of several that count together
-        if not odd or not linked.extra(id) then
+        if (needs == nil or needs[id] == nil) and (not odd or not linked.extra(id)) then
             local got = is == nil and found[id] == true or is ~= nil and is % 2 == 1
             if odd then
                 got = linked.got(id, found)
@@ -69,7 +70,7 @@ local function mine(cat, rule)
             elseif rule.sum == 2 then
                 n = n + (got and (s.both and 2 or 1) or s.left ~= nil and 1 or 0) -- both: once for Jason and once for Lucia
             else
-                n = n + ((not odd and got or odd and linked.counts(id, found)) and 1 or 0)
+                n = n + (not (not odd and got or odd and linked.counts(id, found)) and 0 or cat.twice ~= nil and cat.twice[s.key] and 2 or 1) -- twice: the game counts it as two
             end
             if got and (is == nil and ticked[id] or is ~= nil and is >= 2) then
                 hand = hand + 1
@@ -95,18 +96,18 @@ local function cause(cat, rule, diff, hand, blind)
         if hand > 0 then
             return host.F("You marked %d of them yourself. One of those may be wrong.", hand), host.L(say(LOOK))
         end
-    elseif cat.id == "stickup" and host.lists.drivethru ~= nil and host.lists.drivethru.found >= diff then
-        return host.F("The game may also count drive-throughs here: you robbed %d of them. They are under Misc.", host.lists.drivethru.found), nil
     elseif host.odd ~= nil and host.odd(cat.id) then
         return host.L(ODD), todo(cat)
+    elseif cat.pair ~= nil and host.pair ~= nil and host.pair() then
+        return host.L("The game has one of two meteorites with the same record, but doesn't say which."), host.F(say(TICK), host.key())
     elseif rule.total ~= nil then
         return host.L(rule.total), todo(cat)
     elseif cat.id == "gang" then
         local extra = host.gangs()
         if extra == diff then
-            return host.F("The game also counts places that are not among the 39 for 100%%: %d of yours.", extra), nil
+            return host.F("The game also counts locations that are not among the 39 for 100%%: %d of yours.", extra), nil
         end
-    elseif rule.blind and blind >= diff then
+    elseif rule.blind and blind > 0 and blind + (cat.apart or 0) >= diff then
         return host.F(BLIND, blind), todo(cat)
     elseif cat.id == "standout" and blind >= diff then
         return host.F("The mod can't tell %d of the standouts apart for certain yet.", blind), todo(cat)
@@ -117,12 +118,12 @@ end
 local function look(l, cat)
     of = cat ~= nil and cat.id or l.cat
     if l.money then
-        return { game = l.raw ~= nil and "$" .. math.floor(l.raw / 1000) .. "k" or host.L("Not read yet"), mod = host.L("No list"),
+        return { game = l.raw ~= nil and "$" .. math.floor(l.raw / 1000) .. "k" or host.L("Not read yet"), mod = host.L("No entries"),
             line = host.L("Only a total"), why = host.L("The game only keeps the amount you have earned.") }
     elseif cat == nil and l.sum == nil then
         return nil
     end
-    local rule = LINES[l.name] or cat ~= nil and (cat.sure or cat.proof) and (SURE[cat.id] or RULES[cat.id] ~= nil and RULES[cat.id].auto and RULES[cat.id] or {}) or cat ~= nil and RULES[cat.id] or {}
+    local rule = LINES[l.name] or cat ~= nil and (cat.sure or cat.proof or cat.met) and (SURE[cat.id] or RULES[cat.id] ~= nil and RULES[cat.id].auto and RULES[cat.id] or {}) or cat ~= nil and RULES[cat.id] or {}
     local n, hand, blind, waiting, read = 0, 0, 0, false, true
     for _, id in ipairs(l.sum or { l.cat }) do
         local c = host.lists[id]
@@ -137,6 +138,12 @@ local function look(l, cat)
     if cat ~= nil and (cat.live ~= nil or cat.id == "bottle") then
         game = cat.seen -- the game's list of the things themselves
     end
+    local drive = cat ~= nil and cat.id == "stickup" and host.lists.drivethru or nil
+    if drive ~= nil and drive.found > 0 and game ~= nil and game - n >= drive.found then -- they are in the game's number
+        waiting, n = waiting or drive.waiting == true, n + drive.found
+    else
+        drive = nil
+    end
     local counted = cat == nil or cat.live ~= nil or cat.id == "bottle" or l.pct ~= nil and l.of ~= nil or l.stat ~= nil -- does the game have a number at all?
     local c = { game = tostring(game), mod = tostring(n), said = say("Collected in the mod") }
     if waiting or counted and game == nil then
@@ -146,7 +153,7 @@ local function look(l, cat)
     elseif not counted then
         c.game = host.L("No count")
         -- What it says about the single ones, added up. cat.parts: the places of the cars.
-        local says = cat.parts or cat.id ~= "scoop" and (read or rule.blind and cat.sure) and n - hand or nil
+        local says = cat.parts or cat.id ~= "scoop" and not rule.part and (read or rule.blind and cat.sure) and n - hand or nil
         if says ~= nil then
             c.game = tostring(says)
             if cat.parts ~= nil and says ~= n then
@@ -161,7 +168,7 @@ local function look(l, cat)
         elseif rule.blind and blind > 0 then
             c.line, c.why, c.todo = host.L("Some are marked automatically"), host.F(BLIND, blind), todo(cat)
         else
-            c.line = host.L("You mark this list yourself")
+            c.line = host.L("You mark these entries yourself")
         end
         return c
     end
@@ -178,6 +185,10 @@ local function look(l, cat)
         c.same, c.line = true, host.L("Both counts match")
         if fish ~= nil then
             c.why = host.F("The game's number has the kinds of fish in it: %d animals and %d fish.", n - fish.found, fish.found)
+            return c
+        end
+        if drive ~= nil then
+            c.why = host.F("The game's number has drive-throughs in it: %d stick ups and %d drive-throughs.", n - drive.found, drive.found)
             return c
         end
         c.why = host.L(rule.total ~= nil and "The totals match, but the game doesn't say which ones you have." or EACH)

@@ -11,7 +11,7 @@ Bug reports, corrections and pull requests are welcome. For a larger change, ple
 
 ## Reporting problems
 
-See [Reporting a problem](docs/troubleshooting.md#reporting-a-problem). There is a separate form for feature requests, which does not ask for files. If tracking or a location is wrong, name the list, the entry and what you expected.
+See [Reporting a problem](docs/troubleshooting.md#reporting-a-problem). There is a separate form for feature requests, which does not ask for files. If tracking or a location is wrong, name the subcategory, the entry and what you expected.
 
 ## Translating
 

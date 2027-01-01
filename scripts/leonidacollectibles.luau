@@ -23,11 +23,11 @@ local PAGES: { any } = require("leonidacollectibles_lines")
 vise.wait(0)
 local parts: any = { trophies = require("leonidacollectibles_trophies"), session = require("leonidacollectibles_session"),
 	search = require("leonidacollectibles_search"), box = require("leonidacollectibles_box"),
-	sort = require("leonidacollectibles_sort"), hover = require("leonidacollectibles_hover"), free = require("leonidacollectibles_free"), first = require("leonidacollectibles_first"), warning = require("leonidacollectibles_warning"), sets = require("leonidacollectibles_sets"), saves = require("leonidacollectibles_saves"),
-	colours = require("leonidacollectibles_colours"), added = require("leonidacollectibles_added"), missed = require("leonidacollectibles_missed"), notice = require("leonidacollectibles_notice"),
+	sort = require("leonidacollectibles_sort"), hover = require("leonidacollectibles_hover"), free = require("leonidacollectibles_free"), first = require("leonidacollectibles_first"), alert = require("leonidacollectibles_alert"), warning = require("leonidacollectibles_warning"), sets = require("leonidacollectibles_sets"), saves = require("leonidacollectibles_saves"),
+	units = require("leonidacollectibles_units"), colours = require("leonidacollectibles_colours"), hex = require("leonidacollectibles_hex"), added = require("leonidacollectibles_added"), missed = require("leonidacollectibles_missed"), notice = require("leonidacollectibles_notice"),
 	clothes = require("leonidacollectibles_clothes"), pages = require("leonidacollectibles_pages"),
 	linked = require("leonidacollectibles_linked"), whole = require("leonidacollectibles_whole"), pack = require("leonidacollectibles_pack"), missions = require("leonidacollectibles_missions"),
-	wide = require("leonidacollectibles_wide"), extras = require("leonidacollectibles_extras"), buttons = require("leonidacollectibles_buttons"), mouse = require("leonidacollectibles_mouse"), counts = require("leonidacollectibles_counts"), binds = require("leonidacollectibles_binds"), near = require("leonidacollectibles_near"), world = require("leonidacollectibles_world"), proof = require("leonidacollectibles_proof"), check = require("leonidacollectibles_check"), needs = require("leonidacollectibles_jobs"), teleport = require("leonidacollectibles_teleport"), folds = require("leonidacollectibles_folds"), cars = require("leonidacollectibles_vehicles"), stats = require("leonidacollectibles_stats"), art = require("leonidacollectibles_art") }
+	wide = require("leonidacollectibles_wide"), extras = require("leonidacollectibles_extras"), buttons = require("leonidacollectibles_buttons"), mouse = require("leonidacollectibles_mouse"), counts = require("leonidacollectibles_counts"), binds = require("leonidacollectibles_binds"), near = require("leonidacollectibles_near"), world = require("leonidacollectibles_world"), emptied = require("leonidacollectibles_emptied"), proof = require("leonidacollectibles_proof"), check = require("leonidacollectibles_check"), needs = require("leonidacollectibles_jobs"), veil = require("leonidacollectibles_veil"), teleport = require("leonidacollectibles_teleport"), folds = require("leonidacollectibles_folds"), cars = require("leonidacollectibles_vehicles"), stats = require("leonidacollectibles_stats"), art = require("leonidacollectibles_art") }
 vise.wait(0)
 local Draw, Input = UI.draw, UI.input
 
@@ -60,83 +60,80 @@ local SETTINGS: { any } = {
 		choices = { { "F3", "F3" }, { "F7", "F7" }, { "HOME", "Home" }, { "END", "End" } } },
 	{ id = "pad", name = "Controller Shortcut", start = "down", hint = "Opens and closes this menu. Hold the stick in, then press the second button.",
 		choices = { { "down", "R3 + Down" }, { "up", "R3 + Up" }, { "left", "R3 + Left" }, { "right", "R3 + Right" }, { "sticks", "L3 + R3" } } },
-	{ id = "near_key", name = "Nearest: Keyboard", start = "off", hint = "A key that sends you to the closest spot still to collect or do: of your lists on the map, or else of all that counts for 100%. Press it again for the next one.",
+	{ id = "near_key", name = "Nearest: Keyboard", start = "off", hint = "A key that sends you to the closest entry still to collect or do: of your subcategories on the map, or else of all that counts for 100%. Press it again for the next one.",
 		choices = { { "off", "Off" }, { "F3", "F3" }, { "F7", "F7" }, { "HOME", "Home" }, { "END", "End" } } },
-	{ id = "near_pad", name = "Nearest: Controller", start = "up", hint = "Sends you to the closest spot still to collect or do, with this menu closed: of your lists on the map, or else of all that counts for 100%. Press it again for the next one.",
+	{ id = "near_pad", name = "Nearest: Controller", start = "up", hint = "Sends you to the closest entry still to collect or do, with this menu closed: of your subcategories on the map, or else of all that counts for 100%. Press it again for the next one.",
 		choices = { { "off", "Off" }, { "down", "R3 + Down" }, { "up", "R3 + Up" }, { "left", "R3 + Left" }, { "right", "R3 + Right" }, { "sticks", "L3 + R3" } } },
-	{ id = "hint", name = "Hint Area", start = 0, choices = { -- how far the circle reaches; 0: none
-		{ 150, "150 m", "Hidden things only get a wide circle to search. Stuck? Press right on a spot in its list to see exactly where it is." },
-		{ 100, "100 m", "Hidden things only get a circle to search. Stuck? Press right on a spot in its list to see exactly where it is." },
-		{ 50, "50 m", "Hidden things only get a small circle to search. Stuck? Press right on a spot in its list to see exactly where it is." },
-		{ 25, "25 m", "Hidden things only get a small circle to search. Stuck? Press right on a spot in its list to see exactly where it is." },
-		{ 10, "10 m", "Hidden things only get a small circle to search. Stuck? Press right on a spot in its list to see exactly where it is." },
-		{ 5, "5 m", "Hidden things only get a small circle to search. Stuck? Press right on a spot in its list to see exactly where it is." },
-		{ 0, "Exact spot", "Routes and distances lead to the exact spot." } } },
-	{ id = "reach", name = "Nearby on Minimap", start = 300, hint = "Collectibles you have not collected yet show on the minimap, and on the map, when you are this close. Short: you still do the searching.",
+	{ id = "reach", name = "Nearby on Minimap", start = 300, hint = "Entries you have not collected yet show on the minimap, and on the map, when you are this close. Short: you still do the searching.",
 		choices = { { 0, "Off" }, { 10, "10 m" }, { 25, "25 m" }, { 50, "50 m" }, { 100, "100 m" }, { 200, "200 m" }, { 300, "300 m" } } },
 	{ id = "say", name = "Nearby Messages", start = false, choices = { { true, "On", "A message too, when one of them comes on the minimap." }, { false, "Off", "Only the minimap, no messages." } } },
+	{ id = "also", name = "Also Nearby", start = false, choices = { { true, "On", "In the menu, the page of an entry also lists the entries closest to it." }, { false, "Off", "In the menu, the page of an entry only shows that entry." } } },
 	{ id = "manual", name = "Manually Mark as Collected", start = false, choices = { { false, "Where needed", "Entries that are surely marked automatically can't be marked by you: a wrong one would hide what is still missing. If one of them isn't marked, please send a report: Report a Problem, further down. What you already marked stays." },
 		{ true, "Everything", "You can mark every entry yourself, also those that are marked automatically." } } },
-	{ id = "missables", name = "Missables", start = true, choices = { { true, "On", "The Missables page, and messages before something closes for good." },
-		{ false, "Off", "No page and no messages. The mod still follows them, so all is up to date when you turn this on again." } } },
-	{ id = "warn", name = "Missables: Warning", start = 0, hint = "A message when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next.",
+	{ id = "missables", name = "Missables", start = true, choices = { { true, "On", "The Missables category, and messages before something closes for good." },
+		{ false, "Off", "No category and no messages. The mod still follows them, so all is up to date when you turn this on again." } } },
+	{ id = "warn", name = "Missables: Warning", start = 0, hint = "Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. It can come too early or too late, and we are working on making it more accurate.",
 		choices = { { 0, "Off" }, { 1, "1 mission" }, { 2, "2 missions" }, { 3, "3 missions" }, { 5, "5 missions" }, { 8, "8 missions" } } },
-	{ id = "later", name = "Missables: Later Chapters", start = false, choices = { { false, "Hidden", "The Missables page only shows chapters you have reached." },
-		{ true, "Shown", "The Missables page shows every chapter. This gives away parts of the story." } } },
+	{ id = "warn_style", name = "Missables: Warning Style", start = "detailed", choices = { { "detailed", "Detailed", "One entry at a time, with picture and guide." }, { "compact", "Compact", "A small strip. The menu key opens the details." } } },
+	{ id = "later", name = "Missables: Later Chapters", start = false, choices = { { false, "Hidden", "The Missables category only shows chapters you have reached." },
+		{ true, "Shown", "The Missables category shows every chapter. This gives away parts of the story." } } },
 	{ id = "complete", name = "Completionist Mode", start = true, hint = "Counts everything there is, in gold. Off: only what 100% needs, in green.", choices = { { true, "On" }, { false, "Off" } } },
-	{ id = "hide_extras", name = "Hide Extras", start = false, hint = "Hides the lists that 100% doesn't need. Only works with Completionist Mode off.", choices = { { false, "Off" }, { true, "On" } } },
-	{ id = "story", name = "Story & Tasks", start = false, choices = { { false, "Hidden", "Nothing about the story's missions and the optional tasks is shown, not even how many there are." },
-		{ true, "Shown", "The story's missions and the optional tasks have their own lists and count on the pages." } } },
+	{ id = "hide_extras", name = "Hide Completionist", start = false, hint = "Hides the subcategories that only count for completionists. Extras stay. Only works with Completionist Mode off.", choices = { { false, "Off" }, { true, "On" } } },
+	{ id = "meteorites", name = "Count Meteorites", start = false, choices = { { false, "Off", "Meteorites are an Extra and count for nothing. They come back after a while." },
+		{ true, "On", "Meteorites count for Completionist." } } },
+	{ id = "others", name = "Content You Don't Have", start = false, choices = { { false, "Hidden", "Entries of the *Ultimate Edition*, the *Vintage Vice City Pack* and *GTA+* only show while they are active in your game." },
+		{ true, "Shown", "Shows the entries of the *Ultimate Edition*, the *Vintage Vice City Pack* and *GTA+* even if they aren't active in your game. You can't collect those entries: they are Extras and count for nothing until the edition or pack is active." } } },
+	{ id = "story", name = "Story & Tasks", start = false, choices = { { false, "Hidden", "Nothing about story missions and optional tasks is shown, not even how many there are." },
+		{ true, "Shown", "Story missions and optional tasks have their own subcategories and count in the categories." } } },
 	{ id = "updates", name = "Update Notice", start = true, choices = { { true, "On", "The mod's add-on looks on GitHub for a newer version when the game starts and every 30 minutes, and a message tells you. Nothing about you is sent." },
 		{ false, "Off", "Nothing looks for newer versions." } } },
-	{ id = "titles", name = "Mission Spoilers", start = false, choices = { { false, "Hidden", "Missions you have not done yet show no name and no description. You can still show them one at a time." },
+	{ id = "titles", name = "Mission Spoilers", start = false, choices = { { false, "Hidden", "Missions you have not done yet show no name and no description, and descriptions of other entries don't name them or their rewards. You can still show the missions one at a time." },
 		{ true, "Shown", "Every mission shows its name and description. This gives away parts of the story." } } },
-	{ id = "scale", name = "UI Scale", start = 100, hint = "How large the wide menu and the hover cards are. Never larger than the screen.",
+	{ id = "gear", name = "Equipment Spoilers", start = false, choices = { { false, "Hidden", "A tool shows once you have it. Until then, other texts don't name it either." },
+		{ true, "Shown", "Shows every tool, also the tools you don't have yet." } } },
+	{ id = "cheats", name = "Cheat Spoilers", start = false, choices = { { false, "Hidden", "A cheat shows once you have finished the story and unlocked it." },
+		{ true, "Shown", "Shows every cheat and how to unlock it." } } },
+	{ id = "scale", name = "UI Scale", start = 100, hint = "How large the menu and the marker cards are. Never larger than the screen.",
 		choices = { { 75, "75%" }, { 100, "100%" }, { 125, "125%" } } },
-	{ id = "sort", name = "Sort Lists", start = "near", hint = "The order of the entries in a list. By group: sets and decks, where a list has them.",
+	{ id = "sort", name = "Sort Entries", start = "near", hint = "The order of the entries in a subcategory. By group: sets and decks, where a subcategory has them.",
 		choices = { { "near", "Closest" }, { "name", "Name" }, { "group", "Group" } } },
 	{ id = "teleport", name = "Teleport", start = false, choices = { { false, "Off", "No teleport anywhere in this menu." },
-		{ true, "On", "A key in the lists takes you to the picked entry at once. Not during missions." } } },
-	{ id = "go_on", name = "Auto Next Destination", start = true, choices = {
-		{ true, "On", "When you find the spot you were sent to, the closest one of the same kind becomes your new destination." },
-		{ false, "Off", "When you find the spot you were sent to, the route ends. You pick the next one yourself." } } },
-	{ id = "tour", name = "Tour Length", start = 10, hint = "A tour leads you past the closest spots of one kind, one after the other. This is how many stops it has.",
+		{ true, "On", "A key in the subcategories takes you to the picked entry at once. Not during missions." } } },
+	{ id = "go_on", name = "Auto Next Waypoint", start = true, choices = {
+		{ true, "On", "When the entry at your waypoint is collected, the closest one of the same kind becomes your new waypoint." },
+		{ false, "Off", "When the entry at your waypoint is collected, the route ends. You pick the next one yourself." } } },
+	{ id = "tour", name = "Tour Length", start = 10, hint = "A tour leads you past the closest entries of one kind, one after the other. This is how many stops it has.",
 		choices = { { 5, "5 stops" }, { 10, "10 stops" }, { 15, "15 stops" }, { 20, "20 stops" } } },
-	{ id = "shown", name = "Spots on the Map", start = 999, hint = "\"Show on map\" in a list draws its spots on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one.",
-		choices = { { 12, "12 spots" }, { 24, "24 spots" }, { 48, "48 spots" }, { 999, "All of them" } } },
-	{ id = "rows", name = "Lists Show In", start = "both", choices = {
-		{ "story", "Story row", "Your lists show on the map as it opens, in the game's Story row." },
-		{ "both", "Story + own row", "A Collectibles row too, with an entry for each list. If the map flickers, go back to Story row." },
-		{ "own", "Own row only", "On trial: your lists only show in a Collectibles row of the map. If the map flickers, go back to Story row." } } },
-	{ id = "crowd", name = "Too Many Markers", start = "near", hint = "What happens when your lists have more places than the game can hold markers.", choices = {
-		{ "near", "Combine close ones", "Places of the same list that are at most 100 m apart share a marker, and its card lists them. Within 2 km of you, and on the minimap, every marker stays a single one. What still doesn't fit is left out, the farthest first, and a message tells you." },
-		{ "single", "Single ones and a warning", "Every marker is one place. The farthest are left out and a message tells you." } } },
-	{ id = "split", name = "Split Markers (experimental)", start = false, choices = { { false, "Off", "The markers on the open map stay as they are." },
-		{ true, "On", "While the big map is open, your markers move to the places in view: zoom in and combined ones split up, zoom out and they join again. Experimental: this has not been tested over longer periods. A crash is unlikely, but possible. It needs the mod's add-on, and Circle Size and Hint Area without circles." } } },
+	{ id = "shown", name = "Entries on the Map", start = 999, hint = "\"Show on map\" puts the entries of a subcategory on the game's map. This is how many of those still to collect, the closest first. Collected and All show every one.",
+		choices = { { 12, "12 entries" }, { 24, "24 entries" }, { 48, "48 entries" }, { 999, "All of them" } } },
+	{ id = "rows", name = "Subcategories Show In", start = "both", choices = {
+		{ "story", "Story row", "Your subcategories show on the map as it opens, in the game's Story row." },
+		{ "both", "Story + own row", "A Collectibles row too, with a line for each subcategory. If the map flickers, go back to Story row." },
+		{ "own", "Own row only", "On trial: your subcategories only show in a Collectibles row of the map. If the map flickers, go back to Story row." } } },
 	{ id = "limit", name = "Higher Map Marker Limit (experimental)", start = false, choices = {
-		{ false, "Off", "The game takes up to 2,350 map markers. What doesn't fit is combined or left out, as set above." },
-		{ true, "On", "The game takes up to 3,100 map markers, so fewer are combined or left out. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher." } } },
-	{ id = "icons", name = "Collectibles on Map", start = true, hint = "Your lists on the big map. A key turns them on and off there. The minimap keeps them.",
+		{ false, "Off", "The game takes up to 2,350 map markers. Where they would run out, markers combine from further apart." },
+		{ true, "On", "The game takes up to 3,100 map markers, so fewer of them have to combine. The mod's add-on changes the game's limit in memory while the game starts. Experimental: tested in short sessions only, and a crash is possible. This switch is separate for each launcher." } } },
+	{ id = "icons", name = "Markers on Map", start = true, hint = "The markers of your subcategories on the map. A key turns them on and off there. The minimap keeps them.",
 		choices = { { true, "On" }, { false, "Off" } } },
-	{ id = "icons_key", name = "Collectibles on Map: Key", start = "J", hint = "Hides and shows your lists while the map is open.",
+	{ id = "icons_key", name = "Markers on Map: Key", start = "J", hint = "Hides and shows your markers while the map is open.",
 		choices = { { "J", "J" }, { "K", "K" }, { "B", "B" }, { "N", "N" }, { "off", "Off" } } },
-	{ id = "hover", name = "Hover Cards", start = true, hint = "On the map, the icon under the cursor shows its picture and clue.",
+	{ id = "hover", name = "Marker Cards", start = true, hint = "On the map, the marker under the cursor shows its picture and clue.",
 		choices = { { true, "On" }, { false, "Off" } } },
-	{ id = "hover_key", name = "Hover Cards: Keyboard", start = "H", hint = "Turns the hover cards on and off while the map is open.",
+	{ id = "hover_key", name = "Marker Cards: Keyboard", start = "H", hint = "Turns the marker cards on and off while the map is open.",
 		choices = { { "H", "H" }, { "K", "K" }, { "B", "B" }, { "N", "N" }, { "F7", "F7" }, { "off", "Off" } } },
-	{ id = "mark_key", name = "Hover Cards: Mark as Collected Key", start = "Y", hint = "Marks what the card shows as collected, or removes it from Collected. It asks once more.",
+	{ id = "mark_key", name = "Marker Cards: Mark as Collected Key", start = "Y", hint = "Marks what the card shows as collected, or removes it from Collected. It asks once more.",
 		choices = { { "Y", "Y" }, { "K", "K" }, { "B", "B" }, { "N", "N" }, { "T", "T" }, { "off", "Off" } } },
-	{ id = "hover_pad", name = "Hover Cards: Controller", start = "right", hint = "Turns the hover cards on and off while the map is closed.",
+	{ id = "hover_pad", name = "Marker Cards: Controller", start = "right", hint = "Turns the marker cards on and off while the map is closed.",
 		choices = { { "right", "R3 + Right" }, { "left", "R3 + Left" }, { "off", "Off" } } },
-	{ id = "map_pad", name = "Mark as Collected on the Map: Controller", start = true, hint = "On the open map: press it to mark what the card shows as collected, press again to confirm. Hold it: hover cards on and off.",
+	{ id = "map_pad", name = "Mark as Collected on the Map: Controller", start = true, hint = "On the map: press it to mark what the card shows as collected, press again to confirm. Hold it: marker cards on and off.",
 		choices = { { true, "Y" }, { "X", "X" }, { "LS", "LS" }, { "RS", "RS" }, { false, "Off" } } },
-	{ id = "icons_pad", name = "Collectibles on Map: Controller", start = "sticks", hint = "Hides and shows your lists while the map is open. The game's own icons stay.",
+	{ id = "icons_pad", name = "Markers on Map: Controller", start = "sticks", hint = "Hides and shows your markers while the map is open. The game's own markers stay.",
 		choices = { { "sticks", "L3 + R3" }, { "LS", "LS" }, { "RS", "RS" }, { "off", "Off" } } },
-	{ id = "size", name = "Circle Size", start = 60, hint = "How far the circles of tours and \"Show on map\" reach around a spot. The hint area has its own size.",
-		choices = { { 0, "Off", "Only the icons, no circles around them. The hint area has its own size." }, { 30, "30 m" }, { 60, "60 m" }, { 100, "100 m" }, { 150, "150 m" } } },
-	{ id = "box", name = "Progress Box", start = "off", hint = "A small box on the screen: your percentage, and the count of the list you are busy with. It hides in cutscenes.",
+	{ id = "size", name = "Circle Size", start = 60, hint = "How far the circles of tours and \"Show on map\" reach around an entry. Whole subcategories have markers only.",
+		choices = { { 0, "Off", "Only the markers, no circles around them." }, { 30, "30 m" }, { 60, "60 m" }, { 100, "100 m" }, { 150, "150 m" } } },
+	{ id = "box", name = "Progress Box", start = "off", hint = "A small box on the screen: your percentage, and the count of the subcategory you are busy with. It hides in cutscenes.",
 		choices = { { "off", "Off" }, { "top", "Top" }, { "top_left", "Top left" }, { "top_right", "Top right" }, { "bottom_right", "Bottom right" } } },
-	{ id = "order", name = "Sort Pages", start = "plain", hint = "The order of the lines on a page. Finished ones go last when the closest to done come first.",
+	{ id = "order", name = "Sort Subcategories", start = "plain", hint = "The order of the subcategories in a category. Finished ones go last when the closest to done come first.",
 		choices = { { "plain", "Standard" }, { "done", "Closest to done" }, { "name", "Name" } } },
 	{ id = "theme", name = "Theme", start = "vice", hint = "The colours of this menu.", choices = LOOK.choices },
 	{ id = "glyphs", name = "Button Names", start = "auto", hint = "The names of the controller buttons in this menu.",
@@ -153,9 +150,11 @@ do
 	table.sort(ids)
 	for _, id in ipairs(ids) do
 		table.insert(SETTINGS, { id = "colour_" .. id, name = id, start = parts.colours.start[id], list = id, choices = parts.colours.choices,
-			hint = "The colour of this list's icons on the map. Collected ones stay grey." })
+			hint = "The colour of this subcategory's icons on the map. Collected ones stay grey." })
 	end
 end
+parts.merge = require("leonidacollectibles_merge") :: any
+parts.merge.add(SETTINGS)
 parts.binds.add(SETTINGS)
 local PS5 = (vise :: any).platform == "ps5"
 if PS5 then
@@ -181,9 +180,12 @@ function parts.read_settings(saved: any, known: boolean?) -- known: not a new in
 		set[s.id] = s.start
 		local v = if type(saved) == "table" then saved[s.id] else nil
 		for _, c in ipairs(s.choices) do
-			if c[1] == v then
+			if c[1] == v and v ~= "hex" then
 				set[s.id] = v
 			end
+		end
+		if s.list ~= nil and parts.hex.is(v) then
+			set[s.id] = v
 		end
 		if v ~= nil and set[s.id] ~= v and parts.binds.own(s.id) then
 			local own = parts.binds.listen.read(s.id, v, parts.binds.in_menu(s.id))
@@ -195,6 +197,9 @@ function parts.read_settings(saved: any, known: boolean?) -- known: not a new in
 				log("keybinds: " .. s.id .. " was " .. v .. ", which VODKA uses itself: " .. tostring(s.start) .. " again")
 			end
 		end
+	end
+	if type(saved) == "table" and saved.sort_pad == nil then -- before 1.5
+		parts.binds.make_sort(set)
 	end
 	if not PS5 then -- lib/leonidacollectibles_keys.luau: what is new in it counts
 		local new, now = parts.binds.listen.file(parts.keys_there, parts.keys_file, parts.binds.names(), if type(saved) == "table" then saved.file_keys else nil, parts.binds.in_menu)
@@ -244,7 +249,7 @@ function parts.apply_settings()
 	LOOK.use(set.theme)
 	PINS.rows(set.rows)
 	for id in pairs(parts.colours.start) do
-		PINS.colour(id, parts.colours.rgb[set["colour_" .. id]])
+		PINS.colour(id, parts.colours.of(set["colour_" .. id]))
 	end
 end
 if vise.storage.get("saves") == nil and vise.storage.get("ticked") == nil then -- nothing kept yet. Copied by hand over a version whose files were called completionist: that one's ticks (completionist.luau)
@@ -295,7 +300,7 @@ parts.speak = SPEAK
 local function choice(s: any): number
 	local now = if s.now ~= nil then s.now() else set[s.id]
 	for i, c in ipairs(s.choices) do
-		if c[1] == now then
+		if c[1] == now or c[1] == "hex" and parts.hex.is(now) then
 			return i
 		end
 	end
@@ -303,12 +308,12 @@ local function choice(s: any): number
 end
 
 -- PlayStation or Xbox names for the buttons (the PS5 version always has PlayStation ones).
-local PS_NAMES = { accept = "\u{D7}", back = "O", alt = "Square", extra = "Triangle", tab_left = "L1", tab_right = "R1",
+local PS_NAMES = { accept = "\u{D7}", back = "O", alt = "Square", extra = "L3", sort = "Triangle", tab_left = "L1", tab_right = "R1",
 	map = "L2", show = "Share", next = "R3", sets = "R3", reveal = "R3", code = "L3", teleport = "R2" }
-local XBOX_NAMES = { accept = "A", back = "B", alt = "X", extra = "Y", tab_left = "LB", tab_right = "RB",
+local XBOX_NAMES = { accept = "A", back = "B", alt = "X", extra = "LS", sort = "Y", tab_left = "LB", tab_right = "RB",
 	map = "LT", show = "View", next = "RS", sets = "RS", reveal = "RS", code = "LS", teleport = "RT" }
 -- The wide menu's own keys. Their controller buttons are read further down, with the others.
-parts.more_keys = { sets = "G", map = "M", show = "V", next = "N", reveal = "R", code = "C", copy = "L", teleport = "T" }
+parts.more_keys = { sort = "Y", sets = "G", map = "M", show = "V", next = "N", reveal = "R", code = "C", copy = "L", teleport = "T" }
 for action, key in pairs(parts.more_keys) do
 	Input.bind(action, { key }, {}, key, "")
 end
@@ -404,7 +409,7 @@ function parts.keep_settings()
 	parts.keep("settings", set)
 end
 
-local function change(s: any, by: number)
+local function change(s: any, by: number, value: any?) -- value: a colour that is none of the choices
 	if s.id == "hide_extras" and parts.extras.all(set) then
 		return -- grey: it means nothing now
 	end
@@ -414,25 +419,29 @@ local function change(s: any, by: number)
 		end
 		return
 	end
-	if s.id == "split" and set.split ~= true and by ~= 0 and (parts.mouse.pins ~= true or parts.hover.sees ~= true) then
-		UI.notify(L("Splitting markers needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version."), { title = L("Split Markers (experimental)"), keep = true })
-		return
-	end
-	parts.pages_due = parts.pages_due or s.id == "complete" or s.id == "hide_extras" or s.id == "missables"
-	if by ~= 0 then
-		set[s.id] = s.choices[(choice(s) - 1 + by) % #s.choices + 1][1]
+	parts.pages_due = parts.pages_due or s.id == "complete" or s.id == "hide_extras" or s.id == "missables" or s.id == "meteorites"
+	parts.veil_due = parts.veil_due or s.id == "others" or s.id == "gear" or s.id == "cheats"
+	if value ~= nil then
+		set[s.id] = value
+	elseif by ~= 0 then
+		local to = (choice(s) - 1 + by) % #s.choices + 1
+		if s.choices[to][1] == "hex" then -- that one asks for its code first
+			to = (to - 1 + (if by > 0 then 1 else -1)) % #s.choices + 1
+		end
+		set[s.id] = s.choices[to][1]
 	end
 	parts.binds.refresh()
 	parts.use_keys()
 	if s.id == "rows" then
 		PINS.rows(set.rows)
 	elseif s.list ~= nil then
-		PINS.colour(s.list, parts.colours.rgb[set[s.id]])
+		PINS.colour(s.list, parts.colours.of(set[s.id]))
 	end
 	parts.keep_settings()
 	log("settings: " .. s.id .. " " .. tostring(set[s.id]))
 	if s.id == "lang" then
 		use_language(parts.language())
+		parts.sort.forget()
 		parts.new_words = true
 	end
 	if s.id == "glyphs" then
@@ -511,9 +520,6 @@ local total = 0
 vise.wait(0)
 local by_id: { [string]: any } = {}
 parts.rows = require("leonidacollectibles_rows") :: any -- what an entry is, and where its fields are
-;(require("leonidacollectibles_icons") :: any).vault = (require("leonidacollectibles_icons") :: any).safe
-;(require("leonidacollectibles_icons") :: any).drivethru = (require("leonidacollectibles_icons") :: any).stickup
-;(require("leonidacollectibles_icons") :: any).fishing = (require("leonidacollectibles_icons") :: any).fish
 parts.rows.translate(L)
 cats = parts.rows.read(vise.wait, { dive = parts.world.codes, wyman = parts.world.codes })
 for _, cat in ipairs(cats) do
@@ -554,8 +560,10 @@ do
 	parts.sets.use(parts.added.sets, if ok and type(own) == "table" then parts.added.own_codes(own) else {})
 end
 parts.added.places, parts.added.keys, parts.added.drop = nil, nil, nil -- the entries have them
--- Its codes are only used while they agree with the game's total. These are the ones without a certain place: asked, never ticked.
-by_id.meteorite.prove = { 0xf141533c, 0xd6e3c981, 0xbb9f12f8, 0xe7996c30, 0xd2c8c38b, 0x159e8adc }
+-- Its codes are only used while they add up to the game's total (seen in the game, 2026-12-31).
+by_id.meteorite.prove = true
+by_id.meteorite.pair = 0xd6e3c981 -- two meteorites with one code: the game says how many of them, 0 to 2
+by_id.meteorite.twice = { [0xbb37d528] = true } -- in the game's list twice: finding it raised the total by two (2026-12-31)
 vise.wait(0)
 for id in pairs(parts.proof.groups) do
 	by_id[id].proved = true
@@ -583,6 +591,9 @@ by_id[parts.pages.cat.id] = parts.pages.cat
 -- Both are a byte for each entry and not tables: no pairs() and no table.clear(), see lib/leonidacollectibles_ticks.luau.
 parts.ticks = require("leonidacollectibles_ticks") :: any
 parts.ticks.use(cats)
+parts.odd = parts.ticks.odd(parts.linked.special) -- the entries that need a call to count: that saves thousands of them
+-- The eighth vault was at the wrong bank before 1.5: a mark made there goes along.
+parts.new_ids = { ["vault-1dcac6d7"] = "vault-03aa7058" }
 vise.wait(0)
 local found: { [string]: boolean } = parts.ticks.found
 local ticked: { [string]: boolean } = parts.ticks.ticked
@@ -598,7 +609,7 @@ do
 	local n, text = 1, vise.storage.get("ticked")
 	while type(text) == "string" do -- nothing more in here: VISE counts the steps of a start, and there can be 4,000
 		for id in string.gmatch(text, "[^\n]+") do
-			parts.ticks.add(id)
+			parts.ticks.add(parts.new_ids[id] or id)
 		end
 		vise.wait(0)
 		n += 1
@@ -693,14 +704,13 @@ end
 
 -- Everything in one list, the closest first.
 local CLOSEST = 60
-local near_cat: any = { id = "near", name = "Closest To You", one = "Spot", spots = {}, found = 0, total = 0, mixed = true }
+local near_cat: any = { id = "near", name = "Closest To You", one = "Entry", spots = {}, found = 0, total = 0, mixed = true }
 do
 	for _, cat in ipairs(cats) do
-		local _, same, from = parts.ticks.raw(cat)
-		for i, s in ipairs(cat.spots) do
-			if buffer.readu16(same, (from + i) * 2) ~= from + i then
-				(s :: any).twin = cat.more or nil -- counted already, in another list
-			elseif not cat.more then
+		local _, same = parts.ticks.raw(cat)
+		for _, s in ipairs(cat.spots) do
+			local e = (s :: any)[1] // 16
+			if not cat.more and buffer.readu16(same, e * 2) == e then -- else it is counted in another list
 				near_cat.spots[1] = near_cat.spots[1] or s -- only the first: it says what kind of list this is
 				near_cat.total += if parts.linked.extra(s.id) then 0 else 1
 			end
@@ -711,60 +721,22 @@ do
 	parts.extras.stunts(by_id, parts.folds)
 end
 
--- step: 1 to 3 for a third of it, nothing for all of it
-local function recount(step: number?)
+local function recount()
 	parts.linked.spread(found)
-	-- after every find, over every entry there is: as few steps as possible
-	local special: any, counts = parts.linked.special, parts.linked.counts
-	local all = near_cat.found
-	if (step or 1) == 1 then
-		all = 0
-		for _, cat in ipairs(cats) do
-			if not cat.more then
-				local state, same, from = parts.ticks.raw(cat)
-				for i, s: any in ipairs(cat.spots) do
-					local n = buffer.readu16(same, (from + i) * 2)
-					if buffer.readu8(state, n) % 2 == 1 and n == from + i then
-						local id = s[1]
-						if special[id] == nil or counts(id, found) then
-							all += 1
-						end
-					end
-				end
-			end
-		end
-		near_cat.found = all
-		if step == 1 then
-			return
-		end
+	local all, near = 0, 0 -- of every list, each entry once
+	local function counts(id: string): boolean
+		return parts.linked.counts(id, found)
 	end
-	if step == 3 then
-		all = parts.count_half
-	end
-	local half = #cats // 2
-	for at = if step == 3 then half + 1 else 1, if step == 2 then half else #cats do
-		local cat = cats[at]
-		local n, more = 0, cat.more
-		local state, same, from = parts.ticks.raw(cat)
-		for i, s: any in ipairs(cat.spots) do
-			if buffer.readu8(state, buffer.readu16(same, (from + i) * 2)) % 2 == 1 then
-				local id = s[1]
-				if special[id] == nil or counts(id, found) then
-					n += 1
-					if more and not s.twin then
-						all += 1
-					end
-				end
-			end
+	for _, cat in ipairs(cats) do
+		local own, n = parts.ticks.count(cat, parts.odd, counts)
+		all += own
+		if not cat.more then
+			near += own
 		end
 		-- the game's own count wins where it has one
 		cat.found = cat.seen or n
 	end
-	if step == 2 then
-		parts.count_half = all
-		return
-	end
-	parts.all_found = all -- of every list, each spot once
+	near_cat.found, parts.all_found = near, all
 end
 vise.wait(0)
 recount()
@@ -806,6 +778,8 @@ local function set_found(s: Spot, on: boolean)
 	end
 	if (s :: any).what ~= nil then
 		parts.missed.by_hand(s, on, ticked)
+	elseif s.cat.met then
+		parts.family.by_hand(s.id, on, found, ticked)
 	end
 	save_ticks()
 	recount()
@@ -838,11 +812,6 @@ local function read_player()
 	end
 end
 
--- With a hint area, the menu works with a circle (set.hint metres) for hidden things. The spot is somewhere in it, never in the middle.
-for _, id in ipairs({ "waink", "card", "doubloon", "ocio", "watch", "playlist", "style", "book", "flamingo", "underwater", "tag", "mural", "art",
-	"kirk", "wyman", "meteorite", "sit", "egg", "scoop", "bottle" }) do
-	by_id[id].hidden = true
-end
 parts.sold = (function()
 	local by: { [string]: any } = {}
 	for _, s in ipairs(by_id.weapon.spots) do
@@ -856,31 +825,16 @@ parts.sold = (function()
 		end
 	end
 end)()
-local revealed: { [string]: boolean } = {} -- codes and exact spots the player asked for
+local revealed: { [string]: boolean } = {} -- codes the player asked for
 
-local function vague(s: Spot): boolean
-	return set.hint > 0 and s.cat.hidden == true and not revealed[(s :: any)[1] or s.id] and not found[(s :: any)[1] or s.id]
-end
-
--- Where the menu says it is. The same circle every time, or a few looks would give the spot away.
-local function away(x: number, y: number): (number, number)
-	local turn = (x * 12.9898 + y * 78.233) % (math.pi * 2)
-	local off = set.hint * (0.2 + (x * 7.31 + y * 3.17) % 90 / 150)
-	return x + math.cos(turn) * off, y + math.sin(turn) * off
-end
 local function place(s: Spot): (number, number)
-	local x, y = s.x, s.y -- once: each look at a field is a call
-	if not vague(s) then
-		return x, y
-	end
-	return away(x, y)
+	return s.x, s.y
 end
 
 share.target = nil
--- exact: to the real spot, also with low hints.
-local function distance(s: Spot, exact: boolean?): number
-	local n: any = (s :: any)[2]
-	n = if type(n) == "number" then parts.rows.far(n, share.px, share.py, not exact and set.hint > 0) else nil
+local function distance(s: Spot): number
+	local n: any = (s :: any)[1]
+	n = if type(n) == "number" then parts.rows.far(n, share.px, share.py) else nil
 	if n ~= nil then
 		return n
 	end
@@ -889,10 +843,10 @@ local function distance(s: Spot, exact: boolean?): number
 	end
 	local a: any = s.areas
 	if a ~= nil then
-		-- to the edge of the closest area, which becomes the spot's place
+		-- to the middle of the closest area, which becomes the spot's place
 		local best, at = math.huge, 0
 		for i = 0, buffer.len(a :: any) - 1, 8 do
-			local d = math.sqrt((buffer.readi16(a, i) - share.px) ^ 2 + (buffer.readi16(a, i + 2) - share.py) ^ 2) - buffer.readi16(a, i + 6)
+			local d = math.sqrt((buffer.readi16(a, i) - share.px) ^ 2 + (buffer.readi16(a, i + 2) - share.py) ^ 2)
 			if d < best then
 				best, at = d, i
 			end
@@ -900,13 +854,9 @@ local function distance(s: Spot, exact: boolean?): number
 		if s ~= share.target then
 			s.x, s.y, s.z = buffer.readi16(a, at), buffer.readi16(a, at + 2), buffer.readi16(a, at + 4)
 		end
-		return math.max(0, best)
+		return best
 	end
-	local x, y = s.x, s.y
-	if not exact and vague(s) then
-		x, y = away(x, y)
-	end
-	return math.sqrt((x - share.px) ^ 2 + (y - share.py) ^ 2)
+	return math.sqrt((s.x - share.px) ^ 2 + (s.y - share.py) ^ 2)
 end
 
 -- Where the player is, and whether no mission runs, for the cards on the map. An answer the game can't give counts as a mission.
@@ -918,42 +868,41 @@ function parts.me(): (number?, number?, boolean)
 end
 -- How much higher or lower than the player it is, in words. nil: about the same, too far away to matter, or a height that is not certain.
 function parts.above(s: Spot): string?
-	if not share.has_pos or share.pz == nil or (s :: any).rough or s.nowhere or s.kept or s.cat.id == "bottle" or s.z == 0 or (s :: any).areas ~= nil or vague(s) or distance(s) >= 1000 then
+	if not share.has_pos or share.pz == nil or (s :: any).rough or s.nowhere or s.kept or s.cat.id == "bottle" or s.z == 0 or (s :: any).areas ~= nil or distance(s) >= 1000 then
 		return nil
 	end
 	local up = math.floor(s.z - share.pz + 0.5)
 	if math.abs(up) < 5 then
 		return nil
 	end
-	return F(if up > 0 then "%d m above you" else "%d m below you", math.abs(up))
+	local text, n = parts.units.height(up)
+	return F(text, n)
 end
 
 local COMPASS = { "E", "NE", "N", "NW", "W", "SW", "S", "SE" }
-local function where(s: Spot): string
+local function where(s: Spot, at_x: number?, at_y: number?): string -- at: one of an animal's places, else the closest one
 	if not share.has_pos or s.nowhere then
 		return (s :: any).tag or ""
 	end
 	local d = distance(s)
-	if d == 0 then
-		return L("here")
-	elseif vague(s) then
-		if d < set.hint then
-			return L("around here")
-		end
-		d = math.floor(d / 50 + 0.5) * 50
-	end
-	local far = if d < 1000 then string.format("%d m", math.floor(d + 0.5)) else string.format("%.1f km", d / 1000)
 	local x, y = place(s)
+	if at_x ~= nil and at_y ~= nil then
+		x, y = at_x, at_y
+		d = math.sqrt((x - share.px) ^ 2 + (y - share.py) ^ 2)
+	end
+	if d < 5 then
+		return L("here")
+	end
 	local turn = math.floor(math.atan2(y - share.py, x - share.px) / (math.pi / 4) + 0.5) % 8
-	return far .. " " .. L(COMPASS[turn + 1])
+	return parts.units.far(d) .. " " .. L(COMPASS[turn + 1])
 end
 
-local function nearest(cat: any, exact: boolean?): Spot?
+local function nearest(cat: any): Spot?
 	local best, best_d = nil :: Spot?, math.huge
 	local skip = if cat.id == "near" then parts.extras.skip else nil
 	for _, s in ipairs(cat.spots) do
 		if not found[(s :: any)[1] or s.id] and (skip == nil or not skip[s.cat.id]) then
-			local d = distance(s, exact)
+			local d = distance(s)
 			if d < best_d then
 				best, best_d = s, d
 			end
@@ -1008,9 +957,52 @@ local function is_done(base: string, qualifier: number): boolean
 	return false
 end
 
+-- Two entries with one code. The game only says how many of them it has: both, or one, and then it is the one the player was beside when the number went up.
+function parts.sync_pair(cat: any)
+	local n = ask("_COLLECTABLE_GET_NUM_FOUND", "u32->i32", cat.pair)
+	if n == nil then
+		return
+	end
+	if parts.pair_of == nil then
+		parts.pair_of = {}
+		for _, s in ipairs(by_id[cat.id].spots) do
+			if s.key == cat.pair then
+				table.insert(parts.pair_of, s)
+			end
+		end
+	end
+	local before, near, any = parts.pair_n, nil :: any, false
+	parts.pair_n = n
+	for _, s in ipairs(parts.pair_of) do
+		s.left = nil
+		if n >= 2 and not found[(s :: any)[1] or s.id] then
+			found[(s :: any)[1] or s.id] = true
+			cat.fresh = true
+		end
+		any = any or found[(s :: any)[1] or s.id] == true
+		if share.has_pos and distance(s) <= NEAR and (near == nil or distance(s) < distance(near)) then
+			near = s
+		end
+	end
+	if n ~= 1 or any then
+		return
+	elseif before == 0 and near ~= nil then
+		found[(near :: any)[1] or near.id], ticked[(near :: any)[1] or near.id], parts.unsure[near.id] = true, true, true -- kept as a mark: later the game can't say which
+		cat.fresh = true
+		save_ticks()
+		log(near.id .. " ticked: the game counted one of the two here")
+		return
+	end
+	for _, s in ipairs(parts.pair_of) do
+		s.left = "You have collected this meteorite or the one about 115 m away. The game doesn't say which, so mark the right one yourself."
+	end
+end
 local function sync_keyed(cat: any)
+	local pair = false
 	for _, s in ipairs(cat.spots) do
-		if s.key ~= nil and not found[(s :: any)[1] or s.id] then
+		if s.key ~= nil and s.key == cat.pair then
+			pair = true
+		elseif s.key ~= nil and not found[(s :: any)[1] or s.id] then
 			local n = ask("_COLLECTABLE_GET_NUM_FOUND", "u32->i32", s.key)
 			if n ~= nil and n > 0 then
 				found[(s :: any)[1] or s.id] = true
@@ -1018,38 +1010,46 @@ local function sync_keyed(cat: any)
 			end
 		end
 	end
+	if pair then
+		parts.sync_pair(cat)
+	end
 end
 
--- Before the codes of a list are used: they have to say as many as the game's total.
+-- Before the codes of a list are used: they have to add up to the game's total. That also counts lines of the game's list without a known code,
+-- so it can be higher by as many as those are, but never lower.
 function parts.prove(cat: any)
-	local n, all = 0, 0
+	local n, all, unknown = 0, 0, 0
 	for _, h in ipairs(cat.live) do
 		local f = ask("_COLLECTABLE_CATEGORY_GET_NUM_FOUND", "u32,u32->i32", h, 0)
-		if f == nil then
+		local t = ask("_COLLECTABLE_CATEGORY_GET_COUNT", "u32,u32->i32", h, 0)
+		if f == nil or t == nil then
 			return
 		end
 		all += f
+		unknown += t
 	end
+	local pair = 0
 	for _, s in ipairs(cat.spots) do
-		if s.key ~= nil and (ask("_COLLECTABLE_GET_NUM_FOUND", "u32->i32", s.key) or 0) > 0 then
-			n += 1
+		local shared = s.key ~= nil and s.key == cat.pair
+		pair += if shared then 1 else 0
+		if s.key ~= nil and pair < 2 or s.key ~= nil and not shared then -- the two with one code are asked about once
+			local got = ask("_COLLECTABLE_GET_NUM_FOUND", "u32->i32", s.key) or 0
+			local two = shared or cat.twice[s.key] == true
+			unknown -= if two then 2 else 1
+			n += if shared then math.min(got, 2) elseif got <= 0 then 0 elseif two then 2 else 1
 		end
 	end
-	local placed = n
-	for _, code in ipairs(cat.prove) do
-		if (ask("_COLLECTABLE_GET_NUM_FOUND", "u32->i32", code) or 0) > 0 then
-			n += 1
-		end
-	end
-	cat.proof = n == all
-	log(string.format("check: %s: %d by code (%d with a certain place), the game's total %d%s", cat.id, n, placed, all, if cat.proof then "" else ": the codes are left out"))
+	unknown = math.max(0, unknown)
+	cat.proof = n <= all and all - n <= unknown
+	cat.apart = unknown -- the total can have these, but no entry can say so
+	log(string.format("check: %s: %d by code, the game's total %d, %d without a known code%s", cat.id, n, all, unknown, if cat.proof then "" else ": the codes are left out"))
 end
 -- The closest one the game has no code for: the others say it themselves.
 function parts.without_code(cat: any): Spot?
 	local best, best_d = nil :: Spot?, math.huge
 	for _, s in ipairs(cat.spots) do
 		if not found[(s :: any)[1] or s.id] and ((s :: any).key == nil or cat.proof == false) then
-			local d = distance(s, true)
+			local d = distance(s)
 			if d < best_d then
 				best, best_d = s, d
 			end
@@ -1069,8 +1069,8 @@ function parts.read_title(code: number, issues: { number }?): boolean
 end
 -- The game counted one more: it is the closest spot, if you are there.
 local function one_more(cat: any, near: number)
-	local s = if cat.prove or cat.id == "flamingo" then parts.without_code(cat) else nearest(cat, true)
-	if s ~= nil and share.has_pos and distance(s, true) <= near then
+	local s = if cat.prove or cat.id == "flamingo" then parts.without_code(cat) else nearest(cat)
+	if s ~= nil and share.has_pos and distance(s) <= near then
 		found[(s :: any)[1] or s.id] = true
 		ticked[(s :: any)[1] or s.id] = true -- the game only says how many, not which
 		parts.unsure[s.id] = true
@@ -1181,9 +1181,12 @@ function parts.in_its_list(kind: number, code: number): boolean
 	local ok, on = pcall(vise.native.call, "PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP", "i32,i32,u32->b", 0, kind, code)
 	return ok and on == true
 end
--- Gym memberships: an item in the player's inventory. Garages: a flag of their place. Wrecks and cars: all of their codes.
+-- Gym memberships: an item in the player's inventory. Garages and some secrets: a flag of their place. Hunting areas: discovered or not. Wrecks and cars: all of their codes.
 function parts.has_item(s: any, bag: any): (boolean, number?)
-	if s.place ~= nil then
+	if s.cat ~= nil and s.cat.id == "hunting" and s.place ~= nil then -- MISC::_IS_DISCOVERED_CONTENT_LOCATION
+		local ok, on = pcall(vise.native.call, "0xABB2FEE2751F2952", "u32->b", s.place)
+		return ok and on == true, if ok then (if on == true then 1 else 0) else nil
+	elseif s.place ~= nil then
 		local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", s.place)
 		return ok and type(flags) == "number" and bit32.band(flags, 0x80) ~= 0, if ok then flags else nil
 	elseif s.codes ~= nil then
@@ -1202,7 +1205,7 @@ function parts.sync_items(cat: any)
 	local bag = if cat.id == "gym" then parts.carried() else nil
 	local cars: { [any]: any } = {} -- the places of a car share their codes: asked once
 	local places_of: { [any]: number }, sum = {}, 0
-	for _, s in ipairs(if cat.id == "wyman" then cat.spots else {}) do
+	for _, s in ipairs(if cat.id == "wyman" then cat.every or cat.spots else {}) do
 		if places_of[s.codes] == nil then
 			local _, n = parts.has_item(s, nil)
 			places_of[s.codes] = n or 0
@@ -1211,7 +1214,7 @@ function parts.sync_items(cat: any)
 		s.left = if places_of[s.codes] > 0 and not found[(s :: any)[1] or s.id] then F("%d of %d done.", places_of[s.codes], #s.codes) else nil
 		cat.parts = sum
 	end
-	for _, s in ipairs(cat.spots) do
+	for _, s in ipairs(cat.every or cat.spots) do
 		if not found[(s :: any)[1] or s.id] then
 			local has, n = cars[s.codes or 0], nil
 			if has == nil then
@@ -1223,6 +1226,9 @@ function parts.sync_items(cat: any)
 			if has then
 				found[(s :: any)[1] or s.id], s.left = true, nil
 				cat.fresh = true
+			elseif cat.id == "garage" then
+				local sale = parts.world.sale[s.id]
+				s.left = if sale ~= nil and parts.unlocked(sale) == false and parts.veil.need(s.id, "garage") == nil then "Not available yet." else nil
 			elseif cat.id == "dive" then
 				s.left = if n > 0 then string.format("%d of %d done.", n, #s.codes) else nil
 			end
@@ -1257,7 +1263,7 @@ end
 
 local function sync_names(cat: any)
 	local bag = if cat.id == "variant" then parts.carried() else nil
-	for _, s in ipairs(cat.spots) do
+	for _, s in ipairs(cat.every or cat.spots) do
 		if not found[(s :: any)[1] or s.id] then
 			for _, name in ipairs(parts.pack.each(s.names)) do
 				local ok, on
@@ -1325,7 +1331,7 @@ end
 parts.robberies = { smash = "smashngrabsrobbery", bank = "bankrobbery", payday = "paydayloanrobbery" }
 function parts.sync_marks(cat: any)
 	local begun: { any }, every = {}, true
-	for _, s in ipairs(cat.spots) do
+	for _, s in ipairs(cat.every or cat.spots) do
 		every = every and s.marks ~= nil
 		if s.marks ~= nil then
 			local n, robbed = 0, false
@@ -1340,7 +1346,7 @@ function parts.sync_marks(cat: any)
 				found[(s :: any)[1] or s.id] = true
 			elseif robbed and n > 0 then
 				table.insert(begun, s)
-				s.left = if found[(s :: any)[1] or s.id] then nil else "You robbed this one before. The game counts it once everything was taken."
+				s.left = if found[(s :: any)[1] or s.id] then nil else "You robbed this location before, but left some of the loot. The location counts once you have taken all of it."
 			elseif n >= #s.marks then
 				found[(s :: any)[1] or s.id] = true
 			elseif n > 0 and not found[(s :: any)[1] or s.id] then
@@ -1360,7 +1366,7 @@ end
 function parts.sync_sets(cat: any)
 	if cat.of_id == nil then
 		cat.of_id = {}
-		for _, s in ipairs(cat.spots) do
+		for _, s in ipairs(cat.every or cat.spots) do
 			cat.of_id[s.id] = s
 		end
 	end
@@ -1371,7 +1377,7 @@ function parts.sync_sets(cat: any)
 		for _, id in ipairs(ids) do
 			local s = cat.of_id[id]
 			if share.has_pos and s ~= nil and not s.nowhere then
-				local d = distance(s, true)
+				local d = distance(s)
 				if d <= best_d then
 					best, best_d = id, d
 				end
@@ -1388,11 +1394,33 @@ function parts.sync_sets(cat: any)
 end
 
 local synced: { any } = {}
+function parts.unlocked(id: number): boolean? -- only asked. nil: the game can't say
+	if not share.has_pos or not vise.native.available() then
+		return nil
+	end
+	local ok, on = pcall(vise.native.call, "UNLOCK::UNLOCK_IS_UNLOCKED", "u32,i32->b", id, 0)
+	return if ok then on == true else nil
+end
+-- Random events and 15 secrets, from a table in the game's memory (leonidacollectibles_met). Set MET to false to mark all of
+-- them by hand: everything else follows from it, also what the menu says about these entries.
+parts.MET = true
+if parts.MET then
+	parts.family = require("leonidacollectibles_met")
+end
+function parts.sync_met(cat: any)
+	local joined = parts.family.read(vise.memory.read, parts.hover.base, log)
+	local new = parts.family.sync(cat, joined, found)
+	if new ~= nil and new > 0 then
+		cat.fresh = true
+		log(string.format("met: %s: %d more, from the families that were joined", cat.id, new))
+	end
+end
 for _, cat in ipairs(cats) do
+	cat.met = parts.MET and (cat.id == "event" or cat.id == "egg") or nil
 	if cat.id == "kirk" then
 		cat.quest = { place = 0xD5836920 } -- ft_css_mmges: his search, done
 	end
-	if cat.quest ~= nil or cat.proved or cat.items or cat.marked or cat.keyed or cat.live ~= nil or cat.done ~= nil or cat.burns or cat.kind ~= nil or cat.base ~= nil or cat.counter ~= nil then
+	if cat.quest ~= nil or cat.met or cat.proved or cat.items or cat.marked or cat.keyed or cat.live ~= nil or cat.done ~= nil or cat.burns or cat.kind ~= nil or cat.base ~= nil or cat.counter ~= nil or cat.id == "cheat" then
 		table.insert(synced, cat)
 		cat.waiting = true -- not read from the game yet
 	end
@@ -1407,6 +1435,9 @@ function parts.sync_list(cat: any)
 	elseif cat.items then
 		cat.fresh, cat.fresh_near = cat.fresh_near == true, nil
 		parts.sync_items(cat)
+	end
+	if cat.met then
+		parts.safe("met", parts.sync_met, cat)
 	end
 	if cat.prove and cat.proof == nil then
 		parts.prove(cat)
@@ -1434,15 +1465,22 @@ function parts.sync_list(cat: any)
 		sync_count(cat)
 	elseif cat.counter ~= nil then
 		sync_counter(cat)
+	elseif cat.id == "cheat" then
+		parts.veil.cheats(parts.unlocked)
 	elseif cat.quest ~= nil then
 		cat.over = parts.has_item(cat.quest, nil)
+		if cat.over then -- the search is finished: nothing left to find
+			for _, s in ipairs(cat.spots) do
+				found[(s :: any)[1] or s.id] = true
+			end
+		end
 	end
 	cat.waiting = nil
 end
 -- Only a few entries of a list, those close to the player.
 function parts.sync_some(cat: any, spots: { any })
 	local few = table.clone(cat)
-	few.spots = spots
+	few.spots, few.every = spots, nil
 	if cat.proved then
 		parts.sync_list(cat) -- a few marks, and they only count together
 	elseif cat.items then
@@ -1486,10 +1524,13 @@ function parts.load_ticks(ticks: any)
 		end
 	end
 	parts.ticks.clear()
+	parts.trophies.reset()
+	parts.look_veil(nil) -- until this one is read
 	table.clear(parts.unsure)
 	parts.needs.forget()
 	parts.ask_at, parts.gang_at = nil, nil
 	parts.world.reset()
+	parts.emptied.reset()
 	parts.check.reset()
 	parts.proof.reset()
 	parts.sets.reset()
@@ -1499,18 +1540,19 @@ function parts.load_ticks(ticks: any)
 	end
 	for _, cat in ipairs(synced) do
 		cat.seen, cat.proof, cat.waiting = nil, nil, true
+		parts.pair_n = nil
 	end
 	parts.fell = false
 	recount()
 	parts.keep_from = vise.perf.now_ms() + 60000
-	parts.load = { since = 0, step = 0, redraw = true } -- its lists are drawn again when its counts are in
+	parts.load = { since = 0, redraw = true } -- its lists are drawn again when its counts are in
 end
 function parts.lines_of(key: string): { string }
 	local out = {}
 	local n, text = 1, vise.storage.get(key)
 	while type(text) == "string" do
 		for id in string.gmatch(text, "[^\n]+") do
-			table.insert(out, id)
+			table.insert(out, parts.new_ids[id] or id)
 		end
 		n += 1
 		text = vise.storage.get(key .. n)
@@ -1569,13 +1611,37 @@ function parts.studied(): number?
 	return if n[1] >= n[2] then n[1] - n[2] else nil
 end
 
+-- What counts for two lists: the line of the 100% list says where its number comes from, the other one what it counts toward.
+parts.toward = {} :: { [string]: string }
+for _, page in ipairs(PAGES) do
+	for _, l: any in ipairs(page.lines) do
+		if l.with ~= nil then
+			parts.toward[l.cat] = l.name
+		end
+	end
+end
+function parts.both(l: any, cat: any)
+	l.own_hint = l.own_hint or l.hint
+	if l.toward ~= nil then
+		l.hint = F("Also counts toward %s (100%%).", L(parts.toward[l.toward])) .. " " .. L(l.own_hint)
+		return
+	end
+	local sum, here, of_all = parts.whole.others(l), cat.found, l.raw or -1
+	here -= if l.inside then sum else 0
+	local base = if l.cat == "book" then l.hint else l.own_hint -- that one can say how many are not marked yet
+	l.hint = L(base)
+	if not cat.waiting and sum > 0 and (here + sum == of_all or l.of ~= nil and of_all >= l.of and here + sum >= of_all) then
+		local a, b = by_id[l.with[1]], by_id[l.with[2] or ""]
+		l.hint ..= " " .. if b ~= nil then F("%d here, %d from %s and %d from %s.", here, a.found, L(a.name), b.found, L(b.name)) else F("%d here, %d from %s.", here, sum, L(a.name))
+	end
+end
 function parts.untold(l: any, cat: any, n: number?)
 	l.own_hint = l.own_hint or l.hint
 	local more = 0
 	if not cat.waiting and (cat.seen or n) ~= nil then
 		more = cat.seen or n
-		for _, s in ipairs(cat.spots) do
-			more -= if parts.linked.counts(s.id, found) then 1 else 0
+		for _, s in ipairs(cat.every or cat.spots) do
+			more -= if not parts.linked.counts(s.id, found) then 0 elseif cat.twice ~= nil and cat.twice[s.key] then 2 else 1
 		end
 	end
 	l.hint = if more >= 1 then F(parts.words.of(cat.id, "%d more were collected before, and the game doesn't say which ones. Mark those yourself."), more) else l.own_hint
@@ -1593,7 +1659,7 @@ local function read_one(l: any)
 		if parts.binds.own(l.set.id) then
 			c = { 0, (parts.binds.text(l.set.id)), (parts.binds.hint(l.set.id)) }
 		end
-		l.value, l.hint = c[2], if by ~= nil then F("Already used by \"%s\". This one stays off until you pick another.", L(by)) else c[3] or l.set.hint
+		l.value, l.hint = if c[1] == "hex" then set[l.set.id] else c[2], if by ~= nil then F("Already used by \"%s\". This one stays off until you pick another.", L(by)) else c[3] or l.set.hint
 		return
 	end
 	if l.action ~= nil then
@@ -1627,10 +1693,18 @@ local function read_one(l: any)
 	if l.cat == "flamingo" or l.cat == "standout" or l.cat == "book" or l.cat == "bottle" then
 		parts.untold(l, cat, n)
 	end
+	if cat ~= nil and (l.with ~= nil or l.toward ~= nil) then
+		parts.both(l, cat)
+	end
+	if l.cat == "payday" or l.cat == "bank" then
+		local warn = parts.veil.warn(l.cat)
+		l.own_hint = l.own_hint or l.hint
+		l.hint = if warn ~= nil then L(l.own_hint) .. " " .. L(warn) else l.own_hint
+	end
 	if l.cat == "task" and n ~= nil and cat ~= nil then
 		l.value = string.format("%d/%d", n, of)
 		l.own_hint = l.own_hint or l.hint
-		l.hint = L(l.own_hint) .. " " .. F("The list has %d with a name, %d of them done.", cat.total, cat.found) .. " " .. L("At least 273 different ones are known. The game does not show a total.")
+		l.hint = L(l.own_hint) .. " " .. F("This subcategory has %d with a name, %d of them done.", cat.total, cat.found) .. " " .. L("At least 273 different ones are known. The game does not show a total.")
 	elseif n == nil or of == nil then
 		l.value = if pct ~= nil then string.format("%.0f%%", pct) else "-"
 	elseif l.money then
@@ -1662,18 +1736,21 @@ do
 	table.insert(PAGES, 1, next_page)
 	for _, page in ipairs(PAGES) do
 		if page.name == "Extras" then
-			table.insert(page.lines, 2, { name = "Search", hint = "Find any spot by its name, or by the name of its list.", action = "search" })
+			table.insert(page.lines, 2, { name = "Search", hint = "Find any entry by its name, or by the name of its subcategory.", action = "search" })
 		end
 	end
-	parts.colour_lines = {}
+	parts.colour_lines, parts.merge.lines = {}, {}
 	local lines, keys, map = {}, {}, {
-		{ name = "Everything for 100%", hint = "The 200 closest spots that still count for 100%, from every list, on the game's map.", action = "all" },
-		{ name = "Clear the Map", hint = "Takes every list off the game's map. Your route stays.", action = "clear" },
+		{ name = "Everything for 100%", hint = "The 200 closest entries that still count for 100%, from every subcategory, on the game's map.", action = "all" },
+		{ name = "Clear the Map", hint = "Takes every subcategory off the game's map. Your route stays.", action = "clear" },
+		{ name = "Restore Last Selection", hint = "Puts the subcategories back on the map that \"Clear the Map\" or \"All off the map\" took off last. What is on the map now stays.", action = "restore" },
 	}
-	local on_map_page = { rows = true, icons = true, hover = true, reach = true, say = true, shown = true, size = true, hint = true }
+	local on_map_page = { rows = true, icons = true, hover = true, reach = true, say = true, shown = true, size = true }
 	for _, s in ipairs(SETTINGS) do
 		if s.id == "updates" then
 			parts.mouse.line = { name = s.name, hint = s.hint, set = s }
+		elseif s.merged then
+			table.insert(parts.merge.lines, { name = s.name, hint = s.hint, set = s, icon = s.icon })
 		elseif s.list == nil then
 			table.insert(if s.spoils and set.teleport ~= true then {} elseif parts.binds.own(s.id) then keys elseif on_map_page[s.id] then map else lines, { name = s.name, hint = s.hint, set = s })
 		elseif by_id[s.list] ~= nil then
@@ -1682,10 +1759,12 @@ do
 		end
 	end
 	table.insert(lines, { name = "Reset Settings", hint = "Puts every setting and keybind back to default. What is marked as collected stays.", action = "reset" })
-	-- Read by install.ps1 -Update, leave it like this: name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.4.0"
+	-- Read by install.ps1 -Update, leave it like this: name = "Leonida Collectibles", fixed = true, icon = "book", value = "1.5.0"
 	table.insert(lines, { name = "Based on Save Garage", fixed = true, icon = "book", value = "",
 		hint = "Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM." })
-	table.insert(lines, { name = "Based on CompletionistVI", fixed = true, icon = "book", value = "", hint = "The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0." })
+	table.insert(lines, { name = "Based on CompletionistVI", fixed = true, icon = "book", value = "", hint = "The menu and most of the data: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0." })
+	table.insert(lines, { name = "Fluxer", icon = "discover", action = "fluxer", link = "https://fluxer.gg/SzqBWJoo", hint = "Questions, ideas and news about the mod, on Fluxer: fluxer.gg/SzqBWJoo" })
+	table.insert(lines, { name = "Setup", icon = "check", action = "setup", hint = "The page from your first start: what the mod shows, and helpers such as the missables warning." })
 	table.insert(lines, { name = "Report a Problem", hint = "Writes what a report needs to vise.log. Then run report.bat from the mod's download.", action = "report", notes = {
 		{ "i", "How it works", "Press the button here, then run report.bat. It puts copies into one zip, shows you what is in it, and opens the mod's page on GitHub. Nothing is sent by itself: you add the zip to your report there, or you don't." },
 		{ "!", "What becomes public", "Your newest save, vise.log, and the mod's own file with what you collected and your settings, if you leave them in. Your Windows name is taken out of the log.",
@@ -1694,52 +1773,51 @@ do
 		return a.name < b.name
 	end)
 	parts.sessions = { name = "Sessions", lines = {} :: { any } }
+	parts.missed.page.about_it = "Missions, vehicles, weapons and clothing that you can only get for a limited time."
+	parts.trophies.page.about_it = "The game's trophies, and how far you are with each."
 	table.insert(PAGES, parts.missed.page)
 	table.insert(PAGES, parts.clothes.page)
 	table.insert(PAGES, parts.trophies.page)
-	for i, page in ipairs(PAGES) do
-		if page.name == "Misc" then
-			table.insert(PAGES, table.remove(PAGES, i) :: any)
-			break
-		end
-	end
 	-- These have no tab: a line in the settings leads there.
-	for _, sub in ipairs({ { "Icon Colours", "art", "The colour of each list's icons on the map.", parts.colour_lines }, { "Sessions", "clock", "What you collected and did in this session and in the ones before.", parts.sessions.lines },
+	for _, sub in ipairs({ { "Icon Colours", "art", "The colour of each subcategory's icons on the map.", parts.colour_lines },
+		{ "Combined Subcategories", "map", "Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so.", parts.merge.lines }, { "Sessions", "clock", "What you collected and did in this session and in the ones before.", parts.sessions.lines },
 		{ "Map", "map", "What shows on the game's map.", map }, { "Keybinds", "gear", "The shortcuts of this mod, for keyboard and controller.", keys } } :: { any }) do
 		table.insert(PAGES, { name = sub[1], lines = sub[4], sub = true } :: any)
 		table.insert(lines, 1, { name = sub[1], page = sub[1], icon = sub[2], hint = sub[3], fixed = true, value = "" })
 	end
-	table.insert(lines, 1, { name = "Menu Pages", hint = "Which pages this menu has, and in what order.", cat = parts.pages.cat.id, fixed = true, icon = "card", value = "" })
+	table.insert(lines, 1, { name = "Menu Categories", hint = "Which categories this menu has, and in what order.", cat = parts.pages.cat.id, fixed = true, icon = "card", value = "" })
 	for i, l in ipairs(lines) do
 		if l.set ~= nil and l.set.id == "lang" then -- the first one
 			table.insert(lines, 1, table.remove(lines, i))
 			break
 		end
 	end
-	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.4.0", hint = "What the signs and colours in this menu mean, and which version this is." }
+	parts.mouse.about = { name = "Menu Guide", fixed = true, legend = true, icon = "discover", value = "", version = "1.5.0", hint = "What the signs and colours in this menu mean, and which version this is." }
 	table.insert(lines, 1, parts.mouse.about)
 	parts.mouse.lines = lines
-	table.insert(PAGES, { name = "Settings", lines = lines, binds = true } :: any)
+	table.insert(PAGES, { name = "Settings", about_it = "How the mod looks, what it counts, and its keybinds.", lines = lines, binds = true } :: any)
 end
 
-parts.story_line = { name = "Story & Tasks", fixed = true, icon = "gear", value = "Hidden", note = true, hint = "Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings." }
+parts.story_line = { name = "Story & Tasks", fixed = true, icon = "gear", value = "Hidden", note = true, hint = "Story missions and optional tasks are hidden to avoid spoilers. You can turn them on in Settings." }
 local function sort_next()
 	parts.extras.no_search = parts.wide.on()
 	parts.extras.next(next_page.lines, PAGES, pct_lines, set, parts.story_line)
 end
 
 local function read_pages()
+	local story = set.story == true or not parts.extras.hidden(set) -- without its missions the category still has what completionists want
 	if parts.pages.n == 0 then
-		parts.pages.story, parts.pages.missables = set.story == true, set.missables ~= false
-	elseif parts.pages.story ~= (set.story == true) or parts.pages.missables ~= (set.missables ~= false) then
+		parts.pages.story, parts.pages.missables = story, set.missables ~= false
+	elseif parts.pages.story ~= story or parts.pages.missables ~= (set.missables ~= false) then
 		parts.pages_changed(function()
-			parts.pages.show_story(set.story == true, set.missables ~= false)
+			parts.pages.show_story(story, set.missables ~= false)
 		end)
 		parts.pages_due = true -- making them anew was enough for this tick
 		return
 	end
 	parts.missions.lines(PAGES)
-	if parts.extras.lines(PAGES, set) then
+	local other = parts.extras.kinds(PAGES, set, parts.veil.owns("wyman"))
+	if parts.extras.lines(PAGES, set) or other then
 		parts.card_lines = {}
 		parts.extras.map()
 	end
@@ -1812,12 +1890,17 @@ do
 		if known[id] ~= nil then
 			return known[id] or nil
 		end
+		local n = parts.ticks.number(id)
+		if n ~= nil then
+			known[id] = parts.rows.entry(n)
+			return known[id]
+		end
 		local start = string.match(id, "^%a+") or id
 		local first = home[start]
 		for pass = if first ~= nil then 1 else 2, 2 do
 			for _, cat in pairs(if pass == 1 then { first } else by_id :: any) do
-				for _, s in ipairs(if cat.mixed or cat.fixed or pass == 2 and cat == first then {} else cat.spots) do
-					if (s[1] or s.id) == id then
+				for _, s in ipairs(if cat.mixed or cat.fixed or cat.at ~= nil or pass == 2 and cat == first then {} else cat.spots) do
+					if s.id == id then
 						known[id], home[start] = s, cat
 						return s
 					end
@@ -1829,7 +1912,8 @@ do
 		end
 		return nil
 	end
-	parts.missions.use({ found = found, set = set, F = F, L = L, task = function(id: number): boolean
+	parts.veil.use({ set = set, found = found, lists = by_id })
+	parts.missions.use({ tools = parts.veil.mask, found = found, set = set, F = F, L = L, task = function(id: number): boolean
 		local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", id)
 		return ok and type(flags) == "number" and bit32.band(flags, 0x80) ~= 0
 	end, read = function(base: any, qualifier: any, owner: any): number
@@ -1837,7 +1921,7 @@ do
 	end })
 	parts.missed.use({ ticked = ticked, worn = parts.clothes.has, certain = function(s: any): boolean
 		return parts.certain(s)
-	end, set = set, found = found, log = log, F = F, L = L, spot = parts.spot_of, name = parts.missions.name, mask = parts.missions.say, task = function(id: number): boolean -- only asked: is the job marked as done?
+	end, set = set, found = found, log = log, F = F, L = L, spot = parts.spot_of, name = parts.missions.name, mask = parts.say, veil = parts.veil, task = function(id: number): boolean -- only asked: is the job marked as done?
 		local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", id)
 		return ok and type(flags) == "number" and bit32.band(flags, 0x80) ~= 0
 	end, notify = function(text: string, title: string, s: any)
@@ -1866,16 +1950,67 @@ do
 	function parts.is_read(id: string): boolean
 		return by_id[id].missions or table.find(synced, by_id[id]) ~= nil
 	end
-	parts.whole.use({ set = set, lists = by_id, clothes = parts.clothes, missed = parts.missed, trophies = parts.trophies, found = found, read = parts.is_read })
+	parts.whole.use({ veil = parts.veil, set = set, lists = by_id, clothes = parts.clothes, missed = parts.missed, trophies = parts.trophies, found = found, read = parts.is_read })
 	parts.session.use({ L = L, F = F, log = log, now = parts.box.now, keep = parts.keep, tracked = lines })
 	parts.trophies.use({ hidden = function(): boolean
 		return set.story ~= true
-	end, stat = stat, found = found, cards = by_id.card.spots, overall = function()
+	end, goal = parts.goal, log = log, stat = stat, found = found, cards = by_id.card.spots, overall = function()
 		return share.overall
 	end })
 end
 -- Every 5 seconds. The session starts when every list was read from the game once: what that finds is not new.
 parts.time = 0
+-- What is hidden (lib/leonidacollectibles_veil): looked at when a save is loaded, every 5 seconds, and when its settings change.
+parts.near_all = near_cat.total
+function parts.look_veil(ask: any)
+	local changed = parts.veil.look(ask)
+	if changed == nil then
+		return
+	end
+	local less = 0
+	for id in pairs(changed) do
+		local cat = by_id[id]
+		log(string.format("%s: %d of %d shown", id, #cat.spots, #cat.every))
+	end
+	for _, id in ipairs({ "standout", "variant", "garage" }) do
+		less += if by_id[id].more then 0 else by_id[id].less or 0
+	end
+	near_cat.total = parts.near_all - less
+	parts.extras.veiled.wyman = parts.veil.away("wyman") or nil
+	for i = #parts.colour_lines, 1, -1 do
+		if parts.colour_lines[i].icon == "wyman" then
+			parts.wyman_colour = table.remove(parts.colour_lines, i)
+		end
+	end
+	if not parts.veil.away("wyman") and parts.wyman_colour ~= nil then
+		table.insert(parts.colour_lines, parts.wyman_colour)
+		table.sort(parts.colour_lines, function(a: any, b: any)
+			return a.name < b.name
+		end)
+	end
+	parts.folds.rest(nil)
+	recount()
+	parts.version += 1 -- an open list is made anew
+	parts.pages_due = true
+	if next(changed) ~= nil and ask ~= nil and parts.shade_again ~= nil then
+		parts.shade_again(changed)
+	end
+end
+parts.look_veil(nil)
+-- Why an entry can't be collected or done yet: it needs an edition, or a tool. nil: it can.
+function parts.need(s: any): string?
+	if found[s[1] or s.id] then
+		return nil
+	end
+	local id = if s.cat ~= nil then s.cat.id else nil
+	local why = parts.veil.need(s.id, id) or parts.veil.warn(id)
+	return if why ~= nil then L(why) else nil
+end
+-- A text of the mod for the player: no names of hidden missions, and none of tools they do not have yet.
+function parts.say(text: string, known: string?): string
+	local safe = parts.veil.mask(text)
+	return parts.missions.say(safe, if safe == text then known else nil)
+end
 function parts.keep_session()
 	if not share.has_pos or share.overall == nil then
 		parts.time = 0 -- no game loaded: nothing is played
@@ -1944,40 +2079,6 @@ end
 
 -- Shaded areas on the game's map ------------------------------------------------------------
 
--- Markers that find no room on the map: a message says which lists they are of, once they are all known.
-parts.short = {} :: { string }
-function parts.is_short(name: string, why: string)
-	if table.find(parts.short, name) == nil then
-		table.insert(parts.short, name)
-		log("short of room: " .. name .. ": " .. why)
-	end
-	parts.was_short, parts.warn_in, parts.full_at = true, 3, vise.perf.now_ms()
-end
-function parts.warn_short(dt: number)
-	if parts.warn_in == nil or #parts.jobs > 0 or parts.load.done ~= true or parts.drawing() then
-		return
-	end
-	parts.warn_in -= dt
-	if parts.warn_in > 0 then
-		return
-	end
-	local names = parts.short
-	parts.short, parts.warn_in = {}, nil
-	local now = vise.perf.now_ms()
-	if parts.warned ~= nil and now - parts.warned < 600000 then -- again after 10 minutes, or when a list is switched (remember)
-		return
-	end
-	parts.warned = now
-	local text = L(names[1])
-	for i = 2, math.min(3, #names) do
-		text ..= ", " .. L(names[i])
-	end
-	if #names > 3 then
-		text ..= " " .. F("and %d more", #names - 3)
-	end
-	UI.notify(F("The map is full. Not all markers are shown for: %s. Turn off lists you don't need in the menu (%s), then turn the missing ones on again.", text, parts.open_button()), { title = L("Some markers are missing") })
-	log("told: markers are missing for " .. #names .. " lists")
-end
 -- A script that takes more than 16 MB is stopped by VISE, and could not say anything any more. With the map open there are no ticks
 -- and nothing is cleaned up (hover cards stop at 14.6 MB then), so no more markers from here on. What it keeps only shows once VISE has cleaned up, which it does from 14 MB on.
 local MOST_KB = 14000
@@ -1991,20 +2092,11 @@ function parts.no_memory(most: number?): boolean
 	return false
 end
 
-local FIT: any = require("leonidacollectibles_fit") -- when there are more places than the game takes markers
-local PER_TICK = 16 -- a whole list is drawn and taken away a few at a time
-local leaving: { number } = {} -- circles of whole lists on their way off the map
+local FIT: any = require("leonidacollectibles_fit") -- the lists on the map, grouped by the add-on
 
 local function wipe(s: Shade)
 	for _, id in ipairs(s.ids) do
-		if id == 0 then
-			continue -- shares the marker of another
-		end
-		if s.all ~= nil then
-			table.insert(leaving, id)
-		else
-			PINS.remove(id)
-		end
+		PINS.remove(id)
 	end
 	table.clear(s.ids)
 end
@@ -2019,16 +2111,17 @@ function parts.map_name(name: string, spot: any, n: number?): string
 	return name
 end
 -- One pin: the icon of its list, with the name of what is there.
-local function pin(cat: any, name: string, on: boolean, x: number, y: number, z: number, r: number, spot: any, n: number?): number? -- n: how many places it stands for
+local function pin(cat: any, name: string, on: boolean, x: number, y: number, z: number, r: number, spot: any, n: number?, circle: string?): number? -- n: how many places it stands for, circle: of which entry's circles it is
 	local about: any = spot
-	if spot == nil or spot.cat ~= cat or spot.name ~= name then
-		about = { plain = true, spot = spot, cat = cat, name = name }
+	if circle ~= nil or spot == nil or spot.cat ~= cat or spot.name ~= name then
+		about = { plain = true, spot = spot, cat = cat, name = name, circle = circle }
 	end
-	if n == 0 then -- one that the add-on moves: its name comes when the cursor is on it
-		return PINS.add(cat.id, " ", on, x, y, z, r, about)
+	local list = if spot ~= nil and spot.cat == cat then PINS.list(spot) else cat.id
+	if n == 0 then -- it is away while the map is open: it needs no name
+		return PINS.add(list, " ", on, x, y, z, r, about)
 	end
 	name = parts.map_name(name, spot, n)
-	local id = PINS.add(cat.id, if on then name .. " (" .. SPEAK.map(parts.words.of(cat.id, "Collected")) .. ")" else name, on, x, y, z, r, about)
+	local id = PINS.add(list, if on then name .. " (" .. SPEAK.map(parts.words.of(cat.id, "Collected")) .. ")" else name, on, x, y, z, r, about)
 	if id ~= nil and n ~= nil and n > 1 then
 		PINS.only_big(id)
 	end
@@ -2037,67 +2130,68 @@ end
 
 local function paint(s: Shade)
 	if s.all ~= nil then
-		if FIT.on() then
-			FIT.dirty()
-		else
-			s.next = 1 -- paint_more does it
-		end
+		FIT.dirty()
 		return
 	end
 	for i = 1, buffer.len(s.at) // 16 do
 		local p = ((s.ahead or s.spots or {}) :: any)[i]
-		local id = pin(s.cat, if p ~= nil then p.name else s.name, false, buffer.readf32(s.at, i * 16 - 16), buffer.readf32(s.at, i * 16 - 12), buffer.readf32(s.at, i * 16 - 8), buffer.readf32(s.at, i * 16 - 4), p)
-		if id ~= nil then
-			table.insert(s.ids, id)
+		local x, y, z, r = buffer.readf32(s.at, i * 16 - 16), buffer.readf32(s.at, i * 16 - 12), buffer.readf32(s.at, i * 16 - 8), buffer.readf32(s.at, i * 16 - 4)
+		local circle = if p ~= nil and p.areas ~= nil and s.key == p.id and PINS.round(r) then s.key else nil -- many events have only a location, no circle
+		for part = 1, if circle ~= nil then 2 else 1 do -- a circle has a marker in its middle: its card says what the circle is for
+			local id = pin(s.cat, if p ~= nil then p.name else s.name, false, x, y, z, if part == 1 then r else 0, p, nil, circle)
+			if id ~= nil then
+				table.insert(s.ids, id)
+			end
 		end
 	end
 end
 
-function parts.spot_at(s: any, i: number): (number, number, number, number) -- where its marker goes, and how far its circle reaches
+function parts.spot_at(s: any, i: number): (number, number, number) -- where its marker goes
 	local p = s.spots[i]
 	local x, y = place(p)
 	if p.areas ~= nil then -- the same animal has a pin for each of its places
 		x, y = buffer.readf32(s.at, i * 16 - 16), buffer.readf32(s.at, i * 16 - 12)
 	end
-	return x, y, p.z, if vague(p) then set.hint else set.size
+	return x, y, if p.areas ~= nil then buffer.readf32(s.at, i * 16 - 8) else p.z
 end
--- One spot of a whole list, grey when it is found. False when the game takes no more.
-local function paint_spot(s: Shade, i: number, n: number?): boolean
+-- The marker of one entry of a whole subcategory close to the player, for the minimap, and its style. Grey when it is collected, and never with a circle.
+local function paint_spot(s: Shade, i: number, on: boolean): (number?, number?)
 	local p = (s.spots :: any)[i] :: Spot
-	local x, y = parts.spot_at(s, i)
-	local on = found[(p :: any)[1] or p.id] == true
-	local id = pin(p.cat, p.name, on, x, y, p.z, if vague(p) then set.hint else set.size, p, n)
-	if id == nil then
-		return false
-	end
-	s.ids[i] = id;
-	buffer.writeu8(s.all :: any, i - 1, if on then 2 else 1)
-	return true
+	local x, y, z = parts.spot_at(s, i)
+	return pin(p.cat, p.name, on, x, y, z, 0, p, 0), PINS.style(PINS.list(p), on)
 end
 
-function parts.drawing(): boolean
-	if FIT.busy() then
-		return true
+-- Can the lists be on the map? They need the mod's add-on. "wait": it has not answered yet, "none": it is missing or blocked, "failed": something else is wrong.
+function parts.map_state(): string
+	if parts.split.broken or parts.hover.checked and not parts.hover.sees then
+		return "failed"
+	elseif PS5 or parts.mouse.missing() then
+		return "none"
 	end
-	for _, s in ipairs(shades) do
-		if s.next ~= nil then
-			return true
-		end
-	end
-	return false
+	return if parts.mouse.zoom and parts.hover.sees then "yes" else "wait"
 end
-
--- Every tick: the next few circles of whole lists.
-FIT.use({ shades = shades, leaving = leaving, found = found, pins = PINS, log = log, make = paint_spot, wipe = wipe, no_memory = parts.no_memory,
+function parts.map_trouble(): string? -- why not, for the player
+	local state = parts.map_state()
+	return if state == "none" then L("The map markers need the mod's add-on, and it is missing or blocked. Close the game and run install.bat again.") .. " " .. L("If your antivirus removed it, restore it there first. The menu and your progress work without it.")
+		elseif state == "failed" then L("The map markers stopped working. Restart the game to bring them back.") else nil
+end
+function parts.tell_map()
+	local why, now = parts.map_trouble(), vise.perf.now_ms()
+	if why ~= nil and parts.load.done and (parts.map_told == nil or now - parts.map_told > 10000) then -- once for many lists at a time
+		parts.map_told = now
+		UI.notify(why, { title = L("Map markers"), keep = true })
+	end
+end
+FIT.use({ now = vise.perf.now_ms, menu = function(): boolean
+	return parts.menu_open ~= nil and parts.menu_open()
+end, shades = shades, found = found, pins = PINS, log = log, events = vise.events, make = paint_spot, no_memory = function(): boolean
+	return parts.no_memory()
+end,
 	used = function(): number?
 		return parts.hover.used()
 	end,
-	minis = function(): number
-		local n = 0
-		for _ in pairs(share.minis or {}) do
-			n += 1
-		end
-		return n
+	mini = function(spot: any): boolean -- has the minimap a marker for it already?
+		return share.minis ~= nil and share.minis[spot.id] ~= nil and spot.areas == nil
 	end,
 	player = function(): (number, number)
 		return share.px, share.py
@@ -2105,30 +2199,14 @@ FIT.use({ shades = shades, leaving = leaving, found = found, pins = PINS, log = 
 	waste = function(n: number?)
 		parts.waste = if n ~= nil then string.rep(" ", 80000 + n) else nil -- on to the 14 MB
 	end,
-	tell = function()
-		UI.notify(L("Too many places for the map. Neighbouring ones more than 2 km from you share an icon."), { title = L("The map is full") })
-	end,
-	short = function(which: { [string]: boolean })
-		for _, s in ipairs(shades) do
-			if s.all ~= nil and which[s.key] then
-				parts.is_short(s.name, "no room, the farthest are left out")
-			end
-		end
-	end,
-	combine = function(): boolean
-		return set.crowd ~= "single"
-	end,
+	tell = parts.tell_map,
+	state = parts.map_state,
 	off = function(spot: any) -- on the minimap
 		local m = (share.minis or {})[spot.id]
 		if m ~= nil then
 			PINS.remove(m.id)
 			share.minis[spot.id] = nil
 		end
-	end,
-	move = function(s: any, i: number, id: number): boolean
-		local x, y, z = parts.spot_at(s, i)
-		local p = s.spots[i]
-		return PINS.move(id, p, x, y, z)
 	end })
 parts.limit = require("leonidacollectibles_limit") :: any
 do
@@ -2140,13 +2218,27 @@ do
 		UI.notify(text, { title = L("Higher Map Marker Limit (experimental)"), keep = true })
 	end })
 end
-parts.map_use = FIT.use_now -- how many markers, for the menu
--- Markers that split up on the open map: only with the add-on, and only where the marker under the cursor can be read.
+parts.load_now = function(): number? -- for the open map: how far it was when the map opened, nil when all is there
+	return if parts.load.done ~= true and share.has_pos or FIT.lacking() then parts.load_far() else nil
+end
+parts.map_use = FIT.use_now -- do the icons work, for the menu
+-- The markers of the open map, grouped by zoom.
 parts.split = require("leonidacollectibles_split") :: any
-parts.split.use({ log = log, events = vise.events, found = found, pins = PINS, where = parts.spot_at, say = PINS.say, wanted = function(): boolean
-	return set.split == true and parts.mouse.pins == true and parts.hover.sees == true and not PS5
+parts.split.use({ log = log, events = vise.events, found = found, pins = PINS, where = parts.spot_at, say = PINS.say, merge = function(): any
+	return parts.merge.now(set)
+end, wanted = function(): boolean
+	return parts.map_state() == "yes"
 end, read = function(at: number, size: number): buffer?
 	return vise.memory.read(at, size)
+end, extra = function(): { { number } }
+	local out = {}
+	for _, m in pairs(share.minis or {}) do
+		if m.style ~= nil then
+			table.insert(out, { m.id, m.style })
+		end
+	end
+	FIT.extra(out)
+	return out
 end, goal = function(): (number?, number?)
 	local d = GameUI.map.destination.get()
 	if d == nil then
@@ -2154,11 +2246,15 @@ end, goal = function(): (number?, number?)
 	end
 	return d.x, d.y
 end, told = function()
-	UI.notify(L("Splitting markers stopped and stays off until you restart the game. The markers work as without it."), { title = L("Split Markers (experimental)"), keep = true })
+	parts.tell_map()
 end, words = function(of: any, n: number): string
 	local spot = of.spot
 	return parts.map_name(of.name, spot, n) .. if spot ~= nil and found[(spot :: any)[1] or spot.id] then " (" .. SPEAK.map(parts.words.of(of.cat.id, "Collected")) .. ")" else ""
 end })
+-- The destination on places of the mod: the one the card showed, and gone once that is collected.
+parts.way = require("leonidacollectibles_way") :: any
+parts.way.use({ log = log, found = found, goal = GameUI.map.destination.get, set = GameUI.map.destination.set_coords, clear = GameUI.map.destination.clear,
+	send = parts.split.send, where = parts.split.place_of })
 function parts.pin_at(id: number): any
 	local of = if parts.split.on() then parts.split.at(id) else false
 	if of == false then
@@ -2167,53 +2263,7 @@ function parts.pin_at(id: number): any
 	return of
 end
 local function paint_more(dt: number)
-	for _ = 1, math.min(PER_TICK, #leaving) do
-		PINS.remove(table.remove(leaving) :: number)
-	end
-	if FIT.tick(dt, #parts.jobs > 0) then
-		return
-	end
-	for _, s in ipairs(shades) do
-		if s.next ~= nil then
-			local n = #(s.spots :: any)
-			for _ = 1, PER_TICK do
-				local i = s.next :: number
-				local p = (s.spots :: any)[i]
-				if p ~= nil and not PINS.ready(p.cat.id, found[(p :: any)[1] or p.id] == true) then
-					return -- its icon is made in a later tick
-				end
-				if i <= n and i % PER_TICK == 1 and #leaving > 0 and parts.no_memory() then
-					return -- the old ones go first
-				elseif i <= n and i % PER_TICK == 1 and parts.no_memory() then
-					parts.tight = (parts.tight or 0) + 1
-					if parts.tight < 30 then
-						parts.waste = string.rep(" ", 80000 + parts.tight) -- on to the 14 MB
-						return
-					end
-					parts.tight, parts.waste = nil, nil
-					FIT.full("no memory for more")
-					return
-				elseif i % PER_TICK == 1 then
-					parts.tight, parts.waste = nil, nil
-				end
-				if i <= n and not paint_spot(s, i) then
-					FIT.full("the game takes no more")
-					return
-				elseif i > n then
-					s.next = nil
-					local grey = 0
-					for k = 0, buffer.len(s.all :: any) - 1 do
-						grey += buffer.readu8(s.all :: any, k) // 2
-					end
-					log(string.format("%s: the whole list, %d of %d on the map, %d found", s.key, #s.ids, n, grey))
-					parts.tight, parts.waste = nil, nil
-					break
-				end
-				s.next = i + 1
-			end
-			return
-		end
-	end
+	FIT.tick(dt, #parts.jobs > 0)
 end
 
 local function unshade(key: string): boolean
@@ -2245,10 +2295,9 @@ local function shade(key: string, name: string, places: { number }, cat: any, sp
 		s.spots = if same then cat.spots else spots
 	end
 	if all and spots ~= nil then -- one that grew by itself has room for up to twice as many
-		s.ids = table.create(#spots)
 		s.spots = if s.spots ~= spots then s.spots else table.move(spots, 1, #spots, 1, table.create(#spots) :: any)
 	end
-	FIT.more(#places // 4, all == true)
+	FIT.more(all == true)
 	if all then
 		log(string.format("%s: going on the map, %d", key, #places // 4))
 	end
@@ -2256,9 +2305,38 @@ local function shade(key: string, name: string, places: { number }, cat: any, sp
 	paint(s)
 	table.insert(shades, i or #shades + 1, s)
 	if not all then
-		log(string.format("%s: %d of %d areas on the map", key, #s.ids, #places // 4))
+		log(string.format("%s: %d of %d areas on the map", key, #places // 4, #places // 4))
 	end
 	return s
+end
+-- The areas of an animal or an event as circles: all of them, or only the one at to.
+function parts.circles(s: any, to: any)
+	local places: { number } = if to ~= nil then { to.x, to.y, to.z, to.round } else parts.pack.list(s.areas)
+	shade(s.id, s.name, places, s.cat, nil, nil, table.create(#places // 4, s))
+end
+
+-- The circles that came with a route. keep: the entry whose circles stay. True: some were taken away.
+function parts.rings_off(keep: any): boolean
+	local any = false
+	for _, s in ipairs(table.clone(shades)) do
+		local p = s.ahead ~= nil and s.ahead[1] or nil
+		if p ~= nil and p.areas ~= nil and s.key == p.id and p ~= keep then
+			unshade(s.key)
+			any = true
+		end
+	end
+	return any
+end
+-- For the card of a marker: whose circle is around this place, if there is one.
+function parts.ring_at(s: any, x: number, y: number): string?
+	local i = if s.areas ~= nil then shade_index(s.id) else nil
+	local at = if i ~= nil then shades[i].at else nil
+	for k = 0, if at ~= nil then buffer.len(at) - 1 else -1, 16 do
+		if math.abs(buffer.readf32(at :: any, k) - x) < 5 and math.abs(buffer.readf32(at :: any, k + 4) - y) < 5 and PINS.round(buffer.readf32(at :: any, k + 12)) then
+			return s.id
+		end
+	end
+	return nil
 end
 
 -- Destination -----------------------------------------------------------------------------
@@ -2277,14 +2355,8 @@ local function at_target(): boolean
 	return d ~= nil and math.abs(d.x - target_x) < 5 and math.abs(d.y - target_y) < 5
 end
 
--- Low hints: the circle around the destination stays after you arrive, until the spot is found.
-local function looked_for(): Spot?
-	local i = shade_index("look")
-	return if i ~= nil then (shades[i].spots :: any)[1] else nil
-end
-
 local function going(s: Spot?): boolean
-	return s ~= nil and (share.target == s or looked_for() == s)
+	return s ~= nil and share.target == s
 end
 
 local function clear_target()
@@ -2297,9 +2369,40 @@ local function clear_target()
 	end
 end
 
+-- How far it still is to the destination. An area: to its edge, or to its middle for a player who was in it already. Not to the closest area, which can be another one.
+function parts.still(s: any): number
+	if s.areas == nil then
+		return distance(s)
+	end
+	local all, d, r = parts.pack.list(s.areas), math.sqrt((s.x - share.px) ^ 2 + (s.y - share.py) ^ 2), 0
+	for i = 1, #all, 4 do
+		if all[i] == s.x and all[i + 1] == s.y then
+			r = all[i + 3]
+		end
+	end
+	return if parts.inside then d else math.max(0, d - r)
+end
 local function drop_target()
 	clear_target()
-	unshade("look")
+	parts.rings_off(nil)
+end
+-- The route can also change without the menu: another waypoint on the map, or none any more. Its circles go then. At the place they stay, until
+-- there is a route to somewhere else. Three looks in a row: after the map closes, a waypoint can be away for a moment.
+parts.routed = nil :: string? -- "on the way" or "there"
+parts.ring_lost = 0
+function parts.rings_look()
+	if parts.routed == nil then
+		return
+	end
+	local d = GameUI.map.destination.get()
+	local lost = if d == nil then parts.routed ~= "there" and share.target == nil else not at_target()
+	parts.ring_lost = if lost then parts.ring_lost + 1 else 0
+	if parts.ring_lost >= 3 then
+		parts.routed, parts.ring_lost = nil, 0
+		if parts.rings_off(nil) then
+			log("the route is another one: its circles are off the map")
+		end
+	end
 end
 
 local function set_target(s: Spot)
@@ -2307,16 +2410,16 @@ local function set_target(s: Spot)
 	local ok, why = GameUI.map.destination.set_coords({ x = x, y = y, z = s.z })
 	if not ok then
 		log("no destination: " .. tostring(why))
-		UI.notify(L("The game did not take the destination."), { title = "Leonida Collectibles" })
+		UI.notify(L("The game did not accept the waypoint."), { title = "Leonida Collectibles" })
 		return
 	end
-	share.target, target_age, share.here = s, 0, s
+	share.target, target_age, parts.inside = s, 0, false
+	parts.rings_off(s)
+	parts.routed, parts.ring_lost = "on the way", 0
+	parts.inside = s.areas ~= nil and share.has_pos and parts.still(s) < ARRIVE
+	share.here = if found[(s :: any)[1] or s.id] then nil else s -- one that is collected already is no spot to wait for: its route stays
+	parts.way.set(s, x, y)
 	target_x, target_y = x, y
-	if vague(s) and share.tour == nil then
-		shade("look", s.name, { x, y, s.z, set.hint }, s.cat, { s })
-	else
-		unshade("look")
-	end
 	log(string.format("destination %s (%.1f, %.1f)", s.id, x, y))
 end
 
@@ -2356,39 +2459,57 @@ function parts.shade_areas(cat: any, view: number)
 		UI.notify(L("Nothing here yet."), { title = L(cat.name) })
 		return
 	end
-	local spots: { Spot }, at, used = {}, {}, {} :: { any }
-	local kinds, more = #left, true
-	local unpacked = {} :: { any }
-	while more and (#spots == 0 or #spots + kinds <= parts.area_pins) do
-		more = false
-		for i, s in ipairs(left) do
-			local a = unpacked[i] or parts.pack.list(s.areas)
-			unpacked[i] = a
-			local took = used[i] or {}
-			used[i] = took
-			local best, near = nil :: number?, math.huge
-			for j = 1, #a, 4 do
-				local dx, dy = a[j] - share.px, a[j + 1] - share.py
-				local d = dx * dx + dy * dy
-				if d < near and not took[j] then
-					best, near = j, d
-				end
-			end
-			if best ~= nil then
-				took[best], more = true, true
+	local spots: { Spot }, more, round = {}, true, 0
+	while more and (#spots == 0 or #spots + #left <= parts.area_pins) do
+		more, round = false, round + 1
+		for _, s in ipairs(left) do
+			if round * 4 <= #parts.pack.list(s.areas) then
 				table.insert(spots, s)
-				for k = best, best + 2 do
-					table.insert(at, a[k])
-				end
-				table.insert(at, set.size)
+				more = true
 			end
 		end
 	end
-	local on = shade(key, cat.name, at, cat, spots, true)
+	local on = shade(key, cat.name, parts.area_at(spots), cat, spots, true)
 	if on ~= nil then
 		on.view = view;
-		(on :: any).from = if more then { share.px, share.py } else nil -- not every place fits: drawn again when the player is far from here
+		(on :: any).from = if more then { share.px, share.py } else nil -- not every place fits: others are chosen when the player is far from here
 	end
+end
+-- The closest place for each of these, the next closest for one that is there again.
+function parts.area_at(spots: { any }): { number }
+	local at, places, used = {}, {}, {}
+	for _, s in ipairs(spots) do
+		local a = places[s] or parts.pack.list(s.areas)
+		local took = used[s] or {}
+		places[s], used[s] = a, took
+		local best, near = 1, math.huge
+		for j = 1, #a, 4 do
+			local dx, dy = a[j] - share.px, a[j + 1] - share.py
+			local d = dx * dx + dy * dy
+			if d < near and not took[j] then
+				best, near = j, d
+			end
+		end
+		took[best] = true
+		for k = best, best + 2 do
+			table.insert(at, a[k])
+		end
+		table.insert(at, 0)
+	end
+	return at
+end
+-- The player is far from where they were chosen. The markers stay until the add-on has the new places, so the open map shows all of it meanwhile.
+function parts.areas_again(s: any)
+	if s.from == nil then
+		return
+	end
+	s.from = { share.px, share.py }
+	local places = parts.area_at(s.spots)
+	local at = buffer.create(#places * 4)
+	for k = 1, #places do
+		buffer.writef32(at, k * 4 - 4, places[k])
+	end
+	FIT.shift(s, at)
 end
 
 -- Every found spot of a list, or all of them: those still to find first, in case the game's map gets full.
@@ -2415,14 +2536,22 @@ local function shade_all(cat: any, view: number)
 	end
 	local key = "list-" .. cat.id
 	local spots: { Spot }, at, done = {}, {}, 0
-	for _, want in ipairs({ false, true }) do
-		for _, s in ipairs(cat.spots) do
-			if not s.nowhere and (found[(s :: any)[1] or s.id] == true) == want and (if want then view ~= 1 else view ~= 2) and (cat.id ~= "race" or not parts.same_place(spots, s)) then
+	local places, n = cat.at, 0 -- a list can have more than a thousand entries: as few steps for each as it takes
+	local one = view == 3 and parts.split.can() -- the add-on shows all of them: in the order of the list, `shade` needs no second table of them
+	for _, want in ipairs(if one then { true } else { false, true }) do
+		for _, s in ipairs(if want and view == 1 or not want and view == 2 then {} else cat.spots) do
+			local is = found[(s :: any)[1] or s.id] == true
+			if (one or is == want) and not s.nowhere and (cat.id ~= "race" or not parts.same_place(spots, s)) then
 				table.insert(spots, s)
-				done += if want then 1 else 0
-				for _, v in ipairs({ s.x, s.y, s.z, set.size }) do
-					table.insert(at, v)
+				done += if is then 1 else 0
+				if places ~= nil then
+					local p = (s :: any)[1]
+					at[n + 1], at[n + 2], at[n + 3] = buffer.readf32(places, p), buffer.readf32(places, p + 4), buffer.readf32(places, p + 8)
+				else
+					at[n + 1], at[n + 2], at[n + 3] = s.x, s.y, s.z
 				end
+				at[n + 4] = 0
+				n += 4
 			end
 		end
 	end
@@ -2463,7 +2592,7 @@ local function shade_list(cat: any, view: number)
 		local s = left[i]
 		table.insert(spots, s)
 		local x, y = place(s)
-		for _, v in ipairs({ x, y, s.z, if vague(s) then set.hint else set.size }) do
+		for _, v in ipairs({ x, y, s.z, set.size }) do
 			table.insert(at, v)
 		end
 	end
@@ -2480,7 +2609,6 @@ end
 -- Everything that still counts for 100%: the closest spots of all those lists together.
 local ALL, ALL_MOST, ALL_MOVED = "all-100", 200, 1500
 local all_x, all_y, all_fit = 0, 0, false -- where the player was; every one is on the map
-local ALSO = { totalstunts = { "jump", "base", "bridge", "knife" }, booksandmagazines = { "bookswap" } } -- lists on other pages
 -- The lists that still count for 100%.
 function parts.still_counting(): { any }
 	local cats: { any }, seen: { [string]: boolean } = {}, {}
@@ -2494,7 +2622,7 @@ function parts.still_counting(): { any }
 	for _, l in ipairs(pct_lines) do
 		if not l.done then
 			take(l.cat)
-			for _, id in ipairs((ALSO :: any)[l.pct] or {}) do
+			for _, id in ipairs(l.sum or not l.inside and l.with or {}) do
 				take(id)
 			end
 		end
@@ -2511,7 +2639,7 @@ local function shade_everything()
 		for _, s in ipairs(cat.spots) do
 			local row: any = s
 			if not found[row[1] or s.id] and not s.nowhere then
-				local dx, dy = (if places then buffer.readf32(places, row[2]) else s.x) - share.px, (if places then buffer.readf32(places, row[2] + 4) else s.y) - share.py
+				local dx, dy = (if places then buffer.readf32(places, row[1]) else s.x) - share.px, (if places then buffer.readf32(places, row[1] + 4) else s.y) - share.py
 				s.dist = math.sqrt(dx * dx + dy * dy)
 				local ring = math.min(s.dist // 100, 400) + 1
 				rings[ring] = (rings[ring] or 0) + 1
@@ -2535,7 +2663,7 @@ local function shade_everything()
 	local at, spots = {}, {}
 	for i = 1, math.min(ALL_MOST, #left) do
 		spots[i] = left[i]
-		for _, v in ipairs({ left[i].x, left[i].y, left[i].z, set.size }) do
+		for _, v in ipairs({ left[i].x, left[i].y, left[i].z, 0 }) do
 			table.insert(at, v)
 		end
 	end
@@ -2550,7 +2678,7 @@ end
 
 local function clear_map()
 	for _, s in ipairs(table.clone(shades)) do
-		if s.key ~= "look" and s.key ~= "tour" then
+		if s.key ~= "tour" then
 			unshade(s.key)
 		end
 	end
@@ -2558,7 +2686,15 @@ end
 
 -- Whole lists are drawn one a tick: VISE only frees memory between ticks, and stops a script that takes too much in one.
 parts.jobs = {} :: { () -> () }
+parts.far_areas = {} :: { any }
 function parts.work()
+	if #parts.jobs == 0 and #parts.far_areas > 0 then -- a tick for each: choosing its places takes long
+		local s = table.remove(parts.far_areas, 1)
+		if table.find(shades, s) ~= nil then
+			parts.areas_again(s)
+		end
+		return
+	end
 	if #parts.jobs > 0 and (PINS.api.direct() or not PINS.full()) then
 		table.remove(parts.jobs, 1)()
 	end
@@ -2587,7 +2723,7 @@ if parts.new_player then
 	log("a new player: the lists of Collectibles go on the map")
 end
 local function remember(off: string?) -- off: the list that was just switched
-	parts.warned, parts.full_at = nil, nil
+	parts.full_at = nil
 	local out: { string } = {}
 	for _, line in ipairs(parts.last_time) do
 		if line ~= ALL and (string.match(line, "^(%a+):") or line) ~= off then -- a list takes ALL off the map, also before it is back
@@ -2604,6 +2740,51 @@ local function remember(off: string?) -- off: the list that was just switched
 		end
 	end
 	parts.keep("on_map", table.concat(out, "\n"))
+end
+
+-- What was on the map before all of it, or all of a category, was taken off: kept to be put back.
+parts.before = {} :: { string }
+for line in string.gmatch(tostring(vise.storage.get("map_before") or ""), "[^\n]+") do
+	table.insert(parts.before, line)
+end
+function parts.keep_selection()
+	local out = table.clone(parts.last_time)
+	table.move(parts.extras.aside, 1, #parts.extras.aside, #out + 1, out)
+	for _, s in ipairs(shades) do
+		if s.key == ALL then
+			table.insert(out, ALL)
+		elseif string.sub(s.key, 1, 5) == "list-" then
+			table.insert(out, s.cat.id .. ":" .. (s.view or 1))
+		end
+	end
+	for id in pairs(parts.due) do
+		table.insert(out, id .. ":1")
+	end
+	if #out > 0 then
+		parts.before = out
+		parts.keep("map_before", table.concat(out, "\n"))
+	end
+end
+function parts.restore_map(): boolean -- false: nothing of it is missing
+	local n = 0
+	for _, line in ipairs(parts.before) do
+		local id = string.match(line, "^(%a+):")
+		local there = shade_index(if id ~= nil and line ~= ALL then "list-" .. id else line) ~= nil or id ~= nil and parts.due[id] == true
+		for _, other in ipairs(parts.last_time) do
+			there = there or other == line or id ~= nil and string.match(other, "^(%a+):") == id
+		end
+		if not there then
+			table.insert(parts.last_time, line)
+			n += 1
+		end
+	end
+	parts.before = {}
+	parts.keep("map_before", "")
+	if n > 0 then
+		remember()
+		parts.bring(n)
+	end
+	return n > 0
 end
 
 local function bring_lists_back()
@@ -2635,12 +2816,19 @@ function parts.bring(n: number)
 	end
 end
 
--- Draws again what the settings change: all of them, or the one with this spot. The newest first: they may take more room now,
+-- Draws again what the settings change: all of them, or those with icons of these lists. The newest first: they may take more room now,
 -- and it is the oldest that have to go.
-local function shade_again(only: Spot?)
+local function shade_again(only: { [string]: boolean }?)
 	for at = #shades, 1, -1 do
 		local key, cat = shades[at].key, shades[at].cat
-		if key == ALL or (string.sub(key, 1, 5) == "list-" and (only == nil or only.cat == cat)) then
+		local mine = only == nil or only[cat.id] == true
+		for _, p in ipairs(if mine then {} else shades[at].spots or {}) do
+			if (only :: any)[p.cat.id] then
+				mine = true
+				break
+			end
+		end
+		if key == ALL or (string.sub(key, 1, 5) == "list-" and mine) then
 			table.insert(parts.jobs, function()
 				local i = shade_index(key) -- it may be off the map by now
 				parts.in_place = true
@@ -2655,58 +2843,41 @@ local function shade_again(only: Spot?)
 	end
 end
 
+parts.shade_again = shade_again
+
 -- Loading a save takes our areas away: put them back. Found spots lose theirs.
 local function keep_shades()
-	local room = 48 -- new icons in one go: another save can change hundreds, and VISE stops a script that does too much in a tick
-	parts.keep_on = nil
 	for _, s in ipairs(table.clone(shades)) do
 		local redo = false
-		local shared = FIT.on() and s.all ~= nil
-		if shared then
+		local whole = s.all ~= nil
+		if whole then
 			redo = FIT.keep(s)
 		end
-		for i, p in ipairs(if shared then {} else s.spots or {}) do
-			local all = s.all
-			if all == nil then
-				redo = redo or found[(p :: any)[1] or p.id] == true
-			elseif s.view == 1 and s.ids[i] ~= nil and found[(p :: any)[1] or p.id] == true then
-				redo = true -- this view leaves out what is found
-			elseif s.ids[i] ~= nil and buffer.readu8(all, i - 1) ~= (if found[(p :: any)[1] or p.id] == true then 2 else 1) then -- found, or not after all: its other icon
-				local old = s.ids[i]
-				room -= 1
-				if room < 0 or not PINS.ready(s.cat.id, found[(p :: any)[1] or p.id] == true) then
-					parts.keep_on = true -- the others in the next tick
-				elseif paint_spot(s, i) then
-					table.insert(leaving, old)
-					log(string.format("%s: %s drawn again, found: %s", s.key, p.id, tostring(buffer.readu8(all, i - 1) == 2)))
-				end
-			end
+		for _, p in ipairs(if whole then {} else s.spots or {}) do
+			redo = redo or found[(p :: any)[1] or p.id] == true
 		end
-		if redo and s.key == "look" then
-			unshade("look")
-		elseif redo then
+		if redo then
 			shade_list(s.cat, s.view or 1)
 		elseif s.key == ALL and not all_fit and math.abs(share.px - all_x) + math.abs(share.py - all_y) > ALL_MOVED then
 			shade_everything()
-		elseif (s :: any).from ~= nil and s.next == nil and math.abs(share.px - (s :: any).from[1]) + math.abs(share.py - (s :: any).from[2]) > parts.area_moved then
-			(s :: any).from = nil -- once
-			table.insert(parts.jobs, function() -- a tick for each: choosing its places takes long
-				if shade_index(s.key) ~= nil then
-					parts.in_place = true
-					shade_list(s.cat, s.view or 1)
-					parts.in_place = false
-				end
-			end)
-		elseif shared then
-			FIT.lost(s)
+		elseif (s :: any).from ~= nil and math.abs(share.px - (s :: any).from[1]) + math.abs(share.py - (s :: any).from[2]) > parts.area_moved then
+			if table.find(parts.far_areas, s) == nil then
+				table.insert(parts.far_areas, s)
+			end
 		elseif s.ids[1] ~= nil then
 			local ok, x, y = pcall(vise.native.call, "MAP::GET_BLIP_COORDS", "i32->v3", s.ids[1])
 			if ok and x == 0 and y == 0 then
-				wipe(s)
-				paint(s)
+				local p = s.ahead ~= nil and s.ahead[1] or nil
+				if p ~= nil and p.areas ~= nil and share.target ~= p then -- circles of a route that is over
+					unshade(s.key)
+				else
+					wipe(s)
+					paint(s)
+				end
 			end
-		elseif s.next == nil and (parts.full_at == nil or vise.perf.now_ms() - parts.full_at > 60000) then -- no room: not again and again
+		elseif not whole and (parts.full_at == nil or vise.perf.now_ms() - parts.full_at > 60000) then -- no room: not again and again
 			paint(s)
+			parts.full_at = if #s.ids == 0 then vise.perf.now_ms() else nil
 		end
 	end
 end
@@ -2714,10 +2885,6 @@ end
 -- Tours -----------------------------------------------------------------------------------
 
 local LEFT_BEHIND = 60 -- metres from a stop, after reaching it: on to the next one
-
-local function left_behind(s: Spot): number
-	return LEFT_BEHIND + (if vague(s) then set.hint else 0)
-end
 
 local function end_tour()
 	share.tour = nil
@@ -2803,7 +2970,7 @@ local function go_to_stop()
 		local p = t.stops[i]
 		table.insert(ahead, p)
 		local x, y = place(p)
-		for _, v in ipairs({ x, y, p.z, if vague(p) then set.hint else set.size }) do
+		for _, v in ipairs({ x, y, p.z, set.size }) do
 			table.insert(at, v)
 		end
 	end
@@ -2819,7 +2986,7 @@ end
 local function start_tour(cat: any)
 	local stops = plan_tour(cat)
 	if #stops == 0 then
-		UI.notify(L("Nothing here has a place to go to."), { title = L(cat.name) })
+		UI.notify(L("Nothing here has a location to go to."), { title = L(cat.name) })
 		return
 	end
 	share.tour = { cat = cat, stops = stops, i = 1, there = false }
@@ -2839,7 +3006,7 @@ local function follow_tour()
 		end
 		go_to_stop()
 	elseif t.there then
-		if share.has_pos and distance(s) > left_behind(s) then
+		if share.has_pos and distance(s) > LEFT_BEHIND then
 			t.i += 1
 			go_to_stop()
 		end
@@ -2849,18 +3016,16 @@ local function follow_tour()
 	end
 end
 
--- The hint area has changed, or one spot (s) was shown or hidden again: everything on the map follows.
-local function hints_changed(s: Spot?)
-	shade_again(s)
+-- Everything on the map anew, with the destination.
+local function all_again()
+	shade_again(nil)
 	local t = share.tour
 	if t ~= nil then
-		if s == nil or t.stops[t.i] == s then
-			go_to_stop()
-		end
+		go_to_stop()
 		return
 	end
-	local now = share.target or looked_for()
-	if now ~= nil and (s == nil or s == now) then
+	local now = share.target
+	if now ~= nil then
 		set_target(now)
 	end
 end
@@ -2879,7 +3044,7 @@ function parts.go_closest()
 	end
 	local passed = parts.passed
 	local sent: Spot? = parts.sent
-	if sent ~= nil and (share.target == sent or (share.target == nil and distance(sent) < left_behind(sent))) then -- on the way, or there already
+	if sent ~= nil and (share.target == sent or (share.target == nil and distance(sent) < LEFT_BEHIND)) then -- on the way, or there already
 		passed[sent.id] = true
 	else
 		table.clear(passed)
@@ -2902,7 +3067,7 @@ function parts.go_closest()
 			local places: any = cat.at
 			for _, s in ipairs(cat.spots) do
 				local row: any = s
-				local dx, dy = (if places then buffer.readf32(places, row[2]) else s.x) - share.px, (if places then buffer.readf32(places, row[2] + 4) else s.y) - share.py
+				local dx, dy = (if places then buffer.readf32(places, row[1]) else s.x) - share.px, (if places then buffer.readf32(places, row[1] + 4) else s.y) - share.py
 				local d = dx * dx + dy * dy
 				if d < best_d and not found[(s :: any)[1] or s.id] and not s.nowhere and not passed[s.id] then
 					best, best_d = s, d
@@ -2937,11 +3102,11 @@ end
 -- Minimap ---------------------------------------------------------------------------------
 -- The closest collectibles still to find, as small pins that follow the player, and a message about each.
 
-local NEAR_CATS = { "waink", "card", "doubloon", "ocio", "watch", "playlist", "style", "book", "flamingo", "underwater", "tag", "mural", "art", "kirk", "wyman", "bottle" }
+local NEAR_CATS = { "billboard", "waink", "card", "doubloon", "ocio", "watch", "playlist", "style", "book", "flamingo", "underwater", "tag", "mural", "art", "kirk", "wyman", "bottle" }
 local MINI_MOST = 20 -- pins at once
 local SAY_PAUSE = 15 -- seconds between two messages
 local say_age = 0
-local mini: { [string]: { id: number, x: number, y: number, z: number } } = {} -- by spot
+local mini: { [string]: { id: number, x: number, y: number, z: number, style: number? } } = {} -- by spot
 share.minis = mini
 local mini_best: { Spot } = {} -- what is on the minimap, the closest first
 local mini_wait, mini_n = 0, -1
@@ -2955,7 +3120,7 @@ local function near_say(menu_open: boolean)
 		if not told[s.id] and not found[(s :: any)[1] or s.id] and s ~= share.target then
 			told[s.id] = true
 			say_age = 0
-			UI.notify(if vague(s) then F("%s is close. Look around.", s.name) else s.name .. ", " .. where(s) .. (if parts.above(s) ~= nil then ", " .. parts.above(s) else ""), { title = L(s.cat.name) })
+			UI.notify(s.name .. ", " .. where(s) .. (if parts.above(s) ~= nil then ", " .. parts.above(s) else ""), { title = L(s.cat.name) })
 			log("nearby: " .. s.id)
 			return
 		end
@@ -3036,7 +3201,7 @@ local function mini_tick() -- twice a second; works on every fourth
 	for _, from in ipairs(mini_from()) do
 		local one = if from[1] ~= nil and from[1].cat.spots == from then (from[1].cat :: any).at else nil
 		for _, s in ipairs(from) do
-			local at, row = one or (s.cat :: any).at, (s :: any)[2] -- not through the entry: with 4,000 of them that takes too long
+			local at, row = one or (s.cat :: any).at, (s :: any)[1] -- not through the entry: with 4,000 of them that takes too long
 			local dx, dy = buffer.readf32(at, row) - share.px, buffer.readf32(at, row + 4) - share.py
 			local d = dx * dx + dy * dy
 			if d > reach then
@@ -3060,17 +3225,17 @@ local function mini_tick() -- twice a second; works on every fourth
 		local x, y = place(s)
 		local was = mini[s.id]
 		keep[s.id] = true
-		if was ~= nil and (was.x ~= x or was.y ~= y or PINS.gone(was.id)) then -- shown exactly now, or a save was loaded
+		if was ~= nil and (was.x ~= x or was.y ~= y or PINS.gone(was.id)) then -- a save was loaded
 			PINS.remove(was.id)
 			mini[s.id], was = nil, nil
 		end
-		if was == nil and not PINS.ready(s.cat.id, false) then
+		if was == nil and not PINS.ready(PINS.list(s), false) then
 			mini_wait = 4 -- its icon is made the next time, half a second from now
 		elseif was == nil then
-			local id = pin(s.cat, s.name, false, x, y, s.z, if vague(s) then set.hint else 1, s)
+			local id = pin(s.cat, s.name, false, x, y, s.z, 1, s)
 			if id ~= nil then
 				PINS.far(id)
-				mini[s.id] = { id = id, x = x, y = y, z = s.z }
+				mini[s.id] = { id = id, x = x, y = y, z = s.z, style = PINS.style(PINS.list(s), false) }
 			end
 		end
 	end
@@ -3118,7 +3283,7 @@ parts.folds.english = parts.english
 function parts.names_anew()
 	parts.name_at, parts.name_lists = 1, {}
 	for _, cat in ipairs(cats) do
-		table.insert(parts.name_lists, cat.spots)
+		table.insert(parts.name_lists, cat.every or cat.spots) -- also the hidden ones: they can show later
 	end
 	table.insert(parts.name_lists, parts.missed.spots)
 end
@@ -3163,10 +3328,10 @@ end
 share.UI, share.LOOK, share.PAGES, share.parts, share.Draw, share.Input, share.VERSION, share.fold = UI, LOOK, PAGES, parts, Draw, Input, VERSION, fold
 share.capitals, share.L, share.F, share.log, share.PADS, share.SETTINGS, share.PS5, share.set = capitals, L, F, log, PADS, SETTINGS, PS5, set
 share.change, share.cats, share.by_id, share.found, share.ticked, share.save_ticks, share.CLOSEST, share.near_cat = change, cats, by_id, found, ticked, save_ticks, CLOSEST, near_cat
-share.recount, share.set_found, share.read_player, share.revealed, share.vague, share.distance, share.where, share.nearest = recount, set_found, read_player, revealed, vague, distance, where, nearest
+share.recount, share.set_found, share.read_player, share.revealed, share.distance, share.where, share.nearest = recount, set_found, read_player, revealed, distance, where, nearest
 share.synced, share.shades, share.shade_index, share.read_line, share.next_page, share.sort_next, share.read_pages, share.unshade = synced, shades, shade_index, read_line, next_page, sort_next, read_pages, unshade
-share.shade, share.looked_for, share.going, share.clear_target, share.drop_target, share.set_target, share.shade_list, share.ALL = shade, looked_for, going, clear_target, drop_target, set_target, shade_list, ALL
-share.shade_everything, share.clear_map, share.remember, share.end_tour, share.start_tour, share.hints_changed, share.mini_clear = shade_everything, clear_map, remember, end_tour, start_tour, hints_changed, mini_clear
+share.shade, share.going, share.clear_target, share.drop_target, share.set_target, share.shade_list, share.ALL = shade, going, clear_target, drop_target, set_target, shade_list, ALL
+share.shade_everything, share.clear_map, share.remember, share.end_tour, share.start_tour, share.mini_clear = shade_everything, clear_map, remember, end_tour, start_tour, mini_clear
 vise.wait(0)
 do -- The menu: it only runs once, and then its code goes
 	local box: any = require("leonidacollectibles_menu")
@@ -3196,6 +3361,9 @@ function parts.over(Draw: any)
 	local below, short = nil, nil
 	if not PS5 then
 		below, short = parts.first.draw(Draw, C, SPEAK.id .. SPEAK.rev, top)
+		if below == nil then
+			below = parts.alert.draw(Draw, C, SPEAK.id .. SPEAK.rev, top)
+		end
 	end
 	if short then
 		return -- the game takes only so many letters in a frame: the others wait
@@ -3214,7 +3382,7 @@ UI.hud(function()
 end)
 
 -- Loading: first the save and the game's counts, quickly, then the lists of last time go on the map, then a message.
-parts.load = { since = 0, step = 0, redraw = false }
+parts.load = { since = 0, redraw = false }
 function parts.say_loaded(l: any, late: boolean)
 	local icons, lost = 0, 0
 	for _, s in ipairs(shades) do
@@ -3224,25 +3392,25 @@ function parts.say_loaded(l: any, late: boolean)
 		if first ~= nil then
 			ok, x, y = pcall(vise.native.call, "MAP::GET_BLIP_COORDS", "i32->v3", first)
 		end
-		if buffer.len(s.at) > 0 and (first == nil and not FIT.on() or not ok or first ~= nil and x == 0 and y == 0) then
+		if buffer.len(s.at) > 0 and (first == nil and s.all == nil or not ok or first ~= nil and x == 0 and y == 0) then
 			lost += 1
 		end
 	end
-	if FIT.on() then
-		icons = math.max(icons, PINS.live.n)
-	end
+	icons = math.max(icons, PINS.count())
 	local text
-	if lost > 0 and not parts.was_short or late then
-		text = if icons > 0 then ("Some lists did not load and are missing on the map. Load your save again or restart the game.")
-			else "The icons did not load. Load your save again or restart the game."
+	if #shades > 0 and parts.map_trouble() ~= nil then
+		text = parts.map_trouble() :: string
+	elseif lost > 0 or late then
+		text = if icons > 0 then ("Some subcategories did not load and are missing on the map. Load your save again or restart the game.")
+			else "The markers did not load. Load your save again or restart the game."
 	elseif PINS.trouble ~= nil then
-		text = "The lists are on the map, but without their own icons. A restart of the game may help."
+		text = "The subcategories are on the map, but without their own icons. A restart of the game may help."
 	elseif #shades == 0 then
-		text = L("Ready. No list is switched on for the map.")
+		text = L("Ready. No subcategory is switched on for the map.")
 	else
 		text = if l.waited or PS5 or set.icons == false then L("Ready.") else ""
 		if set.icons == false then
-			text ..= " " .. (if parts.icons_button() ~= "off" then F("They are hidden now: press %s on the open map.", parts.icons_button()) else L("They are hidden now, see the settings."))
+			text ..= " " .. (if parts.icons_button() ~= "off" then F("They are hidden now: press %s on the map.", parts.icons_button()) else L("They are hidden now, see the settings."))
 		end
 	end
 	if set.story ~= true and text ~= "" then
@@ -3282,6 +3450,36 @@ function parts.lacks(v: any): { string }
 	end
 	return out
 end
+-- How far the loading is: at the start the lists are read and handed over first, after that only markers are made.
+function parts.load_far(): number
+	local l = parts.load
+	if l.done then
+		return FIT.far()
+	end
+	local far = 0
+	if l.drawn then
+		l.jobs = math.max(l.jobs or 1, #parts.jobs)
+		far = 15 + 10 * (1 - #parts.jobs / l.jobs) + 75 * (if #parts.jobs > 0 then 0 else FIT.far()) / 100
+	elseif parts.saves.active or l.since > 8 then
+		local left = 0
+		for _, cat in ipairs(synced) do
+			left += if cat.waiting == true then 1 else 0
+		end
+		far = 15 * (1 - left / math.max(1, #synced))
+	end
+	l.far = math.max(l.far or 0, far)
+	return math.floor(l.far)
+end
+function parts.loading_text(): string
+	local _, far = FIT.note()
+	if not parts.load.done then
+		far = parts.load_far()
+	end
+	if far == nil then -- lists are still being switched: it counts from the last one on
+		return L("Loading, please wait")
+	end
+	return L("Loading, please wait") .. " · " .. far .. "%"
+end
 function parts.loading(dt: number)
 	local l = parts.load
 	if l.done then
@@ -3291,32 +3489,27 @@ function parts.loading(dt: number)
 		return
 	end
 	l.since += math.min(dt, 0.25)
-	l.step += dt
 	local known = parts.saves.active or l.since > 8 -- which save it is
 	local left = false
 	for _, cat in ipairs(synced) do
 		left = left or cat.waiting == true
 	end
 	if known and left then
-		if l.step >= 0.1 then
-			l.step = 0
-			sync_next(nil)
-		end
+		sync_next(nil)
 	elseif known and not l.drawn then
 		l.drawn = true
+		parts.look_veil(parts.unlocked)
 		if bring_back > 0 then
 			bring_back = 1
 			bring_lists_back()
 		end
 		if l.redraw then
-			hints_changed(nil)
+			all_again()
 		end
 	elseif l.drawn then
-		local busy = #parts.jobs > 0 or #leaving > 0 or bring_back > 0 or parts.redraw ~= nil
-		for _, s in ipairs(shades) do
-			busy = busy or s.next ~= nil
-		end
-		if not busy and not (FIT.on() and FIT.loading()) then
+		local busy = #parts.jobs > 0 or bring_back > 0 or parts.redraw ~= nil
+		busy = busy or #shades > 0 and parts.map_state() == "wait"
+		if not busy and not FIT.loading() then
 			l.done = true
 			parts.notice.wait(nil)
 			parts.say_loaded(l, false)
@@ -3327,7 +3520,7 @@ function parts.loading(dt: number)
 		l.seen = (l.seen or 0) + math.min(dt, 0.25)
 		if l.seen > 0.5 then
 			l.waited = true
-			parts.notice.wait(L("Loading, please wait"))
+			parts.notice.wait(parts.loading_text())
 		end
 	end
 	if l.since > 90 then
@@ -3367,7 +3560,7 @@ function parts.check_counts()
 			local names = {}
 			for _, s in ipairs(parts.added.spots[cat.id]) do
 				if found[s[1]] then
-					table.insert(names, s[1])
+					table.insert(names, s.id)
 				end
 			end
 			log(string.format("check: %s: %d of the %d new ones: %s", cat.id, #names, #parts.added.spots[cat.id], string.sub(table.concat(names, " "), 1, 180)))
@@ -3388,7 +3581,7 @@ function parts.mark(s: Spot): string?
 		return "auto"
 	elseif parts.linked.loose[s.id] ~= nil then
 		return "none"
-	elseif ticked[(s :: any)[1] or s.id] or own.what ~= nil and parts.missed.unsure(own) then
+	elseif ticked[(s :: any)[1] or s.id] or own.what ~= nil and parts.missed.unsure(own) or found[s.id] and own.cat.met and parts.family.knows(s.id) then
 		return "hand"
 	end
 	return if found[(s :: any)[1] or s.id] or parts.locked(s) then "auto" else nil
@@ -3398,16 +3591,42 @@ parts.SURE = {}
 for id in string.gmatch("sit bookswap card flamingo hoop meteorite smash bank payday gang style waink underwater jump race challenge gym garage watch animal fish weapon variant standout dive", "%a+") do
 	parts.SURE[id] = true
 end
+-- Lists that are marked automatically and can't be marked by hand either. Nobody compared all of them, so a mark from before stays: they are not
+-- in SURE. OPEN: entries of theirs that can be marked by hand all the same.
+parts.SHUT, parts.OPEN = {}, {}
+for id in string.gmatch("doubloon ocio vehicle stickup trial range drone videogame art tag deck kitty playlist billboard", "%a+") do
+	parts.SHUT[id] = true
+end
+for id in string.gmatch("r--6190-4528 r-1942-1311", "%S+") do
+	parts.OPEN[id] = true
+end
+-- Read from records that were only seen in save files, not yet in a running game.
+parts.UNTESTED = { region = true, equipment = true, unique = true, cheat = true }
+-- Only some of these are marked, and only from the time the mod is there.
+parts.PARTLY = {
+	scoop = "A container is marked when you open it. If you opened some before you installed the mod, a few may not be marked. Mark those yourself.",
+	safe = "A safe should be marked when you take the money from it, and when the game shows that you emptied the safe of a gang operation, bank or store. Some may not be marked, above all those you opened before you installed the mod. Mark those yourself.",
+	fishing = "A fishing spot is marked when you catch a fish there. If you caught fish at a spot before you installed the mod, mark it yourself.",
+	kirk = "The mod can't read which effigies you have found, so mark them yourself. All 9 are marked once the search is finished.",
+}
+parts.PARTLY.safeb = parts.PARTLY.safe
 function parts.certain(s: any): boolean
 	if s.what ~= nil then
 		return parts.missed.certain(s)
 	elseif s.shop or s.garment or s.mission or s.cat == nil then
 		return false
 	end
-	return parts.SURE[s.cat.id] == true and not s.cat.waiting and not parts.unsure[s.id] and parts.is_read(s.cat.id) and parts.recorded(s)
+	if s.key ~= nil and s.key == s.cat.pair and parts.pair_n == 1 then
+		return false -- the game has one of the two, but not which
+	end
+	return parts.SURE[s.cat.id] == true and parts.read_well(s)
+end
+function parts.read_well(s: any): boolean
+	return not s.cat.waiting and not parts.unsure[s.id] and parts.is_read(s.cat.id) and parts.recorded(s)
 end
 function parts.locked(s: any): boolean -- a tick made by hand can always be taken away
-	if set.manual == true or not parts.certain(s) then
+	local shut = s.cat ~= nil and parts.SHUT[s.cat.id] == true and not parts.OPEN[s.id] and parts.read_well(s)
+	if set.manual == true or not (shut or parts.certain(s)) then
 		return false
 	end
 	for _, id in ipairs(parts.linked.group(s.id) or { s.id }) do
@@ -3425,6 +3644,8 @@ function parts.tracking(id: string): any
 		return nil
 	elseif cat.steps then
 		return { "i", "Partly automatic", "Most of these are marked automatically. An entry says so when that is not certain. Mark the others yourself." }
+	elseif parts.PARTLY[id] ~= nil then
+		return { "i", "Partly automatic", parts.PARTLY[id] }
 	end
 	local old, now = tracked[id], vise.perf.now_ms()
 	if old ~= nil and now - old.at < 3000 and old.manual == set.manual then
@@ -3437,21 +3658,26 @@ function parts.tracking(id: string): any
 			n += if s.mission or parts.recorded(s) then 1 else 0
 		end
 	end
-	local note = if n == 0 then { "i", "Mark as collected", "The mod can't read these from the game, so mark the ones you have yourself." }
+	local note = if n > 0 and id == "equipment" then { "i", "Automatically marks as collected", "Tools should be marked automatically. If a tool isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*)." }
+		elseif n > 0 and id == "hunting" then { "i", "Automatically marks as visited", "Hunting areas should be marked automatically once you have discovered them. If one isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*)." }
+		elseif n > 0 and parts.UNTESTED[id] then { "i", "Automatically marks as collected", "Entries in this subcategory are marked automatically, and automated tests of the tracking were successful. If an entry isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*)." }
+		elseif n == 0 then { "i", "Mark as collected", "The mod can't read the entries of this subcategory from the game, so mark collected entries yourself." }
 		elseif n < all then { "i", "Partly automatic", F("%d of %d entries are marked automatically. The mod can't read the others from the game, so mark those yourself.", n, all) }
-		else { "i", parts.words.of(id, "Automatically marks as collected"), "The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (Settings, Report a Problem)." }
+		else { "i", parts.words.of(id, "Automatically marks as collected"), "The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (*Settings, Report a Problem*)." }
 	tracked[id] = { at = now, manual = set.manual, note = note }
 	return note
 end
 -- Whether the game has a record of this very one, so that it ticks itself. It can be ticked by hand all the same.
 function parts.recorded(s: Spot): boolean
 	local own: any = s
-	if own.cat.id == "book" then
+	if own.cat.id == "book" or own.cat.id == "cheat" then
 		return true
 	elseif own.key ~= nil and own.cat.proof == false or parts.linked.loose[s.id] ~= nil then
 		return false
 	elseif own.cat.proved then
 		return parts.proof.ticks(s)
+	elseif own.cat.met and not parts.family.stopped() and parts.family.knows(s.id) then
+		return true
 	end
 	return own.shop == true or own.key ~= nil or own.stat ~= nil or own.burnt ~= nil or own.names ~= nil or own.marks ~= nil and (own.marks[1][1] ~= "robbed" or own.cat.sure == true) or (own.item ~= nil or own.place ~= nil or own.codes ~= nil) and own.cat.sure == true
 end
@@ -3462,43 +3688,9 @@ function parts.tick_here(s: Spot, on: boolean)
 	table.insert(parts.marked, s)
 end
 -- The rest of it, once scripts run again.
-function parts.without(b: buffer, at: number, size: number): buffer -- a new one, shorter by that piece
-	local out = buffer.create(buffer.len(b) - size)
-	buffer.copy(out, 0, b, 0, at)
-	buffer.copy(out, at, b, at + size)
-	return out
-end
 -- A tick from the map: its icons go with the first tick after the map closes, not with the next look every 5 seconds.
 function parts.take_off(spot: Spot)
-	if FIT.on() then
-		FIT.gone(spot)
-	end
-	for at = #shades, 1, -1 do
-		local s: any = shades[at]
-		local n = 0
-		if FIT.on() and s.all ~= nil then
-			continue -- done above
-		elseif s.view == 1 and s.next == nil and s.all ~= nil and s.spots ~= nil and #s.ids == #s.spots and buffer.len(s.at) == #s.spots * 16 then
-			for i = #s.spots, 1, -1 do
-				if s.spots[i] == spot then
-					PINS.remove(s.ids[i])
-					table.remove(s.ids, i)
-					if s.spots == s.cat.spots then
-						s.spots = table.clone(s.spots) -- the list itself keeps it
-					end
-					table.remove(s.spots, i)
-					s.all, s.at = parts.without(s.all, i - 1, 1), parts.without(s.at, i * 16 - 16, 16)
-					n += 1
-				end
-			end
-		end
-		if n > 0 then
-			log(string.format("%s: %s off the map, %d icons left", s.key, spot.id, #s.ids))
-			if #s.ids == 0 then
-				unshade(s.key)
-			end
-		end
-	end
+	FIT.gone(spot)
 	if mini[spot.id] ~= nil then
 		PINS.remove(mini[spot.id].id)
 		mini[spot.id] = nil
@@ -3522,7 +3714,7 @@ function parts.clear_found()
 	local row, at, left = parts.clear_row or 1, parts.clear_at or 1, 400 -- places in a tick: with every list on, all of them are too many
 	while shades[row] ~= nil and left > 0 do
 		local s = shades[row]
-		local spots: { Spot } = if s.view == 1 and s.next == nil and not (FIT.on() and s.all ~= nil) then s.spots or {} else {} -- FIT looks through its own
+		local spots: { Spot } = if s.view == 1 and s.all == nil then s.spots or {} else {} -- FIT looks through its own
 		for i = at, math.min(#spots, at + left - 1) do
 			local spot = spots[i]
 			if found[(spot :: any)[1] or spot.id] and not seen[spot.id] then
@@ -3544,7 +3736,7 @@ function parts.clear_found()
 	for _ = 1, math.min(3, #gone) do
 		local best, far = 1, math.huge
 		for i, spot in ipairs(gone) do
-			local d = distance(spot, true)
+			local d = distance(spot)
 			if d < far then
 				best, far = i, d
 			end
@@ -3575,7 +3767,7 @@ function parts.after_marks()
 		keep_shades() -- the views with grey icons
 		for _, s in ipairs(parts.marked) do
 			if not found[(s :: any)[1] or s.id] then
-				shade_again(s) -- to be found again: back on the map
+				shade_again({ [s.cat.id] = true }) -- to be found again: back on the map
 			end
 		end
 	end
@@ -3595,18 +3787,19 @@ function parts.after_marks()
 	end
 end
 function parts.go_there(s: any): string?
-	return parts.teleport.go(s.x, s.y, if s.z == 0 then parts.added.heights[s.id] or 0 else s.z, function(there: boolean, how: any) -- 0: its height is not known
+	local land = parts.teleport.land[s.id] or { s.x, s.y, if s.z == 0 then parts.added.heights[s.id] or 0 else s.z }
+	return parts.teleport.go(land[1], land[2], land[3], function(there: boolean, how: any) -- 0: its height is not known
 		if there and how then
 			log("teleport: back where it started, from " .. s.id)
 		elseif not there and how then
 			log(string.format("teleport: no ground at %s, fell %.1f m, going back", s.id, how))
-			UI.notify(L("There is no ground at this place, so you go back to where you were."), { title = L("Teleport") })
+			UI.notify(L("There is no ground at this location, so you go back to where you were."), { title = L("Teleport") })
 			return
 		else
 			log((if there then "teleported to " else "no teleport, the place did not load: ") .. s.id)
 		end
 		if not there then
-			UI.notify(L("The place did not load, so you stay where you are."), { title = L("Teleport") })
+			UI.notify(L("The location did not load, so you stay where you are."), { title = L("Teleport") })
 		end
 	end)
 end
@@ -3635,6 +3828,30 @@ end, hidden = parts.box.is_hidden, none = function(): boolean
 end, log = log, storage = vise.storage, card = if PS5 then function(text: string, title: string)
 	UI.notify(text, { title = title })
 end else nil })
+parts.alert.use({ missed = parts.missed, set = set, L = function(text: string): string
+	return fold(L(text))
+end, F = function(...): string
+	return fold(F(...))
+end, fold = fold, log = log, now = vise.perf.now_ms, key = function(): (string, boolean)
+	return parts.open_button(), Input.device() == "pad"
+end, hidden = parts.box.is_hidden, open = function(): boolean
+	return screen.is_open == true
+end, toggle = function()
+	UI.toggle_open(screen)
+end, say = function(text: string)
+	parts.wide.say(L(text))
+end, picture = function(id: string): (string?, number?, number?)
+	local name, w, h = string.match(parts.hover.own(id) or "", "^(%S+) (%d+) (%d+)$")
+	return if name ~= nil then "leonidacollectibles_game/" .. name .. ".jpg" else nil, tonumber(w), tonumber(h)
+end })
+parts.SETUP = 1 -- another number once an update brings something new to choose
+if not PS5 then
+	if parts.first.due and vise.storage.get("setup") == nil then
+		parts.keep("setup", 0) -- a new installation: it stays one until the setup had its answer
+	end
+	local had = vise.storage.get("setup")
+	parts.setup_due = if had == 0 then "first" elseif had ~= parts.SETUP then "news" else nil
+end
 parts.notice.open = function(): boolean
 	return screen.is_open == true
 end
@@ -3664,17 +3881,34 @@ function parts.card_count(s: any): any
 	end
 	return parts.whole.card(l or nil, parts.extras.all(set), parts.extras.hidden(set), L, parts.wide.short, parts.folds.count(s, found))
 end
+function parts.open_safes(ids: { string }, from: string) -- safes the game shows as taken
+	local n = 0
+	for _, id in ipairs(ids) do
+		if not found[id] then
+			found[id], ticked[id], parts.unsure[id], n = true, true, true, n + 1
+		end
+	end
+	if n > 0 then
+		parts.unsaved = parts.unsaved or 0 -- saved within 5 seconds: many places can come in one tick, too much for its work limit
+		parts.count_due, parts.count_step = true, nil
+		log(n .. " safe(s) ticked: the game shows them as taken at " .. from)
+	end
+end
 parts.needs.use({ lists = by_id, found = found, L = L, F = F, language = function(): string
 	return SPEAK.id .. SPEAK.rev
 end, stat = function(base: number, owner: number, slot: number): number
 	return parts.mark_value({ base, slot, owner })
+end, tint = function(list: string): any
+	return parts.colours.of(set["colour_" .. list])
 end, flags = function(place: number): number?
 	local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", place)
 	return if ok and type(flags) == "number" then flags else nil
+end, open = function(ids: { string }, from: string)
+	parts.open_safes(ids, from)
 end })
 parts.with = { room = function(): boolean
 	return gcinfo() < 11000 or not parts.no_memory(14600) -- VISE counts about 2,300 more than gcinfo, but asking VISE costs memory itself
-end, needs = parts.needs.of, set = set, keys = parts.binds.live, L = L, C = parts.wide.colours, icon = parts.wide.icon, facts = parts.wide.facts, clothes = parts.clothes.info, count = parts.card_count, pad = function(): boolean
+end, needs = parts.needs.of, revealed = revealed, set = set, keys = parts.binds.live, L = L, C = parts.wide.colours, icon = parts.wide.icon, facts = parts.wide.facts, infos = parts.wide.infos, tiles = parts.wide.tiles, wears = parts.wide.wears, pictures = parts.wide.PICTURES, capitals = capitals, clothes = parts.clothes.info, count = parts.card_count, pad = function(): boolean
 	return Input.device() == "pad"
 end, any_key = parts.buttons.any_key, pad_down = function(name: string): boolean
 	return vise.input.pad_is_down(parts.binds.listen.button(name) :: any) == true
@@ -3686,15 +3920,15 @@ end, button_width = function(h: number, id: string): number
 	return parts.wide.button_width(parts.pad_name((parts.binds.text(id))), h)
 end, icons_name = function(): string?
 	return parts.icons_button()
-end, found = found, mask = parts.missions.say, neutral = parts.missions.neutral, pins = PINS.live, at = parts.pin_at, split = parts.split, shared = FIT.shared, also = parts.fishing.also, where = where, above = parts.above, me = parts.me, words = parts.words.of, vague = vague, show = PINS.show, quiet = PINS.quiet, mark = parts.mark, tick = parts.tick_here, colour = function(id: string): any
-	return parts.colours.rgb[set["colour_" .. id]]
+end, found = found, mask = parts.say, need = parts.need, neutral = parts.missions.neutral, pins = PINS.live, at = parts.pin_at, split = parts.split, loading = parts.load_now, shared = FIT.shared, also = parts.fishing.also, where = where, above = parts.above, me = parts.me, words = parts.words.of, show = PINS.show, quiet = PINS.quiet, mark = parts.mark, tick = parts.tick_here, way = parts.way, ring = parts.ring_at, colour = function(id: string): any
+	return parts.colours.of(set["colour_" .. id])
 end }
 if not PS5 then
 	host.hud = (function()
 		parts.drawn_once = true
 		parts.safe("pictures", function()
 			if parts.notice.no_pictures(vise.ui, vise.perf.now_ms()) then
-				parts.picture_hint = true
+				parts.picture_hint, parts.alert.bare = true, true
 				log("no picture can be drawn: VISE draws in its own window (frame_gen_compat in vise.ini)")
 			end
 		end)
@@ -3748,10 +3982,11 @@ function parts.follow_story()
 		parts.missed.reset()
 	elseif parts.story_ready == 20 then -- the loading message had its time
 		log(string.format("missables: %d story missions done, chapter %d, %d close soon", parts.missed.count, parts.missed.reached, parts.missed.near))
-	elseif parts.story_ready > 20 and not screen.is_open and not UI.busy() and parts.calm() then
+	elseif parts.story_ready > 20 and not screen.is_open and not UI.busy() then
+		parts.alert.may = parts.calm() -- a warning that is there rests in missions and cutscenes
 		if set.missables == false then
 			parts.missed.hush()
-		else
+		elseif parts.alert.may then
 			parts.missed.warn(0.5)
 		end
 	end
@@ -3844,6 +4079,9 @@ function parts.would_tick()
 				local _, n = parts.has_item(s, nil)
 				table.insert(out, string.format("%s=%d/%d", name, n or 0, #s.codes))
 			end
+		elseif id == "hunting" then
+			local _, n = parts.has_item(s, nil)
+			table.insert(out, s.id .. "=" .. tostring(n))
 		elseif s.place ~= nil or s.marks ~= nil and s.marks[1][1] == "robbed" then
 			local ok, flags = pcall(vise.native.call, "MISC::_GET_STATE_FLAGS_OF_CONTENT_LOCATION", "u32->u32", s.place or s.marks[1][2])
 			if ok and type(flags) == "number" and (s.place ~= nil or bit32.band(flags, 0x80080) ~= 0) then -- robberies: only those with one of the two marks
@@ -3870,12 +4108,6 @@ function parts.still_there(list: any, spots: { any }): any -- asks the game agai
 			found[id] = nil
 			table.insert(ids, id)
 			local one = if id == s.id then s else nil
-			for _, o: any in ipairs(if one == nil then list.spots else {}) do
-				if (o[1] or o.id) == id then
-					one = o
-					break
-				end
-			end
 			table.insert(all, one or parts.spot_of(id))
 		end
 	end
@@ -3957,18 +4189,24 @@ function parts.compare(dt: number)
 		UI.notify(F("Removed from Collected because the game says no: %d. vise.log names them.", n), { title = "Leonida Collectibles" })
 	end
 end
-parts.world.use({ spots = by_id.scoop.spots, found = found, log = log, base = function(): number?
+parts.world.use({ spots = by_id.scoop.spots, safes = { by_id.safe.spots, by_id.safeb.spots }, found = found, log = log, base = function(): number?
 	return parts.hover.base -- only set when the game is the build the addresses are from
 end, player = function(): (number?, number?)
 	return share.px, share.py
-end, tick = function(new: { any }, old: boolean)
+end, loading = parts.saves.loads, tick = function(new: { any }, old: boolean)
 	for _, s in ipairs(new) do
 		found[(s :: any)[1] or s.id], ticked[(s :: any)[1] or s.id], parts.unsure[s.id] = true, true, true
 	end
 	save_ticks()
 	recount()
-	log(if old then #new .. " opened containers from before ticked: they are in the game's list" else new[1].id .. " ticked: the game says that it was opened, and you are beside it")
+	log(if old then #new .. " opened containers and safes from before ticked: they are in the game's list" else new[1].id .. " ticked: the game says that it was opened, and you are beside it")
 end })
+
+parts.emptied.use({ safes = { by_id.safe.spots, by_id.safeb.spots }, found = found, log = log, open = parts.open_safes, money = function(): number?
+	return stat("lifetimemoneyearned", "safe") -- of all the safes ever emptied, by both
+end, player = function(): (number?, number?, number?)
+	return if share.has_pos then share.px else nil, share.py, share.pz
+end, loading = parts.saves.loads })
 
 local check, shade_check = 0, 0
 local was_open = false
@@ -3978,6 +4216,9 @@ vise.events.on("leonidacollectibles_here", function(token: any)
 		parts.twice = true
 	end
 end)
+parts.menu_open = function(): boolean
+	return screen.is_open == true
+end
 host.tick = (function(dt: number)
 	parts.since_switch += dt
 	parts.free.tick(dt)
@@ -4002,7 +4243,7 @@ host.tick = (function(dt: number)
 		if parts.undrawn > 20 then -- the add-on had its time to answer
 			parts.no_layer = true
 			log("nothing draws the wide menu and the map cards: no add-on, and VISE's layer is off (frame_gen_compat in vise.ini)")
-			UI.notify(L("The full menu and the map cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on."), { title = "Leonida Collectibles" })
+			UI.notify(L("The full menu and the marker cards can't be shown: the mod's add-on is missing or blocked, and VISE's own drawing layer is off. Close the game and start install.bat again. The readme says what to do if an antivirus removes the add-on."), { title = "Leonida Collectibles" })
 		end
 	end
 	if parts.picture_hint and parts.load.done == true then -- after the message about the loading
@@ -4011,7 +4252,6 @@ host.tick = (function(dt: number)
 	end
 	parts.notice.tick(dt)
 	parts.first.tick(dt, screen.is_open == true, parts.load.done == true)
-	parts.warn_short(dt)
 	if parts.load.done == true then
 		parts.limit.tell()
 	end
@@ -4019,11 +4259,12 @@ host.tick = (function(dt: number)
 		parts.redraw -= dt
 		if parts.redraw <= 0 then
 			local all = parts.redraw_hint
-			parts.redraw, parts.redraw_hint = nil, nil
+			local lists = parts.redraw_lists
+			parts.redraw, parts.redraw_hint, parts.redraw_lists = nil, nil, nil
 			if all then
-				hints_changed(nil)
+				all_again()
 			else
-				shade_again(nil)
+				shade_again(if type(lists) == "table" then lists else nil)
 			end
 		end
 	end
@@ -4033,13 +4274,8 @@ host.tick = (function(dt: number)
 		parts.work()
 		pad_shortcut(dt)
 		paint_more(dt)
-		if parts.keep_on then
-			keep_shades()
-		end
 		PINS.tick()
-		if PINS.crowded then -- the found ones share an icon now
-			PINS.crowded, parts.redraw, parts.redraw_hint = false, 0.3, true
-		end
+		parts.safe("destination", parts.way.tick)
 		if not PS5 and parts.hover.base ~= nil then
 			parts.safe("saves", parts.saves.wait_load)
 		end
@@ -4056,6 +4292,7 @@ host.tick = (function(dt: number)
 	end
 	if not PS5 and parts.load.done == true and share.has_pos and vise.native.available() then
 		parts.safe("opened containers", parts.world.tick, dt)
+		parts.safe("emptied safes", parts.emptied.tick, dt)
 		if parts.near_check + dt < 0.45 and check + dt < 0.45 and not parts.count_due and not screen.is_open then -- never in a tick with other work
 			parts.safe("codes", parts.would_tick)
 			parts.safe("compare", parts.compare, dt)
@@ -4067,6 +4304,11 @@ host.tick = (function(dt: number)
 	end
 	if vise.native.available() then
 		parts.safe("marks", parts.after_marks)
+		parts.unit_look = (parts.unit_look or 2) + dt
+		if parts.unit_look >= 2 then -- it can be changed in the game's settings at any time
+			parts.unit_look = 0
+			parts.safe("units", parts.ask_units)
+		end
 	end
 	if screen.is_open then
 		parts.roll(dt)
@@ -4101,12 +4343,28 @@ host.tick = (function(dt: number)
 		if parts.hover.to ~= nil and not parts.hover.open and not PS5 then
 			parts.safe("teleport from the map", parts.leave_map, dt)
 		end
+		if not parts.hover.open and next(parts.hover.off) ~= nil then -- circles that were taken off on the map
+			for key in pairs(parts.hover.off) do
+				unshade(key)
+				parts.way.drop(key) -- with the circle goes its route
+				if share.target ~= nil and share.target.id == key then
+					clear_target()
+				end
+			end
+			table.clear(parts.hover.off)
+		end
 		parts.safe("teleport", parts.teleport.tick, dt)
 	end
 	if parts.binds.listen.on == nil and not PS5 and Input.combo("leonidacollectibles-" .. set.key, set.key, nil) and not (parts.search.by_keyboard() and parts.binds.listen.types(set.key)) then
-		UI.toggle_open(screen)
+		if not parts.alert.pressed("key") then
+			UI.toggle_open(screen)
+		end
 	elseif not PS5 and screen.is_open and (parts.mouse.leaves() or vise.input.is_down("ESCAPE") or vise.input.is_down("F4") or vise.input.pad_is_down("START")) then
 		UI.toggle_open(screen)
+	end
+	if parts.alert.press() == "key" then
+		local ok, down = pcall(vise.input.is_down, set.key)
+		parts.alert.tick(dt, ok and down == true)
 	end
 	if not vise.native.available() then
 		return
@@ -4131,12 +4389,10 @@ host.tick = (function(dt: number)
 		end
 	end
 	if parts.count_due then
-		-- every entry there is, twice: with the menu open that is too much for one tick, so it takes four
-		local step = parts.count_step or 1
-		parts.count_step = if step < 4 then step + 1 else nil
-		if step < 4 then
-			recount(step)
-		else
+		parts.count_step = if parts.count_step == nil then 2 else nil
+		if parts.count_step ~= nil then
+			recount()
+		else -- in the tick after
 			parts.count_due = nil
 			parts.clear_found()
 		end
@@ -4145,6 +4401,13 @@ host.tick = (function(dt: number)
 	if parts.story_due then
 		parts.story_due = nil
 		parts.safe("missables", parts.follow_story)
+		return
+	end
+	if parts.veil_due then
+		parts.veil_due = nil
+		if parts.load.done == true or not share.has_pos then
+			parts.safe("hidden entries", parts.look_veil, parts.unlocked)
+		end
 		return
 	end
 	if parts.pages_due then
@@ -4209,6 +4472,7 @@ host.tick = (function(dt: number)
 			parts.safe("fishing", parts.fishing.tick, parts.fishing_with)
 		end
 		bring_lists_back()
+		parts.veil_due = true
 		parts.pages_due = true
 		parts.keep_session()
 	end
@@ -4224,33 +4488,33 @@ host.tick = (function(dt: number)
 	local t = share.target
 	if t ~= nil then
 		target_age += 1
-		if share.has_pos and not parts.redraw_hint and distance(t) < (if vague(t) then set.hint else ARRIVE) then -- the new hint area is not drawn yet
+		if share.has_pos and not parts.redraw_hint and parts.still(t) < ARRIVE then
 			clear_target()
+			parts.routed = "there"
 			told[t.id] = true -- no "nearby" message for it as well
 			if share.tour ~= nil and share.tour.stops[share.tour.i] == t then
 				share.tour.there = true
 			end
-			UI.notify(if t.areas ~= nil then L("It lives around here.") .. (if t.note ~= nil then " " .. L(t.note) else "")
-				elseif vague(t) then L("It is somewhere around here. Look for it.")
-				elseif t.code ~= nil then L("It needs a code. The menu can show it.")
-				elseif t.note ~= nil then L(t.note) else F("%s is right here.", t.name), { title = t.name })
+			UI.notify(if t.areas ~= nil then L(if t.cat.id == "event" then "It can start around here." else "It lives around here.") .. (if t.note ~= nil then " " .. parts.say(t.note) else "")
+				elseif t.code ~= nil then L("It needs a code.") .. " " .. F("Press %s now to see it in the menu.", parts.open_button())
+				elseif t.note ~= nil then parts.say(t.note) else F("%s is right here.", t.name), { title = t.name, about = if t.code ~= nil then t else nil })
 		elseif target_age == 4 then
 			log("the game shows the destination: " .. tostring(at_target()))
 		elseif target_age > 4 and not at_target() then
 			share.target = nil -- reached, or changed on the map
-			local reached = share.has_pos and distance(t) < left_behind(t)
+			local reached = share.has_pos and parts.still(t) < LEFT_BEHIND
+			parts.routed = if reached then "there" else parts.routed
 			if reached and share.tour ~= nil and share.tour.stops[share.tour.i] == t then
 				share.tour.there = true
-			elseif not reached then
-				unshade("look")
 			end
 		end
 	end
 	follow_tour()
+	parts.rings_look()
 end)
 
 -- The add-on. Without it nobody answers, and nothing here happens.
-parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.4.0", known = function(version: string)
+parts.mouse.use({ log = log, events = vise.events, set = set, version = "1.5.0", known = function(version: string)
 	log("the add-on " .. version .. " is there")
 	for i, l: any in ipairs(parts.mouse.lines) do
 		if l.fixed and not l.legend then
@@ -4278,9 +4542,7 @@ vise.on_unload(function()
 		for _, s in ipairs(shades) do
 			pcall(wipe, s)
 		end
-		for _, id in ipairs(leaving) do
-			pcall(PINS.remove, id)
-		end
+		pcall(FIT.clear)
 		pcall(mini_clear)
 	end
 	return PINS.sweep -- the PS5 version calls it until nothing is left

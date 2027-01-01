@@ -89,7 +89,7 @@ function mouse.use(with)
                 host.known(tostring(p.version))
             end
             mouse.can_copy = p.copy_link == true
-            mouse.pins = p.pins == 2 -- it can move markers on the open map. 1: an add-on of before, whose table is another one
+            mouse.zoom = p.pins == 9 -- it can group the markers of the open map by zoom
             if mouse.can_check ~= (p.check_now == true) then
                 mouse.can_check = p.check_now == true
                 if host.can_check ~= nil then
@@ -148,6 +148,14 @@ function mouse.use(with)
             host.notice(v)
         end
     end)
+end
+
+-- Nobody answered for about 20 seconds: it is missing or blocked. Or it is one of before, which can't do what the map needs.
+function mouse.missing()
+    if mouse.known then
+        return not mouse.zoom
+    end
+    return asked > 4
 end
 
 -- On every tick. on: the wide menu is open.

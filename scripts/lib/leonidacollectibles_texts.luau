@@ -85,11 +85,18 @@ function own.clue(id)
     end
     return mine ~= english and mine .. "\1" .. english or english -- the English one is needed too: names of hidden missions are found in it
 end
+function own.official(id) -- which part of its texts is the game's own description: "c" the clue, "n" the note. false: none
+    local s = line_of(file("leonidacollectibles_official"), id)
+    return s ~= nil and string.sub(s, -1) or false
+end
 function own.unique(id) -- the parts of a standout car or a weapon variant that no shop sells
     return line_of(file("leonidacollectibles_unique"), id)
 end
 function own.picture(id) -- file, width, height
     return line_of(file("leonidacollectibles_pictures"), id)
+end
+function own.icon(list) -- its drawing for the map, 2 KB
+    return file("leonidacollectibles_icons")[list]
 end
 function own.need(id) -- what a job wants, see leonidacollectibles_jobs
     return line_of(file("leonidacollectibles_needs"), id)
@@ -238,7 +245,7 @@ function own.game(ids) -- many at once: the names of these entries, true: the En
     return out
 end
 
-local cold = { "leonidacollectibles_needs", "leonidacollectibles_cards3", "leonidacollectibles_cards1", "leonidacollectibles_cards2", "leonidacollectibles_pictures", "leonidacollectibles_stores_codes", "leonidacollectibles_stores_names" }
+local cold = { "leonidacollectibles_icons", "leonidacollectibles_needs", "leonidacollectibles_cards3", "leonidacollectibles_cards1", "leonidacollectibles_cards2", "leonidacollectibles_pictures", "leonidacollectibles_stores_codes", "leonidacollectibles_stores_names" }
 function texts.warm(dt)
     NAMES.step(dt)
     local name = table.remove(cold)
@@ -262,7 +269,7 @@ function texts.serve()
     end
 end
 
--- In the big one. kind: clue, unique, picture, need, piece, code, about, lang, show, word, words, names, told or game. of: the group or the language.
+-- In the big one. kind: clue, unique, picture, icon, need, piece, code, about, lang, show, word, words, names, told or game. of: the group or the language.
 local answer = nil
 local born = vise.perf ~= nil and vise.perf.now_ms() or 0
 if vise.events ~= nil then

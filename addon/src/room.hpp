@@ -81,9 +81,11 @@ inline bool save() noexcept
 
 // ---- the change ----
 extern "C" int leonida_swap16(void* at, std::uint64_t* was, const std::uint64_t* now); // 16 bytes in one step
+#ifdef __GNUC__
 __asm__(".text\n.globl leonida_swap16\nleonida_swap16:\n  push %rbx\n  push %rsi\n  mov %rcx, %r10\n  mov %rdx, %rsi\n"
         "  mov (%rsi), %rax\n  mov 8(%rsi), %rdx\n  mov (%r8), %rbx\n  mov 8(%r8), %rcx\n  lock cmpxchg16b (%r10)\n  sete %al\n  movzbl %al, %eax\n"
         "  pop %rsi\n  pop %rbx\n  ret\n");
+#endif
 
 // "How large?" becomes the answer. All five bytes in one step, so the game can never run half of it. Null, or why not.
 inline const char* change(std::uint64_t base, std::uint32_t size) noexcept

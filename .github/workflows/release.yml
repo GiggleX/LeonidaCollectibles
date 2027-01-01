@@ -57,17 +57,11 @@ jobs:
           sha256sum addon/leonida_collectibles_addon.asi addon/out/leonida_collectibles_addon.asi
           cmp addon/leonida_collectibles_addon.asi addon/out/leonida_collectibles_addon.asi
 
-      # The program that install-linux.sh uses to read the player's game. It is only in the package, not in the repository.
-      - name: Build the Linux extractor
-        run: |
-          bash installer/linux/build.sh
-          sha256sum installer/linux/extract
-
       - name: Build the zip
         run: |
           python3 -X utf8 -I tools/build_package.py
           mkdir -p dist/upload
-          cp dist/LeonidaCollectibles.zip dist/upload/
+          cp dist/LeonidaCollectibles-*.zip dist/upload/
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

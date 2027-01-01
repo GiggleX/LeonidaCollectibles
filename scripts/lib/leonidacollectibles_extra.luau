@@ -1,7 +1,7 @@
 --!strict
 -- Made by tools/build_extra.py. Each spot: { id, x, y, z, name?, key = the game's item }.
 return {
-{ id = "art", name = "Street Art", one = "Art piece", spots = {
+{ id = "art", name = "Ahol Street Art", one = "Art piece", spots = {
 { "k53bf9f87", -1894.2, -2098.3, 4.9, key = 0x53bf9f87 },
 { "k656fc2e7", -1804.0, -2060.6, 4.5, key = 0x656fc2e7 },
 { "k3188dd62", -1773.3, -2179.0, 5.1, key = 0x3188dd62 },
@@ -272,6 +272,12 @@ return {
 { "k3d4045ec", 2015.3, 1853.6, 5.1, "No Flusher Tag 14", key = 0x3d4045ec },
 { "kc67c4cf2", 2022.2, 1443.7, 3.2, "No Flusher Tag 15", key = 0xc67c4cf2 },
 } },
+{ id = "billboard", name = "Peewees Billboards", one = "Billboard", spots = {
+{ "k2b73a5e4", -5018.9, 6513.3, 147.0, "Billboard 1", key = 0x2b73a5e4 },
+{ "k1889000f", -4593.9, -1623.6, 25.3, "Billboard 2", key = 0x1889000f },
+{ "k998181d6", -2806.9, 976.9, 11.5, "Billboard 3", key = 0x998181d6 },
+{ "k3d39c970", -1560.8, 5485.0, 27.0, "Billboard 4", key = 0x3d39c970 },
+} },
 { id = "tag", name = "No Flusher Tags", one = "Tag", spots = {
 { "kfa40c0fe", 1291.7, 646.4, 2.0, "No Flusher Tag 1", key = 0xfa40c0fe },
 { "k47795b72", 1318.7, 2565.7, 1.4, "No Flusher Tag 2", key = 0x47795b72 },
@@ -352,12 +358,5 @@ return {
 { "l-ss_24", -1034.9, 92.7, 2.7, "Little Cuba Condo", burnt = "0x15DB6C8B841C1318" },
 { "l-ss_40", -1521.0, -701.7, 2.8, "Vice-Dale Trailer", burnt = "0x4EA967F1C100F53A" },
 { "l-ss_50", -1454.2, -1305.8, 5.5, "Salton Condo", burnt = "0x45DD7C538D07EF67" },
-} },
-{ id = "drug", name = "Drug Labs", one = "Drug lab", spots = {
-{ "g--786-1701", -786.2, 1700.6, 0, "La Perle Trap House" },
-{ "g--1719--2160", -1719.1, -2159.6, 0, "Southside Trap House" },
-{ "g--6356-4326", -6356.2, 4325.8, 0, "Stash House" },
-{ "g--1401-7123", -1401.3, 7123.0, 0, "Weed Grow" },
-{ "g--5295--1202", -5295.3, -1201.8, 0, "Industrial Weed Grow" },
 } },
 } :: { any }

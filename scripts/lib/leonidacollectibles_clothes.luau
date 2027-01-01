@@ -23,7 +23,7 @@ local OTHER = { "Other", "hanger" }
 
 -- What is owned in chapter 1 may be gone from the wardrobe after it, so nothing is read before chapter 2, and what an
 -- older version read there is dropped. host.early() says where the story is: true, false, or nil when that is not known yet.
--- It covers every group of this page. The luxury watches are a list of their own (Extras) and count from the start.
+-- It covers every group of this page. The luxury watches are a list of their own and count from the start.
 local EARLY = "Clothes are tracked from chapter 2 on. Luxury watches count from the start."
 
 clothes.page.about = EARLY -- said once, at the category
@@ -398,7 +398,7 @@ function clothes.fill()
         local known = own[who] ~= nil
         local hint = "Every piece a store sells, each colour on its own."
         if unsold then
-            hint = "Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is on the Missables page."
+            hint = "Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is in the Missables category."
         end
         if not known and clothes.early ~= true then
             hint = "Play as " .. CALLED[who] .. " once: the game only shows the wardrobe of the one you play."
@@ -656,7 +656,7 @@ function clothes.rows(cat, view, list)
             if got then
                 s.tag = "owned"
             elseif hidden[i] then
-                s.tag, s.note = "not offered", o ~= nil and "It is on a store's list, but the game does not offer it. It does not count." or "The game does not offer it. It may be a leftover that nobody can get."
+                s.tag, s.note = "not offered", o ~= nil and "It is on a store's list, but the game does not offer it. It does not count." or "The game does not offer it. It may be a leftover that you can't get."
             end
             table.insert(list, s)
         end

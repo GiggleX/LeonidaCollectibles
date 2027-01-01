@@ -6,6 +6,7 @@ local TASKS = require("leonidacollectibles_tasks")
 local TEXT = require("leonidacollectibles_mission_text")
 local NEUTRAL = require("leonidacollectibles_neutral")
 local DETAILS = require("leonidacollectibles_details")
+local LETTERS = require("leonidacollectibles_letters")
 local entry = require("leonidacollectibles_slim").kind({ name = "", note = "", x = 0, y = 0, z = 0, dist = 0, nowhere = true, tag = "", mission = true },
     { "cat", "nth", "chapter", "real", "owners", "name" }, #STORY + #TASKS)
 
@@ -154,9 +155,10 @@ local function swap(text, from, new)
     return text
 end
 
--- What an entry says instead while story and tasks are hidden. nil: its own text gives nothing away.
+-- What an entry says instead while the names of missions are hidden. nil: its own text gives nothing away.
 function missions.neutral(id)
-    return host.set.story ~= true and NEUTRAL[id] ~= nil and L(NEUTRAL[id]) or nil
+    local text = (host.set.story ~= true or host.set.titles ~= true) and NEUTRAL[id] or nil
+    return text ~= nil and L(host.tools ~= nil and host.tools(text) or text) or nil -- tools: no names of those the player does not have
 end
 
 -- The names by their first word, so a text is only searched for those that can be in it: VISE stops a script that does too much in one tick.
@@ -205,11 +207,13 @@ local function names_in(text)
 end
 
 -- A text of another page without the names of hidden missions.
-function missions.mask(text)
+function missions.mask(whole)
+    local text = LETTERS.plainly(whole) -- without bold names: a name that is swapped must not leave a star behind
     local got = names_in(text)
     if not got then
-        return text
+        return whole
     end
+    local before = text
     for _, i in ipairs(got) do
         local n = names[i] or words[i - #names]
         if missions.open(by_name[n]) then
@@ -222,7 +226,7 @@ function missions.mask(text)
             end
         end
     end
-    return text
+    return text == before and whole or text
 end
 
 -- The same in the player's language. A text with a hidden name in it stays in English: in a translation nobody could find the name.

@@ -220,7 +220,7 @@ function session.fill(lines: { any })
         add("This Session", time_text(r.played), "How long you have played in this session.", { icon = "clock" })
         add("Progress", pct_text(r), "The game's own percentage, then and now.", { icon = "nextup" })
         local rate = if r.played >= 600 and r.spots > 0 then " (" .. host.F("%d an hour", math.max(1, math.floor(r.spots * 3600 / r.played + 0.5))) .. ")" else ""
-        add("Collected and Done", r.spots .. rate, "Everything on your lists that was marked, by the game or by you.", { icon = "check" })
+        add("Collected and Done", r.spots .. rate, "Everything in your subcategories that was marked, by the game or by you.", { icon = "check" })
         for _, g in ipairs(sorted(r.gains)) do
             local l = host.tracked[g.key]
             add(l.name, "+" .. g.by, l.hint, { cat = l.cat })

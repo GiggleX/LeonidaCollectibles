@@ -15,7 +15,9 @@ inline HINSTANCE g_self = nullptr;
 inline HANDLE g_thread = nullptr;
 inline std::atomic<bool> g_stop{false};
 
+#ifdef __GNUC__
 inline void say(const char* format, ...) __attribute__((format(printf, 1, 2)));
+#endif
 inline void say(const char* format, ...)
 {
     char text[400];

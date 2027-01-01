@@ -4,6 +4,22 @@
 # Write the translation behind the "=". Leave the English side as it is. A line with nothing behind the "=" shows in English.
 # Keep %s, %d and %% as they are and in the same order. Lines that start with # are ignored.
 
+Removed = Entfernt
+Warns you when something you do not have yet is about to close for good: this many story missions ahead, and again when that mission is next. The warning stays until you close it. = Warnt dich, wenn etwas, das dir noch fehlt, bald für immer weg ist: so viele Story-Missionen vorher, und noch einmal, wenn diese Mission als Nächstes kommt. Die Warnung bleibt, bis du sie schließt.
+Also: = Auch:
+Closing soon = Bald weg
+He pays more than Brian. = Er zahlt mehr als Brian.
+Last chance = Letzte Chance
+Right after *Tourist Trap*: call Andy, and get to her car unseen. = Gleich nach *Tourist Trap*: Ruf Andy an und geh ungesehen zu ihrem Auto.
+Strength. It is offered once, in its mission: say yes. = Stärke. Wird nur einmal angeboten, in der zugehörigen Mission: Sag Ja.
+Whether Kingpin Bowling has a second one. = Ob es im Kingpin Bowling ein zweites gibt.
+clothing = Kleidung
+mission = Mission
+Go to the garage in north Port Gellhorn alone, after midnight. = Geh nach Mitternacht allein zur Garage im Norden von Port Gellhorn.
+Open the @1010 post as soon as you see it. = Öffne den Beitrag von @1010, sobald du ihn siehst.
+Spare Felipe. = Verschone Felipe.
+How long it stays: we haven't measured it. = Wie lange es bleibt: Das haben wir nicht gemessen.
+The map is full = Die Karte ist voll
 Hold: Teleport = Halten: Teleport
 Off the map = Von der Karte
 Tour = Tour
@@ -19,9 +35,6 @@ Mark as done = Als erledigt markieren
 Remove from Collected = Aus Gesammelt entfernen
 
 Hide the code = Code verbergen
-Chapter %d = Kapitel %d
-place %d of %d = Ort %d von %d
-It is somewhere in a circle of %d m. = Es ist irgendwo in einem Kreis von %d m.
 Cancel = Abbrechen
 To do = Offen
 The game only keeps a count here. = Das Spiel führt hier nur eine Zahl.
@@ -67,7 +80,6 @@ Jobs = Coups
 By set = Nach Sets
 All cards = Alle Karten
 Hidden to avoid spoilers. = Verborgen, um nichts zu verraten.
-Story & Tasks is hidden to avoid spoilers. You can turn it on in Settings. = Story & Aufgaben sind verborgen, um nichts zu verraten. Einschalten kannst du sie in den Einstellungen.
 Missions are hidden and not tracked, to avoid spoilers. To track them, open the menu (%s) and turn on Story & Tasks in Settings. = Missionen sind verborgen und werden nicht verfolgt, um nichts zu verraten. Um sie zu verfolgen, öffne das Menü (%s) und schalte in den Einstellungen Story & Aufgaben ein.
 Needed for 100% = Nötig für 100 %
 Close without a change = Ohne Änderung schließen
@@ -89,10 +101,10 @@ No stats = Keine Werte
 # Please check: nobody who speaks this language has read this translation yet.
 What you collected and did in this session and in the ones before. = Was du in dieser und in früheren Sitzungen gesammelt und erledigt hast.
 
-The colour of each list's icons on the map. = Die Farbe der Symbole jeder Liste auf der Karte.
+The colour of each subcategory's icons on the map. = Die Farbe der Symbole jeder Unterkategorie auf der Karte.
 Icon Colours = Symbolfarben
 Completionist: %s = Komplettist: %s
-How this list is counted = So wird diese Liste gezählt
+How this subcategory is counted = So wird diese Unterkategorie gezählt
 The game says = Das Spiel sagt
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -115,7 +127,7 @@ Both counts match = Beide Zahlen stimmen überein
 %d too many marked as collected = %d zu viel als gesammelt markiert
 
 # Please check: nobody who speaks this language has read this translation yet.
-You mark this list yourself = Diese Liste markierst du selbst
+You mark these entries yourself = Diese Einträge markierst du selbst
 
 # Please check: nobody who speaks this language has read this translation yet.
 Automatically marked as collected = Automatisch als gesammelt markiert
@@ -123,7 +135,7 @@ Automatically marked as collected = Automatisch als gesammelt markiert
 Only a total = Nur eine Summe
 Two different counts = Zwei verschiedene Zählungen
 No count = Keine Zahl
-No list = Keine Liste
+No entries = Keine Einträge
 Not read yet = Noch nicht gelesen
 The cause isn't known yet. = Die Ursache ist noch nicht bekannt.
 
@@ -141,7 +153,7 @@ Look through Collected and remove what you don't have. = Sieh unter Gesammelt na
 # Please check: nobody who speaks this language has read this translation yet.
 You marked %d of them yourself. One of those may be wrong. = %d davon hast du selbst markiert. Eine der Markierungen könnte falsch sein.
 
-The game also counts places that are not among the 39 for 100%%: %d of yours. = Das Spiel zählt auch Orte, die nicht zu den 39 für 100%% gehören: %d von deinen.
+The game also counts locations that are not among the 39 for 100%%: %d of yours. = Das Spiel zählt auch Orte, die nicht zu den 39 für 100%% gehören: %d von deinen.
 The mod can't tell %d of the standouts apart for certain yet. = Die Mod kann %d der besonderen Fahrzeuge noch nicht sicher unterscheiden.
 The game only keeps the amount you have earned. = Das Spiel merkt sich nur den verdienten Betrag.
 
@@ -151,11 +163,8 @@ The game counts full decks. The animals on them are marked automatically. = Das 
 # Please check: nobody who speaks this language has read this translation yet.
 The game counts complete sets. The cards are marked as collected automatically, one by one. = Das Spiel zählt vollständige Sets. Die Karten werden automatisch einzeln als gesammelt markiert.
 
-The game counts every task. This list only has the ones with a name. = Das Spiel zählt jede Aufgabe. Diese Liste hat nur die mit einem Namen.
 opponents = Gegner
-games = Spiele
 decks = Decks
-animals = Tiere
 tasks = Aufgaben
 tasks with a name = Aufgaben mit Namen
 magazines = Magazine
@@ -165,7 +174,7 @@ The shortcuts of this mod, for keyboard and controller. = Die Tastenkürzel dies
 What shows on the game's map. = Was auf der Karte des Spiels zu sehen ist.
 Already used by "%s". This one stays off until you pick another. = Schon belegt durch "%s". Bleibt aus, bis du etwas anderes wählst.
 Standout Stats = Standout-Werte
-Also near this place = Auch in der Nähe
+Also nearby = Auch in der Nähe
 Security = Sicherheit
 Take value = Beutewert
 Key valuables = Wichtigste Beute
@@ -173,17 +182,17 @@ Key valuables = Wichtigste Beute
 # Please check: nobody who speaks this language has read this translation yet.
 The game marks this one itself = Das markiert das Spiel selbst
 
-Hover cards on = Karteninfos an
-Hover cards off = Karteninfos aus
-Collectibles on = Sammelobjekte an
-Collectibles off = Sammelobjekte aus
-Collectibles on once you close the map = Sammelobjekte an, sobald du die Karte schließt
-Collectibles off once you close the map = Sammelobjekte aus, sobald du die Karte schließt
-Collectibles are off. Press %s to show them = Sammelobjekte sind aus. %s zeigt sie
-Collectibles are off in the mod's settings = Sammelobjekte sind in den Einstellungen aus
-They are hidden now: press %s on the open map. = Sie sind gerade ausgeblendet: Drück %s auf der offenen Karte.
+Marker cards on = Marker-Infos an
+Marker cards off = Marker-Infos aus
+Markers on = Marker an
+Markers off = Marker aus
+Markers on once you close the map = Marker an, sobald du die Karte schließt
+Markers off once you close the map = Marker aus, sobald du die Karte schließt
+Markers are off. Press %s to show them = Marker sind aus. %s zeigt sie
+Markers are off in the mod's settings = Marker sind in den Einstellungen der Mod aus
+They are hidden now: press %s on the map. = Sie sind gerade ausgeblendet: Drück %s auf der Karte.
 They are hidden now, see the settings. = Sie sind gerade ausgeblendet, siehe Einstellungen.
-Ready. No list is switched on for the map. = Bereit. Keine Liste ist für die Karte eingeschaltet.
+Ready. No subcategory is switched on for the map. = Bereit. Keine Unterkategorie ist für die Karte eingeschaltet.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Press again: yes, I collected it = Nochmal drücken: ja, gesammelt
@@ -194,13 +203,10 @@ Press again: yes, take it away = Nochmal drücken: ja, entfernen
 collected = gesammelt
 
 Missing = Fehlt noch
-Other kinds = Andere Arten
-Has it all = Hat alles
 Play as %s once = Spiele einmal als %s
 Could not be read = Nicht lesbar
 Nothing here = Hier nichts
 Also here: %s = Auch hier: %s
-The menu can show its code. = Das Menü kann den Code zeigen.
 Tops = Oberteile
 Jackets = Jacken
 Pants = Hosen
@@ -208,7 +214,6 @@ Dresses = Kleider
 Swimwear = Badesachen
 Shoes = Schuhe
 Hats = Hüte
-Masks = Masken
 Glasses = Brillen
 Jewelry = Schmuck
 Clothing Stores = Kleidungsläden
@@ -222,10 +227,7 @@ Needed to complete = Nötig zum Abschließen
 Taken = Genommen
 Not taken = Fehlt noch
 not certain = nicht sicher
-The mod can't see which of these you have already taken. = Die Mod sieht nicht, was davon du schon genommen hast.
-It isn't clear yet what the game wants from a store. To be safe, take the register and the safe, if there is one. = Noch ist nicht klar, was das Spiel bei einem Laden verlangt. Nimm sicherheitshalber die Kasse und, falls vorhanden, den Tresor.
 Luxury watch = Luxusuhr
-Cash = Bargeld
 Cash drawer = Kasse
 Vault = Tresorraum
 Back room safe = Tresor im Hinterzimmer
@@ -234,7 +236,7 @@ Jewelry and goods = Schmuck und Ware
 Your VISE lacks something this mod needs. Please update VISE to 1.0.1 or newer: until then, parts of the mod may be missing or not work. = Deinem VISE fehlt etwas, das diese Mod braucht. Bitte aktualisiere VISE auf 1.0.1 oder neuer: Bis dahin fehlen vielleicht Teile der Mod oder gehen nicht.
 Not known = Nicht bekannt
 The sources disagree on whether the things marked as not certain are needed. = Bei den als nicht sicher markierten Dingen sind sich die Quellen uneinig, ob sie nötig sind.
-The list has %d with a name, %d of them done. = In der Liste stehen %d mit Namen, davon %d erledigt.
+This subcategory has %d with a name, %d of them done. = In dieser Unterkategorie stehen %d mit Namen, davon %d erledigt.
 At least 273 different ones are known. The game does not show a total. = Mindestens 273 verschiedene sind bekannt. Eine Gesamtzahl zeigt das Spiel nicht.
 Plays = Spielt
 For = Für
@@ -242,7 +244,7 @@ Tip = Tipp
 Sources disagree on some of this. = Die Quellen sind sich nicht bei allem einig.
 
 # Please check: nobody who speaks this language has read this translation yet.
-A robbery only counts for the game when everything was taken. It gives the total, but not the places, so the mod can't mark them. = Ein Überfall zählt für das Spiel erst, wenn alles mitgenommen wurde. Es nennt die Summe, aber nicht die Orte, deshalb kann die Mod sie nicht markieren.
+A robbery only counts for the game when everything was taken. It gives the total, but not the locations, so the mod can't mark them. = Ein Überfall zählt für das Spiel erst, wenn alles mitgenommen wurde. Es nennt die Summe, aber nicht die Orte, deshalb kann die Mod sie nicht markieren.
 
 The mod can't read %d of these one by one yet. = %d davon kann die Mod noch nicht einzeln auslesen.
 
@@ -256,7 +258,7 @@ New ones are marked automatically = Neue werden automatisch markiert
 Some are marked automatically = Einige werden automatisch markiert
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game adds the watches you collected to the style magazines. The magazines in this list are marked as collected automatically. = Das Spiel zählt die gesammelten Uhren zu den Style-Magazinen dazu. Die Magazine in dieser Liste werden automatisch als gesammelt markiert.
+The game adds the watches you collected to the style magazines. The magazines in this subcategory are marked as collected automatically. = Das Spiel zählt die gesammelten Uhren zu den Style-Magazinen dazu. Die Magazine in dieser Unterkategorie werden automatisch als gesammelt markiert.
 
 styles and watches = Styles und Uhren
 The game doesn't say which ones. = Das Spiel sagt nicht, welche.
@@ -268,7 +270,7 @@ Navigate = Navigieren
 Vehicles & Weapons = Fahrzeuge & Waffen
 Nature & Sea = Natur & Meer
 Almost done = Fast fertig
-Finds any spot by its name, or by the name of its list or group. = Findet jeden Ort über seinen Namen oder den Namen seiner Liste oder Gruppe.
+Finds any entry by its name, or by the name of its subcategory or group. = Findet jeden Eintrag über seinen Namen oder den Namen seiner Unterkategorie oder Gruppe.
 Go to the matches = Zu den Treffern
 By type = Nach Typ
 
@@ -283,21 +285,18 @@ What is marked as collected stays as it is. = Was als gesammelt markiert ist, bl
 The game's number has the kinds of fish in it: %d animals and %d fish. = In der Zahl des Spiels sind die Fischarten enthalten: %d Tiere und %d Fische.
 Misc = Sonstiges
 No store sells it. It may come from a mission, a gift or loot. = Kein Laden verkauft es. Es kann aus einer Mission, einem Geschenk oder Beute stammen.
-The game has these under Fast Food Joints, not on its Stick Ups list. = Das Spiel führt sie unter den Schnellrestaurants, nicht auf seiner Überfall-Liste.
-The game may also count drive-throughs here: you robbed %d of them. They are under Misc. = Das Spiel zählt hier vielleicht auch Drive-ins mit: Du hast %d davon ausgeraubt. Sie stehen unter Sonstiges.
 Close the map: the teleport starts then = Karte schließen: dann geht es los
 Ready. = Bereit.
-Copy link = Link kopieren
-From chapter 2 on = Ab Kapitel 2
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game marks this one itself. Is it wrong? Please send a report: Settings, Report a Problem. = Das markiert das Spiel selbst. Stimmt es nicht? Schick bitte einen Bericht: Einstellungen, Problem melden.
+The game marks this one itself. Is it wrong? Please send a report: *Settings, Report a Problem*. = Das markiert das Spiel selbst. Stimmt es nicht? Schick bitte einen Bericht: *Einstellungen, Problem melden*.
 
-Please send a report: Settings, Report a Problem. = Schick bitte einen Bericht: Einstellungen, Problem melden.
+Please send a report: *Settings, Report a Problem*. = Schick bitte einen Bericht: *Einstellungen, Problem melden*.
 
 # Please check: nobody who speaks this language has read this translation yet.
 Automatically marks as collected = Automatisch als gesammelt markiert
 
+Automatically marks as visited = Wird automatisch als besucht markiert
 Writes what a report needs to vise.log. Then run report.bat from the mod's download. = Schreibt in vise.log, was ein Bericht braucht. Starte danach report.bat aus dem Download der Mod.
 How it works = So geht es
 Press the button here, then run report.bat. It puts copies into one zip, shows you what is in it, and opens the mod's page on GitHub. Nothing is sent by itself: you add the zip to your report there, or you don't. = Drück hier die Taste und starte dann report.bat. Es packt Kopien in eine Zip-Datei, zeigt dir, was drin ist, und öffnet die Seite der Mod auf GitHub. Nichts wird von selbst gesendet: Du fügst die Zip-Datei dort an, oder eben nicht.
@@ -319,10 +318,10 @@ Enough for 100% already. Only completionists need the rest. = Reicht schon für 
 Check at the end = Haken am Ende
 
 # Please check: nobody who speaks this language has read this translation yet.
-Collected, or a list with nothing left. = Gesammelt, oder eine Liste, in der nichts mehr fehlt.
+Collected, or a subcategory with nothing left. = Gesammelt, oder eine Unterkategorie, in der nichts mehr fehlt.
 
 Map sign = Kartenzeichen
-This list shows on the game's map right now. = Diese Liste ist gerade auf der Karte des Spiels zu sehen.
+This subcategory shows on the game's map right now. = Diese Unterkategorie ist gerade auf der Karte des Spiels zu sehen.
 Good to know = Gut zu wissen
 The numbers are right, and something about them is explained. = Die Zahlen stimmen, und etwas daran wird erklärt.
 Look here = Hier hinsehen
@@ -341,7 +340,7 @@ You have the newest version. = Du hast die neueste Version.
 The game keeps no total here. This is how many it says you have, one by one. = Das Spiel führt hier keine Gesamtzahl. So viele hast du, wenn man es nach jedem einzeln fragt.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The game counts the places of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Das Spiel zählt die Orte eines Autos, sagt aber nicht, welche. Alle werden automatisch markiert, sobald das Auto fertig ist.
+The game counts the locations of a car, but doesn't say which ones. All of them are marked automatically once the car is complete. = Das Spiel zählt die Orte eines Autos, sagt aber nicht, welche. Alle werden automatisch markiert, sobald das Auto fertig ist.
 
 The same as Variants under Collections in the game. The number under Progress, Weapons is a different count. = Dasselbe wie Varianten unter Sammlungen im Spiel. Die Zahl unter Fortschritt, Waffen ist eine andere Zählung.
 
@@ -360,16 +359,13 @@ Partly automatic = Teils automatisch
 Most of these are marked automatically. An entry says so when that is not certain. Mark the others yourself. = Die meisten werden automatisch markiert. Ein Eintrag sagt es, wenn das nicht sicher ist. Markiere die anderen selbst.
 
 # Please check: nobody who speaks this language has read this translation yet.
-The mod can't read these from the game, so mark the ones you have yourself. = Die Mod kann diese nicht aus dem Spiel lesen, also markiere selbst, was du hast.
-
-# Please check: nobody who speaks this language has read this translation yet.
 %d of %d entries are marked automatically. The mod can't read the others from the game, so mark those yourself. = %d von %d Einträgen werden automatisch markiert. Die anderen kann die Mod nicht aus dem Spiel lesen, markiere sie also selbst.
 
-The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (Settings, Report a Problem). = Das Spiel sagt für jeden Eintrag, ob du ihn hast, auch von vor dem Mod. Etwas fehlt oder stimmt nicht? Das ist ein Fehler: Bitte sende einen Bericht (Einstellungen, Problem melden).
+The game says for each entry whether you have it, also from before the mod. Something is missing or wrong? That is a bug: please send a report (*Settings, Report a Problem*). = Das Spiel sagt für jeden Eintrag, ob du ihn hast, auch von vor dem Mod. Etwas fehlt oder stimmt nicht? Das ist ein Fehler: Bitte sende einen Bericht (*Einstellungen, Problem melden*).
 The closest one = Der nächste
 Within 500 m = Im Umkreis von 500 m
 Also close = Auch in der Nähe
-%d places = %d Orte
+%d locations = %d Orte
 What Next = Als Nächstes
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -378,15 +374,11 @@ What Next = Als Nächstes
 100% Checklist = 100%-Checkliste
 Discovery = Entdeckung
 Optional Tasks = Optionale Aufgaben
-Side tasks from friends and strangers. = Nebenaufgaben von Freunden und Fremden.
 Narcotics Fenced = Verkaufte Betäubungsmittel
 Jewelry Fenced = Verkaufter Schmuck
 Marked Bills = Markierte Scheine
 Vaults Hit = Ausgeraubte Tresorräume
 Vehicles Fenced = Verkaufte Fahrzeuge
-Each place counts once for Jason and once for Lucia. = Jeder Ort zählt einmal für Jason und einmal für Lucia.
-Style magazines show new looks. = Stylemagazine zeigen neue Looks.
-Play each arcade game. = Spiel jedes Arcade-Spiel einmal.
 All Stunts = Alle Stunts
 Closest To You = Ganz in der Nähe
 
@@ -403,7 +395,6 @@ Clear = Löschen
 Collected = Gesammelt
 
 Back = Zurück
-Show on map = Auf Karte zeigen
 Remove = Weg
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -422,20 +413,16 @@ around here = hier in der Nähe
 Jason still has to. = Jason fehlt noch.
 Lucia still has to. = Lucia fehlt noch.
 Set: = Set:
-It is somewhere around here. Look for it. = Es ist irgendwo hier. Such danach.
-It needs a code. The menu can show it. = Es braucht einen Code. Das Menü kann ihn zeigen.
 %s is right here. = %s ist genau hier.
 Since last time: %s = Seit dem letzten Mal: %s
-The 200 closest spots that still count for 100%, from every list, on the game's map. = Die 200 nächsten Orte aus allen Listen, die noch für die 100 % zählen, auf der Spielkarte.
+The 200 closest entries that still count for 100%, from every subcategory, on the game's map. = Die 200 nächsten Einträge aus allen Unterkategorien, die noch für die 100 % zählen, auf der Spielkarte.
 Clear the Map = Karte leeren
-Takes every list off the game's map. Your route stays. = Nimmt alle Listen von der Spielkarte. Deine Route bleibt.
-Spot = Ort
+Takes every subcategory off the game's map. Your route stays. = Nimmt alle Unterkategorien von der Spielkarte. Deine Route bleibt.
 NE = NO
 SE = SO
 Shop = Laden
 Stone circle on Mount Kalaga. Opens after the others. = Steinkreis auf dem Mount Kalaga. Öffnet sich nach den anderen.
 Range = Schießstand
-Safe = Tresor
 Standout vehicle = Außergewöhnliches Fahrzeug
 Weapon variant = Waffenvariante
 %d an hour = %d pro Stunde
@@ -454,9 +441,9 @@ Before = Früher
 Delete = Löschen
 
 # Please check: nobody who speaks this language has read this translation yet.
-Everything on your lists that was marked, by the game or by you. = Alles, was auf deinen Listen markiert wurde, vom Spiel oder von dir.
+Everything in your subcategories that was marked, by the game or by you. = Alles, was in deinen Unterkategorien markiert wurde, vom Spiel oder von dir.
 
-Find any spot by its name, or by the name of its list. = Finde jeden Ort über seinen Namen oder den Namen seiner Liste.
+Find any entry by its name, or by the name of its subcategory. = Finde jeden Eintrag über seinen Namen oder den Namen seiner Unterkategorie.
 Not done = Nicht fertig
 Nothing found. = Nichts gefunden.
 Progress = Fortschritt
@@ -467,77 +454,73 @@ Sessions = Sitzungen
 Collected and Done = Gesammelt und erledigt
 
 The game has not given its counts yet. This takes about a minute. = Das Spiel hat seine Zahlen noch nicht geliefert. Das dauert etwa eine Minute.
-The game's own count says that this one is done. = Das Spiel selbst zählt diese schon als fertig.
 The game's own percentage, then and now. = Der Prozentwert des Spiels, vorher und jetzt.
 This Session = Diese Sitzung
 Trophies = Trophäen
 Type = Tippen
 Type at least two letters. = Tipp mindestens zwei Buchstaben.
 Sort = Sortieren
-List = Liste
+Subcategory = Unterkategorie
 How long you have played in this session. = Wie lange du in dieser Sitzung gespielt hast.
 Deck: = Jagdset:
 Test file = Testdatei
 %d of %d done. = %d von %d erledigt.
 This language only shows correctly while the mod's add-on draws the menu. If the menu stays in English: set frame_gen_compat to safe in vise.ini and restart the game. That setting also counts for other mods. = Diese Sprache wird nur richtig angezeigt, solange das Add-on der Mod das Menü zeichnet. Bleibt das Menü auf Englisch: Stell frame_gen_compat in der vise.ini auf safe und starte das Spiel neu. Diese Einstellung gilt auch für andere Mods.
-Extras =
-Styles =
-NW =
-SW =
+Extras = Extras
+Styles = Styles
+NW = NW
+SW = SW
 Based on CompletionistVI =
-Based on Save Garage =
-Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM. =
-Before the mission: buy the 7th Avenue Garage in Salton and park one of Lucia's cars in it. =
-Change your shoes. =
+Based on Save Garage = Basiert auf Save Garage
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). A modified version, not the official one, and not made, checked or supported by NotHGM. = Basiert auf Save Garage von NotHGM (https://github.com/NotHGM/save-garage). Eine veränderte Version, nicht die offizielle, und nicht von NotHGM erstellt, geprüft oder unterstützt.
+Before the mission: buy the 7th Avenue Garage in Salton and park one of Lucia's cars in it. = Vor der Mission: Kaufe die 7th Avenue Garage in Salton und stelle eines von Lucias Autos hinein.
+Change your shoes. = Wechsle deine Schuhe.
 Closest store: = Nächster Laden:
-Coupe =
-Don't lose the police too early: that starts a cutscene, and the glitch no longer works. =
-Finish the mission. =
-Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is on the Missables page. =
-Go back to Dre'Quan and wait for the cutscene. =
-Go to Suburban. Put any glasses on and off, then change shoes and pants. =
-Go to the Eris store and buy any hat. Put it on and take it off again. =
-Go to your garage, open the trunk of your car and change into one of the saved outfits. =
-Locations =
-Make a manual save, then play Fresh Evidence as Jason, up to the escape in the speedboat. =
-Make a manual save, then start Power Play. =
-Make a manual save, then start Twin Flames as Jason. =
-Once you have the truck, drive it to a store with a dressing room, before you do anything else. =
+Coupe = Coupé
+Don't lose the police too early: that starts a cutscene, and the glitch no longer works. = Häng die Polizei nicht zu früh ab: Das startet eine Zwischensequenz, und der Glitch geht nicht mehr.
+Gifts, loot and mission rewards. It is not certain that you can get every one of them. What you can miss is in the Missables category. = Geschenke, Beute und Belohnungen aus Missionen. Es ist nicht sicher, dass man alle bekommen kann. Was du verpassen kannst, steht in der Kategorie Verpassbares.
+Go back to Dre'Quan and wait for the cutscene. = Geh zurück zu Dre'Quan und warte auf die Zwischensequenz.
+Go to Suburban. Put any glasses on and off, then change shoes and pants. = Geh zu Suburban. Setz eine beliebige Brille auf und wieder ab, dann wechsle Schuhe und Hose.
+Go to the Eris store and buy any hat. Put it on and take it off again. = Geh zum Eris-Laden und kauf irgendeinen Hut. Setz ihn auf und wieder ab.
+Go to your garage, open the trunk of your car and change into one of the saved outfits. = Geh zu deiner Garage, öffne den Kofferraum deines Autos und zieh eines der gespeicherten Outfits an.
+Locations = Orte
+Make a manual save, then play *Fresh Evidence* as Jason, up to the escape in the speedboat. = Speichere manuell, dann spiel *Fresh Evidence* als Jason bis zur Flucht im Schnellboot.
+Make a manual save, then start *Power Play*. = Speichere manuell, dann starte *Power Play*.
+Make a manual save, then start *Twin Flames* as Jason. = Speichere manuell, dann starte *Twin Flames* als Jason.
+Once you have the truck, drive it to a store with a dressing room, before you do anything else. = Sobald du den Truck hast, fahr zu einem Laden mit Umkleide, bevor du etwas anderes tust.
 PAGEUP =
-Piece =
-Places =
-Play as =
-Put on any glasses and take them off again. =
-Save a few outfits to the trunk of that car. =
-Save the outfit. =
-Save the outfit. The respirator is gone then, the vest and the gloves stay. =
-Say yes and drive to the hospital. =
-Switch back to Lucia, open the trunk again and put on the outfit that is not saved. =
-TBD =
-The icons did not load. Load your save again or restart the game. =
-The lists are on the map, but without their own icons. A restart of the game may help. =
-The menu and most lists: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. =
-When you are told to steal a vehicle, don't take one on the highway. Jump off the highway: now you have to lose the police. =
-Which pages this menu has, and in what order. =
-Wide =
-You still wear the outfit. Go straight to a clothing store and save it. =
-about =
-chapter %d =
-not done =
+Piece = Teil
+Play as = Spielen als
+Put on any glasses and take them off again. = Setz irgendeine Brille auf und wieder ab.
+Save a few outfits to the trunk of that car. = Speichere ein paar Outfits im Kofferraum dieses Autos.
+Save the outfit. = Speichere das Outfit.
+Save the outfit. The respirator is gone then, the vest and the gloves stay. = Speichere das Outfit. Die Atemmaske ist dann weg, Weste und Handschuhe bleiben.
+Say yes and drive to the hospital. = Sag Ja und fahr zum Krankenhaus.
+Switch back to Lucia, open the trunk again and put on the outfit that is not saved. = Wechsle zurück zu Lucia, öffne den Kofferraum noch einmal und zieh das Outfit an, das nicht gespeichert ist.
+The markers did not load. Load your save again or restart the game. = Die Marker wurden nicht geladen. Lade deinen Spielstand neu oder starte das Spiel neu.
+The subcategories are on the map, but without their own icons. A restart of the game may help. = Die Unterkategorien sind auf der Karte, aber ohne ihre eigenen Symbole. Ein Neustart des Spiels kann helfen.
+The menu and most of the data: CompletionistVI by bigFloofster (MIT). Everyone else is in CREDITS.md. No warranty; you may share it under the GPL-3.0. = Das Menü und die meisten Daten: CompletionistVI von bigFloofster (MIT). Alle anderen stehen in CREDITS.md. Keine Garantie; du darfst es unter der GPL-3.0 weitergeben.
+When you are told to steal a vehicle, don't take one on the highway. Jump off the highway: now you have to lose the police. = Wenn du ein Fahrzeug stehlen sollst, nimm keins auf dem Highway. Spring vom Highway: Jetzt musst du die Polizei abhängen.
+Which categories this menu has, and in what order. = Welche Kategorien dieses Menü hat und in welcher Reihenfolge.
+Wide = Breit
+You still wear the outfit. Go straight to a clothing store and save it. = Du trägst das Outfit noch. Geh direkt in einen Kleidungsladen und speichere es.
+about = etwa
+chapter %d = Kapitel %d
+not done = offen
 not offered = nicht im Angebot
-Robbery =
-accessory =
-badge or sticker =
-exterior decoration =
-front bumper sirens =
-front right seat =
-interior accessories =
-interior decoration =
+Robbery = Raubüberfall
+accessory = Accessoire
+badge or sticker = Abzeichen oder Aufkleber
+exterior decoration = Deko außen
+front bumper sirens = Sirenen an der Frontstoßstange
+front right seat = Vordersitz rechts
+interior accessories = Accessoires innen
+interior decoration = Deko innen
 muzzle = Mündung
 speakers = Lautsprecher
-wings =
+wings = Flügel
 All off the map = Alle von der Karte
-List all on map = Alle auf die Karte
+Show all on map = Alle auf die Karte
 A store leaves the map once Lucia and Jason own everything it sells. = Ein Laden verschwindet von der Karte, sobald Lucia und Jason alles besitzen, was er verkauft.
 They sell caps, shirts, neck gaiters, bandanas and body armor too. = Sie verkaufen auch Kappen, Shirts, Halstücher, Bandanas und Schutzwesten.
 Gas stations, gyms and stands: sunglasses, and often a shirt or two of their own. = Tankstellen, Fitnessstudios und Stände: Sonnenbrillen und oft ein, zwei eigene Shirts.
@@ -554,8 +537,7 @@ Missing: = Es fehlen:
 It is on a store's list, but the game does not offer it. = Es steht auf der Liste eines Ladens, aber das Spiel bietet es nicht an.
 It does not count. = Es zählt nicht mit.
 The game does not offer it. = Das Spiel bietet es nicht an.
-It may be a leftover that nobody can get. = Es ist vielleicht ein Überbleibsel, das niemand bekommen kann.
-Not enough markers: %d places in view are missing. Zoom in to see them. = Zu wenige Markierungen: %d Orte im Bild fehlen. Zoome näher heran, um sie zu sehen.
+Not enough markers: %d entries in view are missing. Zoom in to see them. = Zu wenige Marker: %d Einträge im Bild fehlen. Zoome näher heran, um sie zu sehen.
 No ratings in the game = Keine Werte im Spiel
 Weapon Stats = Waffenwerte
 Damage = Schaden
@@ -660,9 +642,6 @@ Don't replace = Nicht ersetzen
 If you replace it = Wenn du es ersetzt
 
 # Please check: nobody who speaks this language has read this translation yet.
-This needs the newest version of the mod's add-on. It is missing or blocked, or the game has another version. = Das braucht die neueste Version des Add-ons der Mod. Es fehlt oder ist blockiert, oder das Spiel hat eine andere Version.
-
-# Please check: nobody who speaks this language has read this translation yet.
 Active: up to 3,100 map markers. = Aktiv: bis zu 3.100 Kartenmarker.
 
 # Please check: nobody who speaks this language has read this translation yet.
@@ -683,28 +662,19 @@ The game crashed while the higher map marker limit was in use, so it is switched
 # Please check: nobody who speaks this language has read this translation yet.
 The last start with the higher map marker limit did not get into the game, so it is switched off now. You can switch it on again in Settings. = Der letzte Start mit der höheren Grenze für Kartenmarker kam nicht bis ins Spiel, deshalb ist sie jetzt aus. Du kannst sie in den Einstellungen wieder einschalten.
 
-# Please check: nobody who speaks this language has read this translation yet.
-Full: some places are left out = Voll: Einige Orte fehlen
-
-# Please check: nobody who speaks this language has read this translation yet.
-Map markers = Kartenmarker
-
 Loading, please wait = Lädt, bitte warten
 
 # Please check: nobody who speaks this language has read this translation yet.
-The colour of this list's icons on the map. Collected ones stay grey. = Die Farbe der Symbole dieser Liste auf der Karte. Gesammelte bleiben grau.
+The colour of this subcategory's icons on the map. Collected ones stay grey. = Die Farbe der Symbole dieser Unterkategorie auf der Karte. Gesammelte bleiben grau.
 
 %d m above you = %d m über dir
 %d m below you = %d m unter dir
 
 # Please check: nobody who speaks this language has read this translation yet.
-Place %s of %s = Ort %s von %s
+Entry %s of %s = Eintrag %s von %s
 
 # Please check: nobody who speaks this language has read this translation yet.
 Next = Weiter
-
-# Please check: nobody who speaks this language has read this translation yet.
-against the %s = im Vergleich: %s
 
 # Please check: nobody who speaks this language has read this translation yet.
 best in shops: %s = bestes im Laden: %s
@@ -763,5 +733,146 @@ Can't be modified = Nicht umbaubar
 # Please check: nobody who speaks this language has read this translation yet.
 only on this car = nur an diesem Auto
 
-# Please check: nobody who speaks this language has read this translation yet.
-only on this weapon = nur an dieser Waffe
+machines = Automaten
+The map markers need the mod's add-on, and it is missing or blocked. Close the game and run install.bat again. = Die Kartenmarker brauchen das Add-on der Mod, und das fehlt oder ist blockiert. Schließ das Spiel und starte install.bat noch einmal.
+If your antivirus removed it, restore it there first. The menu and your progress work without it. = Hat dein Virenschutz es entfernt, stell es dort zuerst wieder her. Das Menü und dein Fortschritt funktionieren auch ohne.
+The map markers stopped working. Restart the game to bring them back. = Die Kartenmarker funktionieren nicht mehr. Starte das Spiel neu, um sie zurückzuholen.
+This needs the newest version of the mod's add-on. It is missing or blocked. = Das braucht die neueste Version des Add-ons der Mod. Es fehlt oder ist blockiert.
+Combined Subcategories = Kombinierte Unterkategorien
+Which subcategories combine their markers with each other when the map is zoomed out. Markers of one subcategory always do. Where the markers run out, related subcategories combine even if they are off here, and the marker card then says so. = Welche Unterkategorien ihre Marker miteinander kombinieren, wenn die Karte herausgezoomt ist. Marker derselben Unterkategorie tun das immer. Reichen die Marker nicht, werden verwandte Unterkategorien auch dann kombiniert, wenn sie hier aus sind. Die Marker-Info sagt es dann.
+Different subcategories are combined here because the map has no room for more markers. Zoom in or show fewer subcategories to see single markers. = Verschiedene Unterkategorien sind hier kombiniert, weil auf der Karte kein Platz für weitere Marker ist. Zoome heran oder zeige weniger Unterkategorien, um einzelne Marker zu sehen.
+Still loading: %d%%. Close the map and the rest of the markers will follow. = Lädt noch: %d%%. Schließ die Karte, dann folgen die restlichen Marker.
+Own Colour = Eigene Farbe
+Type a colour code such as #FF8800, or set each digit with up and down. = Tippe einen Farbcode wie #FF8800 ein, oder stell jede Stelle mit hoch und runter ein.
+Some subcategories did not load and are missing on the map. Load your save again or restart the game. = Einige Unterkategorien wurden nicht geladen und fehlen auf der Karte. Lade deinen Spielstand neu oder starte das Spiel neu.
+Entry = Eintrag
+Pants, Shorts and Skirts = Hosen, Shorts und Röcke
+Dresses and One-Pieces = Kleider und Einteiler
+Swimwear and Underwear = Bademode und Unterwäsche
+Hats and Helmets = Hüte und Helme
+Masks and Bandanas = Masken und Bandanas
+Jewelry and Watches = Schmuck und Uhren
+Not Sold in Stores = Nicht in Läden erhältlich
+Events & Secrets = Ereignisse & Geheimnisse
+Also counts toward %s (100%%). = Zählt auch für %s (100%%).
+%d here, %d from %s and %d from %s. = %d hier, %d aus %s und %d aus %s.
+%d here, %d from %s. = %d hier, %d aus %s.
+The game's number has drive-throughs in it: %d stick ups and %d drive-throughs. = In der Zahl des Spiels sind Drive-ins enthalten: %d Raubüberfälle und %d Drive-ins.
+The game's trophies, and how far you are with each. = Die Trophäen des Spiels und wie weit du bei jeder bist.
+How the mod looks, what it counts, and its keybinds. = Wie die Mod aussieht, was sie zählt, und ihre Tasten.
+The game has these under Fast Food Joints, and they count toward Stick Ups too. = Das Spiel führt sie unter den Fast-Food-Läden. Sie zählen auch für Raubüberfälle.
+You need a tool that you get later. = Du brauchst ein Werkzeug, das du später bekommst.
+Open it with a tool that you get later. = Öffne ihn mit einem Werkzeug, das du später bekommst.
+Open them with a tool that you get later. = Öffne sie mit einem Werkzeug, das du später bekommst.
+Use a tool that you get later. = Benutze ein Werkzeug, das du später bekommst.
+Use a tool that you get later to find it. = Du findest es mit einem Werkzeug, das du später bekommst.
+Dig it up with a tool that you get later. = Grabe es mit einem Werkzeug aus, das du später bekommst.
+Drive the blue Banshee out through the showroom window in the south of Vice City. You need a tool that you get later. = Fahr den blauen Banshee im Süden von Vice City durch das Schaufenster des Autohauses hinaus. Du brauchst ein Werkzeug, das du später bekommst.
+%d safes = %d Tresore
+Cash register = Registrierkasse
+%d cash registers = %d Registrierkassen
+Lockbox = Geldkassette
+%d lockboxes = %d Geldkassetten
+Not available yet. = Noch nicht verfügbar.
+The game has one of two meteorites with the same record, but doesn't say which. = Das Spiel hat einen von zwei Meteoriten mit demselben Eintrag, sagt aber nicht, welchen.
+You have collected this meteorite or the one about 115 m away. The game doesn't say which, so mark the right one yourself. = Du hast diesen Meteoriten oder den etwa 115 m entfernten eingesammelt. Das Spiel sagt nicht, welchen, also markiere den richtigen selbst.
+Oddities, hidden references and jokes. = Kuriositäten, versteckte Anspielungen und Witze.
+Sell stolen drugs. = Verkaufe gestohlene Drogen.
+Sell stolen jewelry. = Verkaufe gestohlenen Schmuck.
+Sell stolen vehicles. = Verkaufe gestohlene Fahrzeuge.
+Most of them are under water. = Die meisten liegen unter Wasser.
+Doubloons of the N.S. del Ocio. = Dublonen der N.S. del Ocio.
+The codes stay hidden until you ask for them. = Die Codes bleiben verborgen, bis du sie anzeigen lässt.
+The wrecks with the relics for Kenton's sets. = Die Wracks mit den Relikten für Kentons Sammlungen.
+What each cheat does and how to unlock it. = Was jeder Cheat macht und wie du ihn freischaltest.
+Missions, vehicles, weapons and clothing that you can only get for a limited time. = Missionen, Fahrzeuge, Waffen und Kleidung, die du nur für begrenzte Zeit bekommst.
+The game also counts tasks without a name, such as deliveries, drug labs and meditation. This subcategory only lists the tasks with a name. = Das Spiel zählt auch Aufgaben ohne Namen mit, zum Beispiel Lieferungen, Drogenlabore und Meditation. Diese Unterkategorie enthält nur die Aufgaben mit einem Namen.
+It may be a leftover that you can't get. = Es ist vielleicht ein Überbleibsel, das du nicht bekommen kannst.
+You can't collect this entry: it needs the *Ultimate Edition*, which isn't active in your game. = Du kannst diesen Eintrag nicht sammeln: Er braucht die *Ultimate Edition*, die in deinem Spiel nicht aktiv ist.
+You can't collect this entry: it needs the *Vintage Vice City Pack*, which isn't active in your game. = Du kannst diesen Eintrag nicht sammeln: Er braucht das *Vintage Vice City Pack*, das in deinem Spiel nicht aktiv ist.
+You can't collect this entry: it needs *GTA+*, which isn't active in your game. = Du kannst diesen Eintrag nicht sammeln: Er braucht *GTA+*, das in deinem Spiel nicht aktiv ist.
+Open the containers with a tool that you get later. = Öffne die Container mit einem Werkzeug, das du später bekommst.
+You can't do Payday Loan Jobs yet: you need the *Dye Pack Jammer*. = Du kannst noch keine Payday-Loans-Überfälle machen: Du brauchst den *Dye Pack Jammer*.
+You can't do Payday Loan Jobs yet: you need a tool that you get later. = Du kannst noch keine Payday-Loans-Überfälle machen: Du brauchst ein Werkzeug, das du später bekommst.
+You can't complete Bank Jobs yet: you need the *Dye Pack Jammer*. = Du kannst noch keine Banküberfälle abschließen: Du brauchst den *Dye Pack Jammer*.
+You can't complete Bank Jobs yet: you need a tool that you get later. = Du kannst noch keine Banküberfälle abschließen: Du brauchst ein Werkzeug, das du später bekommst.
+You robbed this location before, but left some of the loot. The location counts once you have taken all of it. = Du hast diesen Standort schon ausgeraubt, aber einen Teil der Beute dagelassen. Der Standort zählt, sobald du alles mitgenommen hast.
+Tools should be marked automatically. If a tool isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Werkzeuge sollten automatisch markiert werden. Falls ein Werkzeug nicht markiert ist, markiere es selbst und sende bitte einen Bericht (*Einstellungen, Problem melden*).
+Entries in this subcategory are marked automatically, and automated tests of the tracking were successful. If an entry isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Einträge in dieser Unterkategorie werden automatisch markiert, und automatische Tests davon waren erfolgreich. Falls ein Eintrag nicht markiert ist, markiere ihn selbst und sende bitte einen Bericht (*Einstellungen, Problem melden*).
+The mod can't read the entries of this subcategory from the game, so mark collected entries yourself. = Die Mod kann die Einträge dieser Unterkategorie nicht aus dem Spiel lesen, also markiere gesammelte Einträge selbst.
+Story missions and optional tasks are hidden to avoid spoilers. You can turn them on in Settings. = Story-Missionen und optionale Aufgaben sind verborgen, um nichts zu verraten. Du kannst sie in den Einstellungen einschalten.
+For Jason alone, so it counts once. = Nur für Jason, darum zählt es einmal.
+Easiest to grab when the story takes you there. = Am leichtesten zu holen, wenn dich die Story dorthin führt.
+Unique shotgun, in the open trunk of a police car. Surrender to the Capri police in the town center with 1 or 2 stars, then break out. = Einzigartige Schrotflinte, im offenen Kofferraum eines Polizeiautos. Ergib dich der Polizei von Capri im Ortszentrum mit 1 oder 2 Sternen und brich dann aus.
+The game doesn't say which of these you have already taken. = Das Spiel verrät nicht, welche davon du schon genommen hast.
+Study, hunt or photograph an animal to discover it. To study an animal, look at it through a sniper scope. = Beobachte, jage oder fotografiere ein Tier, um es zu entdecken. Zum Beobachten sieh es dir durch ein Zielfernrohr an.
+Gang = Gang
+No description available. = Keine Beschreibung verfügbar.
+Scroll details = Details scrollen
+High = Hoch
+Low = Niedrig
+No picture in the game = Kein Bild im Spiel
+Unique parts = Einzigartige Teile
+1 location = 1 Ort
+Set: %s = Set: %s
+higher = höher
+lower = tiefer
+Remove the circle = Kreis entfernen
+Clothes are tracked from chapter 2 on. = Kleidung wird ab Kapitel 2 verfolgt.
+Mark as visited? = Als besucht markieren?
+Mark as not visited? = Als nicht besucht markieren?
+Mark as visited = Als besucht markieren
+Mark as not visited = Als nicht besucht markieren
+Press again: yes, I visited it = Nochmal drücken: Ja, ich war dort
+Not visited = Nicht besucht
+Visited = Besucht
+visited = besucht
+All visited. = Alles besucht.
+%d of %d visited. The visited ones are grey. = %d von %d besucht. Besuchte sind grau.
+%d of %d visited. The visited ones are small and faded. = %d von %d besucht. Besuchte sind klein und blass.
+Group, %d of %d visited = Gruppe, %d von %d besucht
+Mark as found? = Als gefunden markieren?
+Mark as not found? = Als nicht gefunden markieren?
+Mark as found = Als gefunden markieren
+Mark as not found = Als nicht gefunden markieren
+Press again: yes, I found it = Nochmal drücken: Ja, gefunden
+Not found = Nicht gefunden
+found = gefunden
+All found. = Alles gefunden.
+%d of %d found. The found ones are grey. = %d von %d gefunden. Gefundene sind grau.
+%d of %d found. The found ones are small and faded. = %d von %d gefunden. Gefundene sind klein und blass.
+Group, %d of %d found = Gruppe, %d von %d gefunden
+Removed when you close the map = Wird beim Schließen der Karte entfernt
+Warning closed = Warnung geschlossen
+%d of %d, changes every %d seconds = %d von %d, wechselt alle %d Sekunden
+Also closing: = Auch bald weg:
+Open in the menu = Im Menü öffnen
+What do you want to track? = Was möchtest du verfolgen?
+Nothing changes unless you change it here. = Es ändert sich nichts, solange du hier nichts änderst.
+Helpers that are off at first = Hilfen, die anfangs aus sind
+Preset = Vorlage
+Selected = Ausgewählt
+Off by default = Standardmäßig aus
+Preview = Vorschau
+Off at first. Turn the subcategory on here, or all of them with "Show all on map". = Anfangs aus. Schalte die Unterkategorie hier ein, oder alle mit "Alle auf die Karte".
+Hold: close the warning = Halten: Warnung schließen
+A starting point. You can adjust the tracked subcategories in the menu later. = Ein Ausgangspunkt. Die verfolgten Unterkategorien kannst du später im Menü anpassen.
+Nothing changes unless you pick one. It also changes which subcategories are on the map. = Es ändert sich nichts, solange du keine wählst. Die Auswahl ändert auch, welche Unterkategorien auf der Karte sind.
+New since your last version = Neu seit deiner letzten Version
+Select = Auswählen
+It needs a code. = Braucht einen Code.
+Press %s now to see it in the menu. = Drück jetzt %s, um es im Menü zu sehen.
+Code = Code
+Back to %s = Zurück zu %s
+Back to = Zurück zu
+Back to entries = Zurück zu den Einträgen
+Go to entry = Zum Eintrag
+Animals that live here = Tiere, die hier leben
+Restore Last Selection = Letzte Auswahl wiederherstellen
+Puts the subcategories back on the map that "Clear the Map" or "All off the map" took off last. What is on the map now stays. = Bringt die Unterkategorien zurück auf die Karte, die "Karte leeren" oder "Alle von der Karte" zuletzt entfernt hat. Was jetzt auf der Karte ist, bleibt.
+%d ft above you = %d ft über dir
+%d ft below you = %d ft unter dir
+The game says that this one is done. = Laut Spiel ist das hier erledigt.
+Hunting areas should be marked automatically once you have discovered them. If one isn't marked, mark it yourself and please send a report (*Settings, Report a Problem*). = Jagdgebiete sollten automatisch markiert werden, sobald du sie entdeckt hast. Wenn eins nicht markiert ist, markiere es selbst und schick bitte eine Meldung (*Einstellungen, Problem melden*).
+A safe is marked here that the game has not counted for the operation yet. = Hier ist ein Safe markiert, den das Spiel für die Operation noch nicht gezählt hat.
+Sort: %s = Sortierung: %s

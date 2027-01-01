@@ -6,16 +6,14 @@ local fishing = {}
 local NEAR = 130 -- metres: the spots reach 100
 local ALSO: { [string]: string } = {
     ["fishing--1164--5624"] = "Stoplight Parrotfish",
-    ["fishing--2088-4516"] = "Candy Fish,Rock Sea Bass",
-    ["fishing--4373-2486"] = "American Eel,Channel Catfish,Largemouth Bass,Redbreast Sunfish",
+    ["fishing--2088-4516"] = "Channel Catfish",
+    ["fishing--4373-2486"] = "American Eel,Channel Catfish,Largemouth Bass",
+    ["fishing-459-591"] = "Atlantic Thread Herring",
     ["fishing--2234-4606"] = "Channel Catfish",
     ["fishing--3845--5813"] = "Atlantic Thread Herring",
     ["fishing--3483--4750"] = "Channel Catfish,Redfin Pickerel",
-    ["fishing--4216--3805"] = "Channel Catfish,Largemouth Bass",
-    ["fishing--2518--6803"] = "Black Grouper,Bluestriped Grunt,Cobia,Green Moray Eel,Littlehead Porgy,Red Lionfish,Stoplight Parrotfish,Yellowtail Snapper",
-    ["fishing--4933-8231"] = "Black Drum",
-    ["fishing--2017-8855"] = "Striped Bass",
-    ["fishing--8529--1382"] = "Yellowfin Tuna",
+    ["fishing--4216--3805"] = "Channel Catfish",
+    ["fishing--2518--6803"] = "Black Grouper,Bluestriped Grunt,Cobia,Green Moray Eel,Littlehead Porgy,Red Lionfish,Spotted Moray Eel,Stoplight Parrotfish,Yellowtail Snapper",
 } -- made by tools/fishing.py: what else lives there
 
 -- "Also here: ..." for a card, or nil.
@@ -44,7 +42,7 @@ function fishing.tick(with: any)
             end
         end
     end
-    if here == nil or with.found[here.id] then
+    if here == nil or with.found[here[1] or here.id] then
         at = nil
         return
     end

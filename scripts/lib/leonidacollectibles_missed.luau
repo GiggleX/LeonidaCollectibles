@@ -14,6 +14,7 @@ local missed = {}
 
 local KINDS = { "Mission", "Stat", "Weapon", "Vehicle", "Clothing", "Animal", "Other" }
 local NAMES = { Mission = "Missions", Stat = "Stat Upgrades", Weapon = "Weapons", Vehicle = "Vehicles", Clothing = "Clothing", Animal = "Animals", Other = "Other" }
+local KIND = { Mission = "Mission", Stat = "Stat Upgrade", Weapon = "Weapon", Vehicle = "Vehicle", Clothing = "Clothing", Animal = "Animal", Other = "Other" } -- of one entry
 local ICONS = { Mission = "story", Stat = "stunts", Weapon = "weapon", Vehicle = "vehicle", Clothing = "style", Animal = "animal", Other = "discover" }
 local ANY = 6 -- the row after the five chapters
 
@@ -51,6 +52,7 @@ missed.said = {} -- the names in the player's language, by entry
 missed.seen = false -- the story of this save was read, not of the last one
 missed.known = false -- the story could be read
 missed.count = 0 -- missions done
+missed.alert = nil -- the warning on the screen: { gate, name, n = missions left, about, spots, rev = another one after each change, age }
 missed.cats = {}
 missed.spots = {}
 missed.trouble = {} -- lines of the data file that are not used, and why
@@ -393,11 +395,12 @@ function missed.look()
         s.name = if off() and s.plain ~= nil then (if host.L ~= nil then host.L(s.plain) else s.plain) else missed.said[s] or s.real
     end
     missed.fill()
+    missed.renew()
 end
 
 -- Not on the page at all: the missions, while story and tasks are hidden.
 function missed.gone(s: any): boolean
-    return s.kind == "Mission" and off()
+    return s.kind == "Mission" and off() or host.veil ~= nil and host.veil.gone(s.id)
 end
 
 function missed.hidden(s: any): boolean
@@ -448,7 +451,7 @@ function missed.fill()
                 -- not even counted
             elseif missed.hidden(s) then
                 later += 1
-            else
+            elseif host.veil == nil or host.veil.need(s.id) == nil then -- one that is only shown counts for nothing
                 all += 1
                 if host.found[s.id] then
                     n += 1
@@ -459,7 +462,7 @@ function missed.fill()
         end
         cat.found, cat.total = n, all
         if all == 0 and later > 0 then
-            row(c + 1, cat.name, "clock", nil, "hidden", later .. " missables. They show once you are in this chapter, or now with Later Chapters on the Settings page.", true)
+            row(c + 1, cat.name, "clock", nil, "hidden", later .. " missables. They show once you are in this chapter, or now with Later Chapters in Settings.", true)
         else
             local hint = if c == ANY then "One chance each, but no closing point." else "What closes in this chapter, the soonest first. The number is how many story missions you have left, at the least."
             if gone > 0 then
@@ -512,11 +515,12 @@ function missed.rows(cat: any, view: number, list: any)
     end
 end
 
--- Warnings: once when a closing point is a few missions away, once more when it is next. One message at a time.
+-- Warnings: once when a closing point is a few missions away, once more when it is next. One at a time, and each stays on the screen until the
+-- player closes it (leonidacollectibles_alert draws it).
 local told, pause = {}, 0
 function missed.reset() -- another save
     table.clear(told)
-    pause, missed.seen = 0, false
+    pause, missed.seen, missed.alert = 0, false, nil
     for _, s in ipairs(missed.spots) do
         s.ready, s.fresh, s.since = nil, nil, nil
     end
@@ -540,13 +544,6 @@ local function brief(s: any): string
     end
     out = if out ~= "" then out else what
     return if s.unsure and #out + #s.doubt < 260 then out .. " " .. words_of(s)("Not certain:") .. " " .. masked(s.doubt) else out
-end
-local ONE = { Mission = "mission", Stat = "stat upgrade", Weapon = "weapon", Vehicle = "vehicle", Clothing = "clothing", Animal = "animal" }
-local function sort_of(s: any): string
-    local L = words_of(s)
-    local who = if s.who == "both" then L("Jason and Lucia") elseif s.who ~= nil then L(s.who) else nil
-    local kind = if ONE[s.kind] ~= nil then L(ONE[s.kind]) else nil
-    return if kind ~= nil and who ~= nil then " (" .. kind .. ", " .. who .. ")" elseif kind ~= nil or who ~= nil then " (" .. (kind or who) .. ")" else ""
 end
 local function now_possible(): boolean
     local names, about = {}, nil
@@ -625,7 +622,7 @@ function missed.notes(s: any)
         table.insert(out, one)
     end
     if missed.unsure(s) then
-        table.insert(out, { "!", "Marked as collected, but not certain", "The mod marked this one as collected from a record of the game that fits, but nobody has seen it work yet. Not right? Remove it from Collected: the mod won't mark it again." })
+        table.insert(out, { "!", "Marked as collected, but not certain", "The mod marked this entry as collected from the game's records. If that is wrong, remove the entry from *Collected*. The mod won't mark it again. Please also send a report (*Settings, Report a Problem*)." })
     end
     if s.wait ~= nil and missed.reached < s.wait and not host.found[s.id] then
         table.insert(out, { "i", false, "Not marked automatically before chapter 2. You can mark it as collected yourself." })
@@ -676,49 +673,81 @@ function missed.warn(dt: number)
         pause = 20
         return
     end
-    local first = nil
+    local first, open = nil, missed.alert
     for _, s in ipairs(missed.spots) do
         if s.n ~= nil and not past[s.gate] and s.state == "open" and not host.found[s.id] and not missed.gone(s) and s.far <= host.set.warn and s.from <= missed.reached
             and not told[s.gate .. (if s.far == 0 then "!" else "")] and (first == nil or s.far < first.far or s.far == first.far and s.gate < first.gate) then
             first = s
         end
     end
-    if first == nil then
+    if first == nil or open ~= nil and first.far >= open.n then
+        return -- the open one stays, the next one waits until the player has closed it
+    end
+    if open ~= nil then
+        told[tostring(open.gate)] = nil -- what is closer goes first, this one comes back
+    end
+    told[tostring(first.gate)] = true
+    missed.alert = { gate = first.gate, name = STORY[first.gate][2], rev = 0, age = 0 }
+    missed.renew()
+    host.log("missables: " .. missed.alert.name .. ", " .. first.far .. " missions away, " .. #missed.alert.spots .. " still open")
+end
+-- The warning that is on the screen follows the game: what is collected goes, and with the last one the warning.
+function missed.renew()
+    local a = missed.alert
+    if a == nil then
         return
     end
-    local names, more = {}, 0
+    local spots = {}
     for _, s in ipairs(missed.spots) do
-        if s.n ~= nil and s.gate == first.gate and s.state == "open" and not host.found[s.id] and not missed.gone(s) and s.from <= missed.reached then
-            if #names == 0 then
-                first = s
-            end
-            if #names < 3 then
-                table.insert(names, s.name .. sort_of(s))
-            else
-                more += 1
-            end
+        if s.n ~= nil and s.gate == a.gate and s.state == "open" and not host.found[s.id] and not missed.gone(s) and s.from <= missed.reached then
+            table.insert(spots, s)
         end
     end
-    local name = STORY[first.gate][2]
-    told[tostring(first.gate)] = true
-    if first.far == 0 then
-        told[first.gate .. "!"] = true
+    if #spots == 0 or past[a.gate] or host.set.warn <= 0 or host.set.missables == false then
+        missed.alert = nil
+        return
     end
-    pause = 20
-    local L, n = words_of(first), first.far
-    local list = names[1] .. ": " .. brief(first) .. (if #names > 1 then " " .. L("Also:") .. " " .. table.concat(names, ", ", 2) else "") .. (if more > 0 then string.format(L(" and %d more"), more) else "")
-    local lead = nil
+    if a.spots == nil or #a.spots ~= #spots or a.n ~= spots[1].far or a.about ~= spots[1].about then
+        a.rev += 1
+    end
+    a.spots, a.n, a.about = spots, spots[1].far, spots[1].about
+    if a.n == 0 then
+        told[a.gate .. "!"] = true
+    end
+end
+function missed.unwarn() -- the player closed it
+    missed.alert, pause = nil, 20
+end
+-- When it closes: in the player's language only if the entry's own text is.
+function missed.lead(a: any): string
+    local L, n = words_of(a.spots[1]), a.n
     if off() then
-        lead = if n == 0 then L(if first.about then "Something may close with your next mission." else "Something closes with your next mission.")
-            else string.format(L(if n == 1 then (if first.about then "Something closes in about %d mission." else "Something closes in %d mission.")
-                elseif first.about then "Something closes in about %d missions." else "Something closes in %d missions."), n)
-    else
-        lead = if n == 0 then string.format(L(if first.about then "%s may be your next mission." else "%s is your next mission."), called(name))
-            else string.format(L(if n == 1 then (if first.about then "%s is about %d mission away." else "%s is %d mission away.")
-                elseif first.about then "%s is about %d missions away." else "%s is %d missions away."), called(name), n)
+        return if n == 0 then L(if a.about then "Something may close with your next mission." else "Something closes with your next mission.")
+            else string.format(L(if n == 1 then (if a.about then "Something closes in about %d mission." else "Something closes in %d mission.")
+                elseif a.about then "Something closes in about %d missions." else "Something closes in %d missions."), n)
     end
-    host.notify(lead .. " " .. L("Still open:") .. " " .. (if string.find(list, "[%.!%?]$") ~= nil then list else list .. "."), if first.far == 0 then "Last chance" else "Closing soon", first)
-    host.log("missables: " .. name .. ", " .. first.far .. " missions away: " .. list)
+    return if n == 0 then string.format(L(if a.about then "%s may be your next mission." else "%s is your next mission."), called(a.name))
+        else string.format(L(if n == 1 then (if a.about then "%s is about %d mission away." else "%s is %d mission away.")
+            elseif a.about then "%s is about %d missions away." else "%s is %d missions away."), called(a.name), n)
+end
+-- One entry of it: its name, icon and picture (the id it is known by), three words, and its guide: steps, or a text. doubt: what is not certain.
+function missed.card(s: any)
+    local L, doubt = words_of(s), {}
+    if s.unsure then
+        table.insert(doubt, masked(s.doubt))
+    end
+    if s.worn then
+        table.insert(doubt, masked(DATA.worn))
+    end
+    local steps = missed.steps(s)
+    return { name = s.name, icon = s.icon, picture = missed.picture(s), text = if steps == nil then masked(s.what) else nil, steps = steps, doubt = table.concat(doubt, " "),
+        chips = { string.format(L("Chapter %d"), s.from), L(KIND[s.kind]), missed.now(s) } }
+end
+function missed.kind(s: any): string
+    return KIND[s.kind]
+end
+function missed.picture(s: any): string?
+    return DATA.shown[s.id] or s.item
 end
 
 return missed
