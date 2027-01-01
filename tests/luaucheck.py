@@ -162,7 +162,7 @@ class P:
         if s.t[s.i][0] == 'str': s.i += 1; return
         s.need('(')
         if not s.take(')'): s.exprs(); s.need(')')
-ROOM = 190  # Luau stops at 200 registers; some are needed for the values of a statement
+ROOM = 191  # Luau stops at 200 registers; some are needed for the values of a statement
 def held(p):
     """The locals at the top of the file that take a register. As Luau does it, a local with a fixed value that is never written takes none."""
     t = p.t; written = set(); inside = []

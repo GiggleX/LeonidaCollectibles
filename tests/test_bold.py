@@ -1,6 +1,7 @@
 """Names that stand out in a text, *like this*: the real functions of leonidacollectibles_letters."""
 from pathlib import Path
-import re
+import re, sys
+sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True   # -I leaves this folder out
 from minilua import Lua, Table, STAND_INS
 from test_clothes import base, one
 LIB = Path(__file__).resolve().parent.parent / 'scripts/lib'
