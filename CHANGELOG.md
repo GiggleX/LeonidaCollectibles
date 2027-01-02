@@ -245,7 +245,7 @@ The technical write-up explains [how the new map system works](https://github.co
 
 ### Planned features, no ETA
 
-This is what we would like to do next. The two major features come first. The order of the rest is not fixed, there are no dates, and plans can change or be dropped if something doesn't work out.
+This is what we would like to do next. The map UI comes first. The order of the rest is not fixed, there are no dates, and plans can change or be dropped if something doesn't work out.
 
 **Major feature for 1.6: an interactive UI directly on the map**
 
@@ -261,9 +261,9 @@ Today, the map shows your markers and their cards, and everything else happens i
 
 An early test in the game showed that the add-on can take typing and clicks while the map is open, without the game reacting to the buttons. It did not change any markers yet, and holding back controller buttons has not been tried. Everything else on this list still has to be tried, so some of it may work differently or not at all.
 
-**Major feature for 1.6: a deep dive into missables**
+**Major feature for a later version: a deep dive into missables**
 
-1.5 corrects and adds missables. 1.6 goes through all of them again from the ground up:
+1.5 corrects and adds missables. A later version will go through all of them again from the ground up:
 
 - Every existing missable checked and updated
 - A dedicated search for missables that nobody has listed yet
